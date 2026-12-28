@@ -11,7 +11,7 @@ const SIZES = { phone: [390, 844], landscape: [844, 390], tablet: [820, 1180], d
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
     page.on('pageerror', (e) => console.log(name, 'pageerror', e.message));
     await page.addInitScript(() => localStorage.clear());
-    await page.goto(`http://localhost:${process.env.PORT || 4173}/?debug&q=${process.env.Q || 5}`, { timeout: 600000 });
+    await page.goto(`http://localhost:${process.env.PORT || 4173}/?debug&above&q=${process.env.Q || 5}`, { timeout: 600000 });
     await page.waitForFunction(() => !document.getElementById('loader'), null, { timeout: 600000 });
     const wk = page.workers()[0];
     await page.waitForTimeout(600);

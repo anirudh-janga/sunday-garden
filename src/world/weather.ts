@@ -74,6 +74,11 @@ export class Weather {
     return this.wet;
   }
 
+  /** How far the sky is clouded over (0–1). */
+  get overcast(): number {
+    return Math.min(1, this.mix.rain * 0.9 + this.mix.mist * 0.8 + this.mix.sunbeams * 0.12);
+  }
+
   /** How hard it's raining now (0–1). */
   get raining(): number {
     return this.mix.rain;

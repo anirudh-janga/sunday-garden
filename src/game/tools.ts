@@ -163,7 +163,7 @@ export class ToolController {
     if (tool === 'move') return;
     if (tool === 'erase') {
       // A bigger brush when you're zoomed out, a finer one up close.
-      this.eraser.radius = roundCm(Math.min(2.2, Math.max(0.7, this.rig.distance * 0.028)));
+      this.eraser.radius = roundCm(Math.min(2.2, Math.max(0.7, this.rig.reach * 0.028)));
       this.marker.brush = this.eraser.radius;
     }
     this.stroke = { tool, points: [hit.x, hit.z], species: this.flowers.selection, style: this.buildStyle, item: this.decor.kind };

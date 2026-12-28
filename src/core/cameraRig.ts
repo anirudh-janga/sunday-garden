@@ -1,10 +1,19 @@
 import * as THREE from 'three';
 import { clamp, lerp, smoothstep } from './random';
+import type { Walker } from './walker';
+
+/** How long it takes to rise from the garden to the view from above, or come down (seconds). */
+const RISE_TIME = 1.5;
+/** The width of the view from above (degrees). */
+const ABOVE_FOV = 30;
 
 /**
  * Diorama camera you hold in your hand: one finger pans, two fingers pinch to zoom and twist
  * to rotate, everything glides to a stop with inertia. Zooming in lowers the camera a little
  * for a cosier, more eye-level view of the flowers.
+ *
+ * It also holds the other view, the one the game opens in: standing in the garden (`walker`),
+ * where one finger looks round. With a tool in hand one finger builds, and two look round.
  */
 export class CameraRig {
   readonly target = new THREE.Vector3(0, 0.6, -1.2);
@@ -34,7 +43,11 @@ export class CameraRig {
   /** Set by the toolbar later: when false, one finger is free for building. */
   oneFingerPans = true;
 
-  constructor(private readonly camera: THREE.PerspectiveCamera, private readonly el: HTMLElement) {
+  private onFoot = false;
+  /** Changing views: from where the camera was, and how far along (0…1). */
+  private readonly change = { from: new THREE.Vector3(), turn: new THREE.Quaternion(), fov: ABOVE_FOV, k: 1 };
+
+  constructor(private readonly camera: THREE.PerspectiveCamera, private readonly el: HTMLElement, readonly walker: Walker) {
     el.addEventListener('pointerdown', this.onDown);
     el.addEventListener('pointermove', this.onMove);
     el.addEventListener('pointerup', this.onUp);
@@ -46,6 +59,36 @@ export class CameraRig {
   fit(fullViewDistance: number) {
     this.maxDistance = fullViewDistance;
     this.distance = clamp(this.distance, this.closeDistance, this.maxDistance);
+  }
+
+  /** Standing in the garden (true), or looking down on it. */
+  get walking(): boolean {
+    return this.onFoot;
+  }
+
+  /** Changes view: down into the garden, or up above it (over where we stand). `now`: without the ride. */
+  walk(on: boolean, now = false) {
+    if (on === this.onFoot && !now) return;
+    this.change.from.copy(this.camera.position);
+    this.change.turn.copy(this.camera.quaternion);
+    this.change.fov = this.camera.fov;
+    this.change.k = now ? 1 : 0;
+    this.onFoot = on;
+    this.glide = null;
+    this.walker.stop();
+    this.velPan.set(0, 0);
+    this.velZoom = this.velRot = 0;
+    if (!on) {
+      // Above, still facing the way we were.
+      const { pos, yaw } = this.walker;
+      this.azimuth = yaw;
+      this.target.set(pos.x, this.restY, pos.z);
+    }
+  }
+
+  /** How far off the things being looked at are, roughly (metres). */
+  get reach(): number {
+    return this.onFoot ? 5 : this.distance;
   }
 
   /**
@@ -68,6 +111,7 @@ export class CameraRig {
     this.velPan.set(0, 0);
     this.velZoom = 0;
     this.velRot = 0;
+    this.walker.still();
     this.resetGesture();
   };
 
@@ -104,6 +148,13 @@ export class CameraRig {
       if (rot > Math.PI) rot -= Math.PI * 2;
       if (rot < -Math.PI) rot += Math.PI * 2;
 
+      if (this.onFoot) {
+        this.walker.look(mid.x - this.lastMid.x, mid.y - this.lastMid.y, this.el.clientHeight, this.camera.fov);
+        this.lastSpan = span;
+        this.lastAngle = angle;
+        this.lastMid.copy(mid);
+        return;
+      }
       this.zoomBy(zoom);
       this.azimuth -= rot;
       this.panByScreen(mid.x - this.lastMid.x, mid.y - this.lastMid.y);
@@ -116,14 +167,18 @@ export class CameraRig {
     } else if (pts.length === 1 && this.oneFingerPans) {
       const dx = pts[0].x - this.lastMid.x;
       const dy = pts[0].y - this.lastMid.y;
-      this.panByScreen(dx, dy);
-      this.velPan.set(dx * 60, dy * 60);
+      if (this.onFoot) this.walker.look(dx, dy, this.el.clientHeight, this.camera.fov);
+      else {
+        this.panByScreen(dx, dy);
+        this.velPan.set(dx * 60, dy * 60);
+      }
       this.lastMid.set(pts[0].x, pts[0].y);
     }
   };
 
   private onWheel = (e: WheelEvent) => {
     e.preventDefault();
+    if (this.onFoot) return;
     this.glide = null;
     this.restY = 0.6;
     this.zoomBy(e.deltaY * 0.0015);
@@ -135,7 +190,7 @@ export class CameraRig {
 
   /** Roughly how many metres of ground one screen pixel covers at this zoom. */
   get metresPerPixel(): number {
-    return (2 * this.distance * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))) / Math.max(1, this.el.clientHeight);
+    return (2 * this.reach * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))) / Math.max(1, this.el.clientHeight);
   }
 
   /** Drag the ground under the finger: screen pixels → metres on the ground plane. */
@@ -156,6 +211,11 @@ export class CameraRig {
   }
 
   update(dt: number) {
+    if (this.onFoot) {
+      this.walker.update(dt, this.pointers.size > 0);
+      this.place(dt);
+      return;
+    }
     if (this.glide) {
       const k = 1 - Math.exp(-dt * 4.5);
       this.target.lerp(this.glide.target, k);
@@ -195,17 +255,41 @@ export class CameraRig {
       this.target.z = off.y - 1.2;
     }
 
-    this.place();
+    this.place(dt);
   }
 
-  /** The camera: above and behind the view centre, at the zoom and turn the player chose. */
-  private place() {
-    const pitch = this.pitch();
-    this.camera.position.set(
-      this.target.x + Math.sin(this.azimuth) * Math.cos(pitch) * this.distance,
-      this.target.y + Math.sin(pitch) * this.distance,
-      this.target.z + Math.cos(this.azimuth) * Math.cos(pitch) * this.distance,
-    );
-    this.camera.lookAt(this.target);
+  /** The camera: at our own eyes, or above and behind the view centre at the zoom and turn the player chose. */
+  private place(dt: number) {
+    const { position, quaternion } = this.camera;
+    let fov = ABOVE_FOV;
+    if (this.onFoot) {
+      fov = this.walker.place(position, quaternion, this.camera.aspect);
+      // The middle of what's in view (the breeze we hear, the leaves that drift by): a little way ahead.
+      const f = this.walker.ahead();
+      this.target.set(this.walker.pos.x + f.x * 4, this.walker.pos.y + 0.6, this.walker.pos.z + f.y * 4);
+    } else {
+      const pitch = this.pitch();
+      position.set(
+        this.target.x + Math.sin(this.azimuth) * Math.cos(pitch) * this.distance,
+        this.target.y + Math.sin(pitch) * this.distance,
+        this.target.z + Math.cos(this.azimuth) * Math.cos(pitch) * this.distance,
+      );
+      this.camera.lookAt(this.target);
+    }
+    const c = this.change;
+    if (c.k < 1) {
+      c.k = Math.min(1, c.k + dt / RISE_TIME);
+      const k = c.k * c.k * c.k * (c.k * (c.k * 6 - 15) + 10);
+      position.lerpVectors(c.from, position, k);
+      quaternion.slerpQuaternions(c.turn, quaternion, k);
+      fov = lerp(c.fov, fov, k);
+    }
+    // (Close up on foot: leaves an arm's length away mustn't be cut off.)
+    const near = this.onFoot && c.k > 0.5 ? 0.08 : 0.3;
+    if (Math.abs(this.camera.fov - fov) > 1e-3 || this.camera.near !== near) {
+      this.camera.fov = fov;
+      this.camera.near = near;
+      this.camera.updateProjectionMatrix();
+    }
   }
 }

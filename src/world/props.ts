@@ -327,6 +327,11 @@ export class Props {
     return this.props.some((p) => p.t === null || (p.t !== null && !p.landed) || p.leaving !== undefined || (p.assemble !== undefined && p.assemble < 6));
   }
 
+  /** Floors the grass can't grow through (the gazebo's), once it's down. */
+  *floors(): Generator<{ x: number; z: number; r: number }> {
+    for (const p of this.props) if (p.kind === 'gazebo' && !p.gone && p.landed) yield { x: p.pos.x, z: p.pos.z, r: 1.75 };
+  }
+
   /** Places a bird could sit: a birdhouse roof, a lantern's top, the gazebo's peak. */
   perches(out: Perch[]) {
     for (const p of this.props) {

@@ -216,6 +216,11 @@ export class Stones {
     }
   }
 
+  /** Every stone laid: where, and how wide (metres). */
+  *laid(): Generator<{ x: number; z: number; r: number }> {
+    for (const cell of this.grid.values()) for (const s of cell) if (!s.removed) yield { x: s.pos.x, z: s.pos.z, r: s.r };
+  }
+
   /** Would a stone of radius `r` at (x, z) overlap an existing one? */
   isOccupied(x: number, z: number, r: number, kind?: StoneKind): boolean {
     for (const s of this.near(x, z, r)) {

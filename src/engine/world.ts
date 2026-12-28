@@ -17,6 +17,10 @@ import type { PackedShape } from './shapes.worker';
 import { Ground, CLEARING_RADIUS } from '../world/ground';
 import { createForest } from '../world/trees';
 import { CameraRig } from '../core/cameraRig';
+import { Grass } from '../world/grass';
+import { Sky } from '../world/sky';
+import { Walker } from '../core/walker';
+import { detail } from '../render/patches';
 import { Wildflowers } from '../world/wildflowers';
 import { createRng } from '../core/random';
 import { Meadow } from '../world/meadow';
@@ -82,6 +86,8 @@ export interface WorldInit {
   fixedTier: number | null;
   /** `?fps`: report the frame rate. */
   fps: boolean;
+  /** Open looking down on the garden instead of standing in it (for the tools that take pictures). */
+  above: boolean;
   keepMown: boolean;
   meadowGrown: number;
   /** The time of day to open at (0 … 1). */
@@ -223,6 +229,11 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
   scene.add(createForest(ground, palette, WORLD_SEED + 40, (x, z) => cottage.contains(x, z, 1.2)));
   scene.add(createForestFloor(ground, season, WORLD_SEED + 45, (x, z) => cottage.contains(x, z, 1.5)));
 
+  const sky = new Sky();
+  scene.add(sky.mesh);
+  const grass = new Grass(ground, paint.texture, pondTexture, (x, z) => cottage.contains(x, z, 0.05), WORLD_SEED + 12);
+  scene.add(grass.mesh);
+
   const wildflowers = new Wildflowers(ground, palette.wildflowers, 1600, WORLD_SEED + 11, (x, z) => cottage.contains(x, z, 0.4));
   scene.add(wildflowers.mesh);
 
@@ -236,13 +247,18 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
 
   // --- Camera: a diorama you hold in your hand ----------------------------------------------
   const camera = new THREE.PerspectiveCamera(30, 1, 0.3, 400);
-  const rig = new CameraRig(camera, surface as unknown as HTMLElement);
+  // You stand in the garden, or look down on it: not in the house, in deep water, or off in the woods.
+  const walker = new Walker({
+    heightAt: (x, z) => bridgeBuilder.deckAt(x, z) ?? (ponds.contains(x, z, 0.3) ? ponds.bedHeight(x, z) : ground.heightAt(x, z)),
+    open: (x, z) => !cottage.contains(x, z, 0.35) && Math.hypot(x, z) < ground.clearingRadius(Math.atan2(z, x)) + 1.5 && (ponds.waterDepth(x, z) < 0.12 || bridgeBuilder.deckAt(x, z) !== null),
+  });
+  const rig = new CameraRig(camera, surface as unknown as HTMLElement, walker);
   rig.freeSpots.push({ x: cottage.position.x, z: cottage.position.z, r: 5 }); // (the view may rest at the cottage, past the pan limit)
 
   /** Distance at which the whole clearing fits the screen (the zoomed-out view). */
   function fitDistance(aspect: number): number {
     const fitHalfWidth = CLEARING_RADIUS * 0.94;
-    const vHalf = THREE.MathUtils.degToRad(camera.fov / 2);
+    const vHalf = THREE.MathUtils.degToRad(15);
     const hHalf = Math.atan(Math.tan(vHalf) * aspect);
     return Math.max(fitHalfWidth / Math.tan(hHalf), (fitHalfWidth * 0.9) / Math.tan(vHalf));
   }
@@ -741,11 +757,8 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
     hemi.intensity = l.skyIntensity * THREE.MathUtils.lerp(1, 1.75, soft);
     haze.copy(l.haze);
     mist = l.mist;
-    if (scene.fog instanceof THREE.Fog) {
-      scene.fog.color.copy(haze);
-      scene.fog.near = fogNear * mist;
-      scene.fog.far = fogFar * (0.6 + 0.4 * mist);
-    }
+    sky.setLight(l, weather.overcast);
+    applyFog();
     post.setGrade(l.lift, l.gain, l.saturation, l.bloom);
     ponds.setLight(l.sunDir, l.sky, l.haze, l.glow, l.night);
     const dark = THREE.MathUtils.smoothstep(p, 0.68, 0.95);
@@ -754,11 +767,12 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
     cottage.setNight(l.night);
   };
   if (debug) Object.assign(globalThis, { ambience, wind, flyingBirds, paths, toolbar, flowerBrush, flowers, bees, rig, stones, ponds, pondBrush, fish, pondPlants, splash, eraser, wildflowers, meadow, perchingBirds, butterflies, dragonflies, vines, cottage, bunnies, ducks, hummingbirds, paint, petals, seasonFx, night, weather, renderer, scene, camera, THREE, cullers, fences, fenceBuilder, boulders, props, edgePlants });
+  const picker = new GroundPicker(camera, surface, (x, z) => ground.heightAt(x, z));
   tools = new ToolController(
     surface as unknown as HTMLElement,
     toolbar,
     rig,
-    new GroundPicker(camera, surface, (x, z) => ground.heightAt(x, z)),
+    picker,
     marker,
     pathBrush,
     fenceBuilder,
@@ -779,6 +793,7 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
   // Bunnies notice fingers: a tap with the hand makes one sit up and look; building beside them shoos them a few hops.
   // Build sounds that follow your finger: gravel scrunching under a new path, a spade digging a
   // pond, plants patted into soil (or plopped into water), a pop as a decoration is picked up.
+  let noticed = false; // (the last touch was on a creature)
   const strokeSound = { x: 0, z: 0, travel: 0 };
   const STROKE_STEP: Partial<Record<Tool, number>> = { path: 0.32, pond: 0.5, flowers: 0.42 };
   controller.onTouch = (p, tool, down) => {
@@ -797,7 +812,7 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
       else ambience.pat();
     }
     if (tool === 'move') {
-      if (down && !ducks.tap(p.x, p.z) && !hummingbirds.tap(p) && !butterflies.tap(p)) bunnies.tap(p.x, p.z, camera.position);
+      if (down) noticed = ducks.tap(p.x, p.z) || hummingbirds.tap(p) || butterflies.tap(p) || !!bunnies.tap(p.x, p.z, camera.position);
     } else {
       bunnies.disturb(p.x, p.z);
       ducks.disturb(p.x, p.z);
@@ -821,6 +836,12 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
       // With the Look-around tool, a tap on the cottage glides in to look at it, and a tap on a bed
       // or a flower takes the camera in close on that.
       if (!rig.oneFingerPans) return;
+      if (rig.walking) {
+        // On foot, a tap on the ground (or the house) strolls over there.
+        const p = picker.pick(e.clientX, e.clientY);
+        if (p && !noticed) walker.goTo(p.x, p.z);
+        return;
+      }
       if (onCottage) focusOnCottage();
       else focusOnBed(ray.ray);
     });
@@ -929,6 +950,15 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
   let fogNear = 30;
   let fogFar = 70;
   let mist = 1;
+  scene.fog = new THREE.Fog(haze);
+  function applyFog() {
+    const fog = scene.fog as THREE.Fog;
+    fog.color.copy(rig.walking ? sky.air : haze);
+    // On foot the far trees soften into the air; from above, only what's beyond the clearing.
+    const [near, far] = rig.walking ? [22, 105] : [fogNear, fogFar];
+    fog.near = near * mist;
+    fog.far = far * (0.6 + 0.4 * mist);
+  }
   function resize() {
     const { width: w, height: h } = screen;
     surface.width = w;
@@ -942,7 +972,7 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
     camera.updateProjectionMatrix();
     fogNear = full * 0.95;
     fogFar = full * 2.3;
-    scene.fog = new THREE.Fog(haze, fogNear * mist, fogFar * (0.6 + 0.4 * mist));
+    applyFog();
     post.setSize(w, h, pixelRatio(), screen.ratio);
     (motes.material as THREE.ShaderMaterial).uniforms.uPixelRatio.value = pixelRatio();
     cottage.setPixelRatio(pixelRatio());
@@ -954,30 +984,25 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
   resize();
   applyTime(init.time);
   started = true;
-  // The opening: the garden first appears close up by the cottage, low and turned a little, and
-  // the view glides up and back to the whole clearing while it regrows. Any touch takes over.
-  const INTRO_TIME = 6.5;
-  let intro: { t: number; from: { distance: number; azimuth: number; target: THREE.Vector3 }; to: { distance: number; azimuth: number; target: THREE.Vector3 } } | null = null;
-  const prepareIntro = () => {
-    const to = { distance: rig.distance, azimuth: rig.azimuth, target: rig.target.clone() };
-    // Just in front of the cottage, looking at its porch and roof from a little to one side.
-    const front = cottage.position.clone().add(new THREE.Vector3(Math.sin(cottage.frontAzimuth), 0, Math.cos(cottage.frontAzimuth)).multiplyScalar(1.5));
-    // (Near enough to see the door and the roof's tiles; on a narrow screen, far enough to see most of the house.)
-    const from = { distance: Math.max(21, distanceToFit(8)), azimuth: cottage.frontAzimuth + 0.42, target: new THREE.Vector3(front.x, cottage.position.y + 1.9, front.z) };
-    intro = { t: -0.3, from, to };
-    applyIntro(0);
-  };
-  const applyIntro = (k: number) => {
-    if (!intro) return;
-    const { from, to } = intro;
-    rig.distance = THREE.MathUtils.lerp(from.distance, to.distance, k);
-    rig.azimuth = THREE.MathUtils.lerp(from.azimuth, to.azimuth, k);
-    rig.target.lerpVectors(from.target, to.target, k);
-  };
-  surface.addEventListener('pointerdown', () => (intro = null));
+  // You begin on the cottage's doorstep, looking out over the garden, tools to hand.
+  {
+    const out = new THREE.Vector2(Math.sin(cottage.frontAzimuth), Math.cos(cottage.frontAzimuth));
+    const at = cottage.doorstep;
+    while (cottage.contains(at.x, at.y, 0.45)) at.addScaledVector(out, 0.1);
+    walker.stand(at.x, at.y, cottage.frontAzimuth + Math.PI);
+  }
+  /** Down in the garden, or looking on from above. */
+  function setWalking(on: boolean, now = false) {
+    rig.walk(on, now);
+    // On foot a touch reaches as far as you could comfortably aim; from above, anywhere.
+    picker.reach = on ? 14 : Infinity;
+    applyFog();
+  }
+  setWalking(!init.above, true);
   // Admire mode: no buttons, just a slow drift round the garden.
   let admiring = false;
   let admireTime = 0;
+  let admiredOnFoot = false;
 
   // --- Adaptive quality: hold 60fps ------------------------------------------------------------
   const quality = new Quality(
@@ -1065,12 +1090,12 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
     // are compiled now too, behind the loading screen.
     await Promise.race([post.warm(), new Promise((r) => setTimeout(r, 4000))]);
     prepareShapes();
-    prepareIntro();
   }
   // --- Loop -----------------------------------------------------------------------------------
   const timer = new THREE.Timer();
   const view = new View();
   const gardenBounds = new GardenBounds([flowers.group, stones.group, edgePlants.group, fences.group, vines.group, boulders.group, props.group, pondPlants.group]);
+  const aheadNow = new THREE.Vector2();
   let shadowAge = 0;
   let wasSettling = false;
   let elapsed = 0;
@@ -1088,7 +1113,7 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
     if (!loading) mossUniforms.uMossTime.value += dt;
     cottage.update(dt, wind);
     flyingBirds.update(dt);
-    marker.update(dt, rig.distance);
+    marker.update(dt, rig.reach);
     if (!loading) {
       stones.update(dt);
       fences.update(dt);
@@ -1138,13 +1163,6 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
     }
     paint.update(dt);
     (motes.material as THREE.ShaderMaterial).uniforms.uTime.value = elapsed;
-    if (intro && !loading) {
-      intro.t += dt;
-      // Slow to leave, slow to arrive.
-      const x = THREE.MathUtils.clamp(intro.t / INTRO_TIME, 0, 1);
-      applyIntro(x * x * x * (x * (x * 6 - 15) + 10));
-      if (x >= 1) intro = null;
-    }
     if (admiring) {
       // Admire: a slow turn round the garden, drifting across the clearing and easing between a
       // wide view and a closer, lower one. It eases in from wherever the view was.
@@ -1158,6 +1176,12 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
       rig.target.z += (-1.2 + Math.sin(admireTime * 0.033) * 2.5 - rig.target.z) * k;
     }
     rig.update(dt);
+    grass.update(dt, walker.pos.x, walker.pos.z, walker.ahead(aheadNow), rig.walking);
+    grass.standOn(dt, function* () {
+      yield* stones.laid();
+      yield* props.floors();
+    });
+    sky.update(dt, wind.direction);
     ambience.update(dt, wind.envelope, wind.sample(rig.target.x, rig.target.z));
     const buzz = bees.buzzNear(camera.position);
     const hum = hummingbirds.humNear(camera.position);
@@ -1176,7 +1200,9 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
     wasSettling = settling;
     // Only what's in view is drawn (trees, ferns, the meadow), except that a shadow redraw needs
     // every tree: those just off screen still cast shadows onto it.
-    view.update(camera, rig.distance);
+    view.update(camera, rig.reach);
+    // (A wide view makes things small: their plainer far shapes come in sooner; sooner still on foot, where the whole wood is in view too.)
+    detail.scale = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.tan(THREE.MathUtils.degToRad(15)) * (rig.walking ? 2.1 : 1);
     gardenBounds.update();
     flowers.updateDetail(camera.position);
     stones.updateDetail(camera.position);
@@ -1212,6 +1238,12 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
       screen = { width, height, ratio };
       resize();
     },
+    /** The walking pad: across and ahead, −1…1. */
+    stroll: (x: number, y: number) => {
+      if (rig.walking) walker.push.set(x, y);
+    },
+    /** Stand in the garden (true), or look down on it. */
+    setWalking,
     setTool: (tool: Tool) => {
       toolbar.tool = tool;
       controller.setTool(tool);
@@ -1242,7 +1274,9 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
     },
     admire: (on: boolean) => {
       admiring = on;
-      intro = null;
+      // (Admiring is a drift overhead: afterwards you're back where you stood.)
+      if (on) admiredOnFoot = rig.walking;
+      if (admiredOnFoot) setWalking(!on);
       // A sharper tier is tried only when not admiring (the switch itself shows as a hitch).
       quality.holdSteady = on;
       admireTime = 0;

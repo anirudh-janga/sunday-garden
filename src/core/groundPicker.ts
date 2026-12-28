@@ -5,6 +5,9 @@ export class GroundPicker {
   private readonly ray = new THREE.Raycaster();
   private readonly ndc = new THREE.Vector2();
 
+  /** The farthest a touch reaches (metres): beyond it, or up in the sky, it lands on nothing. */
+  reach = Infinity;
+
   constructor(
     private readonly camera: THREE.Camera,
     /** The drawing surface (its size; touches arrive relative to its corner). */
@@ -25,6 +28,7 @@ export class GroundPicker {
       out.copy(origin).addScaledVector(direction, t);
       h = this.heightAt(out.x, out.z);
     }
+    if (out.distanceToSquared(origin) > this.reach * this.reach) return null;
     out.y = h;
     return out;
   }

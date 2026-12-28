@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
   const page = await ctx.newPage();
   page.on('pageerror', (e) => console.log('pageerror', e.message));
   await page.addInitScript((s) => { localStorage.clear(); localStorage.setItem('garden-save', s); localStorage.setItem('garden-keep-mown', '1'); }, save);
-  await page.goto(`http://localhost:${process.env.PORT || 4173}/?debug&q=7&season=summer`, { timeout: 600000 });
+  await page.goto(`http://localhost:${process.env.PORT || 4173}/?debug&above&q=7&season=summer`, { timeout: 600000 });
   await page.waitForFunction(() => !document.getElementById('loader'), null, { timeout: 600000 });
   await page.evaluate(() => { const e = { clientX: 5, clientY: 5, pointerId: 9, isPrimary: true, pointerType: 'touch', button: 0, buttons: 1, deltaY: 0, timeStamp: performance.now() }; window.world.pointer('pointerdown', e); window.world.pointer('pointerup', e); });
   const w = page.workers()[0];

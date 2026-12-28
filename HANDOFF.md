@@ -3,7 +3,13 @@
 Written 12 Nov 2026, updated 14 Nov after the review. Read `CLAUDE.md` and the Status section of `BACKLOG.md` first; this file is
 the detail behind them. Delete it when both milestones are done.
 
-## 0. Since then: Milestone 13 (28 Dec 2026)
+## 0. Since then: Milestones 13 and 14 (28 Dec 2026)
+
+- **The game opens on foot** (14.2): `core/walker.ts`, `ui/viewControls.ts`, `world/sky.ts`, `world/grass.ts`.
+  `tools/perf/walkshot.cjs` takes pictures from eye level, `walktest.cjs` plays it. Tools that place
+  `rig` themselves open with `?above`.
+- **No pencil lines and no hard shadows** (14.1 was reverted): keep the soft light.
+
 
 Rows 13.1–13.4 of the backlog. How things are drawn changed, so where a note below disagrees, this wins:
 

@@ -11,7 +11,7 @@ const VIEWS = [[1, 1.2, -15.9, 0, 16], [0, 0.3, -8, 0.5, 9], [0, 0.5, -4, 0, 40]
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: Number(e.DPR || 1) });
   page.on('pageerror', (x) => console.log('pageerror', x.message));
   await page.addInitScript(() => localStorage.clear());
-  await page.goto(`http://localhost:${e.PORT || 4173}/?debug&q=${e.Q || 0}&season=${e.SEASON || 'summer'}${link.slice(link.indexOf('#'))}`, { timeout: 600000 });
+  await page.goto(`http://localhost:${e.PORT || 4173}/?debug&above&q=${e.Q || 0}&season=${e.SEASON || 'summer'}${link.slice(link.indexOf('#'))}`, { timeout: 600000 });
   await page.waitForFunction(() => !document.getElementById('loader'), null, { timeout: 600000 });
   await page.evaluate(() => { const v = { clientX: 5, clientY: 5, pointerId: 9, isPrimary: true, pointerType: 'touch', button: 0, buttons: 1, deltaY: 0, timeStamp: performance.now() }; window.world.pointer('pointerdown', v); window.world.pointer('pointerup', v); });
   const w = page.workers()[0];

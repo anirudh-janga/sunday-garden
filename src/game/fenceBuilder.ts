@@ -639,6 +639,7 @@ export class FenceBuilder {
       const d2 = s2.b.clone().sub(s2.a).normalize();
       if (d1.dot(d2) < 0.9) continue;
       for (const p of [...this.fences.ownedBy(s1.id), ...this.fences.ownedBy(s2.id)]) this.fences.remove(p);
+      for (const s of [s1, s2]) this.vines?.removeOwner(s.id);
       const merged: Segment = { id: this.nextId++, style: s1.style, a: s1.a.clone(), b: s2.b.clone(), signature: '', first: s1.first, last: s2.last };
       this.segments.splice(i, 2, merged);
       this.build(merged, 0.2);
