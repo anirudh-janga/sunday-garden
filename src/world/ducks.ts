@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { createNoise2D } from '../core/noise';
+import { ball, foldWing, limb, loft, speckle, vane, type Ring, type Spot } from './loft';
 import { createRng, lerp } from '../core/random';
 
 /** Storybook scale, like the birds and bunnies. */
@@ -11,19 +11,6 @@ const MIN_POND_CELLS = 150; // ~6 m² of open water
 
 type Rng = () => number;
 export type Look = 'drake' | 'hen' | 'white' | 'chick' | 'whiteChick';
-
-function paint(g: THREE.BufferGeometry, color: (x: number, y: number, z: number) => THREE.Color): THREE.BufferGeometry {
-  const g2 = g.index ? g.toNonIndexed() : g;
-  if (g2.attributes.uv) g2.deleteAttribute('uv');
-  const p = g2.attributes.position;
-  const col = new Float32Array(p.count * 3);
-  for (let i = 0; i < p.count; i++) {
-    const c = color(p.getX(i), p.getY(i), p.getZ(i));
-    col.set([c.r, c.g, c.b], i * 3);
-  }
-  g2.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  return g2;
-}
 
 interface Model {
   root: THREE.Group;
@@ -38,115 +25,113 @@ interface Model {
  * heads and stubby bills.
  */
 export function buildDuck(look: Look, rng: Rng): Model {
-  const C = (h: string) => new THREE.Color(h);
-  const n = createNoise2D(Math.floor(rng() * 1e6));
   const chick = look === 'chick' || look === 'whiteChick';
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
-  const tone = lerp(0.93, 1.06, rng());
-  // Body colour by where on the body (x across, y up, z along).
-  const bodyCol = (x: number, y: number, z: number): THREE.Color => {
-    let c: THREE.Color;
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  const tone = lerp(0.95, 1.05, rng());
+  const up = (s: Spot) => Math.sin(s.a);
+  // The hen's feathers: dark centres, buff edges.
+  const mottle = (s: Spot, ground: string) => (speckle(s.x, s.y, s.z, 0.42) ? '#5c4227' : ground);
+  // Body colour by where on the body.
+  const bodyCol = (s: Spot): string => {
     switch (look) {
       case 'drake':
-        c = z > 0.08 && y < 0.07 ? C('#7a4a32') : z < -0.12 ? (y > 0.05 ? C('#2a2a2e') : C('#f1efe8')) : Math.abs(x) > 0.07 && y > 0.04 ? C('#8d8a84') : C('#b9b6ae');
-        break;
-      case 'hen': {
-        const speck = n(x * 60 + z * 40, y * 60 + z * 30) > 0.25 ? 0.72 : 1;
-        c = C(y < 0.0 ? '#a88a64' : '#8c6a46').multiplyScalar(speck);
-        break;
-      }
+        return s.z > 0.075 ? '#5c2e1e' : s.z < -0.158 ? '#f3f1ea' : s.z < -0.108 ? '#1f2422' : up(s) > 0.72 ? '#7c736a' : up(s) > 0.45 ? '#a39c92' : speckle(s.x, s.y, s.z, 0.3) ? '#c4c1ba' : '#d3d0c9';
+      case 'hen':
+        return mottle(s, up(s) < -0.3 ? '#c8a878' : '#a9814f');
       case 'white':
-        c = C('#f6f3ec');
-        break;
+        return up(s) > 0.5 && speckle(s.x, s.y, s.z, 0.25) ? '#eae6da' : '#faf8f1';
       case 'chick':
-        c = y > 0.045 || z < -0.05 ? C('#6a4e2e') : C('#f2d45a');
-        break;
+        // Brown above with a pale patch either side of the rump, yellow below.
+        return up(s) > 0.3 && !(s.z < -0.02 && s.z > -0.045 && Math.abs(s.x) > 0.022) ? '#6b5030' : '#f0cf58';
       default:
-        c = C('#fbf3c8');
+        return '#f8ea9c';
     }
-    return c.multiplyScalar(tone);
   };
   const body = new THREE.Group();
-  const hull = chick
-    ? new THREE.SphereGeometry(0.06, 11, 8).scale(0.9, 0.85, 1.1).translate(0, 0.03, 0)
-    : new THREE.SphereGeometry(0.1, 13, 9).scale(0.95, 0.62, 1.55).translate(0, 0.035, 0);
-  const tail = chick
-    ? new THREE.ConeGeometry(0.02, 0.03, 5).rotateX(-2.1).translate(0, 0.05, -0.065)
-    : new THREE.ConeGeometry(0.045, 0.09, 6).scale(1, 1, 0.5).rotateX(-2.0).translate(0, 0.075, -0.17);
-  body.add(new THREE.Mesh(mergeGeometries([paint(hull, bodyCol), paint(tail, (x, y, z) => (look === 'drake' ? C('#f1efe8') : bodyCol(x, y, z)))]), mat));
-
-  // Head and neck, on a pivot at the base of the neck.
-  const head = new THREE.Group();
-  const headCol = look === 'drake' ? C('#1f6a44') : look === 'hen' ? C('#7a5a3c') : look === 'white' ? C('#f6f3ec') : look === 'chick' ? C('#f2d45a') : C('#fbf3c8');
-  const bill = C(look === 'drake' ? '#e2c23a' : look === 'hen' ? '#d68a3a' : look === 'white' ? '#f0a03a' : '#5a4a3a');
-  const hr = chick ? 0.042 : 0.048;
-  const neck = chick ? null : new THREE.CylinderGeometry(0.028, 0.036, 0.11, 7).translate(0, 0.055, 0);
-  const skull = new THREE.SphereGeometry(hr, 10, 8).scale(0.92, 0.95, 1.12).translate(0, chick ? 0.035 : 0.115, chick ? 0.005 : 0.01);
-  const beak = new THREE.BoxGeometry(chick ? 0.03 : 0.036, chick ? 0.01 : 0.013, chick ? 0.028 : 0.055).translate(0, chick ? 0.03 : 0.105, chick ? 0.048 : 0.066);
-  const eyes = [-1, 1].map((s) => new THREE.SphereGeometry(chick ? 0.009 : 0.008, 5, 4).translate(s * hr * 0.78, chick ? 0.045 : 0.125, chick ? 0.018 : 0.025));
-  const stripe = look === 'chick' ? [-1, 1].map((s) => new THREE.SphereGeometry(0.014, 5, 4).scale(0.6, 0.4, 1.4).translate(s * hr * 0.8, 0.038, 0.002)) : [];
-  const ring = look === 'drake' ? [new THREE.TorusGeometry(0.031, 0.006, 4, 12).rotateX(Math.PI / 2).translate(0, 0.02, 0)] : [];
-  head.add(
+  const hull: Ring[] = chick
+    ? [[-0.082, 0.046, 0.004, 0.004], [-0.062, 0.04, 0.026, 0.024], [-0.03, 0.03, 0.05, 0.044], [0.012, 0.028, 0.055, 0.05], [0.042, 0.034, 0.036, 0.036], [0.052, 0.035, 0.022, 0.022], [0.056, 0.035, 0.002, 0.002]]
+    : [[-0.215, 0.094, 0.012, 0.004], [-0.172, 0.074, 0.034, 0.016], [-0.12, 0.052, 0.066, 0.04], [-0.04, 0.036, 0.094, 0.06], [0.05, 0.035, 0.093, 0.064], [0.112, 0.046, 0.066, 0.058], [0.146, 0.062, 0.026, 0.034], [0.158, 0.07, 0.004, 0.004]];
+  const feet = look === 'drake' || look === 'hen' || look === 'white' ? '#ea7a26' : '#5a4a36';
+  const f = chick ? 0.6 : 1;
+  const curl = look === 'drake' ? [-1, 1].flatMap((s) => limb([[s * 0.008, 0.09, -0.15], [s * 0.008, 0.115, -0.165], [s * 0.006, 0.124, -0.15], [s * 0.004, 0.116, -0.14]], 0.006, 0.002, '#1f2422', 5)) : [];
+  body.add(
     new THREE.Mesh(
       mergeGeometries([
-        ...(neck ? [paint(neck, () => (look === 'drake' ? C('#1f6a44') : headCol))] : []),
-        paint(skull, (_x, y) => (look === 'hen' && y < 0.11 ? C('#a88a64') : headCol)),
-        paint(beak, () => bill),
-        ...eyes.map((e) => paint(e, () => C('#141210'))),
-        ...stripe.map((e) => paint(e, () => C('#6a4e2e'))),
-        ...ring.map((e) => paint(e, () => C('#f6f4ee'))),
+        loft(hull, bodyCol, { sides: chick ? 18 : 30, detail: chick ? 5 : 7, soft: true }),
+        ...curl,
+        // Short legs and webbed feet, tucked under.
+        ...[-1, 1].flatMap((s) => [
+          ...limb([[s * 0.034 * f, -0.01, -0.012], [s * 0.036 * f, -0.03, -0.004]], 0.007 * f, 0.006 * f, feet, 5),
+          vane({ len: 0.05 * f, lead: (u) => 0.004 * f + u * 0.021 * f, trail: (u) => -0.004 * f - u * 0.021 * f, color: () => feet, nx: 2, nz: 2 }).rotateY(-Math.PI / 2 + s * 0.25).translate(s * 0.036 * f, -0.031, -0.006),
+        ]),
       ]),
       mat,
     ),
   );
+
+  // Head and neck, on a pivot at the base of the neck.
+  const head = new THREE.Group();
+  const green = (s: Spot) => (speckle(s.x, s.y, s.z, 0.35) ? '#1a7a52' : '#12603f');
+  const face = (s: Spot): string => {
+    switch (look) {
+      case 'drake':
+        return green(s);
+      case 'hen':
+        // A dark crown and a dark line through the eye, pale between.
+        return s.y > 0.026 ? '#4a3420' : Math.abs(s.y - 0.0095) < 0.0045 ? '#4a3420' : speckle(s.x, s.y, s.z, 0.25) ? '#a88a62' : '#cbb08a';
+      case 'white':
+        return '#faf8f1';
+      case 'chick':
+        return s.y > 0.022 || (s.z < -0.022 && s.y > 0) || (Math.abs(s.y - 0.008) < 0.004 && s.z > -0.03) ? '#6b5030' : '#f0cf58';
+      default:
+        return '#f8ea9c';
+    }
+  };
+  const bill = { drake: '#d8c03a', hen: '#d27a30', white: '#f09a2c', chick: '#6a5a4c', whiteChick: '#e8a860' }[look];
+  const hy = chick ? 0.035 : 0.115;
+  const k = chick ? 0.86 : 1;
+  const skull = loft([[-0.048 * k, -0.002, 0.004, 0.004], [-0.036 * k, 0, 0.03 * k, 0.032 * k], [-0.002, 0.004, 0.043 * k, 0.043 * k], [0.028 * k, -0.002, 0.031 * k, 0.033 * k], [0.046 * k, -0.011 * k, 0.014 * k, 0.017 * k], [0.05 * k, -0.013 * k, 0.003, 0.003]], face, { sides: 28, detail: 6, soft: true });
+  // A flat bill, broad at its tip, with a small dark nail.
+  const b = chick ? 0.55 : 1;
+  const beak = loft([[0.036 * k, -0.011 * k, 0.015 * k, 0.012 * k], [0.05 * k, -0.017 * k, 0.0145 * k, 0.0075 * k], [0.05 * k + 0.03 * b, -0.022 * k, 0.0165 * k, 0.0046 * k], [0.05 * k + 0.044 * b, -0.024 * k, 0.012 * k, 0.003 * k], [0.05 * k + 0.05 * b, -0.025 * k, 0.001, 0.001]], (s) => (s.t > 0.9 && Math.abs(s.x) < 0.006 ? '#2a221c' : look === 'hen' && Math.sin(s.a) > 0.55 && s.t < 0.7 && s.t > 0.2 ? '#6a4a30' : bill), { sides: 12, detail: 3, soft: true });
+  const eyes = [-1, 1].flatMap((s) => [ball(chick ? 0.0062 : 0.0066, s * 0.0345 * k, 0.0125, 0.017 * k, '#120f0d', 8, 6), ball(0.0018, s * 0.0395 * k, 0.0155, 0.0195 * k, '#ffffff', 5, 4)]);
+  const neck = chick
+    ? null
+    : loft([[-0.02, -0.004, 0.05, 0.05], [0.012, 0, 0.038, 0.036], [0.05, 0, 0.029, 0.028], [0.1, 0.004, 0.032, 0.031]], (s) => (look === 'drake' ? (s.z > 0.024 ? '#12603f' : s.z > 0.012 ? '#f8f6f0' : '#5c2e1e') : look === 'hen' ? mottle(s, '#bd9a6a') : '#faf8f1'), { sides: 16, detail: 5, soft: true }).rotateX(-Math.PI / 2);
+  head.add(new THREE.Mesh(mergeGeometries([...[skull, beak, ...eyes].map((g) => g.translate(0, hy, 0.008)), ...(neck ? [neck] : [])]), mat));
   head.position.set(0, chick ? 0.06 : 0.07, chick ? 0.045 : 0.115);
   body.add(head);
 
-  // Wings: folded along the back (a darker patch, with the drake's blue speculum), they open to fly.
+  // Wings: folded along the back, with the blue flash of a mallard edged in white; they open to fly.
   const wings: THREE.Group[] = [];
   if (!chick) {
-    // A feathered wing: a curved leading edge, and a trailing edge broken into the scallops of
-    // the flight feathers (so an open wing reads as feathers, not a flat board).
-    const shape = new THREE.Shape();
-    shape.moveTo(0, 0.05);
-    shape.quadraticCurveTo(0.14, 0.045, 0.25, -0.035);
-    const tips = [
-      [0.21, -0.07],
-      [0.17, -0.055],
-      [0.14, -0.085],
-      [0.1, -0.068],
-      [0.07, -0.09],
-      [0.035, -0.072],
-    ];
-    let px = 0.25;
-    for (const [x, z] of tips) {
-      shape.quadraticCurveTo((px + x) / 2 + 0.01, z + 0.012, x, z);
-      px = x;
-    }
-    shape.lineTo(0, -0.06);
-    shape.closePath();
-    const wcol = look === 'white' ? C('#efebe2') : look === 'drake' ? C('#7d7a74') : C('#7a5a3c');
-    const tipCol = look === 'white' ? C('#e2ddd2') : look === 'drake' ? C('#5e5b56') : C('#5f4530');
-    const wing = new THREE.ShapeGeometry(shape, 6).rotateX(Math.PI / 2);
-    // A gentle camber: the wing curves down toward its tip and trailing edge.
-    const wp = wing.attributes.position;
-    for (let i = 0; i < wp.count; i++) wp.setY(i, -wp.getX(i) * wp.getX(i) * 0.9 - Math.max(0, -wp.getZ(i) - 0.03) * 0.25);
-    wing.computeVertexNormals();
-    const wgeo = paint(wing, (x, _y, z) => (x > 0.06 && x < 0.13 && z < -0.02 && z > -0.06 && look !== 'white' ? C('#3a5aa8') : z < -0.055 ? tipCol : wcol));
-    const wmat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+    const [cover, flight] = look === 'white' ? ['#f6f3ea', '#e6e1d4'] : look === 'drake' ? ['#8f877c', '#645c54'] : ['#a9814f', '#5f4630'];
+    const wgeo = vane({
+      len: 0.25, nx: 18, nz: 7,
+      lead: (u) => 0.045 + 0.012 * Math.sin(u * 2.2) - u * u * 0.09,
+      trail: (u) => -0.062 - 0.022 * Math.sin(Math.PI * Math.min(1, u * 1.15)) + (u > 0.8 ? (u - 0.8) * 0.12 : 0) - (Math.floor(u * 18) % 2) * 0.0025,
+      color: (u, v) => {
+        if (look !== 'white' && u > 0.2 && u < 0.56 && v < 0.5) return v < 0.12 || v > 0.38 ? '#f4f2ec' : v > 0.32 ? '#1c1c22' : '#3558c0';
+        if (look === 'hen' && speckle(u, v, 1, 0.4)) return '#5c4227';
+        return v < 0.34 || u > 0.72 ? flight : cover;
+      },
+      // Bowed from front to back, curving down to the tip.
+      lift: (u, v) => 0.02 * Math.sin(Math.PI * v) * (1 - u * 0.6) - u * u * 0.03,
+    });
     for (const s of [-1, 1]) {
       const pivot = new THREE.Group();
-      pivot.position.set(s * 0.07, 0.07, 0.03);
-      const w = new THREE.Mesh(wgeo, wmat);
+      pivot.position.set(s * 0.066, 0.066, 0.07);
+      const w = new THREE.Mesh(wgeo, mat);
       if (s < 0) w.scale.x = -1;
       pivot.add(w);
+      foldWing(pivot, s, 1);
       body.add(pivot);
       wings.push(pivot);
     }
   }
   const root = new THREE.Group();
   root.add(body);
-  root.scale.setScalar((chick ? CHICK : ADULT) * lerp(0.92, 1.08, rng()));
+  root.scale.setScalar((chick ? CHICK : ADULT) * lerp(0.92, 1.08, rng()) * tone);
   return { root, body, head, wings };
 }
 
@@ -579,8 +564,8 @@ export class Ducks {
   private wings(d: Duck, spread: number, beat = 0) {
     if (!d.wings.length) return;
     const fold = 1 - spread;
-    d.wings[0].rotation.set(0, -1.45 * fold, 0.35 * fold - beat * spread);
-    d.wings[1].rotation.set(0, 1.45 * fold, -0.35 * fold + beat * spread);
+    foldWing(d.wings[0], -1, fold, beat * spread);
+    foldWing(d.wings[1], 1, fold, beat * spread);
   }
 
   private walk(d: Duck, f: Family, dt: number) {

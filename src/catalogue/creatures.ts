@@ -8,6 +8,7 @@ import { buildDuck, type Look } from '../world/ducks';
 import { Fish, VARIETIES } from '../world/fish';
 import { FLOCK_COLORS, FlyingBirds, SONGBIRD_COLORS } from '../world/flyingBirds';
 import { KINDS as HUMMINGBIRDS, build as buildHummingbird } from '../world/hummingbirds';
+import { foldWing } from '../world/loft';
 import { NightMagic } from '../world/nightMagic';
 import { KINDS as BIRDS, buildBird } from '../world/perchingBirds';
 import { Splash } from '../world/splash';
@@ -97,7 +98,7 @@ const ducks = DUCKS.map(([look, name]) =>
         update: (dt) => {
           t += dt;
           if (wide) folded(d.wings, 0, 0, 0.25 + Math.sin(t * 9) * 0.6);
-          else if (d.wings.length) folded(d.wings, 1.45, 0.35);
+          else d.wings.forEach((w, i) => foldWing(w, i ? 1 : -1, 1));
           d.head.rotation.y = Math.sin(t * 0.7) * 0.4;
           plot?.update(dt);
         },
@@ -171,7 +172,7 @@ const songbirds = BIRDS.map((k) =>
           t += dt;
           b.head.rotation.y = Math.sin(t * 0.9) * 0.5;
           if (look) folded(b.wings, 0, 0, Math.sin(t * 16) * 0.8);
-          else folded(b.wings, 1.4, 0.3);
+          else b.wings.forEach((w, i) => foldWing(w, i ? 1 : -1, 1));
         },
       };
     },

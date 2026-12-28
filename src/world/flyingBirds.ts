@@ -36,7 +36,7 @@ function birdGeometry(): THREE.BufferGeometry {
     [0.09, 0.038],
     [0.14, 0.012],
   ];
-  const sides = 6;
+  const sides = 8;
   for (let r = 0; r < rings.length - 1; r++) {
     const [z0, r0] = rings[r];
     const [z1, r1] = rings[r + 1];
@@ -49,19 +49,27 @@ function birdGeometry(): THREE.BufferGeometry {
       tri(p(z0, r0, a0), p(z0, r0, a1), p(z1, r1, a1), c, 0);
     }
   }
-  // Tail fan.
-  tri([0, 0.005, -0.12], [-0.045, 0.0, -0.22], [0.045, 0.0, -0.22], back, 0);
+  // Tail: a fan of feathers, just notched.
+  const fan = [[-0.05, -0.215], [-0.025, -0.225], [0, -0.212], [0.025, -0.225], [0.05, -0.215]];
+  for (let i = 0; i + 1 < fan.length; i++) tri([0, 0.006, -0.105], [fan[i][0], 0, fan[i][1]], [fan[i + 1][0], 0, fan[i + 1][1]], back, 0);
+  // Beak.
+  for (const s of [-1, 1]) tri([0, 0.012, 0.135], [s * 0.01, -0.004, 0.135], [0, -0.003, 0.172], wingTone, 0);
 
-  // Wings: swept, slightly rounded, with a pale underside tone.
+  // Wings: a bent leading edge, and behind it the flight feathers, spread like fingers at the tip.
+  const lead = [[0, 0.062], [0.3, 0.075], [0.52, 0.062], [0.76, 0.024], [1, -0.05]];
+  const trail = [[0, -0.05], [0.16, -0.078], [0.3, -0.07], [0.46, -0.092], [0.6, -0.08], [0.72, -0.1], [0.8, -0.078], [0.89, -0.092], [0.93, -0.062], [1, -0.05]];
+  const dark = wingTone.clone().multiplyScalar(0.72);
   for (const s of [-1, 1]) {
-    const root0 = [s * WING_ROOT, 0.02, 0.06];
-    const root1 = [s * WING_ROOT, 0.02, -0.05];
-    const mid = [s * (WING_ROOT + WING_SPAN * 0.55), 0.02, 0.03];
-    const tip = [s * (WING_ROOT + WING_SPAN), 0.02, -0.06];
-    const trail = [s * (WING_ROOT + WING_SPAN * 0.5), 0.02, -0.08];
-    tri(root0, mid, root1, wingTone, s);
-    tri(root1, mid, trail, wingTone, s);
-    tri(mid, tip, trail, wingTone, s);
+    const P = ([u, z]: number[]) => [s * (WING_ROOT + WING_SPAN * u), 0.02, z];
+    // Knit the two edges together from root to tip.
+    let [i, j] = [0, 0];
+    while (i < lead.length - 1 || j < trail.length - 1) {
+      const front = j === trail.length - 1 || (i < lead.length - 1 && lead[i + 1][0] <= trail[j + 1][0]);
+      const next = front ? lead[i + 1] : trail[j + 1];
+      tri(P(lead[i]), P(next), P(trail[j]), front && lead[i][0] < 0.5 ? wingTone : dark, s);
+      if (front) i++;
+      else j++;
+    }
   }
 
   const g = new THREE.BufferGeometry();

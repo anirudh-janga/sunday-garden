@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { tintable } from '../render/touch';
 import { regrow } from '../core/regrow';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { ball, limb, loft, speckle, vane, type Spot } from './loft';
 import { createRng, lerp } from '../core/random';
 import type { Ponds, PondBody } from './pond';
 import type { Splash } from './splash';
@@ -24,60 +25,55 @@ export const VARIETIES: Variety[] = [
   { base: '#fbf6ec', patch: '#ea3f1a', spots: '#1d1a18', fin: '#f5eee4' },
 ];
 
-function paint(g: THREE.BufferGeometry, color: (x: number, z: number) => THREE.Color): THREE.BufferGeometry {
-  const pos = g.attributes.position;
-  const col = new Float32Array(pos.count * 3);
-  for (let i = 0; i < pos.count; i++) {
-    const c = color(pos.getX(i), pos.getZ(i));
-    col.set([c.r, c.g, c.b], i * 3);
-  }
-  g.deleteAttribute('uv');
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+/** The same fin for the other side (its corners turned back round, so it is lit from above too). */
+function mirrored(g: THREE.BufferGeometry, side: number) {
+  if (side > 0) return g;
+  g.scale(1, 1, -1);
+  for (const a of Object.values(g.attributes) as THREE.BufferAttribute[])
+    for (let i = 0; i < a.count; i += 3) {
+      const [b, c] = [i + 1, i + 2].map((k) => [a.getX(k), a.getY(k), a.getZ(k)] as const);
+      a.setXYZ(i + 1, ...c).setXYZ(i + 2, ...b);
+    }
   return g;
 }
 
 /**
- * A small fish, nose along +x, about 24 cm long. Fins are drawn flat (wider than life) so the
+ * A koi, nose along +x, about 24 cm long. Fins are drawn flat (wider than life) so the
  * fish reads clearly from above, the way you see koi from the side of a pond.
  */
 function fishGeometry(v: Variety, seed: number): THREE.BufferGeometry {
   const rng = createRng(seed);
-  const body = new THREE.SphereGeometry(1, 14, 8);
-  const pos = body.attributes.position as THREE.BufferAttribute;
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i);
-    // Fuller at the shoulders, tapering to the tail.
-    const taper = x >= 0 ? 1 - x * x * 0.25 : 1 + x * 0.55;
-    pos.setXYZ(i, x * 0.12, pos.getY(i) * 0.04 * taper, pos.getZ(i) * 0.042 * taper);
-  }
-  body.computeVertexNormals();
-  const tail = new THREE.Shape();
-  tail.moveTo(-0.1, 0);
-  tail.quadraticCurveTo(-0.16, 0.05, -0.21, 0.065);
-  tail.quadraticCurveTo(-0.18, 0, -0.21, -0.065);
-  tail.quadraticCurveTo(-0.16, -0.05, -0.1, 0);
-  const tailGeo = new THREE.ShapeGeometry(tail, 4);
-  tailGeo.rotateX(-Math.PI / 2);
-  const fins = [1, -1].map((side) => {
-    const f = new THREE.CircleGeometry(0.028, 8);
-    f.scale(1, 0.55, 1);
-    f.rotateZ(side * 0.7);
-    f.rotateX(-Math.PI / 2);
-    f.translate(0.03, -0.01, side * 0.05);
-    return f;
-  });
   const ph = [rng() * 6.28, rng() * 6.28, rng() * 6.28];
-  const base = new THREE.Color(v.base);
-  const patch = v.patch ? new THREE.Color(v.patch) : null;
-  const spots = v.spots ? new THREE.Color(v.spots) : null;
-  const fin = new THREE.Color(v.fin);
-  const bodyColor = (x: number, z: number) => {
-    const c = base.clone();
-    if (patch && Math.sin(x * 38 + ph[0]) + Math.sin(z * 30 + x * 12 + ph[1]) > 0.3) c.copy(patch);
-    if (spots && Math.sin(x * 90 + ph[2]) * Math.sin(z * 80 + ph[0]) > 0.7) c.copy(spots);
-    return c;
+  const shadeOf = (c: string, k: number) => `#${new THREE.Color(c).multiplyScalar(k).getHexString()}`;
+  const scale = shadeOf(v.base, 0.88);
+  const patchDark = v.patch ? shadeOf(v.patch, 0.88) : '';
+  // Drawn nose along z, then turned.
+  const skin = (s: Spot) => {
+    const net = speckle(s.x, s.y, s.z, 0.35) && s.t < 0.76; // the net of its scales
+    const top = Math.sin(s.a) > -0.35;
+    if (v.spots && top && Math.sin(s.z * 95 + ph[2]) * Math.sin(s.x * 85 + ph[0]) > 0.62) return v.spots;
+    // Patches lie across its back, and never reach the nose.
+    if (v.patch && top && s.z < 0.1 && Math.sin(s.z * 36 + ph[0]) + Math.sin(s.x * 34 + s.z * 12 + ph[1]) > 0.25) return net ? patchDark : v.patch;
+    return net ? scale : v.base;
   };
-  return mergeGeometries([paint(body, bodyColor), paint(tailGeo, () => fin), ...fins.map((f) => paint(f, () => fin))]);
+  const ray = shadeOf(v.fin, 0.86);
+  const rays = (_u: number, w: number) => (Math.floor(w * 7) % 2 ? v.fin : ray);
+  const fan = (len: number, wide: number) => vane({ len, lead: (u) => wide * Math.pow(u, 0.6) * Math.sqrt(1 - u ** 5 * 0.96), trail: (u) => -wide * 0.55 * Math.pow(u, 0.7) * Math.sqrt(1 - u ** 4 * 0.9), color: rays, nx: 7, nz: 5 });
+  const parts = [
+    loft([[-0.118, 0, 0.004, 0.012], [-0.085, 0, 0.0135, 0.019], [-0.035, 0, 0.034, 0.035], [0.02, 0, 0.0425, 0.04], [0.068, -0.001, 0.037, 0.033], [0.1, -0.003, 0.024, 0.021], [0.118, -0.005, 0.011, 0.01], [0.123, -0.006, 0.002, 0.002]], skin, { sides: 26, detail: 6, soft: true }).rotateY(Math.PI / 2),
+    // The tail: two lobes, deeply forked, rays running out through both.
+    ...[-1, 1].map((s) => vane({ len: 0.108, lead: (u) => s * (0.007 + 0.068 * Math.pow(u, 0.85)), trail: (u) => s * 0.03 * Math.max(0, u - 0.42) * (u > 0.42 ? 1.7 : 0), color: rays, nx: 6, nz: 5, lift: (u) => 0.004 * Math.sin(u * 3) }).rotateY(Math.PI).translate(-0.108, 0, 0)),
+    // Breast fins held out to the sides, small ones further back.
+    ...[-1, 1].flatMap((s) => {
+      const f = fan(0.062, 0.027).rotateY(-0.5 + Math.PI / 2 + Math.PI);
+      const g = fan(0.032, 0.014).rotateY(-0.7 + Math.PI / 2 + Math.PI);
+      return [[f, 0.052, 0.03], [g, -0.022, 0.026]].map(([q, x, z]) => mirrored(q as THREE.BufferGeometry, s).translate(x as number, -0.012, s * (z as number)));
+    }),
+    // The long low fin along its back.
+    vane({ len: 0.085, lead: () => 0, trail: (u) => -0.024 * Math.pow(Math.sin(Math.PI * Math.min(1, (1 - u) * 0.72 + 0.12)), 0.8), color: (_u, w) => (w > 0.6 ? v.fin : ray), nx: 7, nz: 2 }).rotateX(Math.PI / 2).translate(-0.045, 0.0345, 0),
+    ...[-1, 1].flatMap((s) => [ball(0.0042, 0.099, 0.005, s * 0.0205, '#14100e', 7, 5), ...limb([[0.116, -0.009, s * 0.007], [0.123, -0.015, s * 0.014]], 0.0012, 0.0004, v.fin, 3)]),
+  ];
+  return mergeGeometries(parts);
 }
 
 interface Swimmer {
