@@ -16,6 +16,8 @@ export type Leaves = (k: Plant) => void;
 /** Draws a whole plant; gives back how high its flowers sit (where a bee lands). */
 export type Study = (k: Plant) => number;
 
+/** The way a plant's first flower faces, so that its face is seen in the catalogue. (In the garden each plant is turned its own way.) */
+const FRONT = Math.PI / 2 + 0.25;
 const DEG = Math.PI / 180;
 export const dir = (az: number, rise = 0) => V(Math.cos(az) * Math.cos(rise), Math.sin(rise), Math.sin(az) * Math.cos(rise));
 const more = (k: Kit, lo: number, hi: number) => lerp(lo, hi, k.rng());
@@ -171,7 +173,7 @@ export const habit = (h: LeafHabit, height?: number, c?: string): Leaves => (k) 
 /** An upright fan of sword leaves, all in one plane. */
 export const swords = (n: number, len: number, half: number, o: Blade = {}): Leaves => (k) => {
   const c = k.far ? Math.ceil(n * 0.6) : n;
-  const az = k.rng() * Math.PI;
+  const az = 0.2 + (k.rng() - 0.5) * 0.8;
   for (let i = 0; i < c; i++) {
     const f = c > 1 ? i / (c - 1) - 0.5 : 0;
     blade(k, dir(az).multiplyScalar(f * 0.06), dir(az + (f < 0 ? Math.PI : 0), (88 - Math.abs(f) * 44) * DEG), len * (1 - Math.abs(f) * 0.45) * more(k, 0.88, 1.08), half, { shape: 'strap', droop: 0.08 + Math.abs(f) * 0.25, side: dir(az + Math.PI / 2 + 0.5), twist: 0.15, ...o });
@@ -223,10 +225,10 @@ export const stalked = (bloom: Bloom, o: Stalked = {}): Study => (k) => {
     cane(k, k.q < 0.55 ? [pts[0], pts[2], pts[4]] : pts, r0, r0 * 0.62, green);
     bloom(k, new Frame(neck, face), s, young);
   };
-  if (!o.clump) flower(k.up(1), k.up, k.rng() * 6, 1, 0, r);
+  if (!o.clump) flower(k.up(1), k.up, FRONT + (k.rng() - 0.5) * 0.9, 1, 0, r);
   let headY = h;
   for (let i = o.clump ? 0 : 1; i < heads; i++) {
-    const az = a + i * GOLD + 0.8;
+    const az = o.clump && !i ? FRONT + (k.rng() - 0.5) * 0.9 : a + i * GOLD + 0.8;
     const t0 = o.clump ? 0 : lerp(o.split ?? 0.45, 0.78, heads > 2 ? (i - 1) / (heads - 2) : 0.3);
     const out = (o.spread ?? 0.26) * h * more(k, 0.75, 1.15) * (o.clump && i === 0 ? 0.25 : 1);
     const top1 = h * more(k, 0.72, 0.96);
