@@ -1,13 +1,16 @@
 import * as THREE from 'three';
 import { tintable } from '../render/touch';
 import { makeCanvas } from '../engine/env';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { ball, limb, loft } from './loft';
 import { createRng, lerp } from '../core/random';
 import type { Season } from './season';
 
 /** Storybook scale: wings ~20 cm across, so they read from the garden camera. */
 const SCALE = 3.6;
 const MAX = 12;
-const CELL = 128; // atlas cell (one wing pair's right half: forewing + hindwing), pixels
+const CELL = 128; // atlas cell (one wing pair's right half: forewing + hindwing), as painted
+const FINE = 2; // pixels to each of those
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -156,17 +159,49 @@ const shade = (c: Ctx, p: Path2D, col: string, alpha: number) => {
   c.restore();
 };
 
+/** Anything drawn freely, kept inside the wing. */
+const within = (c: Ctx, p: Path2D, draw: () => void) => {
+  c.save();
+  c.clip(p);
+  draw();
+  c.restore();
+};
+const patch = (c: Ctx, col: string, pts: [number, number][]) => {
+  c.fillStyle = col;
+  c.beginPath();
+  c.moveTo((pts[0][0] + pts[pts.length - 1][0]) / 2, (pts[0][1] + pts[pts.length - 1][1]) / 2);
+  pts.forEach(([x, y], i) => {
+    const n = pts[(i + 1) % pts.length];
+    c.quadraticCurveTo(x, y, (x + n[0]) / 2, (y + n[1]) / 2);
+  });
+  c.fill();
+};
+/** A margin along the hindwing alone. */
+const hem = (c: Ctx, p: Path2D, w: number, col: string) =>
+  within(c, p, () => {
+    c.beginPath();
+    c.rect(0, 73, CELL, CELL);
+    c.clip();
+    c.strokeStyle = col;
+    c.lineWidth = w * 2;
+    c.stroke((p as Wing).outer ?? p);
+  });
+/** The dark tip of a forewing, following its outer edge. */
+const tip = (c: Ctx, p: Path2D, s: Shape, r: number, col: string) => within(c, p, () => patch(c, col, [[s.fore * 124 - r * 1.5, 2], [s.fore * 128, 2], [s.fore * 132, 30 + r * 0.9], [s.fore * 118 - r * 0.1, 26 + r], [s.fore * 124 - r * 0.8, 16 + r * 0.35]]));
+
 const S = (fore: number, sweep: number, hind: number, round: number, tail = false): Shape => ({ fore, sweep, hind, round, tail });
 
 export const KINDS: Kind[] = [
   {
     name: 'monarch', size: 1.25, body: '#1e1a18', seasons: ['summer', 'autumn'], weight: 1.2, flap: 0.8, shape: S(0.98, 0.7, 0.78, 0.6), likes: ['aster', 'cosmos', 'sedum'],
     top: (c, p, s) => {
-      fill(c, p, '#e8771e');
-      veins(c, p, '#1e1a18', 2.2);
-      border(c, p, 7, '#1e1a18');
-      edgeDots(c, p, s, '#f8f2e6', 1.8);
-      dot(c, p, s.fore * 108, 22, 3, '#f2b24a');
+      fill(c, p, '#f08020');
+      veins(c, p, '#1e1a18', 2.4);
+      border(c, p, 11, '#1e1a18');
+      tip(c, p, s, 30, '#1e1a18');
+      edgeDots(c, p, s, '#fbf6ea', 1.7);
+      for (let i = 0; i < 6; i++) dot(c, p, s.fore * (118 - i * 7), 16 + i * 9, 1.4, '#fbf6ea');
+      for (const [x, y] of [[82, 16], [92, 20], [98, 28]]) dot(c, p, s.fore * x, y, 3.4, '#f6b45a');
     },
     under: (c, p, s) => {
       fill(c, p, '#eea05a');
@@ -178,12 +213,18 @@ export const KINDS: Kind[] = [
   {
     name: 'swallowtail', size: 1.3, body: '#2a2622', seasons: ['spring', 'summer'], weight: 1, flap: 0.85, shape: S(0.95, 0.85, 0.8, 0.4, true), likes: ['salvia', 'lavender'],
     top: (c, p, s) => {
-      fill(c, p, '#f5e27a');
-      for (let i = 0; i < 5; i++) band(c, p, 12 + i * 15, 10, 4 + i * 12, 70, i % 2 ? 4 : 6, '#24201c');
-      border(c, p, 9, '#24201c');
-      edgeDots(c, p, s, '#f5e27a', 2.4);
-      dot(c, p, s.hind * 60, 100, 5, '#4a7ae0');
-      dot(c, p, s.hind * 42, 104, 4, '#e86a2a');
+      fill(c, p, '#f8ebae');
+      veins(c, p, '#1e1b18', 2.6);
+      within(c, p, () => {
+        // Black over the shoulders, and three bars from the leading edge.
+        patch(c, '#1e1b18', [[0, 20], [28, 34], [20, 70], [10, 92], [0, 100]]);
+        for (const [x, w] of [[46, 7], [64, 6], [80, 5]]) patch(c, '#1e1b18', [[x - w, 8], [x + w + 4, 8], [x + w - 4, 42], [x - w - 6, 42]]);
+      });
+      border(c, p, 11, '#1e1b18');
+      edgeDots(c, p, s, '#f8ebae', 2.7);
+      // A dusting of blue in the hindwing's black margin, and a red eye by the tail.
+      for (let i = 0; i < 5; i++) dot(c, p, s.hind * (98 - i * 14), 86 + i * 4, 4.4, '#4f7fd0');
+      dot(c, p, s.hind * 26, 99, 6, '#c83a24');
     },
     under: (c, p) => {
       fill(c, p, '#f7eaa6');
@@ -193,11 +234,13 @@ export const KINDS: Kind[] = [
   },
   {
     name: 'blue morpho', size: 1.45, body: '#3a2a20', seasons: ['summer'], weight: 0.5, flap: 0.7, shape: S(1.0, 0.75, 0.82, 0.8), shimmer: true,
-    top: (c, p) => {
-      fill(c, p, '#2f86f0');
-      shade(c, p, '#7fd0ff', 0.6);
-      border(c, p, 8, '#141a2a');
-      edgeDots(c, p, S(1.0, 0.75, 0.82, 0.8), '#e8f0ff', 1.6);
+    top: (c, p, s) => {
+      fill(c, p, '#2a7cec');
+      shade(c, p, '#0e2f6a', 0.55);
+      veins(c, p, 'rgba(16,40,96,0.55)', 1);
+      border(c, p, 13, '#10131f');
+      tip(c, p, s, 26, '#10131f');
+      edgeDots(c, p, s, '#eef2ff', 1.9);
     },
     under: (c, p) => {
       fill(c, p, '#7a5a3a');
@@ -210,17 +253,20 @@ export const KINDS: Kind[] = [
   {
     name: 'painted lady', size: 1.05, body: '#3a3028', seasons: ['spring', 'summer', 'autumn'], weight: 1.2, flap: 1, shape: S(0.92, 0.8, 0.74, 0.55), likes: ['cosmos', 'aster', 'lavender'],
     top: (c, p, s) => {
-      fill(c, p, '#e8925a');
-      shade(c, p, '#a85a32', 0.6);
-      c.save();
-      c.clip(p);
-      c.fillStyle = '#2a2420';
-      c.fillRect(s.fore * 70, 0, 80, 46);
-      c.restore();
-      dot(c, p, s.fore * 98, 20, 4, '#f8f2e6');
-      dot(c, p, s.fore * 86, 32, 3.5, '#f8f2e6');
-      dot(c, p, s.fore * 108, 30, 2.5, '#f8f2e6');
-      for (let i = 0; i < 4; i++) dot(c, p, s.hind * (0.85 - i * 0.16) * 112, 86 + i * 2, 3, '#2a2420');
+      fill(c, p, '#ea9348');
+      shade(c, p, '#8a5a34', 0.85);
+      within(c, p, () => {
+        // Black tips with white marks, and broken black patches over the orange.
+        patch(c, '#231c18', [[s.fore * 74, 0], [s.fore * 130, 0], [s.fore * 128, 52], [s.fore * 98, 46], [s.fore * 84, 28]]);
+        patch(c, '#231c18', [[44, 24], [58, 20], [60, 36], [46, 40]]);
+        patch(c, '#231c18', [[62, 38], [78, 40], [74, 54], [58, 52]]);
+        patch(c, '#231c18', [[36, 48], [52, 50], [48, 62], [34, 62]]);
+      });
+      border(c, p, 4, '#3a2a20');
+      band(c, p, s.fore * 88, 14, s.fore * 84, 28, 4.5, '#fbf6ea');
+      for (const [x, y, r] of [[102, 18, 2.8], [109, 26, 2.6], [106, 36, 2.2]]) dot(c, p, s.fore * x, y, r, '#fbf6ea');
+      for (let i = 0; i < 5; i++) dot(c, p, s.hind * (0.8 - i * 0.14) * 112, 84 + i * 3, 3, '#231c18');
+      for (let i = 0; i < 5; i++) dot(c, p, s.hind * (0.92 - i * 0.15) * 112, 90 + i * 4, 1.8, '#231c18');
     },
     under: (c, p) => {
       fill(c, p, '#d9b48c');
@@ -232,24 +278,24 @@ export const KINDS: Kind[] = [
   {
     name: 'cabbage white', size: 0.95, body: '#3a3a36', seasons: ['spring', 'summer', 'autumn'], weight: 1.4, flap: 1.1, shape: S(0.88, 0.75, 0.72, 0.6),
     top: (c, p, s) => {
-      fill(c, p, '#f6f3e8');
-      c.save();
-      c.clip(p);
-      c.fillStyle = '#3a3834';
-      c.beginPath();
-      c.arc(s.fore * 124, 14, 22, 0, Math.PI * 2);
-      c.fill();
-      c.restore();
-      dot(c, p, s.fore * 70, 40, 5, '#3a3834');
+      fill(c, p, '#fbf9ee');
+      shade(c, p, '#8a8674', 0.55);
+      veins(c, p, 'rgba(120,116,96,0.22)', 1);
+      tip(c, p, s, 17, '#77736a');
+      dot(c, p, s.fore * 80, 32, 4.6, '#55514a');
+      dot(c, p, s.fore * 72, 52, 4.2, '#55514a');
+      dot(c, p, s.hind * 74, 70, 3.4, '#77736a');
     },
     under: (c, p) => fill(c, p, '#eef0d8'),
   },
   {
     name: 'brimstone', size: 1.05, body: '#7a7a3a', seasons: ['spring', 'summer', 'autumn'], weight: 1, flap: 1, shape: S(0.9, 0.95, 0.8, 0.5),
     top: (c, p) => {
-      fill(c, p, '#f4e66a');
-      dot(c, p, 62, 44, 3, '#e8902a');
-      dot(c, p, 58, 86, 3.5, '#e8902a');
+      fill(c, p, '#f3ec62');
+      shade(c, p, '#c8c23c', 0.4);
+      veins(c, p, 'rgba(170,164,40,0.4)', 1.1);
+      dot(c, p, 64, 42, 2.8, '#e08a2a');
+      dot(c, p, 56, 84, 3.2, '#e08a2a');
     },
     under: (c, p) => {
       fill(c, p, '#e8eaa8');
@@ -259,15 +305,13 @@ export const KINDS: Kind[] = [
   {
     name: 'orange tip', size: 0.9, body: '#3a3a36', seasons: ['spring', 'summer'], weight: 0.8, flap: 1.1, shape: S(0.86, 0.75, 0.7, 0.6),
     top: (c, p, s) => {
-      fill(c, p, '#f7f4ea');
-      c.save();
-      c.clip(p);
-      c.fillStyle = '#f28a2a';
-      c.beginPath();
-      c.arc(s.fore * 124, 18, 46, 0, Math.PI * 2);
-      c.fill();
-      c.restore();
-      border(c, p, 3, '#3a3834');
+      fill(c, p, '#fbf9f0');
+      shade(c, p, '#4a4a4e', 0.75);
+      tip(c, p, s, 48, '#f5921e');
+      veins(c, p, 'rgba(120,116,96,0.2)', 1);
+      tip(c, p, s, 9, '#5a5046');
+      dot(c, p, s.fore * 74, 34, 3, '#3a3632');
+      for (let i = 0; i < 5; i++) dot(c, p, s.hind * (100 - i * 16), 88 + i * 5, 1.6, '#8a867a');
     },
     under: (c, p) => {
       fill(c, p, '#f4f2e6');
@@ -286,10 +330,19 @@ export const KINDS: Kind[] = [
   {
     name: 'peacock', size: 1.15, body: '#3a2420', seasons: ['spring', 'summer', 'autumn'], weight: 0.9, flap: 1, shape: S(0.94, 0.8, 0.78, 0.55), likes: ['lavender', 'sedum'],
     top: (c, p, s) => {
-      fill(c, p, '#b8402c');
-      border(c, p, 4, '#4a2a24');
-      eye(c, p, s.fore * 98, 26, 13, ['#f2d08a', '#4a68b0', '#2a2030', '#f4f2ea']);
-      eye(c, p, s.hind * 74, 82, 14, ['#3a3048', '#6a7ab0', '#2a2030']);
+      fill(c, p, '#bf4426');
+      shade(c, p, '#6a2a1c', 0.7);
+      border(c, p, 6, '#5a4236');
+      within(c, p, () => {
+        patch(c, '#1e1a1e', [[34, 24], [46, 20], [50, 32], [38, 38]]);
+        patch(c, '#1e1a1e', [[56, 14], [72, 12], [74, 32], [60, 34]]);
+        patch(c, '#f0d488', [[74, 8], [84, 8], [84, 30], [76, 32]]);
+      });
+      // The great eyes: dusky, with a blue flush, on the forewing ringed in cream.
+      eye(c, p, s.fore * 99, 28, 17, ['#f0d488', '#2a2230', '#6f8fd8', '#a8685a']);
+      dot(c, p, s.fore * 104, 23, 3.4, '#c8d4f4');
+      for (const [x, y] of [[104, 44], [98, 52]]) dot(c, p, s.fore * x, y, 2, '#dfe6fa');
+      eye(c, p, s.hind * 78, 84, 17, ['#d8ccb4', '#241c26', '#241c26', '#6f8fe0', '#2a2438']);
     },
     under: (c, p) => {
       fill(c, p, '#2e2622');
@@ -299,19 +352,21 @@ export const KINDS: Kind[] = [
   {
     name: 'red admiral', size: 1.1, body: '#24201c', seasons: ['summer', 'autumn'], weight: 1, flap: 1, shape: S(0.93, 0.78, 0.75, 0.55), likes: ['sedum', 'aster'],
     top: (c, p, s) => {
-      fill(c, p, '#22201c');
-      band(c, p, 30, 26, s.fore * 90, 62, 10, '#d8452b');
-      c.save();
-      c.clip(p);
-      c.strokeStyle = '#d8452b';
-      c.lineWidth = 7;
-      c.beginPath();
-      c.arc(0, 64, s.hind * 102, 0.25, 1.05);
-      c.stroke();
-      c.restore();
-      dot(c, p, s.fore * 104, 18, 3.5, '#f4f1e8');
-      dot(c, p, s.fore * 94, 26, 2.8, '#f4f1e8');
-      dot(c, p, s.fore * 112, 28, 2.4, '#f4f1e8');
+      fill(c, p, '#241d1a');
+      shade(c, p, '#5a4030', 0.6);
+      within(c, p, () => {
+        // A scarlet sash across the forewing, and a scarlet hem to the hindwing.
+        c.strokeStyle = '#e2491f';
+        c.lineWidth = 10;
+        c.beginPath();
+        c.moveTo(44, 16);
+        c.quadraticCurveTo(66, 34, s.fore * 78, 68);
+        c.stroke();
+      });
+      hem(c, p, 11, '#e2491f');
+      for (let i = 0; i < 4; i++) dot(c, p, s.hind * (100 - i * 17), 87 + i * 5, 1.8, '#241d1a');
+      band(c, p, s.fore * 86, 12, s.fore * 82, 26, 5, '#fbf7ee');
+      for (const [x, y, r] of [[100, 16, 2.8], [108, 24, 2.6], [108, 33, 2.2]]) dot(c, p, s.fore * x, y, r, '#fbf7ee');
     },
     under: (c, p) => {
       fill(c, p, '#4a3a32');
@@ -322,10 +377,11 @@ export const KINDS: Kind[] = [
   {
     name: 'common blue', size: 0.7, body: '#2a2e40', seasons: ['spring', 'summer', 'autumn'], weight: 1, flap: 1.35, shape: S(0.85, 0.8, 0.74, 0.7),
     top: (c, p) => {
-      fill(c, p, '#8ea6f2');
-      shade(c, p, '#b8c4f8', 0.5);
-      border(c, p, 2.5, '#3a3c48');
-      border(c, p, 1, '#f4f4f0');
+      fill(c, p, '#7d9cf6');
+      shade(c, p, '#a9c0ff', 0.7);
+      veins(c, p, 'rgba(70,90,190,0.45)', 1);
+      border(c, p, 6.5, '#2c3050');
+      border(c, p, 4.5, '#fbfbf8');
     },
     under: (c, p, s) => {
       fill(c, p, '#cfcac0');
@@ -335,16 +391,25 @@ export const KINDS: Kind[] = [
   },
   {
     name: 'small copper', size: 0.68, body: '#3a2a20', seasons: ['spring', 'summer', 'autumn'], weight: 0.9, flap: 1.35, shape: S(0.86, 0.78, 0.72, 0.6),
-    top: (c, p, s) => {
-      fill(c, p, '#ee7a2a');
-      for (let i = 0; i < 6; i++) dot(c, p, 26 + (i % 3) * 22, 26 + Math.floor(i / 3) * 18, 4, '#2a2018');
-      border(c, p, 5, '#4a3020');
-      c.save();
-      c.clip(p);
-      c.fillStyle = '#4a3020';
-      c.fillRect(0, 70, s.hind * 70, 40);
-      c.restore();
-      edgeDots(c, p, s, '#ee7a2a', 2);
+    top: (c, p) => {
+      fill(c, p, '#f28a24');
+      shade(c, p, '#a85a20', 0.4);
+      within(c, p, () => {
+        // The hindwing is brown, with a copper hem.
+        c.fillStyle = '#4a3222';
+        c.fillRect(0, 71, CELL, CELL);
+      });
+      hem(c, p, 8, '#f28a24');
+      hem(c, p, 2.5, '#4a3222');
+      within(c, p, () => {
+        c.beginPath();
+        c.rect(0, 0, CELL, 71);
+        c.clip();
+        c.strokeStyle = '#4a3222';
+        c.lineWidth = 17;
+        c.stroke((p as Wing).outer ?? p);
+      });
+      for (const [x, y, r] of [[36, 40, 4], [54, 34, 4.4], [70, 22, 3.6], [76, 32, 3.8], [74, 43, 4], [64, 54, 4], [50, 58, 3.6]]) dot(c, p, x, y, r, '#241812');
     },
     under: (c, p) => {
       fill(c, p, '#d8a878');
@@ -375,8 +440,9 @@ const FAVOURITES = new Set(['lavender', 'salvia', 'sedum', 'cosmos', 'aster', 'b
 
 /** One canvas holding every kind's wing (upper side left, underside right), a row each. */
 function atlas(): THREE.CanvasTexture {
-  const canvas = makeCanvas(CELL * 2, CELL * KINDS.length);
+  const canvas = makeCanvas(CELL * 2 * FINE, CELL * KINDS.length * FINE);
   const c = canvas.getContext('2d')!;
+  c.scale(FINE, FINE);
   KINDS.forEach((k, i) => {
     const path = wingPath(k.shape);
     for (const [side, paint] of [[0, k.top], [1, k.under]] as const) {
@@ -423,8 +489,8 @@ function wingGeometry(): THREE.BufferGeometry {
       side.push(s);
     }
     // Wound so the upper face faces up on both sides.
-    if (s > 0) idx.push(base, base + 2, base + 1, base, base + 3, base + 2);
-    else idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    if (s > 0) idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    else idx.push(base, base + 2, base + 1, base, base + 3, base + 2);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -517,6 +583,8 @@ export class Butterflies {
     geo.setAttribute('aKind', this.kindAttr);
     const morpho = KINDS.findIndex((k) => k.shimmer);
     const mat = new THREE.MeshLambertMaterial({ map: atlas(), side: THREE.DoubleSide, alphaTest: 0.08, transparent: true, depthWrite: true });
+    // (Drawn in one go: in two, the wings' upper sides were lit as if from below.)
+    mat.forceSinglePass = true;
     mat.customProgramCacheKey = () => 'butterfly-wings';
     mat.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, this.uniforms);
@@ -565,8 +633,14 @@ export class Butterflies {
     this.wings = new THREE.InstancedMesh(geo, mat, MAX);
     this.wings.count = 0;
     this.wings.frustumCulled = false;
-    const bodyGeo = new THREE.CapsuleGeometry(0.0024, 0.017, 2, 6).rotateX(Math.PI / 2);
-    this.bodies = tintable(new THREE.InstancedMesh(bodyGeo, new THREE.MeshLambertMaterial(), MAX));
+    // A furry thorax, a tapering abdomen, a small round head, and two clubbed feelers.
+    const white = () => '#ffffff';
+    const bodyGeo = mergeGeometries([
+      loft([[-0.0135, -0.0006, 0.0006, 0.0006], [-0.009, -0.0004, 0.0017, 0.0017], [-0.003, 0, 0.0018, 0.0019], [0, 0.0002, 0.0014, 0.0015], [0.003, 0.0004, 0.0024, 0.0025], [0.0062, 0.0002, 0.0016, 0.0016], [0.0074, 0.0002, 0.0002, 0.0002]], (sp) => (sp.t < 0.55 && (sp.t * 14) % 1 > 0.7 ? '#b8b0a8' : '#ffffff'), { sides: 8, detail: 3 }),
+      ball(0.0016, 0, 0.0002, 0.0073, '#e0d8d0'),
+      ...[-1, 1].flatMap((sd) => [...limb([[sd * 0.0006, 0.0008, 0.0084], [sd * 0.0034, 0.0018, 0.0132], [sd * 0.0062, 0.002, 0.0172]], 0.00022, 0.00018, white(), 3), ball(0.0005, sd * 0.0064, 0.002, 0.0174, white(), 5, 4)]),
+    ]);
+    this.bodies = tintable(new THREE.InstancedMesh(bodyGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), MAX));
     this.bodies.count = 0;
     this.bodies.frustumCulled = false;
     for (let i = 0; i < MAX; i++) {

@@ -171,7 +171,7 @@ export class NightMagic {
             float blink = smoothstep(0.2, 1.0, beat);
             float wake = smoothstep(aSeed.z * 0.6, aSeed.z * 0.6 + 0.4, uDark);
             vLight = (0.04 + blink) * wake;
-            gl_PointSize = (2.5 + 6.0 * blink) * uPixel * 70.0 / -mv.z;
+            gl_PointSize = min((2.5 + 6.0 * blink) * 70.0 / -mv.z, 10.0 + 16.0 * blink) * uPixel;
           }`,
         fragmentShader: /* glsl */ `
           varying float vLight;
