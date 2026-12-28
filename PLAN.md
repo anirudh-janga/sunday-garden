@@ -15,7 +15,7 @@ moves and by what maths, and the code that draws it. The game reads the same fil
 ## Where it stands
 
 - 325 objects have a size, a look and a movement written here.
-- 289 are checked against a photograph; 36 have none yet and are judged by eye.
+- 315 are checked against a photograph; 10 have none yet and are judged by eye.
 - 5 flowers have petals cut from their photograph. The rest are drawn by hand from theirs.
 - **Next:** leaves cut from photographs, then the petals of more flowers.
 
@@ -974,7 +974,7 @@ knowledge, not looked up.
 ## Greenery: Woven into beds
 
 - **Leafy clump** (`leaf-clump`): 0.2–0.3 m tall
-  - Look: Soft rounded leaves in a loose mound, each tipped a different way. Picture: **none yet**.
+  - Look: Round, scalloped leaves overlapping in a low loose mound. Picture: [leaf-clump](references/pictures/leaf-clump.jpg).
   - Movement: Bends with the gusts and sways back at 3.7 Hz (stem rule, 0.30 m tall), drawn at 1.0 Hz.
   - Code: [src/world/studies/foliage.ts](src/world/studies/foliage.ts)
 - **Grass tuft** (`leaf-grass`): 0.25–0.4 m tall
@@ -1036,7 +1036,7 @@ knowledge, not looked up.
   - Movement: Bends with the gusts and sways back at 0.3 Hz (stem rule, 10.00 m tall).
   - Code: [src/world/trees.ts](src/world/trees.ts)
 - **Bush** (`tree-bush`): 1–2 m
-  - Look: A loose mound of leafy shoots, never a smooth lump. Picture: **none yet**.
+  - Look: Broad leaves held out in layers, light through the edges, dark gaps between. Picture: [tree-bush](references/pictures/tree-bush.jpg).
   - Movement: Bends with the gusts and sways back at 0.3 Hz (stem rule, 10.00 m tall).
   - Code: [src/world/trees.ts](src/world/trees.ts)
 - **Wood fern** (`wood-fern`): 0.4–0.8 m tall
@@ -1051,23 +1051,23 @@ knowledge, not looked up.
 ## Greenery: The meadow
 
 - **Meadow daisies** (`meadow-disc`): 0.1–0.3 m tall
-  - Look: The flower shape in its name, thin stems, colours scattered unevenly. Picture: **none yet**.
+  - Look: White rays round a yellow disc, many to a clump, at every height. Picture: [meadow-disc](references/pictures/meadow-disc.jpg).
   - Movement: Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.
   - Code: [src/world/meadow.ts](src/world/meadow.ts)
 - **Meadow cups** (`meadow-cup`): 0.1–0.3 m tall
-  - Look: The flower shape in its name, thin stems, colours scattered unevenly. Picture: **none yet**.
+  - Look: Little glossy yellow cups on thin branching stems, well apart. Picture: [meadow-cup](references/pictures/meadow-cup.jpg).
   - Movement: Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.
   - Code: [src/world/meadow.ts](src/world/meadow.ts)
 - **Meadow bells** (`meadow-bell`): 0.1–0.3 m tall
-  - Look: The flower shape in its name, thin stems, colours scattered unevenly. Picture: **none yet**.
+  - Look: Pale violet bells nodding from hair-thin stems. Picture: [meadow-bell](references/pictures/meadow-bell.jpg).
   - Movement: Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.
   - Code: [src/world/meadow.ts](src/world/meadow.ts)
 - **Meadow sprays** (`meadow-spray`): 0.1–0.3 m tall
-  - Look: The flower shape in its name, thin stems, colours scattered unevenly. Picture: **none yet**.
+  - Look: Flat lacy heads of tiny white flowers above ferny leaves. Picture: [meadow-spray](references/pictures/meadow-spray.jpg).
   - Movement: Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.
   - Code: [src/world/meadow.ts](src/world/meadow.ts)
 - **Lawn speckles** (`meadow-speck`): 1–2 cm across
-  - Look: Pinpricks of colour among the grass. Picture: **none yet**.
+  - Look: Tiny pale blue faces scattered close over low leaves. Picture: [meadow-speck](references/pictures/meadow-speck.jpg).
   - Movement: Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.
   - Code: [src/world/wildflowers.ts](src/world/wildflowers.ts)
 - **Path clover** (`clover`): 5–12 cm tall
@@ -1097,15 +1097,15 @@ knowledge, not looked up.
 ## Greenery: In the air
 
 - **Blossom petal** (`drift-spring`): 3–4.5 cm in the garden (a cherry petal is about 1.5 cm)
-  - Look: A notched, cupped petal. Picture: **none yet**.
+  - Look: Broad pale pink petals, each notched at the tip. Picture: [drift-spring](references/pictures/drift-spring.jpg).
   - Movement: Falls 0.78 m/s in still air (drawn at 0.8 of it), swinging from side to side.
   - Code: [src/world/seasonFx.ts](src/world/seasonFx.ts)
 - **Drifting seed** (`drift-summer`): 2.6–3.6 cm
-  - Look: A seed under a tuft of down. Picture: **none yet**.
+  - Look: Seeds hung under parachutes of fine white hairs. Picture: [drift-summer](references/pictures/drift-summer.jpg).
   - Movement: Drifts on the wind, sinking 0.12 m/s (judged by eye).
   - Code: [src/world/seasonFx.ts](src/world/seasonFx.ts)
 - **Falling leaf** (`drift-autumn`): 5–7.5 cm
-  - Look: A leaf with a midrib, curled at the edge. Picture: **none yet**.
+  - Look: Fallen maple leaves, five pointed lobes, red to gold and curling. Picture: [drift-autumn](references/pictures/drift-autumn.jpg).
   - Movement: Falls 1 m/s in still air (drawn at 0.85 of it), swinging from side to side.
   - Code: [src/world/seasonFx.ts](src/world/seasonFx.ts)
 
@@ -1234,7 +1234,7 @@ knowledge, not looked up.
   - Movement: Beats its wings 41 times a second, drawn at 11.1 a second, through 112°, hovering or darting alike. (Measured on the rufous; used for all four.)
   - Code: [src/world/hummingbirds.ts](src/world/hummingbirds.ts)
 - **Bird overhead** (`bird-overhead`): about 0.25 m long, drawn 2.1 times life
-  - Look: A plain dark shape, wings swept as it glides. Picture: **none yet**.
+  - Look: Wings spread and swept, feather tips parted, the tail fanned. Picture: [bird-overhead](references/pictures/bird-overhead.jpg).
   - Movement: Beats its wings 11.2 times a second, drawn at 8.5 a second, as a blackbird does, and glides between.
   - Code: [src/world/flyingBirds.ts](src/world/flyingBirds.ts)
 
@@ -1249,15 +1249,15 @@ knowledge, not looked up.
   - Movement: Swims no faster than its hull speed, 0.72 m/s; flies at 7.4 beats a second (Pennycuick's rule).
   - Code: [src/world/ducks.ts](src/world/ducks.ts)
 - **White duck** (`duck-white`): 50–65 cm long, 81–98 cm across the wings
-  - Look: The markings of its kind, a flat bill, a body that sits low in the water. Picture: **none yet**.
+  - Look: Pure white, an orange bill and orange legs, body held level. Picture: [duck-white](references/pictures/duck-white.jpg).
   - Movement: Swims no faster than its hull speed, 0.72 m/s; flies at 7.4 beats a second (Pennycuick's rule).
   - Code: [src/world/ducks.ts](src/world/ducks.ts)
 - **Duckling** (`duck-chick`): about 15 cm long
-  - Look: Round, downy, short-billed. Picture: **none yet**.
+  - Look: Dark brown down above, yellow below, a dark line through the eye. Picture: [duck-chick](references/pictures/duck-chick.jpg).
   - Movement: Paddles 3.78 strokes a second, its head nodding in time.
   - Code: [src/world/ducks.ts](src/world/ducks.ts)
 - **White duckling** (`duck-whitechick`): about 15 cm long
-  - Look: Round, downy, short-billed. Picture: **none yet**.
+  - Look: All-over yellow down and a pinkish bill (the one on the left). Picture: [duck-whitechick](references/pictures/duck-whitechick.jpg).
   - Movement: Paddles 3.78 strokes a second, its head nodding in time.
   - Code: [src/world/ducks.ts](src/world/ducks.ts)
 
@@ -1268,7 +1268,7 @@ knowledge, not looked up.
   - Movement: Leaps as a thrown thing does: t seconds in the air carry it g·t²/8 high.
   - Code: [src/world/bunnies.ts](src/world/bunnies.ts)
 - **Baby bunny** (`bunny-baby`): about 20 cm long
-  - Look: A rounded back, big haunches, long ears held up, a dark eye set at the side, a grizzled coat. Picture: [bunny](references/pictures/bunny.jpg) (shared).
+  - Look: A short round body, ears shorter than the head is long. Picture: [bunny-baby](references/pictures/bunny-baby.jpg).
   - Movement: Leaps as a thrown thing does: t seconds in the air carry it g·t²/8 high.
   - Code: [src/world/bunnies.ts](src/world/bunnies.ts)
 
@@ -1279,37 +1279,37 @@ knowledge, not looked up.
   - Movement: Beats its tail once for each 0.7 of its length it swims, sweeping 0.2 of its length from side to side.
   - Code: [src/world/fish.ts](src/world/fish.ts)
 - **White koi with red** (`fish-2`): 40–60 cm long
-  - Look: A long, rounded back seen from above, side fins spread like fans, a forked tail that sways. Picture: [fish-1](references/pictures/fish-1.jpg) (shared).
+  - Look: White with sharp-edged patches of red-orange along the back. Picture: [fish-2](references/pictures/fish-2.jpg).
   - Movement: Beats its tail once for each 0.7 of its length it swims, sweeping 0.2 of its length from side to side.
   - Code: [src/world/fish.ts](src/world/fish.ts)
 - **Yellow koi** (`fish-3`): 40–60 cm long
-  - Look: A long, rounded back seen from above, side fins spread like fans, a forked tail that sways. Picture: [fish-1](references/pictures/fish-1.jpg) (shared).
+  - Look: Clear yellow with a net of scales, paler fins, short barbels. Picture: [fish-3](references/pictures/fish-3.jpg).
   - Movement: Beats its tail once for each 0.7 of its length it swims, sweeping 0.2 of its length from side to side.
   - Code: [src/world/fish.ts](src/world/fish.ts)
 - **White koi, red and black** (`fish-4`): 40–60 cm long
-  - Look: A long, rounded back seen from above, side fins spread like fans, a forked tail that sways. Picture: [fish-1](references/pictures/fish-1.jpg) (shared).
+  - Look: White with sharp-edged patches of red-orange along the back. Picture: [fish-2](references/pictures/fish-2.jpg) (shared).
   - Movement: Beats its tail once for each 0.7 of its length it swims, sweeping 0.2 of its length from side to side.
   - Code: [src/world/fish.ts](src/world/fish.ts)
 
 ## Built things: Buildings
 
 - **The cottage** (`cottage`): about 6 m to the ridge
-  - Look: Steep roof, small-paned windows, stone and plaster, nothing quite straight. Picture: **none yet**.
+  - Look: A shingled cottage with a porch; greenery crowding the door and arch, thickest low down. Picture: [cottage-climbers](references/pictures/cottage-climbers.jpg) (shared).
   - Movement: Stands still; the smoke rises from its chimney and leans with the wind.
   - Code: [src/world/cottage/](src/world/cottage/)
 - **The cottage in flower** (`cottage-climbers`): about 6 m to the ridge
-  - Look: Roses, wisteria and ivy, thickest low down. Picture: **none yet**.
+  - Look: A shingled cottage with a porch; greenery crowding the door and arch, thickest low down. Picture: [cottage-climbers](references/pictures/cottage-climbers.jpg).
   - Movement: Stands still; the smoke rises from its chimney and leans with the wind.
   - Code: [src/world/cottage/](src/world/cottage/)
 - **Gazebo** (`gazebo`): life size, judged by eye
-  - Look: Worn wood, joints that show, edges softened by hand. Picture: **none yet**.
+  - Look: Slim posts, a pointed many-sided roof with a finial, open sides, set down in the grass. Picture: [gazebo](references/pictures/gazebo.jpg).
   - Movement: Stands still.
   - Code: [src/world/props.ts](src/world/props.ts)
 
 ## Built things: Decorations
 
 - **Bench** (`bench`): life size, judged by eye
-  - Look: Worn wood, joints that show, edges softened by hand. Picture: **none yet**.
+  - Look: A curved wooden back with upright slats, set among plants. Picture: [bench](references/pictures/bench.jpg).
   - Movement: Stands still.
   - Code: [src/world/props.ts](src/world/props.ts)
 - **Lantern** (`lantern`): life size, judged by eye
@@ -1332,7 +1332,7 @@ knowledge, not looked up.
 ## Built things: Fences and edgings
 
 - **Picket fence** (`fence-picket`): fences about 1 m, edgings about 0.3 m
-  - Look: No two pieces alike, and nothing quite level. Picture: **none yet**.
+  - Look: White upright boards with gaps between, cast a little unevenly along the slope. Picture: [fence-picket](references/pictures/fence-picket.jpg).
   - Movement: Stands still.
   - Code: [src/world/fences.ts](src/world/fences.ts)
 - **Rustic fence** (`fence-rustic`): fences about 1 m, edgings about 0.3 m
@@ -1344,7 +1344,7 @@ knowledge, not looked up.
   - Movement: Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.
   - Code: [src/world/fences.ts](src/world/fences.ts)
 - **Dry stone wall** (`fence-wall`): fences about 1 m, edgings about 0.3 m
-  - Look: No two pieces alike, and nothing quite level. Picture: **none yet**.
+  - Look: Flat uneven stones laid without mortar, dark gaps, plants rooted in the joints. Picture: [fence-wall](references/pictures/fence-wall.jpg).
   - Movement: Stands still.
   - Code: [src/world/fences.ts](src/world/fences.ts)
 - **Box edging** (`fence-box-edge`): hedge about 1 m, edging about 0.3 m
@@ -1352,7 +1352,7 @@ knowledge, not looked up.
   - Movement: Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.
   - Code: [src/world/fences.ts](src/world/fences.ts)
 - **Stone edging** (`fence-stone-edge`): fences about 1 m, edgings about 0.3 m
-  - Look: No two pieces alike, and nothing quite level. Picture: **none yet**.
+  - Look: Flat uneven stones laid without mortar, dark gaps, plants rooted in the joints. Picture: [fence-wall](references/pictures/fence-wall.jpg) (shared).
   - Movement: Stands still.
   - Code: [src/world/fences.ts](src/world/fences.ts)
 - **Brick edging** (`fence-brick-edge`): fences about 1 m, edgings about 0.3 m
@@ -1364,14 +1364,14 @@ knowledge, not looked up.
   - Movement: Stands still.
   - Code: [src/world/fences.ts](src/world/fences.ts)
 - **Little picket edging** (`fence-picket-edge`): fences about 1 m, edgings about 0.3 m
-  - Look: No two pieces alike, and nothing quite level. Picture: **none yet**.
+  - Look: White upright boards with gaps between, cast a little unevenly along the slope. Picture: [fence-picket](references/pictures/fence-picket.jpg) (shared).
   - Movement: Stands still.
   - Code: [src/world/fences.ts](src/world/fences.ts)
 
 ## Built things: Ponds and paths
 
 - **Footbridge** (`bridge`): life size, judged by eye
-  - Look: Rounded edges, uneven tone, grain and moss. Picture: **none yet**.
+  - Look: Plank deck, simple log posts and rails, stepping up onto it. Picture: [bridge](references/pictures/bridge.jpg).
   - Movement: Bends with each gust as it passes over.
   - Code: [src/game/bridgeBuilder.ts](src/game/bridgeBuilder.ts)
 - **Stone path** (`path`): life size, judged by eye
@@ -1379,11 +1379,11 @@ knowledge, not looked up.
   - Movement: Bends with each gust as it passes over.
   - Code: [src/world/stones.ts](src/world/stones.ts)
 - **Pond** (`pond`): as large as it is dug
-  - Look: Clear at the edge, darker with depth, the sky in it. Picture: **none yet**.
+  - Look: Dark still water, reeds crowding the edge, trees mirrored. Picture: [pond](references/pictures/pond.jpg).
   - Movement: Small waves run with the wind, and rings spread from whatever touches it (speeds judged by eye).
   - Code: [src/world/pond.ts](src/world/pond.ts)
 - **Lawn** (`lawn`): life size, judged by eye
-  - Look: Rounded edges, uneven tone, grain and moss. Picture: **none yet**.
+  - Look: Blades leaning every way, light tips over a darker base. Picture: [lawn](references/pictures/lawn.jpg).
   - Movement: Bends with each gust as it passes over.
   - Code: [src/world/grass.ts](src/world/grass.ts)
 
@@ -1394,7 +1394,7 @@ knowledge, not looked up.
   - Movement: Bends with each gust as it passes over.
   - Code: [src/world/stones.ts](src/world/stones.ts)
 - **Shore stone** (`stone-shore`): life size, judged by eye
-  - Look: Rounded edges, uneven tone, grain and moss. Picture: **none yet**.
+  - Look: Rounded, uneven stones tumbled along the bank down into the water. Picture: [stone-shore](references/pictures/stone-shore.jpg).
   - Movement: Bends with each gust as it passes over.
   - Code: [src/world/stones.ts](src/world/stones.ts)
 - **Boulder** (`boulder`): life size, judged by eye

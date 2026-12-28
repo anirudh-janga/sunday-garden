@@ -12,13 +12,13 @@ your own. The [catalogue](../catalogue.html) shows each photograph beside the ob
 - Make it 640 pixels on the long side and leave out the camera data, which can hold a location.
 - Add it to `pictures.json` (what it shows, who made it, the licence, the page it came from, and what to look at), then run `tools/references.ts`, which writes this page.
 
-These pictures were made smaller; nothing else was changed. All came from iNaturalist, and each licence was
-read there on 28 December 2026. Licence texts: [CC0](https://creativecommons.org/publicdomain/zero/1.0/),
+These pictures were made smaller; nothing else was changed. Most came from iNaturalist, and a few from the
+Library of Congress (Carol M. Highsmith's photographs, which she gave to the public). Each licence was read there on 28 December 2026. Licence texts: [CC0](https://creativecommons.org/publicdomain/zero/1.0/),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The names of living things are the ones iNaturalist uses, so a few differ from the older names in the game.
 Where a garden variety has no good free photograph, the picture is of its nearest wild relative.
-Things people make (the cottage, fences, bench, bridge and so on) have no pictures here yet.
+A few objects still have no picture; `PLAN.md` says which.
 
 ## Flowers: Europe
 
@@ -304,21 +304,45 @@ Things people make (the cottage, fences, bench, bridge and so on) have no pictur
 | [vine-ivy](pictures/vine-ivy.jpg) (*Hedera helix*) | Five-pointed leaves with pale veins, lying flat against the bark | Marianna Boi | CC BY 4.0 | [page](https://www.inaturalist.org/observations/24846027) |
 | [vine-wisteria](pictures/vine-wisteria.jpg) (*Wisteria sinensis*) | Hanging bunches of pea flowers, broad at the top and pointed at the foot; leaves of paired leaflets | Corvi Zeman | CC BY 4.0 | [page](https://www.inaturalist.org/observations/25231983) |
 
-## Trees
+## Trees and bushes
 
 | Picture | What to look at | By | Licence | Source |
 |---|---|---|---|---|
 | [tree-broadleaf](pictures/tree-broadleaf.jpg) (*Tilia cordata*) | A crown of many rounded masses of leaf with gaps of shadow between them | Oleksandr Shynder | CC BY 4.0 | [page](https://www.inaturalist.org/observations/126229128) |
 | [tree-birch](pictures/tree-birch.jpg) (*Betula pendula*) | Slim white trunks; small light leaves in thin, hanging sprays | Grzegorz Grzejszczak | CC BY-SA 4.0 | [page](https://www.inaturalist.org/observations/312176787) |
 | [tree-pine](pictures/tree-pine.jpg) (*Picea abies*) | Branches in tiers that sweep down and up again, ragged at the edges, shadow between | Igor Balashov | CC BY 4.0 | [page](https://www.inaturalist.org/observations/93826475) |
+| [tree-bush](pictures/tree-bush.jpg) (*Corylus avellana*) | Broad leaves held out in layers, light through the edges, dark gaps between | moorpoolcathy | CC0 | [page](https://www.inaturalist.org/observations/76987087) |
+| [leaf-clump](pictures/leaf-clump.jpg) (*Alchemilla mollis*) | Round, scalloped leaves overlapping in a low loose mound | elenao1 | CC BY 4.0 | [page](https://www.inaturalist.org/observations/386900265) |
 
-## Small things on the ground and in the water
+## Meadow, lawn, water and what blows about
 
 | Picture | What to look at | By | Licence | Source |
 |---|---|---|---|---|
 | [clover](pictures/clover.jpg) (*Trifolium repens*) | Three round leaflets, each with a pale chevron; a ball of small white pea flowers | Sandy Wolkenberg | CC BY 4.0 | [page](https://www.inaturalist.org/observations/48588712) |
 | [mushrooms](pictures/mushrooms.jpg) (*Amanita muscaria flavivolvata*) | Fly agaric: a scarlet cap, domed then flat, flecked with white; white gills, a skirt on the stem and a swollen foot | Alan Rockefeller | CC BY 4.0 | [page](https://www.inaturalist.org/observations/253224587) |
 | [reeds](pictures/reeds.jpg) (*Typha angustifolia*) | Tall flat blades with brown velvet cylinders on stiff stems, a thin spike above each | Jacek Pietruszewski | CC BY 4.0 | [page](https://www.inaturalist.org/observations/51702808) |
+| [meadow-disc](pictures/meadow-disc.jpg) (*Leucanthemum vulgare*) | White rays round a yellow disc, many to a clump, at every height | zebedeugalinha | CC BY 4.0 | [page](https://www.inaturalist.org/observations/275942319) |
+| [meadow-cup](pictures/meadow-cup.jpg) (*Ranunculus acris*) | Little glossy yellow cups on thin branching stems, well apart | oleg\_kosterin | CC BY 4.0 | [page](https://www.inaturalist.org/observations/308904304) |
+| [meadow-bell](pictures/meadow-bell.jpg) (*Campanula alaskana*) | Pale violet bells nodding from hair-thin stems | dustin777 | CC BY 4.0 | [page](https://www.inaturalist.org/observations/258101891) |
+| [meadow-spray](pictures/meadow-spray.jpg) (*Anthriscus sylvestris*) | Flat lacy heads of tiny white flowers above ferny leaves | tomerler | CC0 | [page](https://www.inaturalist.org/observations/80825108) |
+| [meadow-speck](pictures/meadow-speck.jpg) (*Veronica filiformis*) | Tiny pale blue faces scattered close over low leaves | sadawolk | CC BY 4.0 | [page](https://www.inaturalist.org/observations/75476556) |
+| [drift-spring](pictures/drift-spring.jpg) (*Prunus serrulata*) | Broad pale pink petals, each notched at the tip | sus\_scrofa | CC BY 4.0 | [page](https://www.inaturalist.org/observations/207339838) |
+| [drift-summer](pictures/drift-summer.jpg) (*Taraxacum officinale*) | Seeds hung under parachutes of fine white hairs | danieldas | CC0 | [page](https://www.inaturalist.org/observations/61364338) |
+| [drift-autumn](pictures/drift-autumn.jpg) (*Acer platanoides*) | Fallen maple leaves, five pointed lobes, red to gold and curling | sowjaka | CC BY 4.0 | [page](https://www.inaturalist.org/observations/405991401) |
+| [lawn](pictures/lawn.jpg) (*Lolium multiflorum*) | Blades leaning every way, light tips over a darker base | bobwardell | CC0 | [page](https://www.inaturalist.org/observations/47406051) |
+| [pond](pictures/pond.jpg) (*Pond at the Caswell Sculpture Garden in Troutdale, Oregon*) | Dark still water, reeds crowding the edge, trees mirrored | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2018699551/) |
+| [stone-shore](pictures/stone-shore.jpg) (*Footbridge across an inlet of Mott Lake near Stepping Stone Falls in Genesee, Michigan*) | Rounded, uneven stones tumbled along the bank down into the water | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2020722938/) |
+
+## Things people make
+
+| Picture | What to look at | By | Licence | Source |
+|---|---|---|---|---|
+| [fence-wall](pictures/fence-wall.jpg) (*Umbilicus rupestris*) | Flat uneven stones laid without mortar, dark gaps, plants rooted in the joints | josscarr | CC BY 4.0 | [page](https://www.inaturalist.org/observations/257909601) |
+| [cottage-climbers](pictures/cottage-climbers.jpg) (*Cottage with plantings*) | A shingled cottage with a porch; greenery crowding the door and arch, thickest low down | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2011635663/) |
+| [bridge](pictures/bridge.jpg) (*Little Wolf Creek footbridge on the Appalachian Trail near Bastian, Virginia*) | Plank deck, simple log posts and rails, stepping up onto it | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2011631217/) |
+| [gazebo](pictures/gazebo.jpg) (*Gazebo at the Magnolia House and Gardens plantation site in North Charleston, South Carolina*) | Slim posts, a pointed many-sided roof with a finial, open sides, set down in the grass | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2017879929/) |
+| [bench](pictures/bench.jpg) (*Bench and flowers in the sculpture garden at the James & Meryl Hearst Center for the Arts in Cedar Falls, Iowa*) | A curved wooden back with upright slats, set among plants | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2016630484/) |
+| [fence-picket](pictures/fence-picket.jpg) (*Even the picket fence has a dog theme at the Dog Chapel, indeed, a quite serious chapel devoted to departed and/or beloved canine pets. Opened in 1995 on a hillside ("Dog Mountain") in St. Johnsbury, Vermont by Stephen Huneck, the chapel welcomes visitors and hosts special devotionals for "man's best friend"*) | White upright boards with gaps between, cast a little unevenly along the slope | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2017884067/) |
 
 ## Butterflies
 
@@ -365,6 +389,10 @@ Things people make (the cottage, fences, bench, bridge and so on) have no pictur
 | [hummingbird-emerald](pictures/hummingbird-emerald.jpg) (*Chlorostilbon lucidus*) | Emerald all over, a blue-green throat, a red beak with a dark tip | RAP | CC BY 4.0 | [page](https://www.inaturalist.org/observations/73539742) |
 | [duck-drake](pictures/duck-drake.jpg) (*Aix sponsa × Anas platyrhynchos*) | Glossy green head, a white collar, chestnut breast, pale grey sides, black tail with curled feathers, yellow bill | ecovore | CC BY 4.0 | [page](https://www.inaturalist.org/observations/108377913) |
 | [duck-hen](pictures/duck-hen.jpg) (*Anas platyrhynchos*) | Mottled brown all over, a dark line through the eye, an orange bill, a blue patch edged with white on the wing | Andrew Murray | CC BY 4.0 | [page](https://www.inaturalist.org/observations/80349194) |
+| [duck-white](pictures/duck-white.jpg) (*Anas platyrhynchos domesticus*) | Pure white, an orange bill and orange legs, body held level | antenna-less | CC BY 4.0 | [page](https://www.inaturalist.org/observations/348134455) |
+| [duck-chick](pictures/duck-chick.jpg) (*Anas platyrhynchos*) | Dark brown down above, yellow below, a dark line through the eye | carolannvermeer | CC BY 4.0 | [page](https://www.inaturalist.org/observations/167610980) |
+| [duck-whitechick](pictures/duck-whitechick.jpg) (*Anas platyrhynchos*) | All-over yellow down and a pinkish bill (the one on the left) | murielle3 | CC0 | [page](https://www.inaturalist.org/observations/72892624) |
+| [bird-overhead](pictures/bird-overhead.jpg) (*Hirundo rustica*) | Wings spread and swept, feather tips parted, the tail fanned | aparrot1 | CC0 | [page](https://www.inaturalist.org/observations/307849106) |
 
 ## Rabbit and koi
 
@@ -372,3 +400,6 @@ Things people make (the cottage, fences, bench, bridge and so on) have no pictur
 |---|---|---|---|---|
 | [bunny](pictures/bunny.jpg) (*Oryctolagus cuniculus*) | A rounded back, big haunches, long ears held up, a dark eye set at the side, a grizzled coat | Yves Bas | CC BY 4.0 | [page](https://www.inaturalist.org/observations/126483868) |
 | [fish-1](pictures/fish-1.jpg) (*Cyprinus rubrofuscus*) | A long, rounded back seen from above, side fins spread like fans, a forked tail that sways | Chris Armstrong | CC0 | [page](https://www.inaturalist.org/observations/39975373) |
+| [fish-2](pictures/fish-2.jpg) (*Cyprinus rubrofuscus*) | White with sharp-edged patches of red-orange along the back | harumkoh | CC BY-SA 4.0 | [page](https://www.inaturalist.org/observations/2539957) |
+| [fish-3](pictures/fish-3.jpg) (*Cyprinus rubrofuscus*) | Clear yellow with a net of scales, paler fins, short barbels | animalia333 | CC0 | [page](https://www.inaturalist.org/observations/417891821) |
+| [bunny-baby](pictures/bunny-baby.jpg) (*Oryctolagus cuniculus*) | A short round body, ears shorter than the head is long | alexislours | CC BY 4.0 | [page](https://www.inaturalist.org/observations/83624539) |
