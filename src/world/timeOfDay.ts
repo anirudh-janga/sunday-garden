@@ -10,8 +10,6 @@ interface Key {
   sun: THREE.Color;
   sunIntensity: number;
   sky: THREE.Color;
-  /** The sky's light in the shade. */
-  shade: THREE.Color;
   ground: THREE.Color;
   skyIntensity: number;
   haze: THREE.Color;
@@ -30,7 +28,6 @@ export interface Lighting {
   sun: THREE.Color;
   sunIntensity: number;
   sky: THREE.Color;
-  shade: THREE.Color;
   ground: THREE.Color;
   skyIntensity: number;
   haze: THREE.Color;
@@ -56,19 +53,18 @@ export class TimeOfDay {
   private readonly keys: Key[];
 
   constructor(palette: SeasonPalette) {
-    const k = (at: number, elevation: number, turn: number, sun: THREE.Color, sunIntensity: number, sky: THREE.Color, shade: string, ground: THREE.Color, skyIntensity: number, haze: THREE.Color, mist: number, lift: string, gain: string, saturation: number, bloom: number, glow: number): Key => ({ at, elevation, turn, sun, sunIntensity, sky, shade: C(shade), ground, skyIntensity, haze, mist, lift: C(lift), gain: C(gain), saturation, bloom, glow });
+    const k = (at: number, elevation: number, turn: number, sun: THREE.Color, sunIntensity: number, sky: THREE.Color, ground: THREE.Color, skyIntensity: number, haze: THREE.Color, mist: number, lift: string, gain: string, saturation: number, bloom: number, glow: number): Key => ({ at, elevation, turn, sun, sunIntensity, sky, ground, skyIntensity, haze, mist, lift: C(lift), gain: C(gain), saturation, bloom, glow });
     this.keys = [
-      // (The hours are those of Pocketful of Light: warm light, and shade the blue or lilac of the sky.)
-      // Dawn: a low peach sun from the far side, lilac shade, mist lying close.
-      k(0.0, 9, -95, C('#ffa678'), 3.0, mix(palette.sky, '#f0d2e2', 0.5), '#c0b6e4', C('#b0927e'), 2.15, mix(palette.fog, '#f3c6bc', 0.6), 0.82, '#201c34', '#fff8f4', 0.98, 0.35, 0.9),
+      // Dawn: a low pink sun from the far side, lilac sky, mist lying close.
+      k(0.0, 9, -95, C('#ffcaa8'), 2.2, mix(palette.sky, '#f0d2e2', 0.5), C('#6a5a4c'), 1.25, mix(palette.fog, '#f6dce2', 0.45), 0.82, '#2a1c22', '#fff2f2', 1.0, 0.6, 0.9),
       // Morning: clear, fresh light.
-      k(0.3, 30, -55, mix(palette.sun, '#fff1d6', 0.6), 3.0, C(palette.sky), '#b4c9ec', C('#a59a76'), 1.36, mix(palette.fog, '#c8e0ec', 0.5), 1.0, '#1a2036', '#fffdf8', 0.97, 0.25, 1),
-      // Afternoon: the garden's usual look, full sun and blue shade.
-      k(0.55, 38.3, 0, mix(palette.sun, '#ffecc8', 0.6), 3.1, C(palette.sky), '#b4c8ea', C('#a59a74'), 1.36, mix(palette.fog, '#c8e0ea', 0.45), 1.0, '#1a2036', '#fffcf4', 0.98, 0.25, 1),
-      // Dusk: an orange sun going down and violet shade.
-      k(0.78, 9, 45, C('#ff9a58'), 3.3, mix('#f6b88a', palette.sky, 0.4), '#baacdf', C('#b0866e'), 2.05, mix(palette.fog, '#eeb49a', 0.65), 1.45, '#221a34', '#fff6ea', 1.0, 0.4, 0.85),
-      // Night: clear blue moonlight, never black; the cottage windows glow.
-      k(1.0, 50, 120, C('#b4c8ff'), 1.7, C('#3a4c88'), '#7c90d0', C('#4c587c'), 1.6, C('#30468a'), 1.7, '#16224a', '#eaf0ff', 0.78, 0.5, 0.5),
+      k(0.3, 30, -55, mix(palette.sun, '#ffffff', 0.5), 2.7, C(palette.sky), C('#6b5a3a'), 1.3, C(palette.fog), 1.0, '#221a14', '#fff8f0', 1.05, 0.5, 1),
+      // Golden afternoon: the garden's usual look.
+      k(0.55, 38.3, 0, C(palette.sun), 3.0, C(palette.sky), C('#6b5a3a'), 1.35, C(palette.fog), 1.0, '#2a1a10', '#fff4e6', 1.08, 0.55, 1),
+      // Dusk: a deep orange sun going down, a warm glowing haze.
+      k(0.78, 9, 45, C('#ffa868'), 2.4, mix('#f6b88a', palette.sky, 0.4), C('#5a4a40'), 1.15, mix(palette.fog, '#f6c8a0', 0.6), 1.45, '#2a1610', '#fff0dc', 1.1, 0.7, 0.85),
+      // Night: cool moonlight, a deep blue sky; the cottage windows glow.
+      k(1.0, 50, 120, C('#a8c0ff'), 1.0, C('#3a4c88'), C('#232634'), 0.8, C('#2a3866'), 1.7, '#121a30', '#dce6ff', 0.85, 0.9, 0.5),
     ];
   }
 
@@ -94,7 +90,6 @@ export class TimeOfDay {
       sun: c(a.sun, b.sun),
       sunIntensity: n(a.sunIntensity, b.sunIntensity),
       sky: c(a.sky, b.sky),
-      shade: c(a.shade, b.shade),
       ground: c(a.ground, b.ground),
       skyIntensity: n(a.skyIntensity, b.skyIntensity),
       haze: c(a.haze, b.haze),

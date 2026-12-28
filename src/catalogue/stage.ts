@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { PostFX } from '../render/post';
-import { SKY_SHARE, SUN_SHARE, useDrawnLight } from '../render/drawnLight';
+import { useSoftLight } from '../render/softLight';
 import { mossUniforms } from '../render/moss';
 import { WindField, bindWind } from '../render/wind';
 import { setPlantSeason } from '../world/flowers';
@@ -10,6 +10,8 @@ import { Weather } from '../world/weather';
 import type { Ask, Entry, Light, Made } from './entry';
 import { LIGHTS, kelvin, type Dials, type Preset } from './lights';
 
+const SOFT_SKY = new THREE.Color('#f2eee6');
+const SOFT_GROUND = new THREE.Color('#9a8e72');
 const WHITE = new THREE.Color('#ffffff');
 
 /**
@@ -45,7 +47,7 @@ export class Stage {
   private size = 1;
 
   constructor(readonly canvas: HTMLCanvasElement) {
-    useDrawnLight();
+    useSoftLight();
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.shadowMap.enabled = true;
@@ -55,7 +57,7 @@ export class Stage {
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(2048, 2048);
     this.sun.shadow.radius = 4;
-    this.ground = new THREE.Mesh(new THREE.CircleGeometry(1, 64).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ color: '#1c2450', opacity: 0.3, depthWrite: false }));
+    this.ground = new THREE.Mesh(new THREE.CircleGeometry(1, 64).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.28 }));
     this.ground.receiveShadow = true;
     this.scene.add(this.hemi, this.sun, this.sun.target, this.ground, this.weather.group);
     this.post = new PostFX(this.renderer, this.scene, this.camera);
@@ -118,11 +120,12 @@ export class Stage {
       this.post.setGrade(new THREE.Color(0, 0, 0), WHITE, 1, 0, 0);
     } else {
       // (As the garden does it: see `applyTime` in engine/world.ts.)
+      const soft = 1 - l.night;
       this.sun.color.copy(l.sun);
-      this.sun.intensity = l.sunIntensity * SUN_SHARE;
-      this.hemi.color.copy(l.shade);
-      this.hemi.groundColor.copy(l.ground);
-      this.hemi.intensity = l.skyIntensity * SKY_SHARE;
+      this.sun.intensity = l.sunIntensity * THREE.MathUtils.lerp(1, 0.38, soft);
+      this.hemi.color.copy(l.sky).lerp(SOFT_SKY, 0.55 * soft);
+      this.hemi.groundColor.copy(l.ground).lerp(SOFT_GROUND, 0.6 * soft);
+      this.hemi.intensity = l.skyIntensity * THREE.MathUtils.lerp(1, 1.75, soft);
       this.post.setGrade(l.lift, l.gain, l.saturation, l.bloom);
     }
     if (asked.turn !== undefined || asked.height !== undefined) {
@@ -147,7 +150,6 @@ export class Stage {
     // (The garden's own softness for a shadow map this many times smaller.)
     this.sun.shadow.bias = -0.0004;
     this.sun.shadow.normalBias = (0.03 * reach) / 24;
-    this.post.setLine(plain ? 0.5 : 0.74, 5 / Math.max(0.03, this.size));
     this.ground.visible = this.floor && !this.made?.ground;
     this.ground.scale.setScalar(reach * 4);
     this.ground.position.set(mid.x, Math.min(this.box.min.y, 0), mid.z);
