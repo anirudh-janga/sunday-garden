@@ -5,15 +5,15 @@ import { addWind } from '../render/wind';
 import { SPECIES, type FlowerSpecies } from '../world/flowerSpecies';
 import { Flowers, LEAF_KINDS, type LeafKind } from '../world/flowers';
 import { cloverGeometry, daisyGeometry } from '../world/edgePlants';
-import { FERN_TONE, MUSHROOM_CAPS, fernGeometry, mushroomGeometry } from '../world/forestFloor';
-import { SEASONAL, clumpGeometry } from '../world/meadow';
+import { lawnFlower, meadowFlowers, mushrooms, woodFern } from '../world/studies/small';
+import { FERN_TONE, MUSHROOM_CAPS } from '../world/forestFloor';
+import { SEASONAL } from '../world/meadow';
 import { PondPlants } from '../world/pondPlants';
 import { REGIONS } from '../world/regions';
 import { PALETTES, type Season } from '../world/season';
 import { DRIFT, leafGeometry } from '../world/seasonFx';
 import { oneTree, type TreeKind } from '../world/trees';
 import { Vines, type VineKind } from '../world/vines';
-import { speckGeometry } from '../world/wildflowers';
 import type { Ask, Entry, Made } from './entry';
 import { Plot, settled } from './plot';
 
@@ -145,7 +145,7 @@ const wild: Entry[] = [
       group: 'Greenery',
       shelf: 'The meadow',
       looks: all.map((m) => `${m.season} ${m.colour}`),
-      make: ({ look }) => sprig(clumpGeometry(createRng(90 + all[look].k), kind), all[look].colour, 'clamp(position.y * 4.0, 0.0, 1.0)', 0.6, 1.8),
+      make: ({ look }) => sprig(meadowFlowers(createRng(90 + all[look].k), kind), all[look].colour, 'clamp(position.y * 4.0, 0.0, 1.0)', 0.6, 1.8),
     };
   }),
   {
@@ -155,16 +155,16 @@ const wild: Entry[] = [
     shelf: 'The meadow',
     about: 'The tiniest wild flowers, scattered over the grass in their hundreds.',
     looks: PALETTES.summer.wildflowers,
-    make: ({ look }) => sprig(speckGeometry(), PALETTES.summer.wildflowers[look], null, 0, 0.045),
+    make: ({ look }) => sprig(lawnFlower(), PALETTES.summer.wildflowers[look], null, 0, 0.045),
   },
-  { id: 'clover', name: 'Path clover', group: 'Greenery', shelf: 'The meadow', make: () => sprig(cloverGeometry(3), '#ffffff', 'clamp(position.y * 7.0, 0.0, 1.0)', 2, 1.1) },
+  { id: 'clover', name: 'Path clover', group: 'Greenery', shelf: 'The meadow', make: () => sprig(cloverGeometry(3), '#ffffff', 'clamp(position.y * 4.0, 0.0, 1.0)', 0.9, 1.1) },
   {
     id: 'path-daisy',
     name: 'Path daisies',
     group: 'Greenery',
     shelf: 'The meadow',
     looks: PALETTES.summer.wildflowers,
-    make: ({ look }) => sprig(daisyGeometry(9), `#${new THREE.Color(PALETTES.summer.wildflowers[look]).lerp(new THREE.Color('#ffffff'), 0.45).getHexString()}`, 'clamp(position.y * 7.0, 0.0, 1.0)', 2, 1.1),
+    make: ({ look }) => sprig(daisyGeometry(9), `#${new THREE.Color(PALETTES.summer.wildflowers[look]).lerp(new THREE.Color('#ffffff'), 0.45).getHexString()}`, 'clamp(position.y * 4.0, 0.0, 1.0)', 0.9, 1.1),
   },
   {
     id: 'wood-fern',
@@ -173,7 +173,7 @@ const wild: Entry[] = [
     shelf: 'The woods',
     looks: ['One', 'Two', 'Three'],
     seasonal: true,
-    make: ({ look, season }) => sprig(fernGeometry(createRng(77 + look), new THREE.Color(FERN_TONE[season])), '#ffffff', 'clamp(position.y * 2.5, 0.0, 1.0)', 0.5, 1),
+    make: ({ look, season }) => sprig(woodFern(createRng(77 + look), new THREE.Color(FERN_TONE[season])), '#ffffff', 'clamp(position.y * 2.5, 0.0, 1.0)', 0.5, 1),
   },
   {
     id: 'mushrooms',
@@ -181,7 +181,7 @@ const wild: Entry[] = [
     group: 'Greenery',
     shelf: 'The woods',
     looks: MUSHROOM_CAPS,
-    make: ({ look }) => sprig(mushroomGeometry(createRng(120 + look), new THREE.Color(MUSHROOM_CAPS[look])), '#ffffff', null, 0, 1.1),
+    make: ({ look }) => sprig(mushrooms(createRng(120 + look), new THREE.Color(MUSHROOM_CAPS[look])), '#ffffff', null, 0, 1.1),
   },
 ];
 
@@ -220,7 +220,7 @@ const pond: Entry[] = [
     p.pad(0, y + 0.004, 0, 0.22, 0);
     p.lily(0, y + 0.015, 0, 0.1, LILIES[k], 0);
   }),
-  afloat('reeds', 'Reeds', ['One', 'Two', 'With cattails'], new THREE.Box3(V(-0.3, 0, -0.3), V(0.3, 1.1, 0.3)), (p, y, k) => p.reed(0, y - 0.05, 0, 1.1, 0, k)),
+  afloat('reeds', 'Reeds', ['With a bulrush', 'Leaves alone', 'Bulrushes'], new THREE.Box3(V(-0.3, 0, -0.3), V(0.3, 1.1, 0.3)), (p, y, k) => p.reed(0, y - 0.05, 0, 1.1, 0, k)),
 ];
 
 const DRIFTING: [Season, string][] = [['spring', 'Blossom petal'], ['summer', 'Drifting seed'], ['autumn', 'Falling leaf']];

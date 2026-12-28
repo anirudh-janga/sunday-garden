@@ -1,8 +1,7 @@
 import * as THREE from 'three';
 import { Patches, sharedGeometry } from '../render/patches';
-import { climbingRoseGeometry } from './flowers';
 import { touch, tintable } from '../render/touch';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { clematis, climberLeaf, climbingRose, honeysuckle, ivyLeaf, wisteria } from './studies/small';
 import { createRng, lerp } from '../core/random';
 import { regrow } from '../core/regrow';
 import type { Season } from './season';
@@ -32,54 +31,9 @@ function colored(g: THREE.BufferGeometry, c: THREE.Color | string): THREE.Buffer
 function geometries(): Record<Part, THREE.BufferGeometry> {
   // A stem section: a thin tapering twig, one unit long (scaled to its length).
   const stem = colored(new THREE.CylinderGeometry(0.0045, 0.0055, 1, 4, 1, true).translate(0, 0.5, 0), '#ffffff');
-  // An oval leaf on a short stalk, cupped a little.
-  const leafShape = new THREE.Shape();
-  leafShape.moveTo(0, 0);
-  leafShape.quadraticCurveTo(0.024, 0.02, 0.012, 0.045);
-  leafShape.quadraticCurveTo(0.004, 0.056, 0, 0.06);
-  leafShape.quadraticCurveTo(-0.004, 0.056, -0.012, 0.045);
-  leafShape.quadraticCurveTo(-0.024, 0.02, 0, 0);
-  const leaf = colored(new THREE.ShapeGeometry(leafShape, 4).translate(0, 0.006, 0), '#ffffff');
-  // Ivy: a three-pointed leaf.
-  const ivyShape = new THREE.Shape();
-  ivyShape.moveTo(0, 0);
-  ivyShape.lineTo(0.03, 0.022);
-  ivyShape.lineTo(0.016, 0.03);
-  ivyShape.lineTo(0.012, 0.055);
-  ivyShape.lineTo(0, 0.042);
-  ivyShape.lineTo(-0.012, 0.055);
-  ivyShape.lineTo(-0.016, 0.03);
-  ivyShape.lineTo(-0.03, 0.022);
-  ivyShape.closePath();
-  const ivy = colored(new THREE.ShapeGeometry(ivyShape).translate(0, 0.004, 0), '#ffffff');
-  // A rose: the same spiralled bloom as the bed roses (in its far-off detail), tinted by the instance colour.
-  const rose = climbingRoseGeometry(0.03, 0.8, 41);
-  // A clematis star: six pointed petals and a pale boss.
-  const starShape = new THREE.Shape();
-  for (let i = 0; i <= 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    const r = i % 2 ? 0.012 : 0.032;
-    if (i === 0) starShape.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-    else starShape.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-  }
-  const star = mergeGeometries([colored(new THREE.ShapeGeometry(starShape), '#ffffff'), colored(new THREE.CircleGeometry(0.008, 6).translate(0, 0, 0.002), '#f6eecb')]).rotateX(-Math.PI / 2);
-  // Honeysuckle: a little whorl of slender trumpets.
-  const trumpets: THREE.BufferGeometry[] = [];
-  for (let i = 0; i < 6; i++) {
-    const t = new THREE.ConeGeometry(0.006, 0.04, 5, 1, true).translate(0, 0.02, 0).rotateZ(0.9).rotateY((i / 6) * Math.PI * 2);
-    trumpets.push(colored(t, '#ffffff'));
-  }
-  const trumpet = mergeGeometries(trumpets);
-  // Wisteria: a long hanging cone of little blossoms (hangs down -y; its colour from the instance).
-  const blossoms: THREE.BufferGeometry[] = [];
-  for (let i = 0; i < 16; i++) {
-    const t = i / 15;
-    const r = 0.03 * (1 - t * 0.75);
-    const a = i * 2.4;
-    blossoms.push(colored(new THREE.IcosahedronGeometry(0.013 * (1 - t * 0.4), 0).translate(Math.cos(a) * r, -t * 0.2, Math.sin(a) * r), new THREE.Color(1, 1, 1).multiplyScalar(1 - t * 0.12)));
-  }
-  const raceme = mergeGeometries(blossoms);
-  return { stem, leaf, ivy, rose, star, trumpet, raceme };
+  // A rose: tinted by the instance colour.
+  const rose = climbingRose(createRng(41));
+  return { stem, leaf: climberLeaf(), ivy: ivyLeaf(), rose, star: clematis(), trumpet: honeysuckle(), raceme: wisteria() };
 }
 
 /** What grows on each kind of vine: its leaves, its flowers (and their colours), and how it grows. */

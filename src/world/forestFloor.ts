@@ -1,71 +1,10 @@
 import * as THREE from 'three';
 import { cullers, InstanceCuller } from '../render/cull';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createRng, lerp } from '../core/random';
+import { mushrooms, woodFern } from './studies/small';
 import { addWind } from '../render/wind';
 import { CLEARING_RADIUS, type Ground } from './ground';
 import type { Season } from './season';
-
-type Rng = () => number;
-
-function colored(g: THREE.BufferGeometry, c: THREE.Color): THREE.BufferGeometry {
-  const n = g.attributes.position.count;
-  const col = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
-  if (g.attributes.uv) g.deleteAttribute('uv');
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  return g.index ? g.toNonIndexed() : g;
-}
-
-/** A fern: a ring of arching fronds, each a tapering, slightly curled strip. */
-export function fernGeometry(rng: Rng, tone: THREE.Color): THREE.BufferGeometry {
-  const parts: THREE.BufferGeometry[] = [];
-  const fronds = 6 + Math.floor(rng() * 4);
-  for (let f = 0; f < fronds; f++) {
-    const len = lerp(0.35, 0.55, rng());
-    const seg = 6;
-    const pos: number[] = [];
-    // A strip out along +x, rising then arching back down, narrowing to the tip.
-    for (let s = 0; s <= seg; s++) {
-      const t = s / seg;
-      const x = t * len;
-      const y = Math.sin(t * Math.PI * 0.85) * len * 0.55 - t * t * len * 0.15;
-      const w = 0.07 * (1 - t * 0.85) * (s % 2 ? 0.75 : 1); // a little leaflet ripple
-      pos.push(x, y, -w, x, y, w);
-    }
-    const idx: number[] = [];
-    for (let s = 0; s < seg; s++) {
-      const a = s * 2;
-      idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    g.setIndex(idx);
-    g.computeVertexNormals();
-    g.rotateY((f / fronds) * Math.PI * 2 + rng() * 0.5);
-    parts.push(colored(g, tone.clone().multiplyScalar(lerp(0.85, 1.1, rng()))));
-  }
-  return mergeGeometries(parts);
-}
-
-/** A little huddle of mushrooms: pale stems and domed caps of one colour. */
-export function mushroomGeometry(rng: Rng, capC: THREE.Color): THREE.BufferGeometry {
-  const parts: THREE.BufferGeometry[] = [];
-  const n = 2 + Math.floor(rng() * 3);
-  const stemC = new THREE.Color('#efe6d2');
-  for (let i = 0; i < n; i++) {
-    const h = lerp(0.04, 0.09, rng());
-    const r = lerp(0.025, 0.045, rng());
-    const x = (rng() - 0.5) * 0.12;
-    const z = (rng() - 0.5) * 0.12;
-    const lean = (rng() - 0.5) * 0.3;
-    const stem = new THREE.CylinderGeometry(r * 0.3, r * 0.38, h, 6).translate(0, h / 2, 0);
-    const cap = new THREE.SphereGeometry(r, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.7, 1).translate(0, h, 0);
-    for (const g of [stem, cap]) g.rotateZ(lean).translate(x, 0, z);
-    parts.push(colored(stem, stemC), colored(cap, capC.clone().multiplyScalar(lerp(0.9, 1.08, rng()))));
-  }
-  return mergeGeometries(parts);
-}
 
 export const FERN_TONE: Record<Season, string> = { spring: '#6fa045', summer: '#4f8a3a', autumn: '#9a8a3e' };
 export const MUSHROOM_CAPS = ['#b5493a', '#c9a27a', '#a8784e', '#e8dcc4'];
@@ -82,7 +21,7 @@ export function createForestFloor(ground: Ground, season: Season, seed: number, 
   addWind(fernMat, 'clamp(position.y * 2.5, 0.0, 1.0)', undefined, 0.5);
   const VARIANTS = 3;
   const ferns = Array.from({ length: VARIANTS }, (_, k) => {
-    const m = new THREE.InstancedMesh(fernGeometry(createRng(seed + 7 + k), fernTone), fernMat, 160);
+    const m = new THREE.InstancedMesh(woodFern(createRng(seed + 7 + k), fernTone), fernMat, 160);
     m.count = 0;
     m.receiveShadow = true;
     m.frustumCulled = false;
@@ -91,7 +30,7 @@ export function createForestFloor(ground: Ground, season: Season, seed: number, 
   });
   const shroomMat = new THREE.MeshLambertMaterial({ vertexColors: true });
   const shrooms = MUSHROOM_CAPS.map((c, k) => {
-    const mesh = new THREE.InstancedMesh(mushroomGeometry(createRng(seed + 20 + k), new THREE.Color(c)), shroomMat, 24);
+    const mesh = new THREE.InstancedMesh(mushrooms(createRng(seed + 20 + k), new THREE.Color(c)), shroomMat, 24);
     mesh.count = 0;
     mesh.frustumCulled = false;
     mesh.receiveShadow = true;

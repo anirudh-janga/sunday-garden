@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createRng, lerp } from '../core/random';
 import { addWind } from '../render/wind';
+import { lawnFlower } from './studies/small';
 import type { Ground } from './ground';
 
 type Blocked = (x: number, z: number) => boolean;
@@ -120,11 +121,6 @@ export class Wildflowers {
   }
 }
 
-/** A tiny bloom sitting just above the lawn (its radius is 1 before scaling). */
-export function speckGeometry(): THREE.BufferGeometry {
-  return new THREE.IcosahedronGeometry(1, 0).scale(1, 0.55, 1).translate(0, 1.6, 0);
-}
-
 function buildWildflowers(
   ground: Ground,
   palette: string[],
@@ -135,9 +131,9 @@ function buildWildflowers(
   positions: THREE.Vector2[],
 ): THREE.InstancedMesh {
   const rng = createRng(seed);
-  const head = speckGeometry();
+  const head = lawnFlower();
 
-  const material = new THREE.MeshLambertMaterial();
+  const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
   addWind(material, '1.0', undefined, 3.0);
   const mesh = new THREE.InstancedMesh(head, material, count);
   mesh.frustumCulled = false;

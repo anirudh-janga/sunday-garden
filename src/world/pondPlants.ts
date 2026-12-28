@@ -5,6 +5,7 @@ import type { Season } from './season';
 import { regrow } from '../core/regrow';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createRng, lerp } from '../core/random';
+import { lilyPad, pondLily } from './studies/small';
 import { addWind } from '../render/wind';
 
 const CAPACITY = 128; // per patch of ground (a full patch gets another mesh)
@@ -21,73 +22,16 @@ function colorize(g: THREE.BufferGeometry, color: (x: number, y: number, z: numb
   return g;
 }
 
-/** A lily pad of unit radius: a round, slightly cupped leaf with its V-shaped notch. */
-function padGeometry(seed: number, season: Season): THREE.BufferGeometry {
-  const rng = createRng(seed);
-  const notch = lerp(0.35, 0.6, rng());
-  const wob = rng() * 6.28;
-  const shape = new THREE.Shape();
-  shape.moveTo(0, 0);
-  const steps = 22;
-  for (let k = 0; k <= steps; k++) {
-    const a = notch / 2 + (k / steps) * (Math.PI * 2 - notch);
-    const r = 1 + Math.sin(a * 3 + wob) * 0.03;
-    shape.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-  }
-  shape.closePath();
-  const g = new THREE.ShapeGeometry(shape, 1);
-  g.rotateX(-Math.PI / 2);
-  const pos = g.attributes.position as THREE.BufferAttribute;
-  for (let i = 0; i < pos.count; i++) {
-    const r = Math.hypot(pos.getX(i), pos.getZ(i));
-    pos.setY(i, r * r * 0.07); // the rim curls up a touch
-  }
-  g.computeVertexNormals();
-  // Fresh green; bronzed in autumn.
-  const [ci, co] = season === 'autumn' ? ['#8f8a48', '#6a5a30'] : ['#79a64a', '#4c7a33'];
-  const inner = new THREE.Color(ci);
-  const outer = new THREE.Color(co);
-  return colorize(g, (x, _y, z) => {
-    const r = Math.hypot(x, z);
-    const vein = 0.95 + 0.05 * Math.cos(Math.atan2(z, x) * 11);
-    return inner.clone().lerp(outer, Math.min(1, r * 1.1)).multiplyScalar(vein);
-  });
-}
-
-/** A water lily of unit radius: two rings of pointed, cupped petals round a golden heart. */
-function lilyGeometry(): THREE.BufferGeometry {
-  const parts: THREE.BufferGeometry[] = [];
-  const petal = (len: number, wid: number, a: number, lift: number, white: THREE.Color) => {
-    const s = new THREE.Shape();
-    s.moveTo(0, 0);
-    s.quadraticCurveTo(len * 0.5, wid, len, 0);
-    s.quadraticCurveTo(len * 0.5, -wid, 0, 0);
-    const g = new THREE.ShapeGeometry(s, 4);
-    g.rotateX(-Math.PI / 2);
-    g.rotateZ(lift); // tip tilts up
-    g.rotateY(a);
-    return colorize(g, (x, _y, z) => white.clone().multiplyScalar(0.86 + 0.14 * Math.min(1, Math.hypot(x, z) / len)));
-  };
-  const white = new THREE.Color('#ffffff');
-  for (let k = 0; k < 8; k++) parts.push(petal(1, 0.32, (k / 8) * Math.PI * 2, 0.35, white));
-  for (let k = 0; k < 7; k++) parts.push(petal(0.72, 0.26, (k / 7 + 0.07) * Math.PI * 2, 0.9, white));
-  const heart = new THREE.SphereGeometry(0.2, 8, 5);
-  heart.scale(1, 0.6, 1);
-  heart.translate(0, 0.12, 0);
-  parts.push(colorize(heart, () => new THREE.Color('#f2c230')));
-  return mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)));
-}
-
 /** A clump of reeds, unit height: slender blades fanning up and out, tips paling. */
-function reedGeometry(seed: number, cattails: boolean): THREE.BufferGeometry {
+function reedGeometry(seed: number, cattails: number): THREE.BufferGeometry {
   const rng = createRng(seed);
   const parts: THREE.BufferGeometry[] = [];
   const base = new THREE.Color('#4f7d34');
   const tip = new THREE.Color('#a7b864');
-  const blades = cattails ? 8 : 14;
+  const blades = cattails > 1 ? 10 : 14;
   for (let b = 0; b < blades; b++) {
     const h = lerp(0.6, 1.0, rng());
-    const w = lerp(0.02, 0.032, rng());
+    const w = lerp(0.022, 0.036, rng());
     const a = rng() * Math.PI * 2;
     const lean = lerp(0.05, 0.3, rng());
     const ox = (rng() - 0.5) * 0.12;
@@ -105,18 +49,25 @@ function reedGeometry(seed: number, cattails: boolean): THREE.BufferGeometry {
     g.translate(ox, 0, oz);
     parts.push(colorize(g, (_x, y) => base.clone().lerp(tip, Math.min(1, Math.max(0, y / h)) ** 1.5)));
   }
-  if (cattails) {
-    for (let c = 0; c < 3; c++) {
-      const h = lerp(0.85, 1.1, rng());
-      const ox = (rng() - 0.5) * 0.1;
-      const oz = (rng() - 0.5) * 0.1;
-      const stalk = new THREE.CylinderGeometry(0.006, 0.009, h, 4, 1);
-      stalk.translate(ox, h / 2, oz);
-      parts.push(colorize(stalk, () => new THREE.Color('#6d8a3e')));
-      const head = new THREE.CapsuleGeometry(0.022, 0.14, 2, 6);
-      head.translate(ox, h - 0.12, oz);
-      parts.push(colorize(head, () => new THREE.Color('#5b3c22')));
-    }
+  for (let c = 0; c < cattails; c++) {
+    // A bulrush: a tall stalk, a velvet-brown cylinder near its top, and a thin spike above that.
+    const h = lerp(0.88, 1.12, rng());
+    const x = (rng() - 0.5) * 0.12;
+    const z = (rng() - 0.5) * 0.12;
+    const [lx, lz] = [(rng() - 0.5) * 0.14, (rng() - 0.5) * 0.14];
+    const L = lerp(0.13, 0.17, rng());
+    const piece = (g: THREE.BufferGeometry, c: string) => {
+      const pos = g.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < pos.count; i++) pos.setXYZ(i, pos.getX(i) + x + lx * (pos.getY(i) / h) ** 2, pos.getY(i), pos.getZ(i) + z + lz * (pos.getY(i) / h) ** 2);
+      const cc = new THREE.Color(c);
+      parts.push(colorize(g, () => cc));
+    };
+    const top = h - 0.1;
+    piece(new THREE.CylinderGeometry(0.0055, 0.009, top, 4, 3, true).translate(0, top / 2, 0), '#7a9a48');
+    piece(new THREE.CylinderGeometry(0.0205, 0.0215, L, 8, 1, true).translate(0, top - L / 2, 0), '#6b4024');
+    piece(new THREE.ConeGeometry(0.0205, 0.018, 8, 1, true).translate(0, top + 0.009, 0), '#7d5230');
+    piece(new THREE.ConeGeometry(0.0215, 0.016, 8, 1, true).rotateX(Math.PI).translate(0, top - L - 0.008, 0), '#5a341c');
+    piece(new THREE.ConeGeometry(0.0055, 0.085, 4, 1, true).translate(0, top + 0.05, 0), '#c2a468');
   }
   return mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)));
 }
@@ -150,12 +101,12 @@ export class PondPlants {
   private readonly s = new THREE.Vector3();
 
   constructor(season: Season = 'summer') {
-    const padMat = new THREE.MeshLambertMaterial({ vertexColors: true });
-    for (let k = 0; k < 3; k++) this.pads.push(this.mesh(padGeometry(11 + k * 5, season), padMat, false));
-    this.lilies = this.mesh(lilyGeometry(), new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), false);
+    const padMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+    for (let k = 0; k < 3; k++) this.pads.push(this.mesh(lilyPad(createRng(11 + k * 5), season === 'autumn'), padMat, false));
+    this.lilies = this.mesh(pondLily(createRng(5)), new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), false);
     const reedMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     addWind(reedMat, 'clamp(position.y, 0.0, 1.0)', undefined, 0.45);
-    for (let k = 0; k < 3; k++) this.reeds.push(this.mesh(reedGeometry(21 + k * 9, k === 2), reedMat, true));
+    for (let k = 0; k < 3; k++) this.reeds.push(this.mesh(reedGeometry(21 + k * 9, [1, 0, 3][k]), reedMat, true));
   }
 
   private mesh(shape: THREE.BufferGeometry, mat: THREE.Material, shadow: boolean) {
