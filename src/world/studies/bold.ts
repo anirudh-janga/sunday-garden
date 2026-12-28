@@ -1,4 +1,5 @@
 import { Frame, GOLD, V, ballDir, bud, cane, colour, disc, floret, kite, petal, ring, speck, stalk, studded, thread, tri, turned, type Kit } from '../parts';
+import { lerp } from '../../core/random';
 import { arching, blade, cut, dir, spire, stalked, swords, tuft, upStem, type Bloom, type Leaves, type Study } from './habits';
 import type * as THREE from 'three';
 
@@ -231,23 +232,41 @@ export const BOLD: Record<string, Study> = {
     if (!k.far) for (const a of [-0.2, 0.2]) thread(k, F.o, F.at(0.007 * s, T + a, 0.033 * s), 0.0009 * s, '#f0703a');
   }, { n: 88, per: 11, from: 0.62, size: [1.25, 0.75], rise: [8, 55], stalk: [0.105, 0.018], buds: 0.72, crowd: 1, r: 0.0088, c: '#c0583a', leaves: [upStem(9, 0.21, 0.085, { shape: 'heart', rise: 12, from: 0.08, to: 0.56, shrink: 0.55, c: '#3f7a38' })] }),
   'kangaroo-paw': stalked((k, F, s) => {
-    // A fan of furry tubes on red stalks, each curving up and split at its tip into the claws of a paw.
+    // Furry tubes in two ranks along the upper side of a leaning stalk. Each sets out in the plant's own
+    // colour, sweeps up and back like a finger, green to its tip, and splits there into small claws.
     const n = k.far ? 5 : k.q < 0.6 ? 7 : 9;
+    const A = F.y.clone().multiplyScalar(0.8).addScaledVector(F.x, 0.6).normalize();
+    const side = V().crossVectors(A, F.u).normalize();
+    const at = (t: number) => F.o.clone().addScaledVector(A, t * 0.105 * s).addScaledVector(side, Math.sin(t * Math.PI) * 0.006 * s);
+    turned(k, new Frame(at(-0.1), A), { profile: [[0.0052 * s, 0], [0.0062 * s, 0.06 * s], [0.0034 * s, 0.112 * s]], sides: k.far ? 3 : 4, outside: true, shade: [0.72, 0.95] });
     for (let i = 0; i < n; i++) {
-      const f = (i / (n - 1)) * 2 - 1;
-      const d = F.x.clone().multiplyScalar(Math.sin(f * 1.25)).addScaledVector(F.y, Math.cos(f * 1.25)).addScaledVector(F.u, (i % 2 ? 0.34 : -0.1) + 0.2 * k.rng()).normalize();
-      const p = F.o.clone().addScaledVector(F.x, f * 0.03 * s).addScaledVector(F.y, (0.012 - 0.016 * f * f) * s);
-      if (!k.far) stalk(k, F.at(0, 0, -0.012 * s), p, 0.0022 * s, colour('#a8322a'));
-      const L = (0.058 + 0.012 * k.rng()) * s;
-      const m = p.clone().addScaledVector(d, L * 0.55);
-      const e = d.clone().addScaledVector(F.y, 0.45).normalize();
-      turned(k, new Frame(p, d), { profile: [[0.0042 * s, 0], [0.0075 * s, L * 0.3], [0.0062 * s, L * 0.58]], sides: k.far ? 3 : 4, outside: true, shade: [0.62, 0.95], edge: [0, 0.5] });
-      if (k.far) { kite(k, m, e, L * 0.45, 0.012 * s, { up: F.u, edge: [0.5, 1] }); continue; }
-      const c = V().crossVectors(e, F.u).normalize();
-      for (const w of [-0.75, -0.28, 0.28, 0.75]) kite(k, m, e.clone().addScaledVector(c, w * 0.8).addScaledVector(F.u, 0.2 - Math.abs(w) * 0.2).normalize(), L * 0.36, 0.0052 * s, { up: F.u, at: 0.4, fold: 0.4, edge: [0.5, 1], shade: [0.9, 1.12] });
-      if (k.q > 0.6) for (const w of [-0.3, 0, 0.3]) speck(k, m.clone().addScaledVector(e, L * 0.34).addScaledVector(c, w * L * 0.4), F.u, 0.0026 * s, '#e8b83a');
+      const t = i / (n - 1);
+      const rank = i % 2 ? 1 : -1;
+      const L = (0.088 - 0.036 * t) * s * lerp(0.92, 1.08, k.rng());
+      const d0 = side.clone().multiplyScalar(rank * 0.95).addScaledVector(F.u, 0.42).addScaledVector(A, 0.25 + 0.35 * t).normalize();
+      const p0 = at(0.04 + t * 0.92);
+      // (Lower ones lie nearly level, upper ones stand up: all of them bend toward the light.)
+      const p1 = p0.clone().addScaledVector(d0, L * 0.3);
+      const p2 = p1.clone().addScaledVector(d0.clone().addScaledVector(F.y, 0.45).normalize(), L * 0.36);
+      const p3 = p2.clone().addScaledVector(d0.clone().multiplyScalar(0.45).addScaledVector(F.y, 1).normalize(), L * 0.36);
+      const w = V().crossVectors(d0, F.y).normalize();
+      const sheet = (a: THREE.Vector3, b: THREE.Vector3, ra: number, rb: number, own: string | undefined, e0: number, e1: number) => {
+        const d = b.clone().sub(a).normalize();
+        const v = V().crossVectors(w, d).normalize();
+        const m = k.far ? 2 : 3;
+        const P = (c: THREE.Vector3, r: number, j: number, e: number) => { const o = w.clone().multiplyScalar(Math.cos((j / m) * 6.283)).addScaledVector(v, Math.sin((j / m) * 6.283)); return { p: c.clone().addScaledVector(o, r * s), n: o, s: 0.8 + 0.25 * e, e }; };
+        for (let j = 0; j < m; j++) quad(k, [P(a, ra, j, e0), P(b, rb, j, e1), P(b, rb, j + 1, e1), P(a, ra, j + 1, e0)], F.o, own);
+      };
+      const green = i % 3 ? '#4f8a4a' : '#5f9450';
+      sheet(p0, p1, 0.0034, 0.0052, undefined, 0, 0.3);
+      if (k.far) { sheet(p1, p3, 0.0056, 0.004, green, 0.4, 1); continue; }
+      sheet(p1, p2, 0.0052, 0.0056, green, 0.3, 0.6);
+      sheet(p2, p3, 0.0056, 0.0044, green, 0.6, 1);
+      const e = p3.clone().sub(p2).normalize();
+      for (const a of [-0.8, 0, 0.8]) kite(k, p3, e.clone().multiplyScalar(0.5).addScaledVector(w, a).addScaledVector(d0, 0.6).normalize(), 0.013 * s, 0.0052 * s, { c: '#a8c890', up: F.y });
+      if (k.q > 0.6) speck(k, p3.clone().addScaledVector(e, 0.008 * s), e, 0.0026 * s, '#e8c83a');
     }
-  }, { heads: 4, split: 0.5, spread: 0.24, nod: [0.15, 0.6], r: 0.0056, c: '#9a3428', leaves: [swords(7, 0.36, 0.0115, { c: '#5f8a4c' })] }),
+  }, { heads: 3, split: 0.5, spread: 0.24, nod: [0.1, 0.35], r: 0.0056, c: '#9a3428', leaves: [swords(7, 0.36, 0.0115, { c: '#5f8a4c' })] }),
   // --- Bracts
   'king-protea': stalked(big(1.35, (k, F, s) => {
     bracts([[13, 0.115, 0.03, 0.95, 0.55, 0], [12, 0.105, 0.028, 0.72, 0.38, 0.006], [9, 0.06, 0.026, 1.35, 1.0, -0.014]], { stripe: undefined, cup: 0.4 })(k, F, s);
@@ -374,10 +393,21 @@ export const BOLD: Record<string, Study> = {
       const P = (i: number, m: number) => ({ p: F.at(wide[i] * s, (m / n) * 6.283, ys[i] * s), n: F.out((m / n) * 6.283), s: 0.7 + 0.1 * i, e: 0 });
       for (let i = 0; i < 3; i++) quad(k, [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], F.o, own);
     }
-    const G = F.at(0.022 * s, -T, 0.076 * s);
-    // The hood: three petals of it, arching over to the front.
-    for (const [a, w] of [[-0.62, 0.04], [0, 0.05], [0.62, 0.04]] as const) petal(k, new Frame(G.clone().addScaledVector(F.x, a * 0.022 * s), F.y), 0, { len: 0.085 * s, wid: w * 1.5 * s, a0: 0.05, a1: 2.5, tip: 'point', base: 0.8, stripe: '#e0e4c8', shade: [0.78, 1], y: 0 });
-    finger(k, F.move(0.028 * s), 0.0042 * s, 0.052 * s, '#8a7a5a', '#a89a6a');
+    // The hood: one striped sheet, rising from the back of the rim, arching over the mouth and drawn out to a
+    // drooping tip. [how far forward, how high, half its width, how far its sides hang]
+    const way = k.far ? [[-0.024, 0.07, 0.022, 0], [-0.004, 0.115, 0.034, 0.012], [0.052, 0.085, 0, 0]] : [[-0.024, 0.07, 0.022, -0.004], [-0.025, 0.094, 0.029, 0.002], [-0.008, 0.113, 0.035, 0.013], [0.019, 0.112, 0.034, 0.018], [0.043, 0.093, 0.02, 0.01], [0.056, 0.064, 0, 0]];
+    const m = k.far ? 2 : 8;
+    const H = (i: number, j: number) => {
+      const [f, y, w, d] = way[i];
+      const x = (j / m) * 2 - 1;
+      const [q0, q1] = [way[Math.max(0, i - 1)], way[Math.min(way.length - 1, i + 1)]];
+      const nn = V().addScaledVector(F.u, -(q1[1] - q0[1])).addScaledVector(F.y, q1[0] - q0[0]).normalize();
+      // (Low down it wraps the rim.)
+      const wrap = i === 0 ? 0.02 : i === 1 ? 0.013 : 0;
+      return { p: F.o.clone().addScaledVector(F.u, (f + wrap * x * x) * s).addScaledVector(F.y, (y - d * x * x) * s).addScaledVector(F.x, w * x * s), n: nn.addScaledVector(F.x, x * 0.5).normalize(), s: 0.78 + 0.05 * i, e: 0.1 * i };
+    };
+    for (let i = 0; i + 1 < way.length; i++) for (let j = 0; j < m; j++) quad(k, [H(i, j), H(i + 1, j), H(i + 1, j + 1), H(i, j + 1)], F.o, !k.far && j % 2 ? '#c8d0a8' : undefined);
+    finger(k, F.move(0.028 * s), 0.005 * s, 0.062 * s, '#4a3038', '#5a3a44');
   }), { nod: [0, 0.1], r: 0.0088, c: '#8f9a78', leaves: [(k) => { for (const [a, t] of [[0.6, 1.12], [3.5, 0.92]]) { const p = dir(a).multiplyScalar(0.085).setY(k.h * t * 0.82); stalk(k, V(), p, 0.0052, colour('#8f9a78')); for (const d of [-1.25, 0, 1.25]) blade(k, p, dir(a + d, 0.18), 0.145, 0.052, { shape: 'ovate', droop: 0.3, c: '#4a8240' }); } }] }),
   anthurium: stalked((k, F, s) => {
     // A glossy heart, a little puckered along its veins.

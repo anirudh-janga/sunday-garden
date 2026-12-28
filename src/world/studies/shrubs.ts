@@ -209,10 +209,12 @@ export const SHRUBS: Record<string, Study> = {
     ring(k, F, { n: 5, len: 0.027 * s, wid: 0.026 * s, a0: 1.42, a1: 1.5, tip: 'blunt', twist: 0.28, base: 0.25, eye: ['#a81c4a', 0.2], plain: true, edge: [0, 0.1], from: 0.4 });
     speck(k, F.at(0, 0, 0.0025), F.y, 0.0026 * s, '#f6e27a');
   }, { n: 14, extra: 3, polar: 1.4, leaf: { len: 0.085, half: 0.0195, per: 4, shape: 'spoon', c: '#3a7438' }, wide: 0.6, up: 0.75, stems: 4, wood: '#7a8a4a' }),
-  'geraldton-wax': bush((k, F, s) => {
-    floret(k, F, { n: 5, r: 0.0285 * s, w: 1.05, a: 1.4, full: true, edge: [0.3, 0.1], shade: [0.75, 1.03] });
-    if (!k.far) disc(k, F, 0.0082 * s, 0.0042 * s, '#a83a6a', { top: '#c86a8a', sides: 5 });
-  }, { n: 15, extra: 34, leaf: { len: 0.06, half: 0.0024, shape: 'thin', per: 5, c: '#5a8450' }, wide: 0.42, arch: 0.08 }),
+  'geraldton-wax': bush((k, F, s, y) => {
+    // Waxy round petals set wide about a dark cup with a pale rim; rounder pink buds among them.
+    if (y > 0.5) return bud(k, F, 0.0062 * s, 0.0105 * s);
+    floret(k, F, { n: 5, r: 0.035 * s, w: 0.84, a: 1.36, full: true, edge: [0.35, 0.05], shade: [0.8, 1.05] });
+    if (!k.far) disc(k, F, 0.0115 * s, 0.004 * s, '#7a2438', { top: '#a8485a', sides: 5 });
+  }, { n: 16, extra: 56, buds: 6, leaf: { len: 0.055, half: 0.0024, shape: 'thin', per: 4, c: '#5a8450' }, wide: 0.42, arch: 0.12 }),
   azalea: bush(big(1.2, bunch((k, F, s) => {
     open({ n: 5, len: 0.036, wid: 0.03, a: [0.72, 1.42], wavy: 0.22, base: 0.36, st: [5, 0.036, 0.3, '#f0b8c8', '#6a2a3a', 0.25] })(k, F, s, 0);
     if (!k.far && k.q > 0.45) for (let i = 0; i < 6; i++) speck(k, F.at((0.011 + 0.003 * (i % 3)) * s, 0.3 + (i % 2 ? 0.16 : -0.16) * (1 + (i % 3) * 0.2), 0.0135 * s), F.y, 0.0014 * s, '#8a1a44');
@@ -334,9 +336,11 @@ export const SHRUBS: Record<string, Study> = {
     if (y > 0.5) return bud(k, F, 0.0062 * s, 0.013 * s);
     open({ n: 5, len: 0.0255, wid: 0.027, a: [0.95, 1.12], base: 0.3, cup: 0.45, st: [8, 0.0125, 0.5, '#f0e0a8', '#eebc34'] })(k, F, s, 0);
   }), { n: 11, extra: 34, bare: true, polar: 1.45, leaf: { len: 0.036, half: 0.0095, per: 1, c: '#7aa84a' }, wide: 0.42, stems: 4, wood: '#5f4a3a' }),
-  'fuji-cherry': bush(big(1.75, (k, F, s, y) => {
+  'fuji-cherry': bush(big(1.9, (k, F, s, y) => {
+    // Broad pale petals, nicked at the tip, about a crimson heart. (Every third is drawn in full.)
     if (y > 0.5) return bud(k, F, 0.0045 * s, 0.0115 * s);
-    open({ n: 5, len: 0.0205, wid: 0.0175, a: [1.32, 1.46], tip: 'notch', base: 0.25, eye: ['#c84a6a', 0.17], st: [6, 0.0105, 0.65, '#e8a0b0', '#e8c85a'] })(k, F, s, 0);
-  }), { n: 15, extra: 42, bare: true, polar: 1.5, wide: 0.46, stems: 3, wood: '#66524a', arch: 0.06 }),
+    if (!k.far && k.rng() < 0.3) return open({ n: 5, len: 0.0205, wid: 0.019, a: [1.2, 1.4], tip: 'notch', base: 0.25, eye: ['#c84a6a', 0.17], st: [6, 0.0105, 0.65, '#d8607a', '#f0d8a0'] })(k, F, s, 0);
+    floret(k, F, { n: 5, r: 0.0205 * s, w: 0.95, a: 1.3, tip: 'notch', full: true, eye: '#b83a5a', eyeR: 0.22, shade: [0.86, 1.04] });
+  }), { n: 17, extra: 78, bare: true, polar: 1.6, wide: 0.46, stems: 3, wood: '#66524a', arch: 0.1 }),
 };
 
