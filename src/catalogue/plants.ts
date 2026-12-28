@@ -19,6 +19,7 @@ import { Plot, settled } from './plot';
 
 /** How big a flower is planted (see `FLOWER_SCALE` in the flower brush). */
 const PLANTED = 1.2;
+const OFF = 0.004;
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 /** The far-off shape of everything that has one. */
@@ -35,7 +36,8 @@ function flower(sp: FlowerSpecies, ask: Ask): Made {
   const wet = sp.zone === 'deep' || sp.zone === 'shallow';
   const plot = wet ? new Plot(ask, 1.8) : null;
   const y = plot ? plot.level - 0.004 : 0;
-  flowers.plant(sp, ask.plant, 0, y, 0, 0.4, PLANTED, -60, sp.form.kind === 'foliage' ? 1 : ask.bloom, petal, edge ?? petal);
+  // (Just off the middle: a plant's place decides its leanings, and at dead centre it is always past its best.)
+  flowers.plant(sp, ask.plant, OFF, y, 0, 0.4, PLANTED, -60, sp.form.kind === 'foliage' ? 1 : ask.bloom, petal, edge ?? petal);
   useFar(flowers.group, ask.far);
   const object = new THREE.Group().add(flowers.group);
   if (plot) object.add(plot.group);

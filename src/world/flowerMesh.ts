@@ -4,7 +4,7 @@ const UP = new THREE.Vector3(0, 1, 0);
 
 /**
  * Accumulates triangles plus the per-vertex data the shader needs to grow and unfurl a flower:
- *  - aIsPetal: tint by the plant's petal colour (stems and leaves stay green)
+ *  - aIsPetal: it opens with the flower; aTint: tint by the plant's petal colour (stems and leaves stay green)
  *  - aHinge / aAxis / aClose: each petal pivots about its hinge from closed (bud) to open
  */
 export class FlowerMesh {
@@ -37,7 +37,7 @@ export class FlowerMesh {
     return this.xq ? v.clone().applyQuaternion(this.xq) : v;
   }
 
-  tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, opts: { n?: THREE.Vector3; ns?: [THREE.Vector3, THREE.Vector3, THREE.Vector3]; shade?: [number, number, number]; color: THREE.Color; petal?: boolean; hinge?: THREE.Vector3; axis?: THREE.Vector3; close?: number; glow?: number; edge?: [number, number, number] }) {
+  tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, opts: { n?: THREE.Vector3; ns?: [THREE.Vector3, THREE.Vector3, THREE.Vector3]; shade?: [number, number, number]; color: THREE.Color; petal?: boolean; hinge?: THREE.Vector3; axis?: THREE.Vector3; close?: number; glow?: number; edge?: [number, number, number]; /** Corners of a petal that keep a colour of their own, whatever the plant's (a yellow eye, a dark blotch). */ own?: [THREE.Color?, THREE.Color?, THREE.Color?] }) {
     let n = opts.n ?? new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).normalize();
     if (n.y < 0 && !opts.n) n.negate();
     if (this.invert && !opts.n) n.negate();
@@ -51,8 +51,11 @@ export class FlowerMesh {
       // (Smoothly curved surfaces pass a normal for each corner.)
       const vn = opts.ns ? this.td(opts.ns[i]) : n;
       this.nrm.push(vn.x, vn.y, vn.z);
-      this.col.push(opts.color.r * shade[i], opts.color.g * shade[i], opts.color.b * shade[i]);
-      this.petal.push(opts.petal ? 1 : 0);
+      const own = opts.petal ? opts.own?.[i] : undefined;
+      const c = own ?? opts.color;
+      this.col.push(c.r * shade[i], c.g * shade[i], c.b * shade[i]);
+      // (0: stem or leaf. 1: a petal in the plant's colour. 2: part of a petal in a colour of its own.)
+      this.petal.push(own ? 2 : opts.petal ? 1 : 0);
       const h = hinge ?? v;
       this.hinge.push(h.x, h.y, h.z);
       this.axis.push(ax.x, ax.y, ax.z);
@@ -96,6 +99,9 @@ export class FlowerMesh {
     }
   }
 
+  get triangles() {
+    return this.petal.length / 3;
+  }
   build(): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
