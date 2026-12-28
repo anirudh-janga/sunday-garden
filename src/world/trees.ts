@@ -7,7 +7,7 @@ import { createRng, lerp, smoothstep } from '../core/random';
 import { addWind } from '../render/wind';
 import type { Ground } from './ground';
 import { CLEARING_RADIUS } from './ground';
-import type { Season, SeasonPalette } from './season';
+import type { SeasonPalette } from './season';
 
 /*
  * Procedural trees. Each species gets a handful of "archetypes": real branching wood
@@ -196,8 +196,6 @@ function tiltDir(dir: THREE.Vector3, tilt: number, az: number): THREE.Vector3 {
 interface BroadleafOpts {
   birch: boolean;
   lod: Lod;
-  /** 0..1: how much foliage remains (winter strips it). */
-  leafiness: number;
 }
 
 function buildBroadleaf(rng: Rng, o: BroadleafOpts): Archetype {
@@ -250,15 +248,15 @@ function buildBroadleaf(rng: Rng, o: BroadleafOpts): Archetype {
   const crownRadius = Math.max(...tips.map((t) => t.distanceTo(crownCenter))) + 0.9;
 
   const near = o.lod === 'near';
-  const perTip = Math.max(1, Math.round((near ? (o.birch ? 7 : 7) : 3) * o.leafiness));
+  const perTip = near ? 7 : 3;
   const size = (o.birch ? 1.1 : 1.55) * (near ? 1 : 1.7);
   const clusters = tips
-    .filter(() => rng() < Math.max(0.15, o.leafiness))
-    .map((center) => ({ center, radius: o.birch ? 0.9 : 1.25, count: perTip, size }));
+    .map((center) => {
+      rng(); // (a draw that once thinned winter's leaves: kept, so the forest stays just as it was)
+      return { center, radius: o.birch ? 0.9 : 1.25, count: perTip, size };
+    });
   // Fill the heart of the crown so it never looks hollow from above.
-  if (o.leafiness > 0.5) {
-    clusters.push({ center: crownCenter.clone().add(new THREE.Vector3(0, 0.3, 0)), radius: crownRadius * 0.55, count: near ? 18 : 7, size: size * 1.1 });
-  }
+  clusters.push({ center: crownCenter.clone().add(new THREE.Vector3(0, 0.3, 0)), radius: crownRadius * 0.55, count: near ? 18 : 7, size: size * 1.1 });
 
   const parts: Part[] = [{ geometry: mergeGeometries(wood), kind: 'wood' }];
   if (clusters.length) parts.push({ geometry: leafCards(rng, clusters, crownCenter, crownRadius), kind: 'leaf' });
@@ -401,15 +399,14 @@ class InstanceSet {
  * A dense, layered forest wrapping the clearing: broadleaf trees and birches in seasonal
  * colours, dark firs for contrast, and a soft fringe of bushes where meadow meets forest.
  */
-export function createForest(ground: Ground, palette: SeasonPalette, season: Season, seed: number, avoid: (x: number, z: number) => boolean): THREE.Group {
+export function createForest(ground: Ground, palette: SeasonPalette, seed: number, avoid: (x: number, z: number) => boolean): THREE.Group {
   const rng = createRng(seed);
-  const leafiness = season === 'winter' ? 0.25 : 1;
   const canopy = palette.canopy.map((c) => new THREE.Color(c));
   const pine = palette.pine.map((c) => new THREE.Color(c));
 
   const build = (lod: Lod) => ({
-    broadleaf: { archetypes: Array.from({ length: lod === 'near' ? 6 : 4 }, () => buildBroadleaf(rng, { birch: false, lod, leafiness })), foliage: canopy, bark: new THREE.Color('#6e4c34') },
-    birch: { archetypes: Array.from({ length: 3 }, () => buildBroadleaf(rng, { birch: true, lod, leafiness })), foliage: canopy, bark: new THREE.Color('#ece5da') },
+    broadleaf: { archetypes: Array.from({ length: lod === 'near' ? 6 : 4 }, () => buildBroadleaf(rng, { birch: false, lod })), foliage: canopy, bark: new THREE.Color('#6e4c34') },
+    birch: { archetypes: Array.from({ length: 3 }, () => buildBroadleaf(rng, { birch: true, lod })), foliage: canopy, bark: new THREE.Color('#ece5da') },
     pine: { archetypes: Array.from({ length: 4 }, () => buildPine(rng, lod)), foliage: pine, bark: new THREE.Color('#5a3e2c') },
   });
   const speciesByLod: Record<Lod, Record<string, Species>> = { near: build('near'), far: build('far') };

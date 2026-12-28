@@ -109,7 +109,6 @@ export const COLOURS = {
   boards: ['#8f8676', '#9a917f', '#7f7768'],
   flag: ['#b3a894', '#a59a87', '#bfb5a2'],
   iron: '#3b3a3c',
-  snow: '#f1f5fa',
 } as const;
 
 // --- The porch over the front door and the dormer over the parlour ---------------------------

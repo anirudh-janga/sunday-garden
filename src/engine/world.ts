@@ -216,11 +216,11 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
   // The cottage sits at the back of the clearing, tucked against the trees, facing the player.
   const cottagePos = new THREE.Vector3(1.0, 0, -CLEARING_RADIUS + 3.6);
   cottagePos.y = ground.heightAt(cottagePos.x, cottagePos.z) - 0.05;
-  const cottage = new Cottage(cottagePos, -0.18, palette, WORLD_SEED + 30, season);
+  const cottage = new Cottage(cottagePos, -0.18, WORLD_SEED + 30, season);
   scene.add(cottage.group);
   scene.add(cottage.smokePoints);
 
-  scene.add(createForest(ground, palette, season, WORLD_SEED + 40, (x, z) => cottage.contains(x, z, 1.2)));
+  scene.add(createForest(ground, palette, WORLD_SEED + 40, (x, z) => cottage.contains(x, z, 1.2)));
   scene.add(createForestFloor(ground, season, WORLD_SEED + 45, (x, z) => cottage.contains(x, z, 1.5)));
 
   const wildflowers = new Wildflowers(ground, palette.wildflowers, 1600, WORLD_SEED + 11, (x, z) => cottage.contains(x, z, 0.4));
@@ -328,7 +328,7 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
     } else if (shape === 'hedge') ambience.rustle();
     else if (shape === 'wallStone') ambience.stone(0.16);
     else ambience.wood(0.35);
-  }, palette.snowy ? 0.75 : 0);
+  });
   scene.add(fences.group);
   // Climbers: roses, clematis and honeysuckle on fences, ivy over walls, roses and wisteria on the cottage.
   const vines = new Vines(season);
@@ -545,7 +545,7 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
     wind: () => new THREE.Vector2(wind.direction.x, wind.direction.y).multiplyScalar(0.3 + wind.sample(0, 0) * 0.5),
   });
   scene.add(butterflies.group);
-  const dragonflies = new Dragonflies(season, {
+  const dragonflies = new Dragonflies({
     bodies: () => [...ponds.bodies.values()].filter((b) => b.filled && b.fillT >= 1).map((b) => b.id),
     pointOn: (id, rng) => {
       const body = ponds.bodies.get(id);
@@ -684,7 +684,7 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
   );
   scene.add(petals.mesh);
 
-  // The air of the season: blossom petals, floating seeds, falling leaves, or snow.
+  // The air of the season: blossom petals, floating seeds, or falling leaves.
   const seasonFx = new SeasonFx(
     season,
     (x, z) => Math.max(ground.heightAt(x, z), ponds.levelAt(x, z) ?? -Infinity),
@@ -693,7 +693,7 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
   );
   scene.add(seasonFx.group);
 
-  // After dark: pools of lamplight, fireflies over the flowers (not in winter), and stars.
+  // After dark: pools of lamplight, fireflies over the flowers, and stars.
   const night = new NightMagic(
     (out) => {
       props.nightLights(out);
@@ -705,7 +705,6 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
       if (heads.length && rng() < 0.6) return heads[Math.floor(rng() * heads.length)].pos;
       return meadow.randomBloom(rng);
     },
-    season !== 'winter',
   );
   scene.add(night.group);
 
@@ -713,7 +712,7 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
   // The light, haze, water and colour grade follow the sun dial (golden afternoon by default).
   const timeOfDay = new TimeOfDay(palette);
   // Rain, rolling mist, or sunbeams through broken cloud; it shades the day's light too.
-  const weather = new Weather(!!palette.snowy);
+  const weather = new Weather();
   scene.add(weather.group);
   let dayTime = 0.55;
   const weatherWind = new THREE.Vector2();

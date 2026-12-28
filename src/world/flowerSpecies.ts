@@ -297,7 +297,7 @@ const BASE: SpeciesBase[] = [
   {
     id: 'pansy',
     name: 'Pansy',
-    seasons: ['autumn', 'winter', 'spring'],
+    seasons: ['autumn', 'spring'],
     height: [0.16, 0.24],
     colors: ['#6b4aa8', '#f2c94c', '#ffffff', '#9a5bc4', '#e78a3c', '#3f3a8c'],
     form: { kind: 'radial', petals: [5, 5], length: 0.044, width: 0.046, open: 1.2, layers: 1, center: '#f6d24a', centerSize: 0.007, tilt: 0.95, blotch: 0.7 },
@@ -361,7 +361,7 @@ const BASE: SpeciesBase[] = [
   {
     id: 'crocus',
     name: 'Crocus',
-    seasons: ['winter', 'spring'],
+    seasons: ['spring'],
     height: [0.1, 0.15],
     colors: ['#9b7fd6', '#c9b4ee', '#ffffff', '#f2c94c', '#7d5cc4'],
     form: { kind: 'cup', petals: 6, length: 0.045, width: 0.022, open: 0.5 },
@@ -388,7 +388,7 @@ const BASE: SpeciesBase[] = [
   {
     id: 'snowdrop',
     name: 'Snowdrop',
-    seasons: ['winter', 'spring'],
+    seasons: ['spring'],
     height: [0.1, 0.15],
     colors: ['#ffffff', '#f6f8f4'],
     form: { kind: 'spike', florets: 2, spikeLength: 0.015, floretSize: 0.02, bell: true },
@@ -397,7 +397,7 @@ const BASE: SpeciesBase[] = [
   {
     id: 'primrose',
     name: 'Primrose',
-    seasons: ['winter', 'spring'],
+    seasons: ['spring'],
     height: [0.1, 0.15],
     colors: ['#f8ea8a', '#f6d64a', '#f2a6c8', '#c97ad6', '#ffffff'],
     form: { kind: 'radial', petals: [5, 5], length: 0.026, width: 0.026, open: 1.35, layers: 1, center: '#f2b51c', centerSize: 0.008, notch: true },
@@ -460,7 +460,7 @@ const BASE: SpeciesBase[] = [
   {
     id: 'hellebore',
     name: 'Hellebore',
-    seasons: ['winter', 'spring'],
+    seasons: ['spring'],
     height: [0.24, 0.34],
     colors: ['#f4ecf0', '#d8a0b8', '#8a3a5a', '#e8e6c8', '#5a2a40'],
     form: { kind: 'radial', petals: [5, 5], length: 0.04, width: 0.036, open: 1.1, layers: 1, center: '#d8d080', centerSize: 0.012, tilt: 1.2, stamens: '#f2d04a' },
@@ -692,7 +692,7 @@ const BASE: SpeciesBase[] = [
     form: { kind: 'radial', petals: [12, 14], length: 0.042, width: 0.022, open: 1.5, layers: 1, center: '#7a2a1a', centerSize: 0.014, notch: true, blotch: 0.55 },
     spacing: 0.18,
   },
-  // --- Autumn and winter ---
+  // --- Autumn, and the first days of spring ---
   {
     id: 'helenium',
     name: 'Sneezeweed',
@@ -714,7 +714,7 @@ const BASE: SpeciesBase[] = [
   {
     id: 'cyclamen',
     name: 'Cyclamen',
-    seasons: ['autumn', 'winter'],
+    seasons: ['autumn'],
     height: [0.12, 0.18],
     colors: ['#e46f9a', '#ffffff', '#c2185b', '#f2a6c8'],
     form: { kind: 'cup', petals: 5, length: 0.04, width: 0.018, open: -0.35 },
@@ -723,7 +723,7 @@ const BASE: SpeciesBase[] = [
   {
     id: 'heather',
     name: 'Heather',
-    seasons: ['autumn', 'winter'],
+    seasons: ['autumn'],
     height: [0.18, 0.28],
     colors: ['#c97ad6', '#e08ab0', '#ffffff', '#a05ab8'],
     form: { kind: 'spike', florets: 30, spikeLength: 0.1, floretSize: 0.007, bell: true },
@@ -732,7 +732,7 @@ const BASE: SpeciesBase[] = [
   {
     id: 'aconite',
     name: 'Winter aconite',
-    seasons: ['winter'],
+    seasons: ['spring'],
     height: [0.08, 0.12],
     colors: ['#f6d64a', '#f2c21c'],
     form: { kind: 'cup', petals: 6, length: 0.024, width: 0.02, open: 0.8 },
@@ -951,7 +951,7 @@ const BASE: SpeciesBase[] = [
   {
     id: 'grass',
     name: 'Ornamental grass',
-    seasons: ['spring', 'summer', 'autumn', 'winter'],
+    seasons: ['spring', 'summer', 'autumn'],
     height: [0.5, 0.7],
     colors: ['#8a9a52', '#6f8f74', '#a07a4a'],
     form: { kind: 'foliage', leaf: 'grass' },
@@ -978,7 +978,7 @@ const BASE: SpeciesBase[] = [
   {
     id: 'heuchera',
     name: 'Heuchera',
-    seasons: ['spring', 'summer', 'autumn', 'winter'],
+    seasons: ['spring', 'summer', 'autumn'],
     height: [0.2, 0.28],
     colors: ['#6a2a4a', '#b5652e', '#8a3a5a', '#c9a23a'],
     form: { kind: 'foliage', leaf: 'hosta' },
@@ -987,7 +987,7 @@ const BASE: SpeciesBase[] = [
   {
     id: 'lambs-ear',
     name: "Lamb's ear",
-    seasons: ['spring', 'summer', 'autumn', 'winter'],
+    seasons: ['spring', 'summer', 'autumn'],
     height: [0.1, 0.15],
     colors: ['#b9c2b3', '#c4cabe'],
     form: { kind: 'foliage', leaf: 'silver' },
@@ -996,7 +996,7 @@ const BASE: SpeciesBase[] = [
   {
     id: 'box-ball',
     name: 'Box ball',
-    seasons: ['spring', 'summer', 'autumn', 'winter'],
+    seasons: ['spring', 'summer', 'autumn'],
     height: [0.3, 0.38],
     colors: ['#3f6a32', '#4a7638'],
     form: { kind: 'foliage', leaf: 'box' },

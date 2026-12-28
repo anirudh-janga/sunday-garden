@@ -466,14 +466,12 @@ function leafGeometry(kind: LeafKind, seed: number): THREE.BufferGeometry {
 }
 
 const ROSE_STEM = new THREE.Color('#4a6a32');
-/** Winter canes: bare, ripened to a dull red-brown. */
-const ROSE_CANE_WINTER = new THREE.Color('#6b3f2e');
 const HIP = new THREE.Color('#c8361f');
 const HIP_CROWN = new THREE.Color('#4a3424');
 
 /**
  * The season plant shapes are made for (set once, by the world and by the shape worker): roses
- * are bare canes hung with hips in winter, and carry hips among their last blooms in autumn.
+ * carry hips among their last blooms in autumn, and water leaves turn bronze.
  */
 let plantSeason: Season = 'summer';
 export function setPlantSeason(season: Season) {
@@ -679,12 +677,10 @@ function roseBush(m: FlowerMesh, type: 'tea' | 'floribunda' | 'cabbage' | 'climb
       const droop = type === 'climber' || type === 'wild' ? Math.max(0, t - 0.75) * arch * 0.6 : 0;
       pts.push(new THREE.Vector3(d.x * out, h * t - droop, d.z * out));
     }
-    const winter = plantSeason === 'winter';
-    cane(m, pts, type === 'mini' ? 0.0035 : 0.005, rng, winter ? ROSE_CANE_WINTER : ROSE_STEM);
-    // Leaves all along (climbers more), each a spray of five; in winter only the odd one hangs on.
+    cane(m, pts, type === 'mini' ? 0.0035 : 0.005, rng, ROSE_STEM);
+    // Leaves all along (climbers more), each a spray of five.
     const leaves = Math.ceil((type === 'climber' ? 7 : type === 'mini' ? 3 : 5) / (isFar() ? 3 : 1));
     for (let l = 0; l < leaves; l++) {
-      if (winter && l > 0) break;
       const t = lerp(0.2, 0.85, (l + rng() * 0.6) / leaves);
       const at = pts[Math.floor(t * segs)].clone().lerp(pts[Math.min(segs, Math.floor(t * segs) + 1)], (t * segs) % 1);
       const la = rng() * Math.PI * 2;
@@ -712,11 +708,10 @@ function roseBush(m: FlowerMesh, type: 'tea' | 'floribunda' | 'cabbage' | 'climb
         // A short stalk from the cane to each side bloom.
         const from = tip.clone().lerp(at, 0.2);
         from.y = Math.min(from.y, at.y);
-        m.tri(from.clone().add(new THREE.Vector3(-0.002, 0, 0)), at, from.clone().add(new THREE.Vector3(0.002, 0, 0)), { color: plantSeason === 'winter' ? ROSE_CANE_WINTER : ROSE_STEM });
+        m.tri(from.clone().add(new THREE.Vector3(-0.002, 0, 0)), at, from.clone().add(new THREE.Vector3(0.002, 0, 0)), { color: ROSE_STEM });
       }
-      // Hips where blooms were: all of them in winter, and on wild roses in autumn (they've
-      // flowered); some among the last blooms of the rest.
-      if (plantSeason === 'winter' || (plantSeason === 'autumn' && (type === 'wild' || rng() < 0.12))) {
+      // Hips where blooms were: on wild roses in autumn (they've flowered), and some among the last blooms of the rest.
+      if (plantSeason === 'autumn' && (type === 'wild' || rng() < 0.12)) {
         hips(m, at, size, rng);
         if (at.y > top.y) top = at.clone();
         continue;
@@ -818,35 +813,13 @@ function simpleBloom(m: FlowerMesh, top: THREE.Vector3, n: number, len: number, 
  * lilies, water hyacinth), and marginals standing up out of the shallows (iris, marsh
  * marigold, pickerelweed, arrowhead). Returns where the main bloom sits.
  */
-/** Autumn water leaves turn bronze; in winter what's left is dark and spent. */
+/** Autumn water leaves turn bronze. */
 const WATER_BRONZE = new THREE.Color('#9a6a32');
-const WATER_WINTER = new THREE.Color('#3c4630');
 
 function aquatic(m: FlowerMesh, type: AquaticType, height: number, size: number, rng: () => number): THREE.Vector3 {
-  const top = plantSeason === 'winter' ? aquaticWinter(m, type, height, rng) : aquaticGrowing(m, type, height, size, rng);
+  const top = aquaticGrowing(m, type, height, size, rng);
   if (plantSeason === 'autumn') m.tintLeaves(WATER_BRONZE, 0.6);
-  if (plantSeason === 'winter') m.tintLeaves(WATER_WINTER, 0.65, 0.85);
   return top;
-}
-
-/** Winter: only a few dark pads on the water, or a few spent leaves standing at the edge. */
-function aquaticWinter(m: FlowerMesh, type: AquaticType, height: number, rng: () => number): THREE.Vector3 {
-  const O = new THREE.Vector3(0, 0, 0);
-  if (type === 'lily' || type === 'lotus' || type === 'hyacinth') {
-    const n = 1 + Math.floor(rng() * 2);
-    for (let i = 0; i < n; i++) {
-      const a = rng() * Math.PI * 2;
-      const r = i === 0 ? 0 : lerp(0.1, 0.18, rng());
-      pad(m, Math.cos(a) * r, Math.sin(a) * r, lerp(0.07, type === 'lotus' ? 0.14 : 0.1, rng()), 0.016, type === 'lily', 0, rng);
-    }
-    return new THREE.Vector3(0, 0.01, 0);
-  }
-  if (type === 'flag') {
-    for (let i = 0; i < 3; i++) sword(m, new THREE.Vector3((rng() - 0.5) * 0.04, 0, (rng() - 0.5) * 0.04), height * lerp(0.3, 0.45, rng()), rng() * Math.PI * 2, rng);
-    return new THREE.Vector3(0, height * 0.4, 0);
-  }
-  for (let i = 0; i < 2; i++) standingLeaf(m, O.clone(), height * lerp(0.2, 0.35, rng()), lerp(0.05, 0.08, rng()), rng() * Math.PI * 2, type === 'arrowhead', rng);
-  return new THREE.Vector3(0, height * 0.35, 0);
 }
 
 function aquaticGrowing(m: FlowerMesh, type: AquaticType, height: number, size: number, rng: () => number): THREE.Vector3 {

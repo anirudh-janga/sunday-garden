@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { lerp } from '../../core/random';
 import { tone } from './kit';
 import { COLOURS, DOOR, DORMER, PORCH, REVEAL, type Opening } from './plan';
-import { clayTile, roofPoint, snowSheet, tileField } from './roof';
+import { clayTile, roofPoint, tileField } from './roof';
 
 // (Nothing is cut out of the main roof for the porch or the dormer: their roofs simply stand through it, and
 // what lies beneath them is hidden. Cutting tiles out left a stair-stepped edge with the dark deck showing.)
@@ -16,7 +16,7 @@ export function porchRoofY(x: number): number {
 }
 
 /** The porch: flagstone floor and step, two oak posts with curved braces, and its own little tiled gable. */
-export function buildPorch(kits: WallKits, rng: () => number, snowy: boolean) {
+export function buildPorch(kits: WallKits, rng: () => number) {
   const k = kits.main;
   const far = kits.far;
   const { cx, half, postX, postZ, beamY, floorY } = PORCH;
@@ -68,9 +68,8 @@ export function buildPorch(kits: WallKits, rng: () => number, snowy: boolean) {
       width: PORCH.frontZ - PORCH.backZ,
       outward: V(sx * 0.7, 0.7, 0),
       P,
-      colour: ({ course }) => clayTile(rng, snowy, course),
+      colour: () => clayTile(rng),
     });
-    if (snowy) snowSheet(k, rng, { P, outward: V(sx * 0.7, 0.7, 0), rows: far ? 3 : 6, cols: far ? 3 : 6 });
     const soffit = tone(COLOURS.batten, rng, 0.02);
     const dn = (u: number, v: number) => P(u, v, V()).add(V(0, -0.05, 0));
     k.quad(dn(0, 0), dn(0, 1), dn(1, 1), dn(1, 0), soffit, V(0, -1, 0));
@@ -84,7 +83,7 @@ export function buildPorch(kits: WallKits, rng: () => number, snowy: boolean) {
 }
 
 /** The dormer in the front slope above the parlour: face with its window, cheeks, and a little tiled roof. */
-export function buildDormer(kits: WallKits, rng: () => number, snowy: boolean) {
+export function buildDormer(kits: WallKits, rng: () => number) {
   const k = kits.main;
   const far = kits.far;
   const { cx, half, faceZ, sillY, faceH, eaveHalf, eaveY, apexY, backZ } = DORMER;
@@ -126,9 +125,8 @@ export function buildDormer(kits: WallKits, rng: () => number, snowy: boolean) {
       width: faceZ + 0.08 - backZ,
       outward: V(sx * 0.7, 0.7, 0),
       P,
-      colour: ({ course }) => clayTile(rng, snowy, course),
+      colour: () => clayTile(rng),
     });
-    if (snowy) snowSheet(k, rng, { P, outward: V(sx * 0.7, 0.7, 0), rows: far ? 3 : 5, cols: far ? 3 : 5 });
     if (!far) {
       const batten = tone(COLOURS.batten, rng, 0.02);
       const deck = (u: number, v: number) => P(u, v, V()).add(V(-sx * 0.025, -0.025, 0));

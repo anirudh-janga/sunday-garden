@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createRng, lerp } from '../core/random';
-import type { Season } from './season';
 
 /** Storybook scale: ~25 cm long, so they read from the garden camera. */
 const SCALE = 3.4;
@@ -93,8 +92,7 @@ export interface PondAir {
 
 /**
  * Dragonflies patrolling the ponds: they hang in the air, then dart off in a blink to a new
- * spot, now and then dipping down to touch the water and leave a ring. One or two per pond;
- * none in winter.
+ * spot, now and then dipping down to touch the water and leave a ring. One or two per pond.
  */
 export class Dragonflies {
   readonly group = new THREE.Group();
@@ -105,14 +103,11 @@ export class Dragonflies {
   activity = 1;
 
   private time = 0;
-  private readonly enabled: boolean;
 
   constructor(
-    season: Season,
     private readonly ponds: PondAir,
   ) {
-    this.enabled = season !== 'winter';
-    if (this.enabled) this.group.add(rehearse(build(KINDS[0]).group));
+    this.group.add(rehearse(build(KINDS[0]).group));
   }
 
   private aim(f: Dragonfly) {
@@ -139,7 +134,7 @@ export class Dragonflies {
 
   update(dt: number) {
     this.time += dt;
-    const bodies = this.enabled ? this.ponds.bodies() : [];
+    const bodies = this.ponds.bodies();
     // One per pond, two at most.
     const want = this.activity > 0.4 ? Math.min(2, bodies.length) : 0;
     this.spawnIn -= dt;

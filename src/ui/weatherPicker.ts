@@ -12,12 +12,12 @@ const CHOICES: [WeatherKind, string, string][] = [
  * A row of weather chips under the sun dial: clear, sunbeams through broken cloud, soft rain, or
  * rolling mist. The garden blends into the new weather, and remembers it.
  */
-export function mountWeatherPicker(onChange: (w: WeatherKind) => void, allowed: (w: WeatherKind) => boolean, fromLink: string | null = null): WeatherKind {
+export function mountWeatherPicker(onChange: (w: WeatherKind) => void, fromLink: string | null = null): WeatherKind {
   let current: WeatherKind = 'clear';
   try {
     // A shared garden opens in the weather it was shared in (without changing the player's own).
     const saved = (fromLink ?? localStorage.getItem(KEY)) as WeatherKind | null;
-    if (saved && CHOICES.some((c) => c[0] === saved) && allowed(saved)) current = saved;
+    if (saved && CHOICES.some((c) => c[0] === saved)) current = saved;
   } catch {
     // no storage: clear skies
   }
@@ -26,7 +26,6 @@ export function mountWeatherPicker(onChange: (w: WeatherKind) => void, allowed: 
   row.className = 'weather-row';
   const buttons = new Map<WeatherKind, HTMLButtonElement>();
   for (const [kind, icon, label] of CHOICES) {
-    if (!allowed(kind)) continue;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'weather-chip';

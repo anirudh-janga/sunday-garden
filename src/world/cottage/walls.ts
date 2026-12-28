@@ -223,8 +223,8 @@ function door(kits: WallKits, rng: () => number, f: Frame) {
   const paint = new THREE.Color(COLOURS.paint);
   const worn = new THREE.Color(COLOURS.paintWorn);
   const widths = run(rng, DOOR.w - 0.04, 0.16, 0.27);
-  // From spring to autumn the door stands a few degrees ajar, hinged on the left; in winter it is shut.
-  const ajar = kits.season === 'winter' ? 0 : (4 * Math.PI) / 180;
+  // The door stands a few degrees ajar, hinged on the left.
+  const ajar = (4 * Math.PI) / 180;
   const doorPush = -REVEAL * 0.35;
   const hinge = u0 + 0.02;
   const P = (u: number, v: number, extra = 0) => at(f, hinge + (u - hinge) * Math.cos(ajar), v, doorPush + extra + (u - hinge) * Math.sin(ajar));

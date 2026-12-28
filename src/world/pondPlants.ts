@@ -43,8 +43,8 @@ function padGeometry(seed: number, season: Season): THREE.BufferGeometry {
     pos.setY(i, r * r * 0.07); // the rim curls up a touch
   }
   g.computeVertexNormals();
-  // Fresh green; bronzed in autumn; dark and spent in winter.
-  const [ci, co] = season === 'autumn' ? ['#8f8a48', '#6a5a30'] : season === 'winter' ? ['#4c5a38', '#34402a'] : ['#79a64a', '#4c7a33'];
+  // Fresh green; bronzed in autumn.
+  const [ci, co] = season === 'autumn' ? ['#8f8a48', '#6a5a30'] : ['#79a64a', '#4c7a33'];
   const inner = new THREE.Color(ci);
   const outer = new THREE.Color(co);
   return colorize(g, (x, _y, z) => {

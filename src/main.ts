@@ -10,7 +10,7 @@ import { REGIONS } from './world/regions';
 import { FlowerBook } from './ui/flowerBook';
 import { FlowerPicker, icon } from './ui/flowerPicker';
 import { ChipPicker, BUILD_CHIPS, DECOR_CHIPS, TidyPicker } from './ui/stylePicker';
-import { currentSeason, peekedSeason, PALETTES } from './world/season';
+import { currentSeason, peekedSeason } from './world/season';
 import { showSeasonPeek } from './ui/seasonPeek';
 import { mountFpsLabel } from './render/quality';
 import { Ambience } from './audio/ambience';
@@ -48,7 +48,6 @@ document.addEventListener(
 );
 
 const season = currentSeason();
-const palette = PALETTES[season];
 document.documentElement.dataset.season = season;
 const params = new URLSearchParams(location.search);
 const debug = params.has('debug');
@@ -379,11 +378,10 @@ let weatherNow: WeatherKind = 'clear';
 let firstWeather = true;
 mountWeatherPicker(
   (w) => {
-    weatherNow = w === 'rain' && palette.snowy ? 'clear' : w;
+    weatherNow = w;
     world.setWeather(w, firstWeather);
     firstWeather = false;
   },
-  (w) => !(w === 'rain' && palette.snowy),
   shared?.weather ?? null,
 );
 if (params.has('fps')) handlers.fps = mountFpsLabel() as (...a: never[]) => unknown;

@@ -1,4 +1,4 @@
-// Builds every plant's shapes (near and far, three variants) in each of the four seasons and checks
+// Builds every plant's shapes (near and far, three variants) in each of the three seasons and checks
 // that none is empty, has a broken number in it, or throws. Run:
 //   npx esbuild tools/perf/seasons.ts --bundle --platform=node --outfile=/tmp/seasons.cjs --log-level=error && node /tmp/seasons.cjs
 import { buildShape, setPlantSeason } from '../../src/world/flowers';
@@ -6,7 +6,7 @@ import { SPECIES } from '../../src/world/flowerSpecies';
 
 let bad = 0;
 let built = 0;
-for (const season of ['spring', 'summer', 'autumn', 'winter'] as const) {
+for (const season of ['spring', 'summer', 'autumn'] as const) {
   setPlantSeason(season);
   for (const sp of SPECIES) {
     for (let v = 0; v < 3; v++) {
@@ -30,5 +30,5 @@ for (const season of ['spring', 'summer', 'autumn', 'winter'] as const) {
     }
   }
 }
-console.log(`${built} shapes built over four seasons; ${bad} bad`);
+console.log(`${built} shapes built over three seasons; ${bad} bad`);
 process.exit(bad ? 1 : 0);

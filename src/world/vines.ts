@@ -92,7 +92,7 @@ const KINDS: Record<VineKind, { leaf: Part; bloom: Part | null; colours: string[
 };
 
 /** How much each season flowers (ivy and the leaves carry on regardless). */
-const BLOOMING: Record<Season, number> = { spring: 0.75, summer: 1, autumn: 0.45, winter: 0 };
+const BLOOMING: Record<Season, number> = { spring: 0.75, summer: 1, autumn: 0.45 };
 
 export interface ClimbOptions {
   kind: VineKind;

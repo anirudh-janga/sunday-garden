@@ -28,7 +28,7 @@ interface Voice {
 /**
  * The garden's seasonal and night-time voices, all synthesised and all kept far off and soft:
  * crickets and frogs after dark, a distant owl, a cuckoo in spring, a wood pigeon in summer, crows
- * in autumn, a woodpecker drumming in winter and spring, and drips off the leaves when it's wet.
+ * in autumn, a woodpecker drumming in spring, and drips off the leaves when it's wet.
  * Each voice keeps its own clock and only speaks when the mood suits it.
  */
 export class NatureSounds {
@@ -61,7 +61,7 @@ export class NatureSounds {
     this.far.connect(dull).connect(this.bus);
     this.far.connect(reverb).connect(wet).connect(this.bus);
     const now = ctx.currentTime;
-    const n = season === 'summer' ? 4 : season === 'autumn' ? 2 : season === 'spring' ? 1 : 0;
+    const n = season === 'summer' ? 4 : season === 'autumn' ? 2 : 1;
     for (let i = 0; i < n; i++) {
       this.crickets.push({ nextAt: now + 1 + this.rng() * 3, pan: lerp(-0.8, 0.8, (i + this.rng() * 0.6) / Math.max(1, n)), rate: lerp(0.55, 0.85, this.rng()), pitch: lerp(4200, 5200, this.rng()), run: 0 });
     }
@@ -130,8 +130,7 @@ export class NatureSounds {
         const t = now + 0.05;
         if (this.season === 'spring') this.rng() < 0.6 ? this.cuckoo(t, pan) : this.woodpecker(t, pan);
         else if (this.season === 'summer') this.pigeon(t, pan);
-        else if (this.season === 'autumn') this.crow(t, pan);
-        else this.woodpecker(t, pan);
+        else this.crow(t, pan);
       }
     }
 

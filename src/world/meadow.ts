@@ -77,7 +77,6 @@ const SEASONAL: Record<Season, ['disc' | 'cup' | 'bell' | 'spray', string[]][]> 
   spring: [['disc', ['#ffffff', '#fff4f6']], ['cup', ['#f6d743', '#f9e36a']], ['bell', ['#7d8ee0', '#9aa6ea']], ['spray', ['#f6f1e4']]],
   summer: [['cup', ['#e8402f', '#f05b3a']], ['disc', ['#ffffff']], ['disc', ['#5e7fe0', '#6f8cf0']], ['spray', ['#f3e9d6', '#e9c6d6']]],
   autumn: [['disc', ['#9b7fd6', '#b49be6', '#c78bc9']], ['spray', ['#f1e7cf', '#e6d6b8']], ['cup', ['#f2b51c']], ['disc', ['#ffffff']]],
-  winter: [['bell', ['#ffffff', '#f4f6ff']], ['spray', ['#f1ede6']]],
 };
 
 interface Site {

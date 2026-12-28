@@ -3,7 +3,6 @@ import type { Perch } from '../perchingBirds';
 import type { NightLight } from '../nightMagic';
 import { createRng, lerp } from '../../core/random';
 import type { WindField } from '../../render/wind';
-import type { SeasonPalette } from '../season';
 import { ChimeSet } from '../chimes';
 import { Smoke } from './smoke';
 import { addWet } from '../../render/wet';
@@ -38,7 +37,6 @@ export class Cottage {
   readonly group = new THREE.Group();
   private readonly smoke: Smoke;
   private readonly yaw: number;
-  private readonly snowy: boolean;
   private chimeSet: ChimeSet | null = null;
   private readonly vane: WeatherVane;
   private readonly bodyMat: THREE.MeshLambertMaterial;
@@ -57,12 +55,10 @@ export class Cottage {
   constructor(
     readonly position: THREE.Vector3,
     yaw: number,
-    palette: SeasonPalette,
     private readonly seed: number,
     private readonly season: Season = 'summer',
   ) {
     this.yaw = yaw;
-    this.snowy = !!palette.snowy;
     this.group.position.copy(position);
     this.group.rotation.y = yaw;
     this.group.scale.setScalar(COTTAGE_SCALE);
@@ -73,7 +69,7 @@ export class Cottage {
     this.triangles = near.triangles;
     this.bodyMat = new THREE.MeshLambertMaterial({ vertexColors: true });
     addWet(this.bodyMat, 0.8); // roof and stone darken and take a sheen in the rain
-    this.glassMat = new THREE.MeshLambertMaterial({ color: '#3a2a1a', emissive: '#ffbf6e', emissiveIntensity: this.snowy ? 2.2 : 1.6 });
+    this.glassMat = new THREE.MeshLambertMaterial({ color: '#3a2a1a', emissive: '#ffbf6e', emissiveIntensity: 1.6 });
     this.body = new THREE.Mesh(near.body, this.bodyMat);
     this.glassMesh = new THREE.Mesh(near.glass, this.glassMat);
     for (const m of [this.body, this.glassMesh]) {
@@ -82,7 +78,6 @@ export class Cottage {
       this.group.add(m);
     }
     this.smoke = new Smoke(new THREE.Vector3(), seed + 3);
-    this.smoke.thick = this.snowy ? 1.5 : 1; // winter's chimney smokes harder
     this.group.updateMatrixWorld(true);
     this.smoke.moveTo(this.group.localToWorld(near.smoke.clone()));
     this.hangChimes();
@@ -104,10 +99,10 @@ export class Cottage {
     buildPlinth(main, rng, far);
     buildStoneGable(main, rng, far);
     buildTimberWalls(kits, rng);
-    buildWing(kits, rng, this.snowy);
-    buildMainRoof(main, rng, { far, snowy: this.snowy });
-    buildPorch(kits, rng, this.snowy);
-    buildDormer(kits, rng, this.snowy);
+    buildWing(kits, rng);
+    buildMainRoof(main, rng, { far });
+    buildPorch(kits, rng);
+    buildDormer(kits, rng);
     buildDetails(kits, rng);
     buildPlantings(kits, rng);
     buildSeasonal(kits, rng);
@@ -129,7 +124,7 @@ export class Cottage {
 
   /** After dark the windows burn brighter. */
   setNight(n: number) {
-    this.glassMat.emissiveIntensity = (this.snowy ? 2.2 : 1.6) * (1 + n * 0.9);
+    this.glassMat.emissiveIntensity = 1.6 * (1 + n * 0.9);
   }
 
   /** Where the cottage's light falls after dark: a pool on the grass outside each window. */

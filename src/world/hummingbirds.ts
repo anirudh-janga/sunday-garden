@@ -104,7 +104,7 @@ export interface HummingbirdWorld {
  * Hummingbirds: jewel-bright, tiny, and quick. They zip in from the woods, stop dead in front
  * of a flower (salvia and foxglove above all), hover perfectly still to sip with their long
  * bills, back off and dart to the next; now and then two have a squabbling chase, or one
- * pauses on a perch. Only when there are open flowers; none in winter.
+ * pauses on a perch. Only when there are open flowers.
  */
 export class Hummingbirds {
   readonly group = new THREE.Group();
@@ -122,8 +122,8 @@ export class Hummingbirds {
     season: Season,
     private readonly world: HummingbirdWorld,
   ) {
-    this.cap = season === 'winter' ? 0 : season === 'autumn' ? 1 : MAX;
-    if (this.cap) this.group.add(rehearse(build(KINDS[0]).group));
+    this.cap = season === 'autumn' ? 1 : MAX;
+    this.group.add(rehearse(build(KINDS[0]).group));
   }
 
   /** How loud their wing-hum should be at `ear` (0 when none is close). */

@@ -23,7 +23,6 @@ const SEED_BROWN = '#8a6a44'; // dry seed heads
 const KNOT_GREEN = '#5f8a3e'; // a resting plant's tight green knot
 const FOLIAGE_GREEN = ['#4f8a36', '#5e9a3f', '#6aa548', '#47803a', '#578f3c'];
 const FOLIAGE_AUTUMN = ['#4f8434', '#5e9440', '#6a9a42', '#7d9a40', '#567f35'];
-const FOLIAGE_WINTER = ['#557a50', '#5f8459', '#4d7048'];
 
 /**
  * Paints flower beds. Each dab digs soft soil and scatters plants around it; their birth times
@@ -57,7 +56,7 @@ interface BedPlan {
   leaves: [LeafKind, LeafKind];
 }
 
-/** Foliage tints by kind (autumn and winter turn grasses to straw). */
+/** Foliage tints by kind (autumn turns grasses to straw). */
 const LEAF_TINTS: Record<LeafKind, string[]> = {
   clump: ['#4f8a36', '#5e9a3f', '#6aa548', '#47803a'],
   grass: ['#7f9f4c', '#94a75a', '#6f8f74', '#8a9a52'],
@@ -113,8 +112,9 @@ export class FlowerBrush {
    */
   private stage(sp: FlowerSpecies): 'bloom' | 'bud' | 'seed' | 'rest' {
     if (sp.seasons.includes(this.season)) return 'bloom';
-    if (sp.seasons.includes(seasonShift(this.season, 1))) return 'bud';
-    if (sp.seasons.includes(seasonShift(this.season, -1))) return 'seed';
+    const [next, last] = [seasonShift(this.season, 1), seasonShift(this.season, -1)];
+    if (next && sp.seasons.includes(next)) return 'bud';
+    if (last && sp.seasons.includes(last)) return 'seed';
     return 'rest';
   }
 
@@ -376,7 +376,7 @@ export class FlowerBrush {
         if (i > 0 && this.flowers.isCrowded(at.x, at.y, sp.spacing * FLOWER_SCALE * 0.45)) continue;
         this.setPlant(sp, at, this.ground.heightAt(at.x, at.y) - 0.01, 0.05 + i * 0.12, color, edge);
       }
-      const greens = this.season === 'autumn' ? FOLIAGE_AUTUMN : this.season === 'winter' ? FOLIAGE_WINTER : FOLIAGE_GREEN;
+      const greens = this.season === 'autumn' ? FOLIAGE_AUTUMN : FOLIAGE_GREEN;
       const a = this.rng() * Math.PI * 2;
       const fx = c.x + Math.cos(a) * ring * 0.5;
       const fz = c.y + Math.sin(a) * ring * 0.5;
@@ -466,7 +466,7 @@ export class FlowerBrush {
       this.prepared.add(plan);
       this.prepareBed(plan);
     }
-    const autumnal = this.season === 'autumn' || this.season === 'winter';
+    const autumnal = this.season === 'autumn';
     // Foliage first: the bed fills with green (and silver, and bronze), then flowers rise through it.
     for (let i = 0; i < 3; i++) {
       const a = this.rng() * Math.PI * 2;
@@ -477,8 +477,8 @@ export class FlowerBrush {
       const kind = t < 0.55 ? plan.leaves[0] : plan.leaves[1];
       if (this.blocked(x, z) || this.distanceToPaths(x, z) < 0.62 || this.foliageNear(x, z, kind === 'clump' ? FOLIAGE_SPACING : 0.5)) continue;
       this.addFoliageSpot(x, z);
-      const tints = kind === 'grass' && autumnal ? ['#b89a5c', '#a88a50', '#c4a76a'] : kind === 'clump' ? (this.season === 'autumn' ? FOLIAGE_AUTUMN : this.season === 'winter' ? FOLIAGE_WINTER : FOLIAGE_GREEN) : LEAF_TINTS[kind];
-      const tint = new THREE.Color(tints[Math.floor(this.rng() * tints.length)]).multiplyScalar(lerp(0.9, 1.1, this.rng()) * (this.season === 'winter' ? 0.85 : 1));
+      const tints = kind === 'grass' && autumnal ? ['#b89a5c', '#a88a50', '#c4a76a'] : kind === 'clump' ? (this.season === 'autumn' ? FOLIAGE_AUTUMN : FOLIAGE_GREEN) : LEAF_TINTS[kind];
+      const tint = new THREE.Color(tints[Math.floor(this.rng() * tints.length)]).multiplyScalar(lerp(0.9, 1.1, this.rng()));
       const size = kind === 'clump' ? lerp(1.0, 1.6, this.rng()) : lerp(0.85, 1.2, this.rng()) * FLOWER_SCALE;
       this.flowers.plantLeaf(kind, x, this.ground.heightAt(x, z) - 0.02, z, this.rng() * Math.PI * 2, size, this.strokeTime * 0.2 + this.rng() * 0.4, tint);
     }

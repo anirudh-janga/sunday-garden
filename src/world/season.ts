@@ -1,10 +1,11 @@
 
-export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
+/** The garden's year has three seasons: it is never winter here (the player asked for it to go). */
+export type Season = 'spring' | 'summer' | 'autumn';
 
 // Time zones south of the equator (rough, but covers most players there).
 const SOUTHERN_TZ = /^(Australia|Antarctica|Pacific\/(Auckland|Chatham|Fiji|Tongatapu|Apia|Noumea)|America\/(Sao_Paulo|Argentina|Santiago|Montevideo|Asuncion|La_Paz|Lima)|Africa\/(Johannesburg|Maputo|Harare|Windhoek|Gaborone|Maseru|Mbabane|Lusaka|Blantyre)|Indian\/(Mauritius|Reunion|Antananarivo))/;
 
-const SEASONS: Season[] = ['spring', 'summer', 'autumn', 'winter'];
+export const SEASONS: Season[] = ['spring', 'summer', 'autumn'];
 const PEEK_KEY = 'peek-season';
 
 /** Peek at another season (just for this visit), or back to today's with null. Reloads. */
@@ -28,27 +29,25 @@ export function peekedSeason(): Season | null {
   }
 }
 
-/** The season before / after this one. */
-export const seasonShift = (s: Season, by: number): Season => SEASONS[(SEASONS.indexOf(s) + by + 4) % 4];
+/** The season before / after this one, or null across the turn of the year (spring's flowers aren't in bud all autumn). */
+export const seasonShift = (s: Season, by: number): Season | null => SEASONS[SEASONS.indexOf(s) + by] ?? null;
 
 /**
- * The garden mirrors the player's real-world season. A peek (from the hidden season picker) or
+ * The garden mirrors the player's real-world season. In place of winter, autumn lingers through
+ * December and January, and spring comes early, in February. A peek (from the hidden season picker) or
  * `?season=` (for debugging) overrides it.
  */
 export function currentSeason(date = new Date()): Season {
   const peek = peekedSeason();
   if (peek) return peek;
   const override = new URLSearchParams(location.search).get('season');
-  if (override === 'spring' || override === 'summer' || override === 'autumn' || override === 'winter') {
-    return override;
-  }
+  if (SEASONS.includes(override as Season)) return override as Season;
   let month = date.getMonth(); // 0 = Jan
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
   if (SOUTHERN_TZ.test(tz)) month = (month + 6) % 12;
-  if (month >= 2 && month <= 4) return 'spring';
+  if (month >= 1 && month <= 4) return 'spring';
   if (month >= 5 && month <= 7) return 'summer';
-  if (month >= 8 && month <= 10) return 'autumn';
-  return 'winter';
+  return 'autumn';
 }
 
 export interface SeasonPalette {
@@ -66,8 +65,6 @@ export interface SeasonPalette {
   sun: string;
   sky: string;
   fog: string;
-  /** Snow lies on roofs and frost on hedges. */
-  snowy?: boolean;
 }
 
 export const PALETTES: Record<Season, SeasonPalette> = {
@@ -100,17 +97,6 @@ export const PALETTES: Record<Season, SeasonPalette> = {
     sun: '#ffcf96',
     sky: '#d6dbe6',
     fog: '#e3c9a6',
-  },
-  winter: {
-    canopy: ['#e6ebf0', '#d8dfe6', '#cbd3da', '#eef1f4', '#b9b2a8'],
-    pine: ['#4e6b5a', '#5d7a68'],
-    meadow: ['#9fae96', '#c4cdbf', '#e6ebe6'],
-    forestFloor: '#cdd5d6',
-    wildflowers: ['#ffffff', '#e8eef6'],
-    sun: '#ffe9d6',
-    sky: '#cfdbe8',
-    fog: '#d9e1ea',
-    snowy: true,
   },
 };
 
