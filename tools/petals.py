@@ -57,6 +57,9 @@ PETAL = {
     'lily': lambda r, g, b: g > 0.42,
     'sunflower': lambda r, g, b: (r > 0.62) & (b < 0.6 * r),
     'daisy': lambda r, g, b: g > 0.5,
+    'leaf-broad': lambda r, g, b: g > -1,
+    'leaf-plain': lambda r, g, b: g > -1,
+    'leaf-strap': lambda r, g, b: g > -1,
 }
 def is_petal(name, img, p):
     c = sample(img, p[..., 0], p[..., 1]) ** (1 / 2.2)
@@ -92,6 +95,10 @@ sheet = np.zeros((SIZE, SIZE, 4))
 out = {}
 for name, c in spec['cuts'].items():
     img = photo(c['from'])
+    for x, y, r, dx, dy in c.get('heal', []):   # a crumb on it: cover it with the leaf beside it
+        yy, xx = np.mgrid[y - r:y + r, x - r:x + r]
+        m = np.clip((1 - np.hypot(xx - x, yy - y) / r) * 3, 0, 1)[..., None]
+        img[y - r:y + r, x - r:x + r] = img[y - r:y + r, x - r:x + r] * (1 - m) + img[y + dy - r:y + dy + r, x + dx - r:x + dx + r] * m
     tx, ty, tw = c['tile']            # column, row, how many columns wide (0.5: half a tile)
     T = SIZE // GRID
     W, H = int(T * tw), T
@@ -140,6 +147,9 @@ for name, c in spec['cuts'].items():
         # Take out half of the light and shade of the day it was taken on; keep every vein.
         broad = blur(lum, 28)
         px = px * ((main @ LUM / broad) ** c.get('even', 0.5))[..., None]
+        if 'grain' in c:   # (a noisy photograph of a leaf whose veins run its whole length: smooth along them)
+            g = c['grain']; w_ = np.exp(-0.5 * (np.arange(-3 * g, 3 * g + 1) / g) ** 2); w_ /= w_.sum()
+            px = np.apply_along_axis(lambda q: np.convolve(np.pad(q, 3 * g, 'edge'), w_, 'valid'), 0, px)
         lum = px @ LUM; ml = main @ LUM
         # Its own colour, where that is not simply the main colour in more or less light.
         hue = px / (px.sum(2, keepdims=True) + 1e-4) - main / main.sum()
@@ -148,7 +158,7 @@ for name, c in spec['cuts'].items():
         far = far * np.clip(lum / ml * 2 - 0.4, 0, 1)   # (in the dark, colour is mostly noise)
         a = np.clip((far - lo) / (hi - lo), 0, 1); a = blur(a * a * (3 - 2 * a), 1)[..., None]
         a = a * (1 - np.clip((v - c.get('plain', 2)) / 0.12, 0, 1))[:, None, None]   # (past here, no markings)
-        ratio = np.clip(px / np.maximum(main, 0.02), 0, 2) * 0.35 + (lum / ml)[..., None] * 0.65
+        ratio = np.clip(px / np.maximum(main, 0.02), 0, 2) * c.get('hue', 0.35) + (lum / ml)[..., None] * (1 - c.get('hue', 0.35))
         ratio = np.clip(ratio, 0.02, 2) ** c.get('veins', 1)
         rgba = np.dstack([ratio * 0.5 * (1 - a) + px * a, a[..., 0]])
         ax = tip - base; ln = np.hypot(*ax); ax /= ln; nx = np.array([-ax[1], ax[0]])
@@ -174,4 +184,4 @@ for name in sorted({c['from'] for c in spec['cuts'].values()}):
     if p['licence'] not in DEED: sys.exit(f"{name}: {p['licence']} can't be cut from")
     rows.append(f"{p['shows']}\n  by {p['by']}, {p['licence']} {DEED[p['licence']]}\n  https://www.inaturalist.org/observations/{p['page']}\n")
 open(os.path.join(HERE, '..', '..', 'public', 'photo-credits.txt'), 'w').write(
-    'Photographs in Sunday Garden\n\nSome flowers wear petals cut from these photographs. Each was cut out, laid flat, evened in light and recoloured.\n\n' + '\n'.join(rows))
+    'Photographs in Sunday Garden\n\nThe plants wear petals and leaves cut from these photographs. Each was cut out, laid flat, evened in light and recoloured.\n\n' + '\n'.join(rows))

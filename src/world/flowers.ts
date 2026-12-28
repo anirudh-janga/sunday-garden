@@ -3,6 +3,7 @@ import { regrow } from '../core/regrow';
 import { createRng, lerp } from '../core/random';
 import { addWind } from '../render/wind';
 import type { FlowerSpecies } from './flowerSpecies';
+import { parallelVeined } from '../render/leafSkin';
 import { petalSheet } from '../render/petalSheet';
 import { FlowerMesh } from './flowerMesh';
 import { type Helpers } from './exotic';
@@ -293,6 +294,7 @@ export const LEAF_KINDS: LeafKind[] = ['clump', 'grass', 'fern', 'hosta', 'silve
 /** (A bed is woven thick with these, so each keeps to far fewer triangles than a plant of its own.) */
 function leafGeometry(kind: LeafKind, seed: number): THREE.BufferGeometry {
   const m = new FlowerMesh();
+  m.parallel = parallelVeined(`leaf:${kind}`);
   const [study, height] = FILLERS[kind];
   drawStudy(study, m, `leaf:${kind}`, kind === 'clump' ? [130, 40] : [330, 90], height, createRng(seed), true);
   return m.build();
@@ -391,6 +393,7 @@ export function flowerGeometry(sp: FlowerSpecies, seed: number, plantSeed?: numb
   let draws = 0;
   const rng = () => (own && draws++ > 0 ? (shared() + own()) % 1 : shared());
   const m = new FlowerMesh();
+  m.parallel = parallelVeined(sp.id);
   const height = lerp(sp.height[0], sp.height[1], rng());
   const study = STUDIES[sp.id];
   if (study) {
@@ -443,7 +446,7 @@ export class Flowers {
   private readonly material: THREE.MeshLambertMaterial;
   private readonly waterMaterial: THREE.MeshLambertMaterial;
   /** For flowers whose petals are cut from photographs (see `studies/photographed.ts`). */
-  private readonly byHeight = new Map<string, THREE.MeshLambertMaterial>();
+  private readonly byHeight = new Map<number, THREE.MeshLambertMaterial>();
   private readonly lodMeshes: THREE.InstancedMesh[] = [];
 
   /**
@@ -468,16 +471,15 @@ export class Flowers {
   }
 
   /** One material for all the plants of a height, so that each sways at its own pace. */
-  private materialFor(sp: FlowerSpecies, photo: boolean) {
+  private materialFor(sp: FlowerSpecies) {
     if (sp.form.kind === 'aquatic') return this.waterMaterial;
     const tall = Math.max(0.1, Math.round(sp.height[1] * 10) / 10);
-    const key = `${tall}:${photo}`;
-    let m = this.byHeight.get(key);
-    if (!m) this.byHeight.set(key, (m = this.makeMaterial(false, photo, tall)));
+    let m = this.byHeight.get(tall);
+    if (!m) this.byHeight.set(tall, (m = this.makeMaterial(false, tall)));
     return m;
   }
 
-  private makeMaterial(aquatic: boolean, photo = false, tall = 0.6): THREE.MeshLambertMaterial {
+  private makeMaterial(aquatic: boolean, tall = 0.6): THREE.MeshLambertMaterial {
     const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     addWind(
       material,
@@ -570,7 +572,7 @@ export class Flowers {
             }
             #endif`,
           );
-        if (photo) {
+        {
           shader.uniforms.uPetals = petalSheet();
           shader.vertexShader = shader.vertexShader
             .replace('#include <common>', '#include <common>\nvarying vec2 vPetal;\nvarying float vShade;')
@@ -606,7 +608,7 @@ export class Flowers {
       tall,
     );
     const key = material.customProgramCacheKey.bind(material);
-    material.customProgramCacheKey = () => `${key()}|${aquatic ? 'water' : photo ? 'photo' : 'land'}`;
+    material.customProgramCacheKey = () => `${key()}|${aquatic ? 'water' : 'land'}`;
     return material;
   }
 
@@ -620,7 +622,7 @@ export class Flowers {
       list = [];
       for (let v = 0; v < VARIANTS; v++) {
         const shape = this.shape({ kind: 'flower', species: sp.id, variant: v });
-        const material = this.materialFor(sp, !!shape[0].attributes.uv);
+        const material = this.materialFor(sp);
         list.push(this.patches(shape, material, CAPACITY, { species: sp.id, variant: v }));
       }
       this.meshes.set(sp.id, list);

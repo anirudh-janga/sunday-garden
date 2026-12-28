@@ -1,3 +1,4 @@
+import { type Skin, skinOf, skinUV } from '../render/leafSkin';
 import * as THREE from 'three';
 import { lerp } from '../core/random';
 import type { FlowerMesh } from './flowerMesh';
@@ -527,7 +528,7 @@ export function ballDir(i: number, n: number, polar: number, phase = 0): THREE.V
 }
 
 /** A small flap: two triangles folded along the middle, from a point outward. For small petals, lips, buds and tufts. */
-export function kite(k: Kit, p: THREE.Vector3, d: THREE.Vector3, len: number, wid: number, o: { up?: THREE.Vector3; c?: string | THREE.Color; own?: string; shade?: [number, number]; edge?: [number, number]; hinge?: THREE.Vector3; at?: number; fold?: number; bend?: number } = {}) {
+export function kite(k: Kit, p: THREE.Vector3, d: THREE.Vector3, len: number, wid: number, o: { up?: THREE.Vector3; c?: string | THREE.Color; own?: string; shade?: [number, number]; edge?: [number, number]; hinge?: THREE.Vector3; at?: number; fold?: number; bend?: number; skin?: Skin } = {}) {
   const u = o.up ?? UP;
   const s = V().crossVectors(d, u);
   if (s.lengthSq() < 1e-6) s.set(1, 0, 0);
@@ -537,7 +538,7 @@ export function kite(k: Kit, p: THREE.Vector3, d: THREE.Vector3, len: number, wi
   const [s0, s1] = o.shade ?? [0.78, 1.05];
   const [e0, e1] = o.edge ?? [0, 0];
   const own = o.own ? colour(o.own) : undefined;
-  const P = (t: number, w: number, lift: number): Point => ({ p: p.clone().addScaledVector(d, len * t).addScaledVector(s, (w * wid) / 2).addScaledVector(n, lift), n: n.clone().addScaledVector(s, w * -0.4).normalize(), c: [lerp(s0, s1, t), lerp(e0, e1, t), own] });
+  const P = (t: number, w: number, lift: number): Point => ({ p: p.clone().addScaledVector(d, len * t).addScaledVector(s, (w * wid) / 2).addScaledVector(n, lift), n: n.clone().addScaledVector(s, w * -0.4).normalize(), c: [lerp(s0, s1, t), lerp(e0, e1, t), own], uv: o.skin && skinUV(o.skin, t, w) });
   const h: Hinge = o.c ? { petal: false, color: typeof o.c === 'string' ? colour(o.c) : o.c } : { hinge: o.hinge ?? p };
   const lift = (o.fold ?? 0.25) * wid * 0.5;
   const [b, tip, l, r] = [P(0, 0, 0), P(1, 0, (o.bend ?? 0) * len), P(a, -1, lift), P(a, 1, lift)];
@@ -550,7 +551,7 @@ export function bud(k: Kit, F: Frame, r: number, len: number, c?: string | THREE
 }
 
 /** A broad leaf in four triangles: rounded along its sides and curving over. */
-export function oval(k: Kit, p: THREE.Vector3, d: THREE.Vector3, len: number, half: number, o: { side?: THREE.Vector3; c?: string | THREE.Color; droop?: number; dark?: number; wide?: [number, number] } = {}) {
+export function oval(k: Kit, p: THREE.Vector3, d: THREE.Vector3, len: number, half: number, o: { side?: THREE.Vector3; c?: string | THREE.Color; droop?: number; dark?: number; wide?: [number, number]; skin?: Skin } = {}) {
   const s = (o.side ?? V().crossVectors(d, UP)).clone().normalize();
   if (!s.lengthSq()) s.set(1, 0, 0);
   const n = V().crossVectors(s, d).normalize();
@@ -559,7 +560,7 @@ export function oval(k: Kit, p: THREE.Vector3, d: THREE.Vector3, len: number, ha
   const g = o.droop ?? 0.25;
   const [w0, w1] = o.wide ?? [0.9, 0.95];
   const dk = o.dark ?? 1;
-  const P = (t: number, w: number, sh: number): Point => ({ p: p.clone().addScaledVector(d, len * t).addScaledVector(UP, -g * len * t * t).addScaledVector(s, w * half), n: n.clone().addScaledVector(d, g * t * 1.4).addScaledVector(s, w * 0.4).normalize(), c: [sh * dk, 0] });
+  const P = (t: number, w: number, sh: number): Point => ({ p: p.clone().addScaledVector(d, len * t).addScaledVector(UP, -g * len * t * t).addScaledVector(s, w * half), n: n.clone().addScaledVector(d, g * t * 1.4).addScaledVector(s, w * 0.4).normalize(), c: [sh * dk, 0], uv: skinUV(o.skin ?? skinOf('lance', k.m.parallel), t, w) });
   const [b, l0, r0, l1, r1, tip] = [P(0, 0, 0.72), P(0.3, -w0, 0.86), P(0.3, w0, 0.94), P(0.66, -w1, 0.95), P(0.66, w1, 1.04), P(1, 0, 1.08)];
   const h: Hinge = { petal: false, color: c };
   tri(k, b, l0, r0, h);

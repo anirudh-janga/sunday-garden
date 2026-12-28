@@ -20,7 +20,8 @@ export class FlowerMesh {
   edge: number[] = [];
   /** Where each corner is on the sheet of photographed petals; -1 where it's painted, not photographed. */
   uv: number[] = [];
-  photo = false;
+  /** This plant's leaves have their veins side by side (see `leafSkin.ts`). */
+  parallel = false;
   /** Optional rotation applied to everything added (used to tilt a whole bloom, e.g. pansies). */
   /** Turn the automatic normals of `tri` over: for a bloom drawn upright and then hung upside down, so its outside still faces the light. */
   invert = false;
@@ -72,7 +73,6 @@ export class FlowerMesh {
       this.glow.push(opts.glow ?? (opts.petal ? 1 : 0));
       this.edge.push(opts.edge ? opts.edge[i] : 0);
       this.uv.push(...(opts.uvs ? opts.uvs[i] : [-1, -1]));
-      if (opts.uvs) this.photo = true;
     });
   }
 
@@ -126,7 +126,7 @@ export class FlowerMesh {
     g.setAttribute('aInfo', new THREE.BufferAttribute(info, 4));
     g.setAttribute('aHinge', new THREE.Float32BufferAttribute(this.hinge, 3));
     g.setAttribute('aAxis', new THREE.Float32BufferAttribute(this.axis, 3));
-    if (this.photo) g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2));
 
     return g;
   }
