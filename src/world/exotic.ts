@@ -1,3 +1,4 @@
+import { type Skin, skinOf, skinUV } from '../render/leafSkin';
 import * as THREE from 'three';
 import { lerp } from '../core/random';
 import type { FlowerMesh } from './flowerMesh';
@@ -88,7 +89,7 @@ export function farOutline(o: Outline): Outline {
  * touch. Shaded smoothly across each half, so no facets show. `flat` is the plain outline used
  * from far off.
  */
-export function leafBlade(m: FlowerMesh, base: THREE.Vector3, dir: THREE.Vector3, sideIn: THREE.Vector3, len: number, half: number, stations: Outline, color: THREE.Color, o: { droop: number; keel?: number; twist?: number; dark?: number; flat?: boolean; rib?: boolean }) {
+export function leafBlade(m: FlowerMesh, base: THREE.Vector3, dir: THREE.Vector3, sideIn: THREE.Vector3, len: number, half: number, stations: Outline, color: THREE.Color, o: { droop: number; keel?: number; twist?: number; dark?: number; flat?: boolean; rib?: boolean; skin?: Skin }) {
   const side = sideIn.clone().normalize();
   const up = V().crossVectors(side, dir);
   if (up.y < 0) up.negate();
@@ -103,15 +104,17 @@ export function leafBlade(m: FlowerMesh, base: THREE.Vector3, dir: THREE.Vector3
     return base.clone().addScaledVector(dir, len * t).addScaledVector(UP, -o.droop * len * t * t).addScaledVector(sd, w * half).addScaledVector(u, Math.abs(w) * half * keel + lift);
   };
   const sh = (t: number) => lerp(o.dark ?? 0.74, 1.08, t);
+  // (Edge to edge of the picture at every step, whatever the outline of this leaf.)
+  const uv = (...at: [number, number][]) => (o.skin ? { uvs: at.map(([t, w]) => skinUV(o.skin!, t, w)) as [[number, number], [number, number], [number, number]] } : {});
   if (o.flat) {
     for (let i = 0; i + 1 < stations.length; i++) {
       const [t0, w0] = stations[i];
       const [t1, w1] = stations[i + 1];
       if (w0 > 0 && w1 > 0) {
-        m.tri(pt(t0, -w0), pt(t1, -w1), pt(t1, w1), { color, shade: [sh(t0), sh(t1), sh(t1)] });
-        m.tri(pt(t0, -w0), pt(t1, w1), pt(t0, w0), { color, shade: [sh(t0), sh(t1), sh(t0)] });
-      } else if (w0 > 0) m.tri(pt(t0, -w0), pt(t1, 0), pt(t0, w0), { color, shade: [sh(t0), sh(t1), sh(t0)] });
-      else m.tri(pt(t0, 0), pt(t1, -w1), pt(t1, w1), { color, shade: [sh(t0), sh(t1), sh(t1)] });
+        m.tri(pt(t0, -w0), pt(t1, -w1), pt(t1, w1), { color, shade: [sh(t0), sh(t1), sh(t1)], ...uv([t0, -1], [t1, -1], [t1, 1]) });
+        m.tri(pt(t0, -w0), pt(t1, w1), pt(t0, w0), { color, shade: [sh(t0), sh(t1), sh(t0)], ...uv([t0, -1], [t1, 1], [t0, 1]) });
+      } else if (w0 > 0) m.tri(pt(t0, -w0), pt(t1, 0), pt(t0, w0), { color, shade: [sh(t0), sh(t1), sh(t0)], ...uv([t0, -1], [t1, 0], [t0, 1]) });
+      else m.tri(pt(t0, 0), pt(t1, -w1), pt(t1, w1), { color, shade: [sh(t0), sh(t1), sh(t1)], ...uv([t0, 0], [t1, -1], [t1, 1]) });
     }
     return;
   }
@@ -134,13 +137,14 @@ export function leafBlade(m: FlowerMesh, base: THREE.Vector3, dir: THREE.Vector3
       if (w0 > 0 && w1 > 0) {
         const r0 = pt(t0, sg * w0);
         const r1 = pt(t1, sg * w1);
-        m.tri(c0, r0, r1, { color, n: u0, ns: [u0, n0, n1], shade: [a0 * RIB, a0 * RIM, a1 * RIM] });
-        m.tri(c0, r1, c1, { color, n: u0, ns: [u0, n1, u1], shade: [a0 * RIB, a1 * RIM, a1 * RIB] });
-      } else if (w0 > 0) m.tri(c0, pt(t0, sg * w0), c1, { color, n: u0, ns: [u0, n0, u1], shade: [a0 * RIB, a0 * RIM, a1] });
-      else m.tri(c0, pt(t1, sg * w1), c1, { color, n: u0, ns: [u0, n1, u1], shade: [a0, a1 * RIM, a1 * RIB] });
+        m.tri(c0, r0, r1, { color, n: u0, ns: [u0, n0, n1], shade: [a0 * RIB, a0 * RIM, a1 * RIM], ...uv([t0, 0], [t0, sg], [t1, sg]) });
+        m.tri(c0, r1, c1, { color, n: u0, ns: [u0, n1, u1], shade: [a0 * RIB, a1 * RIM, a1 * RIB], ...uv([t0, 0], [t1, sg], [t1, 0]) });
+      } else if (w0 > 0) m.tri(c0, pt(t0, sg * w0), c1, { color, n: u0, ns: [u0, n0, u1], shade: [a0 * RIB, a0 * RIM, a1], ...uv([t0, 0], [t0, sg], [t1, 0]) });
+      else m.tri(c0, pt(t1, sg * w1), c1, { color, n: u0, ns: [u0, n1, u1], shade: [a0, a1 * RIM, a1 * RIB], ...uv([t0, 0], [t1, sg], [t1, 0]) });
     }
   }
-  if (o.rib) {
+  // (A photographed leaf has a midrib already.)
+  if (o.rib && !o.skin) {
     // The midrib: a pale sliver from stalk to tip, a hair above the fold.
     const lift = half * 0.03 + 0.0006;
     const t0 = stations[0][0];
@@ -162,7 +166,7 @@ function leaf(m: FlowerMesh, H: Helpers, base: THREE.Vector3, dir: THREE.Vector3
   if (far) stations = farOutline(stations);
   // (Strap leaves and blades are keeled, not folded; only the broader leaves show a midrib.)
   const narrow = shape === 'strap' || shape === 'blade';
-  leafBlade(m, base, dir, side, len, half, stations, o.color ?? H.LEAF, { droop: o.droop ?? 0.25, dark: o.dark, flat: far, keel: narrow ? 0.22 : 0.2, rib: !narrow && half > 0.012 });
+  leafBlade(m, base, dir, side, len, half, stations, o.color ?? H.LEAF, { droop: o.droop ?? 0.25, dark: o.dark, flat: far, keel: narrow ? 0.22 : 0.2, rib: !narrow && half > 0.012, skin: skinOf(shape, m.parallel) });
 }
 
 // --- Leaves by habit -----------------------------------------------------------------------------

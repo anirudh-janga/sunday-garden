@@ -313,6 +313,9 @@ A few objects still have no picture; `PLAN.md` says which.
 | [tree-pine](pictures/tree-pine.jpg) (*Picea abies*) | Branches in tiers that sweep down and up again, ragged at the edges, shadow between | Igor Balashov | CC BY 4.0 | [page](https://www.inaturalist.org/observations/93826475) |
 | [tree-bush](pictures/tree-bush.jpg) (*Corylus avellana*) | Broad leaves held out in layers, light through the edges, dark gaps between | moorpoolcathy | CC0 | [page](https://www.inaturalist.org/observations/76987087) |
 | [leaf-clump](pictures/leaf-clump.jpg) (*Alchemilla mollis*) | Round, scalloped leaves overlapping in a low loose mound | elenao1 | CC BY 4.0 | [page](https://www.inaturalist.org/observations/386900265) |
+| [leaf-broad](pictures/leaf-broad.jpg) (*Fagus sylvatica*) | Straight side veins in pairs, each a soft furrow, running out to a toothed edge | bartlomiej5 | CC0 | [page](https://www.inaturalist.org/observations/121252852) |
+| [leaf-plain](pictures/leaf-plain.jpg) (*Prunus laurocerasus*) | A smooth glossy leaf, a strong pale midrib and faint side veins that fade before the edge | udcmrk | CC BY 4.0 | [page](https://www.inaturalist.org/observations/121645728) |
+| [leaf-strap](pictures/leaf-strap.jpg) (*Convallaria majalis*) | Fine veins running side by side the whole length of the leaf | greenjay6 | CC BY 4.0 | [page](https://www.inaturalist.org/observations/116515563) |
 
 ## Meadow, lawn, water and what blows about
 

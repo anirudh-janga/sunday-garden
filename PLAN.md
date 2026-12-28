@@ -8,7 +8,7 @@ moves and by what maths, and the code that draws it. The game reads the same fil
 | What | Where it is kept | What reads it |
 |---|---|---|
 | Pictures, with makers and licences | `references/` | The catalogue, beside each object |
-| Petals cut from photographs | `assets/petals/` | `src/render/petalSheet.ts` |
+| Petals and leaves cut from photographs | `assets/petals/` | `src/render/petalSheet.ts` |
 | Figures and maths of movement | `assets/movement/movement.json` | `src/core/movement.ts`, then each creature and plant |
 | Size, form and colour of each flower | `src/world/species/` | `src/world/flowers.ts` |
 
@@ -17,7 +17,8 @@ moves and by what maths, and the code that draws it. The game reads the same fil
 - 325 objects have a size, a look and a movement written here.
 - 315 are checked against a photograph; 10 have none yet and are judged by eye.
 - 5 flowers have petals cut from their photograph. The rest are drawn by hand from theirs.
-- **Next:** leaves cut from photographs, then the petals of more flowers.
+- Most flowering plants wear leaf veins cut from one of three photographs (broad, smooth, or straight-veined), in their own outline and green.
+- **Next:** the petals of more flowers, and pictures for the objects that have none.
 
 Wings that beat faster than a screen can show are drawn slower, or they would seem to stand still:
 above 8 beats a second, the drawn beat is 8 · (f / 8)^0.2. Creatures are drawn a few times life size so that

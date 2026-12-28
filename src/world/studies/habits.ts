@@ -1,3 +1,4 @@
+import { skinOf } from '../../render/leafSkin';
 import * as THREE from 'three';
 import { lerp } from '../../core/random';
 import { OUTLINE, basalLeaves, farOutline, leafBlade, type Helpers, type LeafShape, type Outline } from '../exotic';
@@ -48,13 +49,13 @@ export function blade(k: Kit, at: THREE.Vector3, d: THREE.Vector3, len: number, 
     const slim = shape === 'thin' || shape === 'strap' || shape === 'blade' || shape === 'ribbon';
     if (!slim && len > 0.03) {
       const wide: Record<string, [number, number]> = { ovate: [1, 0.8], spoon: [0.45, 1], paddle: [0.85, 0.9], lance: [0.85, 0.75] };
-      return oval(k, at, d, len, half, { side, c, droop: o.droop, dark: o.dark, wide: wide[shape] });
+      return oval(k, at, d, len, half, { side, c, droop: o.droop, dark: o.dark, wide: wide[shape], skin: skinOf(shape, k.m.parallel) });
     }
-    return kite(k, at, d, len, half * (slim ? 1.9 : 2.1), { c, at: slim ? 0.35 : 0.48, bend: -(o.droop ?? 0.25) * 0.7, shade: [0.78 * (o.dark ?? 1), 1.06 * (o.dark ?? 1)], up: UP });
+    return kite(k, at, d, len, half * (slim ? 1.9 : 2.1), { c, at: slim ? 0.35 : 0.48, bend: -(o.droop ?? 0.25) * 0.7, shade: [0.78 * (o.dark ?? 1), 1.06 * (o.dark ?? 1)], up: UP, skin: skinOf(shape, k.m.parallel) });
   }
   const st = SHAPES[shape];
   const slim = shape === 'strap' || shape === 'blade' || shape === 'ribbon' || shape === 'thin';
-  leafBlade(k.m, at, d, side, len, half * (k.far ? 1.2 : 1), k.far ? farOutline(st) : st, o.c ? colour(o.c) : k.leaf, { droop: o.droop ?? 0.25, twist: o.twist ?? (k.rng() - 0.5) * 0.3, dark: o.dark, keel: o.keel ?? 0.2, flat: k.far || slim || k.q < 0.55, rib: k.q >= 0.6 && (o.rib ?? (!slim && half > 0.014)) });
+  leafBlade(k.m, at, d, side, len, half * (k.far ? 1.2 : 1), k.far ? farOutline(st) : st, o.c ? colour(o.c) : k.leaf, { droop: o.droop ?? 0.25, twist: o.twist ?? (k.rng() - 0.5) * 0.3, dark: o.dark, keel: o.keel ?? 0.2, flat: k.far || slim || k.q < 0.55, skin: skinOf(shape, k.m.parallel), rib: k.q >= 0.6 && (o.rib ?? (!slim && half > 0.014)) });
 }
 
 /** A tuft of leaves from the ground: straps, blades, a rosette. `rise` in degrees above level. */

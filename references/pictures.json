@@ -2390,5 +2390,29 @@
   "by": "Carol M. Highsmith, Library of Congress",
   "licence": "Public domain",
   "look": "Rounded, uneven stones tumbled along the bank down into the water"
+ },
+ "leaf-broad": {
+  "photo": "205162902.jpeg",
+  "page": 121252852,
+  "shows": "Fagus sylvatica",
+  "by": "bartlomiej5",
+  "licence": "CC0",
+  "look": "Straight side veins in pairs, each a soft furrow, running out to a toothed edge"
+ },
+ "leaf-plain": {
+  "photo": "205869222.jpg",
+  "page": 121645728,
+  "shows": "Prunus laurocerasus",
+  "by": "udcmrk",
+  "licence": "CC BY 4.0",
+  "look": "A smooth glossy leaf, a strong pale midrib and faint side veins that fade before the edge"
+ },
+ "leaf-strap": {
+  "photo": "196688665.jpg",
+  "page": 116515563,
+  "shows": "Convallaria majalis",
+  "by": "greenjay6",
+  "licence": "CC BY 4.0",
+  "look": "Fine veins running side by side the whole length of the leaf"
  }
 }
