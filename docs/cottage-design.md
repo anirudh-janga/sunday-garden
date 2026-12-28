@@ -54,7 +54,7 @@ box, so plants can grow in the corner between the wing and the front wall.
 
 | Opening | Where | What |
 |---|---|---|
-| **Front door** | x = −0.70, 0.86 × 1.85, under the porch | Four planks of uneven width, a shallow arched head, two long iron strap hinges, an iron ring handle, a 0.16 square leaded light at eye height. Painted duck-egg teal, weathered paler toward the bottom. It stands 4° ajar from spring to autumn, shut in winter. |
+| **Front door** | x = −0.70, 0.86 × 1.85, under the porch | Four planks of uneven width, a shallow arched head, two long iron strap hinges, an iron ring handle, a 0.16 square leaded light at eye height. Painted duck-egg teal, weathered paler toward the bottom. It stands 4° ajar. |
 | **Kitchen window** | Front, x = −1.85, 0.80 × 0.85, sill at y = 1.30 | Two-light casement, each light 2 × 3 small panes. |
 | **Parlour window** | Front, x = +1.25, 1.45 × 0.95, sill at y = 1.20 | Three-light casement, each light 2 × 3 panes. The left light stands open 20° in summer. |
 | **Dormer window** | In the dormer | Two-light casement, 2 × 2 panes each. |
@@ -121,8 +121,7 @@ Always present (they are part of the design, not options):
 - **Ivy on the chimney and the left gable**, kept to the lower two thirds.
 - **Window boxes** on the kitchen, parlour and dormer sills, planted by season: bulbs in spring
   (yellow, white, blue), trailing geraniums and petunias in summer (red, pink, white), heather
-  and small chrysanthemums in autumn (rust, gold, plum), evergreen sprigs and red berries in
-  winter. The hanging basket follows the same seasons.
+  and small chrysanthemums in autumn (rust, gold, plum). The hanging basket follows the same seasons.
 
 These use the existing `Vines` system through `vinePaths()`, with the paths re-drawn for the new
 walls.
@@ -131,7 +130,6 @@ walls.
 
 | When | What changes |
 |---|---|
-| **Winter** | A soft blanket of snow on every roof, thicker toward the eaves and rounded at the edge, with a bare melted patch round the chimney. Snow caps on the dormer, porch, sills, bench, barrel lid and log pile. Icicles of different lengths along the front eave. A wreath on the (shut) door. Thicker smoke. |
 | **Autumn** | Fallen leaves in the season's colours scattered on the roof and caught behind the dormer and against the chimney; three pumpkins by the step; the log store full. |
 | **Spring and summer** | Door ajar, the parlour light open in summer, boxes and basket in flower, the log store half empty. |
 | **Rain** | Roof and stone darken and take a sheen (the existing `addWet`). |

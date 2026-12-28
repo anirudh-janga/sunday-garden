@@ -53,7 +53,6 @@ export class NightMagic {
     private readonly heightAt: (x: number, z: number) => number,
     /** Somewhere a firefly might rise from: a flower in bloom, a meadow clump; null if none. */
     private readonly flowerSpot: (rng: () => number) => THREE.Vector3 | null,
-    withFireflies: boolean,
   ) {
     this.group.visible = false;
 
@@ -123,7 +122,7 @@ export class NightMagic {
     this.halos.renderOrder = 3;
     this.group.add(this.halos);
 
-    if (withFireflies) this.flies = this.fireflies();
+    this.flies = this.fireflies();
     this.starField();
   }
 

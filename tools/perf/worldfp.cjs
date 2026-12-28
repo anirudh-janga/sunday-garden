@@ -12,7 +12,7 @@ const save = which === 'user' ? null : require('./garden.cjs');
   const page = await browser.newPage({ viewport: { width: 195, height: 422 } });
   page.on('pageerror', (e) => console.log('pageerror', e.message));
   await page.addInitScript((s) => { localStorage.clear(); if (s) localStorage.setItem('garden-save', s); localStorage.setItem('garden-keep-mown', '1'); }, save);
-  await page.goto(`http://localhost:${process.env.PORT || 4173}/?debug&q=7&season=summer${hash}`, { timeout: 600000 });
+  await page.goto(`http://localhost:${process.env.PORT || 4173}/?debug&q=7&season=${process.env.SEASON || 'summer'}${hash}`, { timeout: 600000 });
   await page.waitForFunction(() => !document.getElementById('loader'), null, { timeout: 600000 });
   const w = page.workers()[0];
   await page.waitForTimeout(3000);

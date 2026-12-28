@@ -1,6 +1,6 @@
-import { peekSeason, type Season } from '../world/season';
+import { peekSeason, SEASONS, type Season } from '../world/season';
 
-const LABEL: Record<Season, string> = { spring: '🌸 Spring', summer: '☀️ Summer', autumn: '🍂 Autumn', winter: '❄️ Winter' };
+const LABEL: Record<Season, string> = { spring: '🌸 Spring', summer: '☀️ Summer', autumn: '🍂 Autumn' };
 
 /**
  * A hidden little card (long-press the camera button) to peek at the garden in another season,
@@ -25,7 +25,7 @@ export function showSeasonPeek(current: Season, peeking: boolean) {
     });
     row.append(b);
   };
-  for (const s of ['spring', 'summer', 'autumn', 'winter'] as Season[]) add(LABEL[s], s === current && peeking, () => peekSeason(s));
+  for (const s of SEASONS) add(LABEL[s], s === current && peeking, () => peekSeason(s));
   add('Today', !peeking, () => peekSeason(null));
   card.append(row);
   card.addEventListener('pointerdown', (e) => e.stopPropagation());

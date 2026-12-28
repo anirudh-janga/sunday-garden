@@ -1,12 +1,11 @@
 import type { FlowerSpecies } from '../world/flowerSpecies';
-import type { Season } from '../world/season';
+import { SEASONS, type Season } from '../world/season';
 import { REGIONS, type RegionKey } from '../world/regions';
 import { icon } from './flowerPicker';
 
-const SEASONS: Season[] = ['spring', 'summer', 'autumn', 'winter'];
-const SEASON_NAME: Record<Season, string> = { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter' };
+const SEASON_NAME: Record<Season, string> = { spring: 'Spring', summer: 'Summer', autumn: 'Autumn' };
 /** The season after this one, and the one after that… (for "coming soon" ordering). */
-const after = (s: Season, k: number) => SEASONS[(SEASONS.indexOf(s) + k) % 4];
+const after = (s: Season, k: number) => SEASONS[(SEASONS.indexOf(s) + k) % SEASONS.length];
 
 type Page = 'contents' | 'now' | RegionKey;
 
@@ -163,7 +162,7 @@ export class FlowerBook {
     if (withNow || !this.atlas) {
       if (first.length) groups.push([`${now} · ${SEASON_NAME[this.season]}`, first]);
       first.forEach((s) => shown.add(s));
-      for (let k = 1; k < 4; k++) {
+      for (let k = 1; k < SEASONS.length; k++) {
         const s = after(this.season, k);
         const l = list.filter((sp) => !shown.has(sp) && sp.seasons.includes(s));
         l.forEach((sp) => shown.add(sp));

@@ -73,7 +73,6 @@ function mushroomGeometry(rng: Rng, capC: THREE.Color): THREE.BufferGeometry {
  */
 export function createForestFloor(ground: Ground, season: Season, seed: number, avoid: (x: number, z: number) => boolean): THREE.Group {
   const group = new THREE.Group();
-  if (season === 'winter') return group; // the ferns have died back under the snow
   const rng = createRng(seed);
   const fernTone = new THREE.Color(season === 'autumn' ? '#9a8a3e' : season === 'spring' ? '#6fa045' : '#4f8a3a');
   const fernMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });

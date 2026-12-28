@@ -619,7 +619,6 @@ body.picking .sound-hint {
 .pill.on.spring { background: #9fcf6a; }
 .pill.on.summer { background: #f2c94c; }
 .pill.on.autumn { background: #e0892f; }
-.pill.on.winter { background: #9ac2e8; }
 .book-colours {
   display: flex;
   gap: 2px;

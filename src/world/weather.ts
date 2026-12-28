@@ -50,7 +50,7 @@ export class Weather {
   private readonly sunView = new THREE.Vector3();
   private readonly grey = new THREE.Color();
 
-  constructor(private readonly snowy: boolean) {
+  constructor() {
     this.rain.push(this.rainStreaks(), this.splashes());
     for (let i = 0; i < MIST_LAYERS; i++) this.mist.push(this.mistLayer(i));
     this.beams = this.sunbeams();
@@ -61,14 +61,9 @@ export class Weather {
     }
   }
 
-  /** Can it rain here (in winter it snows instead)? */
-  allows(kind: WeatherKind): boolean {
-    return !(kind === 'rain' && this.snowy);
-  }
-
   /** Change the weather (blending over a few seconds, or at once when the garden first opens). */
   set(kind: WeatherKind, instant = false) {
-    this.kind = this.allows(kind) ? kind : 'clear';
+    this.kind = kind;
     if (instant) for (const k of WEATHERS) this.mix[k] = k === this.kind ? 1 : 0;
     if (instant && this.kind === 'rain') this.wet = 1;
     this.dirty = true;

@@ -30,7 +30,7 @@ export class Birds {
     this.bus.connect(destination);
     this.bus.connect(reverb).connect(wet).connect(destination);
     this.nextAt = ctx.currentTime + 5; // first song a few seconds after sound starts
-    this.pace = season === 'spring' ? 0.7 : season === 'summer' ? 0.85 : season === 'autumn' ? 1.1 : 2.4;
+    this.pace = season === 'spring' ? 0.7 : season === 'summer' ? 0.85 : 1.1;
   }
 
   /** How lively the birds are (a dawn chorus ≈ 3, midday 1, silent at night or in heavy rain). */

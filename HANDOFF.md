@@ -75,7 +75,8 @@ serve each on its own port, and pass `PORT=<port>` to the script.
 | `worldfp.cjs` | A fingerprint of every built instance (position, scale, colour, per shape). `GARDEN=user OUT=/tmp/a.txt node tools/perf/worldfp.cjs` (the player's garden) or `GARDEN=test`. Diff against `baselines/world-user-9.1.txt` / `world-test-9.1.txt`: identical means nothing moved, vanished or changed colour. (After 9.5 the shape keys differ from the 9.1 files but instance totals per system match: save fresh baselines at the start of 11.1 and diff against those.) |
 | `shapefp.ts` | A fingerprint of every flower and leaf shape, near and far. `npx esbuild tools/perf/shapefp.ts --bundle --platform=node --outfile=/tmp/shapefp.cjs --log-level=error && node /tmp/shapefp.cjs > /tmp/shapes.txt`. Save a fresh baseline before 12.1 (three variants per species now) and after each regional story. |
 | `plantgrid.cjs`, `plantgrid.py` | One close-up tile per plant (three plants, its three variants, in bloom, nothing else in the scene), montaged into labelled sheets. `OUT=dir REGION=africa NEW=1 DSF=2 WAIT=500 node tools/perf/plantgrid.cjs && python3 tools/perf/plantgrid.py dir 4 3`. `IDS=a,b` picks plants, `FARFORM=1` shows the far shapes, `PORT=` another build (for before and after). About 4 s a plant. |
-| `shapebudget.ts`, `seasons.ts`, `atlascheck.ts` | Triangle budgets for every plant (a new plant over budget fails); every shape built in all four seasons with none empty or broken; the plant counts per region. Each is bundled with esbuild and run with node (the command is at the top of the file). |
+| `seasonfp.ts` | A fingerprint of every plant shape in all three seasons, to diff before and after a change that should leave them alone. |
+| `shapebudget.ts`, `seasons.ts`, `atlascheck.ts` | Triangle budgets for every plant (a new plant over budget fails); every shape built in all three seasons with none empty or broken; the plant counts per region. Each is bundled with esbuild and run with node (the command is at the top of the file). |
 | `devices.cjs`, `cottageshots.cjs` | The opening view, the whole garden and the cottage tap on phone, landscape, tablet and desktop screens (`ONLY=phone,tablet`); the cottage from every side (`VIEWS`, `SEASON`, `TIME`). |
 | `farcost.ts` | Near and far triangles per species for a set of plant counts (`COUNTS=<json file>`). The starting point for 12.2's `shapebudget.ts`. |
 | `meshcount.cjs` | Player's garden: non-empty garden meshes (draw calls zoomed out) and triangles drawn at two close views. |
@@ -112,11 +113,9 @@ Inside the world worker, `?debug` exposes globals for `worker.evaluate(...)`: `r
   comes as close as 1.6 m at 15°. Views that frame something should fit it to the screen
   (`distanceToFit` in `world.ts`), not stand a fixed distance off. The roof is most of what is seen; the walls matter up close.
 - Shaders: anything that first appears mid-play compiles then, and that is a hitch (story 9.1).
-  Seasonal dressing (snow, icicles, leaves) should share the cottage's materials or be warmed at
+  Seasonal dressing (fallen leaves, pumpkins) should share the cottage's materials or be warmed at
   load (`src/render/warm.ts`).
 - Rain wetness and moss are material hooks (`addWet`, `addMoss` in `src/render/`).
-- Snow: winter arrives for a northern-hemisphere player on 1 December. 11.2 must not leave the
-  roof bare in winter.
 
 ## 5. Things to know before touching the flowers
 

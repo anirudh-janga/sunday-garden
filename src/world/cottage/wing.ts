@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { lerp } from '../../core/random';
 import { Kit, run, tone } from './kit';
 import { COLOURS, WING } from './plan';
-import { snowSheet, tileField } from './roof';
+import { tileField } from './roof';
 import { stoneCourses, type WallKits } from './walls';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -49,7 +49,7 @@ function logEnd(kit: Kit, rng: () => number, x: number, y: number, z: number, r:
 }
 
 /** The lean-to on the right gable: a board-walled pantry behind and an open log store in front. */
-export function buildWing(kits: WallKits, rng: () => number, snowy: boolean) {
+export function buildWing(kits: WallKits, rng: () => number) {
   const kit = kits.main;
   const far = kits.far;
   const { x0, x1, z0, z1, bayZ } = WING;
@@ -72,8 +72,8 @@ export function buildWing(kits: WallKits, rng: () => number, snowy: boolean) {
   // Logs stacked to chest height against the partition: their pale ends face the front.
   const dark = tone('#3d332b', rng, 0.02);
   kit.quad(V(x0 + 0.15, WING.plinth, bayZ + 0.04), V(x1 - 0.15, WING.plinth, bayZ + 0.04), V(x1 - 0.15, 1.2, bayZ + 0.04), V(x0 + 0.15, 1.2, bayZ + 0.04), dark, V(0, 0, 1));
-  // The log store is full by autumn and through the winter, half empty in the warm months.
-  const rows = far ? 3 : kits.season === 'autumn' || kits.season === 'winter' ? 7 : 4;
+  // The log store is full by autumn, half empty in the warm months.
+  const rows = far ? 3 : kits.season === 'autumn' ? 7 : 4;
   for (let r = 0; r < rows; r++) {
     const y = WING.plinth + 0.09 + r * 0.14;
     const n = Math.floor((x1 - x0 - 0.4) / 0.16) - (r > 3 ? 4 + r : 0);
@@ -111,14 +111,6 @@ export function buildWing(kits: WallKits, rng: () => number, snowy: boolean) {
       return c;
     },
   });
-  if (snowy) {
-    snowSheet(kit, rng, {
-      P: (u, v, out) => out.set(lerp(EAVE_X, x0, u), lerp(WING.roofLow, WING.roofHigh, u), lerp(-SIDE, SIDE, v)),
-      outward: V(Math.sin(slope), Math.cos(slope), 0),
-      rows: far ? 4 : 9,
-      cols: far ? 5 : 11,
-    });
-  }
   if (!far) {
     const batten = tone(COLOURS.batten, rng, 0.02);
     const n = V(Math.sin(slope), Math.cos(slope), 0).multiplyScalar(-0.035);
