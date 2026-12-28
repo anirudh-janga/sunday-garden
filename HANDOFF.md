@@ -48,9 +48,9 @@ if something in them turns out wrong, change the document in the same commit and
 5. Open a PR into `master` with the GitHub MCP tool (`mcp__github__create_pull_request`), then
    merge it (`mcp__github__merge_pull_request`, method `merge`). Use the owner/repo the session's
    GitHub scope lists (`asrijanga/garden-game` has worked; the repository now lives at
-   `anirudh-janga/garden-game` and the old name redirects). There is no `gh` CLI.
+   `anirudh-janga/sunday-garden`, renamed from `garden-game`, and the old names redirect). There is no `gh` CLI.
 6. Deploy: `tools/ship/deploy.sh` (pulls master, builds, pushes `master:main`, waits until
-   https://anirudh-janga.github.io/garden-game/ serves the new `index-*.js`). Only `main` deploys.
+   https://anirudh-janga.github.io/sunday-garden/ serves the new `index-*.js`). Only `main` deploys.
 7. Never force-push or rewrite history. No model names in commits, PRs or code.
 
 ## 3. Test tools (`tools/perf/`)

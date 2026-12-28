@@ -53,7 +53,7 @@ self.addEventListener('fetch', (event) => {
 });
 `;
 
-// Relative base so the build works under the GitHub Pages sub-path (/garden-game/).
+// Relative base so the build works under the GitHub Pages sub-path (/sunday-garden/).
 export default defineConfig({
   base: './',
   plugins: [serviceWorker()],

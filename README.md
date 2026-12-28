@@ -1,8 +1,8 @@
-# Garden
+# Sunday Garden
 
 A cozy, painterly, procedural garden builder for iPhone browsers.
 
-**Play:** https://anirudh-janga.github.io/garden-game/
+**Play:** https://anirudh-janga.github.io/sunday-garden/
 
 See [BACKLOG.md](BACKLOG.md) for the plan and current status.
 
