@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Patches, sharedGeometry, swapDetail } from '../render/patches';
 import { addWet } from '../render/wet';
+import { photoSurface } from '../render/surface';
 import { addMoss, mossAttribute, mossStart } from '../render/moss';
 import { touch, tintable } from '../render/touch';
 import { regrow } from '../core/regrow';
@@ -168,6 +169,7 @@ export class Stones {
       const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
       addMoss(mat, { time: 240, amount: trodden ? 0.85 : 0.8, trodden });
       addWet(mat);
+      photoSurface(mat, 'stone');
       return mat;
     };
     const mats: Record<StoneKind, THREE.MeshLambertMaterial> = { step: material(true), shore: material(false) };

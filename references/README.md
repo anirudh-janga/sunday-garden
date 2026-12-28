@@ -416,3 +416,13 @@ The wind chimes still have no picture; `PLAN.md` says which.
 | [fish-2](pictures/fish-2.jpg) (*Cyprinus rubrofuscus*) | White with sharp-edged patches of red-orange along the back | harumkoh | CC BY-SA 4.0 | [page](https://www.inaturalist.org/observations/2539957) |
 | [fish-3](pictures/fish-3.jpg) (*Cyprinus rubrofuscus*) | Clear yellow with a net of scales, paler fins, short barbels | animalia333 | CC0 | [page](https://www.inaturalist.org/observations/417891821) |
 | [bunny-baby](pictures/bunny-baby.jpg) (*Oryctolagus cuniculus*) | A short round body, ears shorter than the head is long | alexislours | CC BY 4.0 | [page](https://www.inaturalist.org/observations/83624539) |
+
+## Surfaces
+
+| Picture | What to look at | By | Licence | Source |
+|---|---|---|---|---|
+| [surface-stone](pictures/surface-stone.jpg) (*Rhizocarpon geographicum*) | Granite: fine pale grain, patches of dark lichen | zebedeugalinha | CC BY 4.0 | [page](https://www.inaturalist.org/observations/297696071) |
+| [surface-wood](pictures/surface-wood.jpg) (*Weathered boards (under a find from a bird, Aves)*) | Boards: close, even rings and a few long cracks that follow them | lukemcooo | CC BY 4.0 | [page](https://www.inaturalist.org/observations/116036042) |
+| [surface-bark](pictures/surface-bark.jpg) (*Quercus alba*) | Oak bark: long upright ridges, broken across into plates | micah\_lee | CC BY 4.0 | [page](https://www.inaturalist.org/observations/329722786) |
+| [surface-fur](pictures/surface-fur.jpg) (*Sylvilagus floridanus*) | Fur: short hairs, dark and pale together, all lying back along the body | aparrot1 | CC0 | [page](https://www.inaturalist.org/observations/303620022) |
+| [surface-feather](pictures/surface-feather.jpg) (*Anas diazi × platyrhynchos*) | Feathers: each with a dark middle and a pale edge, overlapping toward the tail | tristanmcknight | CC BY 4.0 | [page](https://www.inaturalist.org/observations/146800961) |

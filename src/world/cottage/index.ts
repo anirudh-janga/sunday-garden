@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { photoPieces } from '../../render/surface';
 import type { Perch } from '../perchingBirds';
 import type { NightLight } from '../nightMagic';
 import { createRng, lerp } from '../../core/random';
@@ -68,6 +69,7 @@ export class Cottage {
     this.glow = near.glow;
     this.triangles = near.triangles;
     this.bodyMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+    photoPieces(this.bodyMat);
     addWet(this.bodyMat, 0.8); // roof and stone darken and take a sheen in the rain
     this.glassMat = new THREE.MeshLambertMaterial({ color: '#3a2a1a', emissive: '#ffbf6e', emissiveIntensity: 1.6 });
     this.body = new THREE.Mesh(near.body, this.bodyMat);

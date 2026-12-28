@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { photoSurface } from '../render/surface';
 import { makeCanvas } from '../engine/env';
 import { cullers, InstanceCuller } from '../render/cull';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -416,6 +417,7 @@ function foliageMaterial(map: THREE.Texture): THREE.MeshLambertMaterial {
 function woodMaterial(): THREE.MeshLambertMaterial {
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
   addWind(mat, `clamp(position.y / ${TREE_REF_HEIGHT.toFixed(1)}, 0.0, 1.0)`, undefined, TREE_SWAY, TREE_REF_HEIGHT);
+  photoSurface(mat, 'bark');
   return mat;
 }
 

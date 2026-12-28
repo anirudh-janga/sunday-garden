@@ -364,13 +364,13 @@
   "bridge": {
    "size": "life size, judged by eye",
    "match": "Rounded edges, uneven tone, grain and moss",
-   "moves": "Bends with each gust as it passes over.",
+   "moves": "Stands still.",
    "code": "src/game/bridgeBuilder.ts"
   },
   "path": {
    "size": "life size, judged by eye",
    "match": "Rounded edges, uneven tone, grain and moss",
-   "moves": "Bends with each gust as it passes over.",
+   "moves": "Stands still.",
    "code": "src/world/stones.ts"
   },
   "lawn": {
@@ -382,19 +382,19 @@
   "stone-step": {
    "size": "life size, judged by eye",
    "match": "Rounded edges, uneven tone, grain and moss",
-   "moves": "Bends with each gust as it passes over.",
+   "moves": "Stands still.",
    "code": "src/world/stones.ts"
   },
   "stone-shore": {
    "size": "life size, judged by eye",
    "match": "Rounded edges, uneven tone, grain and moss",
-   "moves": "Bends with each gust as it passes over.",
+   "moves": "Stands still.",
    "code": "src/world/stones.ts"
   },
   "boulder": {
    "size": "life size, judged by eye",
    "match": "Rounded edges, uneven tone, grain and moss",
-   "moves": "Bends with each gust as it passes over.",
+   "moves": "Stands still.",
    "code": "src/world/boulders.ts"
   },
   "pond": {

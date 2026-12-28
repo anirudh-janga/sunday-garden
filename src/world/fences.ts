@@ -3,6 +3,7 @@ import { Patches, sharedGeometry, swapDetail } from '../render/patches';
 import { touch, tintable } from '../render/touch';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { WOOD, grain, photoPieces, photoSurface } from '../render/surface';
 import { createRng, hashJitter, lerp } from '../core/random';
 import { regrow } from '../core/regrow';
 import { addWind } from '../render/wind';
@@ -64,7 +65,7 @@ function picketPostGeometry(seed: number): THREE.BufferGeometry {
   cap.rotateY(Math.PI / 4);
   cap.translate(0, h + 0.03, 0);
   const tone = weathered('#f1ebdf', rng);
-  return mergeGeometries([colorize(flat(post), tone), colorize(flat(cap), tone)]);
+  return grain(mergeGeometries([colorize(flat(post), tone), colorize(flat(cap), tone)]), WOOD);
 }
 
 /** A picket board with a pointed top, 1 m tall before scaling. Origin at its foot. */
@@ -81,14 +82,14 @@ function picketGeometry(seed: number): THREE.BufferGeometry {
   s.closePath();
   const g = new THREE.ExtrudeGeometry(s, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.003, bevelSegments: 1 });
   g.translate(0, 0, -0.009);
-  return colorize(g, weathered('#f3eee3', rng, 0.35));
+  return grain(colorize(g, weathered('#f3eee3', rng, 0.35)), WOOD);
 }
 
 /** A painted rail, 1 m long along x before scaling. Origin at its middle. */
 function railGeometry(seed: number): THREE.BufferGeometry {
   const rng = createRng(seed);
   const g = new RoundedBoxGeometry(1, 0.055, 0.03, 1, 0.008);
-  return colorize(flat(g), weathered('#ece5d6', rng, 0));
+  return grain(colorize(flat(g), weathered('#ece5d6', rng, 0)), WOOD);
 }
 
 /** A rough-split, silvered wooden post, 1.15 m, slightly tapered and out of round. */
@@ -106,7 +107,7 @@ function logPostGeometry(seed: number): THREE.BufferGeometry {
   }
   g.translate(0, h / 2, 0);
   g.computeVertexNormals();
-  return colorize(flat(g), weathered('#9a8b78', rng, 0.4));
+  return grain(colorize(flat(g), weathered('#9a8b78', rng, 0.4)), WOOD);
 }
 
 /** A split log rail, 1 m along x before scaling: flattish, with knots of darker grain. */
@@ -123,13 +124,13 @@ function logGeometry(seed: number): THREE.BufferGeometry {
   }
   g.computeVertexNormals();
   const base = weathered('#8f806c', rng, 0);
-  return colorize(flat(g), (x, y, z) => base(x, y, z).multiplyScalar(Math.sin(x * 23 + ph) > 0.93 ? 0.75 : 1));
+  return grain(colorize(flat(g), (x, y, z) => base(x, y, z).multiplyScalar(Math.sin(x * 23 + ph) > 0.93 ? 0.75 : 1)), WOOD);
 }
 
 /** Two peeled willow rods, one passing each stake in front and the next behind, 1 m long before scaling, bent in and out round four stakes a third of its length apart. */
 function withyGeometry(seed: number): THREE.BufferGeometry {
   const rng = createRng(seed);
-  return mergeGeometries([withyRod(rng, 1, 0), withyRod(rng, -1, 0.0185)]);
+  return grain(mergeGeometries([withyRod(rng, 1, 0), withyRod(rng, -1, 0.0185)]), WOOD);
 }
 function withyRod(rng: () => number, way: number, lift: number): THREE.BufferGeometry {
   const [ph, bow] = [rng() * 6, way * lerp(0.85, 1.1, rng())];
@@ -297,9 +298,11 @@ export class Fences {
     private readonly onArrive: (shape: PartShape, at: THREE.Vector3) => void,
   ) {
     const wood = new THREE.MeshLambertMaterial({ vertexColors: true });
+    photoPieces(wood);
     // Wall and edging stones gather moss on their tops over a few minutes, as boulders do.
     const stone = new THREE.MeshLambertMaterial({ vertexColors: true });
     addMoss(stone, { time: 240, amount: 0.75, trodden: false });
+    photoSurface(stone, 'stone');
     const hedge = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     // (Its leaves are lit the way the hedge faces, whichever side of them shows.)
     // Leafy, clipped-box texture: small-leaf speckle and darker hollows, from world position, so

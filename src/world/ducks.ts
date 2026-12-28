@@ -1,5 +1,6 @@
 import { TAU, birdBeat, drawnTurn, figure, hullSpeed } from '../core/movement';
 import * as THREE from 'three';
+import { photoSurface } from '../render/surface';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ball, foldWing, limb, loft, speckle, vane, type Ring, type Spot } from './loft';
@@ -28,6 +29,7 @@ interface Model {
 export function buildDuck(look: Look, rng: Rng): Model {
   const chick = look === 'chick' || look === 'whiteChick';
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  photoSurface(mat, 'feather');
   const tone = lerp(0.95, 1.05, rng());
   const up = (s: Spot) => Math.sin(s.a);
   // The hen's feathers: dark centres, buff edges.

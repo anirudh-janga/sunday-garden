@@ -8,6 +8,7 @@ import { regrow } from '../core/regrow';
 import type { WindField } from '../render/wind';
 import { Flag } from './flag';
 import { ChimeSet } from './chimes';
+import { WOOD, grain, photoPieces } from '../render/surface';
 
 export type PropKind = 'bench' | 'lantern' | 'birdhouse' | 'gazebo' | 'flag' | 'chimes';
 
@@ -17,6 +18,7 @@ type Rng = () => number;
 function block(w: number, h: number, d: number, x: number, y: number, z: number, color: THREE.Color, round = 0.012, rot?: THREE.Euler): THREE.BufferGeometry {
   // (A rounded box is built as loose triangles already.)
   const g = new RoundedBoxGeometry(w, h, d, 1, Math.min(round, w / 2.1, h / 2.1, d / 2.1));
+  grain(g, WOOD);
   if (rot) g.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(rot));
   g.translate(x, y, z);
   return paint(g, color);
@@ -31,6 +33,7 @@ function paint(g: THREE.BufferGeometry, color: THREE.Color, shade = true): THREE
     col.set([color.r * k, color.g * k, color.b * k], i * 3);
   }
   if (g.attributes.uv) g.deleteAttribute('uv');
+  if (!g.attributes.aSkin) grain(g, 0);
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   return g.index ? g.toNonIndexed() : g;
 }
@@ -74,7 +77,7 @@ function lanternGeometry(rng: Rng): { body: THREE.BufferGeometry; glass: THREE.B
   parts.push(paint(new THREE.SphereGeometry(0.025, 8, 6).translate(0, top + 0.4, 0), iron));
   const glass = new THREE.BoxGeometry(0.16, 0.24, 0.16).translate(0, top + 0.13, 0);
   glass.deleteAttribute('uv');
-  return { body: mergeGeometries(parts), glass };
+  return { body: grain(mergeGeometries(parts), 0), glass }; // (iron, not wood)
 }
 
 /** A painted birdhouse on a wooden post: pitched roof, round door, a little perch. */
@@ -96,7 +99,7 @@ function birdhouseGeometry(rng: Rng): THREE.BufferGeometry {
   s.lineTo(0, 0.31);
   s.lineTo(-0.11, 0.2);
   s.closePath();
-  const house = new THREE.ExtrudeGeometry(s, { depth: 0.2, bevelEnabled: false });
+  const house = grain(new THREE.ExtrudeGeometry(s, { depth: 0.2, bevelEnabled: false }), WOOD);
   house.translate(0, h + 0.02, -0.1);
   parts.push(paint(house, body));
   // Roof: two boards meeting at the ridge, overhanging all round.
@@ -133,6 +136,7 @@ function shingled(k: number, from: number, r: number, eave: number, rise: number
       const col = new Float32Array(36);
       for (let v = 0; v < 12; v++) col.set(c.clone().multiplyScalar(v < 6 ? 1 : 0.6).toArray(), v * 3);
       g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      grain(g, 0.8);
       parts.push(g);
       u = next;
     }
@@ -157,7 +161,7 @@ function gazeboPieces(rng: Rng): { geo: THREE.BufferGeometry; roof?: boolean }[]
   const ang = (k: number) => Math.PI / 2 + Math.PI / 8 + (k * Math.PI) / 4;
   const at = (k: number, r: number) => new THREE.Vector2(Math.cos(ang(k)) * r, Math.sin(ang(k)) * r);
   // Deck: a low octagonal platform of boards, with a step at the entrance.
-  const plat = new THREE.CylinderGeometry(R + 0.25, R + 0.3, 0.2, 8, 1).rotateY(Math.PI / 8).translate(0, 0.1, 0);
+  const plat = grain(new THREE.CylinderGeometry(R + 0.25, R + 0.3, 0.2, 8, 1), WOOD).rotateY(Math.PI / 8).translate(0, 0.1, 0);
   const deckParts = [paint(plat, deck)];
   deckParts.push(block(1.1, 0.1, 0.35, 0, 0.05, R + 0.4, deck.clone().multiplyScalar(0.92), 0.02));
   pieces.push({ geo: mergeGeometries(deckParts) });
@@ -211,7 +215,7 @@ function gazeboPieces(rng: Rng): { geo: THREE.BufferGeometry; roof?: boolean }[]
     }
     g.deleteAttribute('uv');
     g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    pieces.push({ geo: mergeGeometries([g.toNonIndexed(), shingles]), roof: true });
+    pieces.push({ geo: mergeGeometries([grain(g.toNonIndexed(), 0), shingles]), roof: true });
   }
   const top = eave + rise - 0.05;
   pieces.push({ geo: mergeGeometries([paint(new THREE.CylinderGeometry(0.06, 0.09, 0.14, 8).translate(0, top + 0.05, 0), white), paint(new THREE.SphereGeometry(0.08, 10, 8).translate(0, top + 0.18, 0), white)]) });
@@ -288,6 +292,8 @@ export class Props {
   onChime: (freq: number, volume: number, at: THREE.Vector3) => void = () => {};
 
   constructor(private readonly onLand: (kind: PropKind, at: THREE.Vector3, piece?: boolean) => void) {
+    photoPieces(this.wood);
+    photoPieces(this.roof);
     const vr = createRng(77);
     const mesh = (g: THREE.BufferGeometry, m: THREE.Material) => {
       const x = new THREE.Mesh(g, m);

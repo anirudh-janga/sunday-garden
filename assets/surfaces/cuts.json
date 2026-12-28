@@ -1,0 +1,10 @@
+{
+ "note": "Where each surface is cut from: `at` is the middle of the patch in the photograph's pixels, `size` how much of it (along, across), `turn` how far the grain leans (degrees), `sheet` and `channel` where it goes. See tools/surfaces.py.",
+ "cuts": {
+  "stone": {"from": "surface-stone", "at": [880, 430], "size": [520, 520], "sheet": 0, "channel": 0},
+  "wood": {"from": "surface-wood", "at": [1560, 400], "size": [700, 330], "turn": -31, "sheet": 0, "channel": 1},
+  "bark": {"from": "surface-bark", "at": [810, 900], "size": [500, 500], "sheet": 0, "channel": 2},
+  "fur": {"from": "surface-fur", "at": [1270, 1120], "size": [460, 460], "sheet": 1, "channel": 0},
+  "feather": {"from": "surface-feather", "at": [1060, 760], "size": [400, 230], "sheet": 1, "channel": 1}
+ }
+}
