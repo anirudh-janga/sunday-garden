@@ -62,11 +62,11 @@ export class Frame {
 
 /** How a surface is coloured: `[shade, edge, own]`. `edge` runs to the flower's second colour; `own` is a colour of its own, whatever the flower's. */
 type Paint = [number, number, THREE.Color?];
-interface Point { p: THREE.Vector3; n: THREE.Vector3; c: Paint }
-interface Hinge { hinge?: THREE.Vector3; axis?: THREE.Vector3; close?: number; petal?: boolean; color?: THREE.Color }
+export interface Point { p: THREE.Vector3; n: THREE.Vector3; c: Paint }
+export interface Hinge { hinge?: THREE.Vector3; axis?: THREE.Vector3; close?: number; petal?: boolean; color?: THREE.Color }
 
 /** One smoothly shaded triangle. */
-function tri(k: Kit, a: Point, b: Point, c: Point, o: Hinge) {
+export function tri(k: Kit, a: Point, b: Point, c: Point, o: Hinge) {
   const petal = o.petal ?? true;
   // (Petals are thin: one that hangs face down still glows with the light from above.)
   if (petal) for (const v of [a, b, c]) if (v.n.y < 0) v.n = v.n.clone().setY(v.n.y * -0.6).normalize();
