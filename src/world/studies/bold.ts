@@ -1,5 +1,5 @@
 import { Frame, GOLD, V, ballDir, bud, cane, colour, disc, floret, kite, petal, ring, speck, stalk, studded, thread, tri, turned, type Kit } from '../parts';
-import { arching, blade, cut, dir, spire, stalked, tuft, upStem, type Bloom, type Leaves, type Study } from './habits';
+import { arching, blade, cut, dir, spire, stalked, swords, tuft, upStem, type Bloom, type Leaves, type Study } from './habits';
 import type * as THREE from 'three';
 
 /** Torches, brushes, bracts, spathes and orchids: the big, bold, mostly hot-country flowers. */
@@ -230,6 +230,24 @@ export const BOLD: Record<string, Study> = {
     floret(k, F, { n: 5, r: 0.0135 * s, w: 0.62, a: 1.45, edge: [0, 0.2] });
     if (!k.far) for (const a of [-0.2, 0.2]) thread(k, F.o, F.at(0.007 * s, T + a, 0.033 * s), 0.0009 * s, '#f0703a');
   }, { n: 88, per: 11, from: 0.62, size: [1.25, 0.75], rise: [8, 55], stalk: [0.105, 0.018], buds: 0.72, crowd: 1, r: 0.0088, c: '#c0583a', leaves: [upStem(9, 0.21, 0.085, { shape: 'heart', rise: 12, from: 0.08, to: 0.56, shrink: 0.55, c: '#3f7a38' })] }),
+  'kangaroo-paw': stalked((k, F, s) => {
+    // A fan of furry tubes on red stalks, each curving up and split at its tip into the claws of a paw.
+    const n = k.far ? 5 : k.q < 0.6 ? 7 : 9;
+    for (let i = 0; i < n; i++) {
+      const f = (i / (n - 1)) * 2 - 1;
+      const d = F.x.clone().multiplyScalar(Math.sin(f * 1.25)).addScaledVector(F.y, Math.cos(f * 1.25)).addScaledVector(F.u, (i % 2 ? 0.34 : -0.1) + 0.2 * k.rng()).normalize();
+      const p = F.o.clone().addScaledVector(F.x, f * 0.03 * s).addScaledVector(F.y, (0.012 - 0.016 * f * f) * s);
+      if (!k.far) stalk(k, F.at(0, 0, -0.012 * s), p, 0.0022 * s, colour('#a8322a'));
+      const L = (0.058 + 0.012 * k.rng()) * s;
+      const m = p.clone().addScaledVector(d, L * 0.55);
+      const e = d.clone().addScaledVector(F.y, 0.45).normalize();
+      turned(k, new Frame(p, d), { profile: [[0.0042 * s, 0], [0.0075 * s, L * 0.3], [0.0062 * s, L * 0.58]], sides: k.far ? 3 : 4, outside: true, shade: [0.62, 0.95], edge: [0, 0.5] });
+      if (k.far) { kite(k, m, e, L * 0.45, 0.012 * s, { up: F.u, edge: [0.5, 1] }); continue; }
+      const c = V().crossVectors(e, F.u).normalize();
+      for (const w of [-0.75, -0.28, 0.28, 0.75]) kite(k, m, e.clone().addScaledVector(c, w * 0.8).addScaledVector(F.u, 0.2 - Math.abs(w) * 0.2).normalize(), L * 0.36, 0.0052 * s, { up: F.u, at: 0.4, fold: 0.4, edge: [0.5, 1], shade: [0.9, 1.12] });
+      if (k.q > 0.6) for (const w of [-0.3, 0, 0.3]) speck(k, m.clone().addScaledVector(e, L * 0.34).addScaledVector(c, w * L * 0.4), F.u, 0.0026 * s, '#e8b83a');
+    }
+  }, { heads: 4, split: 0.5, spread: 0.24, nod: [0.15, 0.6], r: 0.0056, c: '#9a3428', leaves: [swords(7, 0.36, 0.0115, { c: '#5f8a4c' })] }),
   // --- Bracts
   'king-protea': stalked(big(1.35, (k, F, s) => {
     bracts([[13, 0.115, 0.03, 0.95, 0.55, 0], [12, 0.105, 0.028, 0.72, 0.38, 0.006], [9, 0.06, 0.026, 1.35, 1.0, -0.014]], { stripe: undefined, cup: 0.4 })(k, F, s);
