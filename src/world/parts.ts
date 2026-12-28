@@ -1,4 +1,4 @@
-import { type Skin, skinOf, skinUV } from '../render/leafSkin';
+import { type Skin, petalUV, skinOf, skinUV } from '../render/leafSkin';
 import * as THREE from 'three';
 import { lerp } from '../core/random';
 import type { FlowerMesh } from './flowerMesh';
@@ -143,6 +143,15 @@ export function petal(k: Kit, F: Frame, az: number, o: PetalShape) {
     if (Math.abs(da) < 0.02) return [Math.sin(a0) * t, Math.cos(a0) * t];
     return [(Math.cos(a0) - Math.cos(a0 + da * t)) / da, (Math.sin(a0 + da * t) - Math.sin(a0)) / da];
   };
+  const slim = o.len > o.wid * 2.6;
+  // How wide it is there, so that the veins of the photograph spread with it.
+  const widthAt = (t: number) => {
+    const at = OUTLINE[tip];
+    const i = Math.max(1, at.findIndex(([x]) => x >= t));
+    if (t >= at[at.length - 1][0]) return 1;
+    const [[x0, y0], [x1, y1]] = [i === 1 ? [0, o.base ?? 0.3] : at[i - 1], at[i]];
+    return lerp(y0, y1, (t - x0) / (x1 - x0));
+  };
   const at = (t: number, w: number): Point => {
     const a = a0 + da * t;
     const [r, y] = line(t);
@@ -152,7 +161,7 @@ export function petal(k: Kit, F: Frame, az: number, o: PetalShape) {
     const p = hinge.clone().addScaledVector(out, r * len).addScaledVector(F.y, y * len).addScaledVector(s, w * half).addScaledVector(nrm, lift);
     const n = nrm.clone().addScaledVector(side, -w * (0.35 + cup)).normalize();
     const own = all ?? (tipC && t > 0.85 ? tipC : eye && t < o.eye![1] ? eye : stripe && Math.abs(w) < 0.01 && t < 0.9 ? stripe : undefined);
-    return { p, n, c: [lerp(s0, s1, Math.pow(t, 0.7)) * (1 - 0.05 * Math.abs(w)), clamp(lerp(e0, e1, Math.pow(t, 1.5))), own] };
+    return { p, n, c: [lerp(s0, s1, Math.pow(t, 0.7)) * (1 - 0.05 * Math.abs(w)), clamp(lerp(e0, e1, Math.pow(t, 1.5))), own], uv: petalUV(slim, t, w / Math.max(0.05, widthAt(t))) };
   };
   const axis = V().crossVectors(out, F.y).normalize();
   const h: Hinge = { hinge, axis, close: Math.max(0, (a0 * 0.6 + a1 * 0.4) - (o.bud ?? 0.1)) };

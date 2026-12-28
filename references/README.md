@@ -13,12 +13,13 @@ your own. The [catalogue](../catalogue.html) shows each photograph beside the ob
 - Add it to `pictures.json` (what it shows, who made it, the licence, the page it came from, and what to look at), then run `tools/references.ts`, which writes this page.
 
 These pictures were made smaller; nothing else was changed. Most came from iNaturalist, and a few from the
-Library of Congress (Carol M. Highsmith's photographs, which she gave to the public). Each licence was read there on 28 December 2026. Licence texts: [CC0](https://creativecommons.org/publicdomain/zero/1.0/),
+Library of Congress (Carol M. Highsmith's photographs, which she gave to the public), NASA and the Metropolitan
+Museum of Art's open collection. Each licence was read there on 28 December 2026. Licence texts: [CC0](https://creativecommons.org/publicdomain/zero/1.0/),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The names of living things are the ones iNaturalist uses, so a few differ from the older names in the game.
 Where a garden variety has no good free photograph, the picture is of its nearest wild relative.
-A few objects still have no picture; `PLAN.md` says which.
+The wind chimes still have no picture; `PLAN.md` says which.
 
 ## Flowers: Europe
 
@@ -346,6 +347,14 @@ A few objects still have no picture; `PLAN.md` says which.
 | [gazebo](pictures/gazebo.jpg) (*Gazebo at the Magnolia House and Gardens plantation site in North Charleston, South Carolina*) | Slim posts, a pointed many-sided roof with a finial, open sides, set down in the grass | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2017879929/) |
 | [bench](pictures/bench.jpg) (*Bench and flowers in the sculpture garden at the James & Meryl Hearst Center for the Arts in Cedar Falls, Iowa*) | A curved wooden back with upright slats, set among plants | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2016630484/) |
 | [fence-picket](pictures/fence-picket.jpg) (*Even the picket fence has a dog theme at the Dog Chapel, indeed, a quite serious chapel devoted to departed and/or beloved canine pets. Opened in 1995 on a hillside ("Dog Mountain") in St. Johnsbury, Vermont by Stephen Huneck, the chapel welcomes visitors and hosts special devotionals for "man's best friend"*) | White upright boards with gaps between, cast a little unevenly along the slope | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2017884067/) |
+| [fence-rustic](pictures/fence-rustic.jpg) (*Split-rail fence at the Guilford National Military Park in Greensboro, North Carolina*) | Rough split rails, silvered by weather, no two the same thickness | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2017881360/) |
+| [lantern](pictures/lantern.jpg) (*Lanterns on the State Capitol grounds in Harrisburg, Pennsylvania*) | A lamp on a slim post, standing over the lawn | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2019690642/) |
+| [path](pictures/path.jpg) (*Scene at the eclectic Mandala Gardens, which the owners, who also offer yoga training, describe as "a creative*) | Flat stones of every size and shape, turf and earth showing between them | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2020721475/) |
+| [fence-brick-edge](pictures/fence-brick-edge.jpg) (*Pathway past Jubilee Cottage, which is used for meetings and educational gatherings, at Goodwood Museum & Gard*) | Bricks laid close in rows, each a slightly different red, edges worn | Carol M. Highsmith, Library of Congress | Public domain | [page](https://www.loc.gov/item/2020720329/) |
+| [birdhouse](pictures/birdhouse.jpg) (*Tachycineta bicolor*) | Plain boards, a roof that overhangs the front, a round hole near the top | truthseqr | CC0 | [page](https://www.inaturalist.org/observations/74998147) |
+| [boulder](pictures/boulder.jpg) (*Rhizocarpon geographicum*) | A rounded back, patched with pale lichen, moss creeping up from below | zebedeugalinha | CC BY 4.0 | [page](https://www.inaturalist.org/observations/297696071) |
+| [fence-willow-edge](pictures/fence-willow-edge.jpg) (*Basket*) | A basket, for its weave: each strip passes over one upright and under the next, and the next row does the opposite | The Metropolitan Museum of Art | CC0 | [page](https://www.metmuseum.org/art/collection/search/319012) |
+| [flag](pictures/flag.jpg) (*KSC-2014-4035*) | Held along one side only; the cloth hangs in folds from the upper corner | NASA | Public domain | [page](https://images.nasa.gov/details/KSC-2014-4035) |
 
 ## Butterflies
 
@@ -396,6 +405,7 @@ A few objects still have no picture; `PLAN.md` says which.
 | [duck-chick](pictures/duck-chick.jpg) (*Anas platyrhynchos*) | Dark brown down above, yellow below, a dark line through the eye | carolannvermeer | CC BY 4.0 | [page](https://www.inaturalist.org/observations/167610980) |
 | [duck-whitechick](pictures/duck-whitechick.jpg) (*Anas platyrhynchos*) | All-over yellow down and a pinkish bill (the one on the left) | murielle3 | CC0 | [page](https://www.inaturalist.org/observations/72892624) |
 | [bird-overhead](pictures/bird-overhead.jpg) (*Hirundo rustica*) | Wings spread and swept, feather tips parted, the tail fanned | aparrot1 | CC0 | [page](https://www.inaturalist.org/observations/307849106) |
+| [birdhouse](pictures/birdhouse.jpg) (*Tachycineta bicolor*) | Plain boards, a roof that overhangs the front, a round hole near the top | truthseqr | CC0 | [page](https://www.inaturalist.org/observations/74998147) |
 
 ## Rabbit and koi
 

@@ -45,12 +45,13 @@ your own. The [catalogue](../catalogue.html) shows each photograph beside the ob
 - Add it to \`pictures.json\` (what it shows, who made it, the licence, the page it came from, and what to look at), then run \`tools/references.ts\`, which writes this page.
 
 These pictures were made smaller; nothing else was changed. Most came from iNaturalist, and a few from the
-Library of Congress (Carol M. Highsmith's photographs, which she gave to the public). Each licence was read there on 28 December 2026. Licence texts: [CC0](https://creativecommons.org/publicdomain/zero/1.0/),
+Library of Congress (Carol M. Highsmith's photographs, which she gave to the public), NASA and the Metropolitan
+Museum of Art's open collection. Each licence was read there on 28 December 2026. Licence texts: [CC0](https://creativecommons.org/publicdomain/zero/1.0/),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The names of living things are the ones iNaturalist uses, so a few differ from the older names in the game.
 Where a garden variety has no good free photograph, the picture is of its nearest wild relative.
-A few objects still have no picture; \`PLAN.md\` says which.
+The wind chimes still have no picture; \`PLAN.md\` says which.
 
 ${parts.join('\n')}`);
 console.log(wrong.join('\n') || `OK: ${list.length} pictures`);

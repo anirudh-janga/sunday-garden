@@ -2414,5 +2414,69 @@
   "by": "greenjay6",
   "licence": "CC BY 4.0",
   "look": "Fine veins running side by side the whole length of the leaf"
+ },
+ "fence-rustic": {
+  "photo": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:44500:44545/full/pct:25/0/default.jpg",
+  "page": "https://www.loc.gov/item/2017881360/",
+  "shows": "Split-rail fence at the Guilford National Military Park in Greensboro, North Carolina",
+  "by": "Carol M. Highsmith, Library of Congress",
+  "licence": "Public domain",
+  "look": "Rough split rails, silvered by weather, no two the same thickness"
+ },
+ "lantern": {
+  "photo": "https://tile.loc.gov/storage-services/service/pnp/highsm/58200/58218v.jpg",
+  "page": "https://www.loc.gov/item/2019690642/",
+  "shows": "Lanterns on the State Capitol grounds in Harrisburg, Pennsylvania",
+  "by": "Carol M. Highsmith, Library of Congress",
+  "licence": "Public domain",
+  "look": "A lamp on a slim post, standing over the lawn"
+ },
+ "path": {
+  "photo": "https://tile.loc.gov/storage-services/service/pnp/highsm/59200/59279v.jpg",
+  "page": "https://www.loc.gov/item/2020721475/",
+  "shows": "Scene at the eclectic Mandala Gardens, which the owners, who also offer yoga training, describe as \"a creative",
+  "by": "Carol M. Highsmith, Library of Congress",
+  "licence": "Public domain",
+  "look": "Flat stones of every size and shape, turf and earth showing between them"
+ },
+ "fence-brick-edge": {
+  "photo": "https://tile.loc.gov/storage-services/service/pnp/highsm/62000/62064v.jpg",
+  "page": "https://www.loc.gov/item/2020720329/",
+  "shows": "Pathway past Jubilee Cottage, which is used for meetings and educational gatherings, at Goodwood Museum & Gard",
+  "by": "Carol M. Highsmith, Library of Congress",
+  "licence": "Public domain",
+  "look": "Bricks laid close in rows, each a slightly different red, edges worn"
+ },
+ "birdhouse": {
+  "photo": "122643011.jpeg",
+  "page": 74998147,
+  "shows": "Tachycineta bicolor",
+  "by": "truthseqr",
+  "licence": "CC0",
+  "look": "Plain boards, a roof that overhangs the front, a round hole near the top"
+ },
+ "boulder": {
+  "photo": "536154180.jpg",
+  "page": 297696071,
+  "shows": "Rhizocarpon geographicum",
+  "by": "zebedeugalinha",
+  "licence": "CC BY 4.0",
+  "look": "A rounded back, patched with pale lichen, moss creeping up from below"
+ },
+ "fence-willow-edge": {
+  "photo": "https://images.metmuseum.org/CRDImages/ad/web-large/DT258522.jpg",
+  "page": "https://www.metmuseum.org/art/collection/search/319012",
+  "shows": "Basket",
+  "by": "The Metropolitan Museum of Art",
+  "licence": "CC0",
+  "look": "A basket, for its weave: each strip passes over one upright and under the next, and the next row does the opposite"
+ },
+ "flag": {
+  "photo": "https://images-assets.nasa.gov/image/KSC-2014-4035/KSC-2014-4035~medium.jpg",
+  "page": "https://images.nasa.gov/details/KSC-2014-4035",
+  "shows": "KSC-2014-4035",
+  "by": "NASA",
+  "licence": "Public domain",
+  "look": "Held along one side only; the cloth hangs in folds from the upper corner"
  }
 }

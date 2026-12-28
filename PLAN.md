@@ -15,10 +15,10 @@ moves and by what maths, and the code that draws it. The game reads the same fil
 ## Where it stands
 
 - 325 objects have a size, a look and a movement written here.
-- 315 are checked against a photograph; 10 have none yet and are judged by eye.
-- 5 flowers have petals cut from their photograph. The rest are drawn by hand from theirs.
+- 324 are checked against a photograph; 1 still without one (free photo libraries were turning requests away).
+- 5 flowers have petals cut from their photograph. The rest are shaped by hand from theirs, and most of those wear the veins of a photographed petal (hibiscus for broad petals, sunflower for slim ones).
 - Most flowering plants wear leaf veins cut from one of three photographs (broad, smooth, or straight-veined), in their own outline and green.
-- **Next:** the petals of more flowers, and pictures for the objects that have none.
+- **Next:** the petals of more flowers, and a picture for what has none.
 
 Wings that beat faster than a screen can show are drawn slower, or they would seem to stand still:
 above 8 beats a second, the drawn beat is 8 · (f / 8)^0.2. Creatures are drawn a few times life size so that
@@ -1314,15 +1314,15 @@ knowledge, not looked up.
   - Movement: Stands still.
   - Code: [src/world/props.ts](src/world/props.ts)
 - **Lantern** (`lantern`): life size, judged by eye
-  - Look: Worn wood, joints that show, edges softened by hand. Picture: **none yet**.
+  - Look: A lamp on a slim post, standing over the lawn. Picture: [lantern](references/pictures/lantern.jpg).
   - Movement: Stands still.
   - Code: [src/world/props.ts](src/world/props.ts)
 - **Birdhouse** (`birdhouse`): life size, judged by eye
-  - Look: Worn wood, joints that show, edges softened by hand. Picture: **none yet**.
+  - Look: Plain boards, a roof that overhangs the front, a round hole near the top. Picture: [birdhouse](references/pictures/birdhouse.jpg).
   - Movement: Stands still.
   - Code: [src/world/props.ts](src/world/props.ts)
 - **Flag** (`flag`): life size, judged by eye
-  - Look: Cloth that folds and never stretches. Picture: **none yet**.
+  - Look: Held along one side only; the cloth hangs in folds from the upper corner. Picture: [flag](references/pictures/flag.jpg).
   - Movement: A simulated cloth; its ripple runs at f = 0.2 · wind / sweep.
   - Code: [src/world/flag.ts](src/world/flag.ts)
 - **Wind chimes** (`chimes`): tubes 28–48 cm
@@ -1337,7 +1337,7 @@ knowledge, not looked up.
   - Movement: Stands still.
   - Code: [src/world/fences.ts](src/world/fences.ts)
 - **Rustic fence** (`fence-rustic`): fences about 1 m, edgings about 0.3 m
-  - Look: No two pieces alike, and nothing quite level. Picture: **none yet**.
+  - Look: Rough split rails, silvered by weather, no two the same thickness. Picture: [fence-rustic](references/pictures/fence-rustic.jpg).
   - Movement: Stands still.
   - Code: [src/world/fences.ts](src/world/fences.ts)
 - **Hedge** (`fence-hedge`): hedge about 1 m, edging about 0.3 m
@@ -1357,11 +1357,11 @@ knowledge, not looked up.
   - Movement: Stands still.
   - Code: [src/world/fences.ts](src/world/fences.ts)
 - **Brick edging** (`fence-brick-edge`): fences about 1 m, edgings about 0.3 m
-  - Look: No two pieces alike, and nothing quite level. Picture: **none yet**.
+  - Look: Bricks laid close in rows, each a slightly different red, edges worn. Picture: [fence-brick-edge](references/pictures/fence-brick-edge.jpg).
   - Movement: Stands still.
   - Code: [src/world/fences.ts](src/world/fences.ts)
 - **Willow edging** (`fence-willow-edge`): fences about 1 m, edgings about 0.3 m
-  - Look: No two pieces alike, and nothing quite level. Picture: **none yet**.
+  - Look: A basket, for its weave: each strip passes over one upright and under the next, and the next row does the opposite. Picture: [fence-willow-edge](references/pictures/fence-willow-edge.jpg).
   - Movement: Stands still.
   - Code: [src/world/fences.ts](src/world/fences.ts)
 - **Little picket edging** (`fence-picket-edge`): fences about 1 m, edgings about 0.3 m
@@ -1376,7 +1376,7 @@ knowledge, not looked up.
   - Movement: Bends with each gust as it passes over.
   - Code: [src/game/bridgeBuilder.ts](src/game/bridgeBuilder.ts)
 - **Stone path** (`path`): life size, judged by eye
-  - Look: Rounded edges, uneven tone, grain and moss. Picture: **none yet**.
+  - Look: Flat stones of every size and shape, turf and earth showing between them. Picture: [path](references/pictures/path.jpg).
   - Movement: Bends with each gust as it passes over.
   - Code: [src/world/stones.ts](src/world/stones.ts)
 - **Pond** (`pond`): as large as it is dug
@@ -1391,7 +1391,7 @@ knowledge, not looked up.
 ## Built things: Stones
 
 - **Stepping stone** (`stone-step`): life size, judged by eye
-  - Look: Rounded edges, uneven tone, grain and moss. Picture: **none yet**.
+  - Look: Flat stones of every size and shape, turf and earth showing between them. Picture: [path](references/pictures/path.jpg) (shared).
   - Movement: Bends with each gust as it passes over.
   - Code: [src/world/stones.ts](src/world/stones.ts)
 - **Shore stone** (`stone-shore`): life size, judged by eye
@@ -1399,7 +1399,7 @@ knowledge, not looked up.
   - Movement: Bends with each gust as it passes over.
   - Code: [src/world/stones.ts](src/world/stones.ts)
 - **Boulder** (`boulder`): life size, judged by eye
-  - Look: Rounded edges, uneven tone, grain and moss. Picture: **none yet**.
+  - Look: A rounded back, patched with pale lichen, moss creeping up from below. Picture: [boulder](references/pictures/boulder.jpg).
   - Movement: Bends with each gust as it passes over.
   - Code: [src/world/boulders.ts](src/world/boulders.ts)
 

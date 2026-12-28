@@ -16,7 +16,7 @@ const LIST = pictures as Record<string, { photo: string; page: number | string; 
 const SAME: Record<string, string> = {
   'leaf-grass': 'grass', 'leaf-fern': 'fern', 'wood-fern': 'fern', 'leaf-hosta': 'hosta', 'leaf-silver': 'lambs-ear', 'leaf-box': 'box-ball', 'fence-hedge': 'box-ball', 'fence-box-edge': 'box-ball',
   'vine-rose': 'rose-climber', 'path-daisy': 'daisy', 'lily-pad': 'waterlily', 'pond-lily': 'waterlily', 'fish-4': 'fish-2', cottage: 'cottage-climbers',
-  'fence-picket-edge': 'fence-picket', 'fence-stone-edge': 'fence-wall',
+  'fence-picket-edge': 'fence-picket', 'fence-stone-edge': 'fence-wall', 'stone-step': 'path',
 };
 
 /** The name in the list of the photograph an object is checked against. */
