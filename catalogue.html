@@ -29,10 +29,18 @@
       #view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab }
       #view:active { cursor: grabbing }
       .panel { background: #fbf6ea; border-radius: 13px; box-shadow: 0 2px 12px #20281a33 }
-      #title { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; padding: 9px 14px 10px; max-width: min(420px, calc(100% - 24px)) }
+      #left { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; pointer-events: none }
+      #left > * { pointer-events: auto }
+      #title { padding: 9px 14px 10px; max-width: 420px }
       h2 { font-size: 18px; line-height: 1.2; margin: 0 }
       #title p { margin: 2px 0 0; font-size: 13px; color: #6d6150 }
       #title p:empty { display: none }
+      #photo { width: 264px; margin: 0; padding: 8px; display: none }
+      .photographed #photo { display: block }
+      #photo img { display: block; width: 100%; max-height: 330px; object-fit: contain; border-radius: 8px; background: #e6dcc4 }
+      #photo p { margin: 7px 4px 0; font-size: 13px }
+      #photo small { display: block; margin: 5px 4px 2px; font-size: 12px; color: #6d6150 }
+      #photo a { color: inherit }
       #light { position: absolute; right: 12px; top: 64px; width: 250px; padding: 10px; display: none; max-height: calc(100% - 200px); overflow-y: auto }
       .lighting #light { display: block }
       #lights { display: flex; flex-wrap: wrap; gap: 2px }
@@ -56,9 +64,12 @@
         .listing #side { visibility: visible; transform: none; box-shadow: 0 0 0 100vmax #20281a80 }
         #menu { display: block }
         .listing #corner { z-index: 3 }
-        #title { max-width: calc(100% - 160px) }
+        #title { max-width: calc(100% - 214px) }
         #more { display: none }
         #light { max-height: 46% }
+        #photo { width: min(170px, 42vw) }
+        #photo img { max-height: 26vh }
+        #photo p { font-size: 12px }
         .rows { flex-wrap: nowrap; overflow-x: auto; pointer-events: auto; scrollbar-width: none }
         .rows .row { flex: none; max-width: none }
       }
@@ -76,8 +87,15 @@
     </nav>
     <main>
       <canvas id="view" aria-label="Drag to turn it. Hold Shift to move it. Scroll or pinch to come closer."></canvas>
-      <div id="title" class="panel" aria-live="polite"><h2 id="name"></h2><p id="about"></p><p id="more"></p></div>
+      <div id="left">
+        <div id="title" class="panel" aria-live="polite"><h2 id="name"></h2><p id="about"></p><p id="more"></p></div>
+        <figure id="photo" class="panel" aria-label="The real thing">
+          <a id="photo-link" target="_blank" rel="noreferrer"><img id="photo-img" alt="" /></a>
+          <figcaption><p id="photo-look"></p><small id="photo-by"></small></figcaption>
+        </figure>
+      </div>
       <div id="corner">
+        <button id="snap" class="panel" type="button" aria-expanded="false" aria-controls="photo">Photo</button>
         <button id="lamp" class="panel" type="button" aria-expanded="false" aria-controls="light">Light</button>
         <button id="menu" class="panel" type="button" aria-expanded="false" aria-controls="side">List</button>
       </div>

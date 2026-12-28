@@ -164,3 +164,8 @@ Inside the world worker, `?debug` exposes globals for `worker.evaluate(...)`: `r
 - Full resolution is preferred over the low tiers.
 - Smoothness beats detail: "Beauty matters, but never at the cost of stutter."
 - Report numbers honestly, and say what was and wasn't checked on a real phone.
+
+## Milestone 13: the catalogue and the reference photographs
+- `catalogue.html` + `src/catalogue/` shows all 325 objects one at a time. `tools/perf/catalogue.cjs` opens every entry against a running preview (env `IDS`, `PART=1/4`, `SHOTS=dir`, `LIGHT`, `SEASON`, `FAR=1`).
+- `references/pictures.json` is the one list of photographs; `tools/references.ts` writes `references/README.md` from it and fails if a flower has no picture. The catalogue reads the same file (`src/catalogue/photos.ts`).
+- Checking a plant: open it in the catalogue with **Photo** on, in Studio and Side light, whole and close.
