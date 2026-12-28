@@ -33,35 +33,55 @@ export const DRIFT: Record<Season, { rate: number; size: [number, number]; color
 
 export function leafGeometry(season: Season): THREE.BufferGeometry {
   if (season === 'summer') return seedGeometry();
-  const autumn = season === 'autumn';
   const pos: number[] = [];
   const col: number[] = [];
-  // Half its width at each step from stalk to tip: a toothed autumn leaf with a folded midrib, or
-  // a cherry petal, widest near the top and notched there.
-  const wide = autumn ? [0.012, 0.15, 0.25, 0.25, 0.33, 0.27, 0.28, 0.17, 0.14, 0] : [0.05, 0.17, 0.3, 0.38, 0.41, 0.36, 0.2];
+  if (season === 'autumn') return mapleGeometry();
+  // Half its width at each step from stalk to tip: a cherry petal, widest near the top and notched there.
+  const wide = [0.05, 0.17, 0.27, 0.34, 0.39, 0.41, 0.39, 0.31, 0.15];
   const n = wide.length - 1;
   const at = (i: number, s: number): [number, number, number] => {
     const t = i / n;
     const x = s * wide[i];
-    if (autumn) return [x + Math.sin(t * 3) * 0.05 * t, t - 0.5, Math.abs(x) * 0.4 + Math.sin(t * Math.PI) * -0.08 + (i % 2 ? 0.02 : 0)];
     return [x, t - 0.5 - (i === n && !s ? 0.11 : 0), (x * x + (t - 0.5) ** 2) * 0.55];
   };
   const tri = (pts: [number, number, number][], shade: number[]) => pts.forEach((p, i) => { pos.push(...p); col.push(shade[i], shade[i], shade[i]); });
   for (const s of [-1, 1])
     for (let i = 0; i < n; i++) {
       const [a, b, c, d] = [at(i, 0), at(i, s), at(i + 1, s), at(i + 1, 0)];
-      const [mid, edge] = autumn ? [1.18, 0.86] : [0.94, 1];
+      const [mid, edge] = [0.94, 1];
       const top = mid;
       if (s > 0) tri([a, b, c, a, c, d], [mid, edge, edge, mid, edge, top]);
       else tri([a, c, b, a, d, c], [mid, edge, edge, mid, top, edge]);
     }
-  // The leaf's stalk.
-  if (autumn) tri([[-0.012, -0.5, 0], [0.012, -0.5, 0], [0.03, -0.72, 0.05]], [0.7, 0.7, 0.7]);
-  // (A petal is soft all over; a leaf keeps its creases.)
-  if (autumn) return drifter(pos, col);
   const soft = mergeVertices(drifter(pos, col).deleteAttribute('normal'), 1e-4);
   soft.computeVertexNormals();
   return soft;
+}
+
+/** A fallen maple leaf: five pointed lobes, creased along the vein of each, curling as it dries. */
+function mapleGeometry(): THREE.BufferGeometry {
+  // Half its outline, from where the stalk joins round to the tip. The last number is its tone:
+  // pale at the points of the lobes, where the veins run, and dark in the notches between.
+  const half: [number, number, number][] = [
+    [0.02, -0.3, 1], [0.12, -0.37, 0.95], [0.27, -0.33, 1.15], [0.25, -0.23, 0.9], [0.18, -0.17, 0.78], [0.31, -0.13, 0.95], [0.38, -0.05, 0.95], [0.53, 0.04, 1.18],
+    [0.42, 0.08, 0.92], [0.39, 0.19, 1.05], [0.28, 0.13, 0.88], [0.15, 0.09, 0.76], [0.18, 0.2, 0.95], [0.26, 0.31, 1.08], [0.14, 0.33, 0.92], [0.09, 0.42, 1], [0, 0.56, 1.2],
+  ];
+  const pos: number[] = [];
+  const col: number[] = [];
+  const hub: [number, number, number] = [0, -0.24, 1.12];
+  for (const s of [-1, 1])
+    for (let i = 0; i + 1 < half.length; i++) {
+      const [a, b] = s > 0 ? [half[i], half[i + 1]] : [half[i + 1], half[i]];
+      for (const [x, y, tone] of [hub, a, b]) {
+        // (The tones of the points stand a little proud of the notches: that is its creases.)
+        const out = Math.hypot(x, y + 0.24);
+        pos.push(s * x, y, out * out * 0.42 + (tone - 1) * 0.12);
+        col.push(tone, tone, tone);
+      }
+    }
+  pos.push(-0.012, -0.28, 0, 0.012, -0.28, 0, 0.05, -0.66, 0.06);
+  col.push(0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.55, 0.55, 0.55);
+  return drifter(pos, col);
 }
 
 /** A dandelion's seed: a little brown seed on a thread, under a parasol of fine hairs. */

@@ -2182,5 +2182,213 @@
   "by": "Chris Armstrong",
   "licence": "CC0",
   "look": "A long, rounded back seen from above, side fins spread like fans, a forked tail that sways"
+ },
+ "duck-white": {
+  "photo": "634868878.jpg",
+  "page": 348134455,
+  "shows": "Anas platyrhynchos domesticus",
+  "by": "antenna-less",
+  "licence": "CC BY 4.0",
+  "look": "Pure white, an orange bill and orange legs, body held level"
+ },
+ "duck-chick": {
+  "photo": "290373164.jpg",
+  "page": 167610980,
+  "shows": "Anas platyrhynchos",
+  "by": "carolannvermeer",
+  "licence": "CC BY 4.0",
+  "look": "Dark brown down above, yellow below, a dark line through the eye"
+ },
+ "duck-whitechick": {
+  "photo": "118929484.jpeg",
+  "page": 72892624,
+  "shows": "Anas platyrhynchos",
+  "by": "murielle3",
+  "licence": "CC0",
+  "look": "All-over yellow down and a pinkish bill (the one on the left)"
+ },
+ "bird-overhead": {
+  "photo": "555335461.jpg",
+  "page": 307849106,
+  "shows": "Hirundo rustica",
+  "by": "aparrot1",
+  "licence": "CC0",
+  "look": "Wings spread and swept, feather tips parted, the tail fanned"
+ },
+ "fish-2": {
+  "photo": "2836893.JPG",
+  "page": 2539957,
+  "shows": "Cyprinus rubrofuscus",
+  "by": "harumkoh",
+  "licence": "CC BY-SA 4.0",
+  "look": "White with sharp-edged patches of red-orange along the back"
+ },
+ "fish-3": {
+  "photo": "769825713.jpg",
+  "page": 417891821,
+  "shows": "Cyprinus rubrofuscus",
+  "by": "animalia333",
+  "licence": "CC0",
+  "look": "Clear yellow with a net of scales, paler fins, short barbels"
+ },
+ "tree-bush": {
+  "photo": "125903604.jpg",
+  "page": 76987087,
+  "shows": "Corylus avellana",
+  "by": "moorpoolcathy",
+  "licence": "CC0",
+  "look": "Broad leaves held out in layers, light through the edges, dark gaps between"
+ },
+ "meadow-disc": {
+  "photo": "495669235.jpeg",
+  "page": 275942319,
+  "shows": "Leucanthemum vulgare",
+  "by": "zebedeugalinha",
+  "licence": "CC BY 4.0",
+  "look": "White rays round a yellow disc, many to a clump, at every height"
+ },
+ "meadow-cup": {
+  "photo": "557359627.jpg",
+  "page": 308904304,
+  "shows": "Ranunculus acris",
+  "by": "oleg_kosterin",
+  "licence": "CC BY 4.0",
+  "look": "Little glossy yellow cups on thin branching stems, well apart"
+ },
+ "meadow-bell": {
+  "photo": "463029556.jpg",
+  "page": 258101891,
+  "shows": "Campanula alaskana",
+  "by": "dustin777",
+  "licence": "CC BY 4.0",
+  "look": "Pale violet bells nodding from hair-thin stems"
+ },
+ "meadow-spray": {
+  "photo": "132508384.jpg",
+  "page": 80825108,
+  "shows": "Anthriscus sylvestris",
+  "by": "tomerler",
+  "licence": "CC0",
+  "look": "Flat lacy heads of tiny white flowers above ferny leaves"
+ },
+ "meadow-speck": {
+  "photo": "123486229.jpg",
+  "page": 75476556,
+  "shows": "Veronica filiformis",
+  "by": "sadawolk",
+  "licence": "CC BY 4.0",
+  "look": "Tiny pale blue faces scattered close over low leaves"
+ },
+ "drift-spring": {
+  "photo": "366717203.jpeg",
+  "page": 207339838,
+  "shows": "Prunus serrulata",
+  "by": "sus_scrofa",
+  "licence": "CC BY 4.0",
+  "look": "Broad pale pink petals, each notched at the tip"
+ },
+ "drift-summer": {
+  "photo": "98187287.jpg",
+  "page": 61364338,
+  "shows": "Taraxacum officinale",
+  "by": "danieldas",
+  "licence": "CC0",
+  "look": "Seeds hung under parachutes of fine white hairs"
+ },
+ "drift-autumn": {
+  "photo": "745830511.jpg",
+  "page": 405991401,
+  "shows": "Acer platanoides",
+  "by": "sowjaka",
+  "licence": "CC BY 4.0",
+  "look": "Fallen maple leaves, five pointed lobes, red to gold and curling"
+ },
+ "leaf-clump": {
+  "photo": "708430048.jpg",
+  "page": 386900265,
+  "shows": "Alchemilla mollis",
+  "by": "elenao1",
+  "licence": "CC BY 4.0",
+  "look": "Round, scalloped leaves overlapping in a low loose mound"
+ },
+ "bunny-baby": {
+  "photo": "137362674.jpg",
+  "page": 83624539,
+  "shows": "Oryctolagus cuniculus",
+  "by": "alexislours",
+  "licence": "CC BY 4.0",
+  "look": "A short round body, ears shorter than the head is long"
+ },
+ "lawn": {
+  "photo": "75186545.jpg",
+  "page": 47406051,
+  "shows": "Lolium multiflorum",
+  "by": "bobwardell",
+  "licence": "CC0",
+  "look": "Blades leaning every way, light tips over a darker base"
+ },
+ "fence-wall": {
+  "photo": "462676737.jpg",
+  "page": 257909601,
+  "shows": "Umbilicus rupestris",
+  "by": "josscarr",
+  "licence": "CC BY 4.0",
+  "look": "Flat uneven stones laid without mortar, dark gaps, plants rooted in the joints"
+ },
+ "cottage-climbers": {
+  "photo": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:17400:17469/full/pct:25/0/default.jpg",
+  "page": "https://www.loc.gov/item/2011635663/",
+  "shows": "Cottage with plantings",
+  "by": "Carol M. Highsmith, Library of Congress",
+  "licence": "Public domain",
+  "look": "A shingled cottage with a porch; greenery crowding the door and arch, thickest low down"
+ },
+ "bridge": {
+  "photo": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:13000:13023/full/pct:25/0/default.jpg",
+  "page": "https://www.loc.gov/item/2011631217/",
+  "shows": "Little Wolf Creek footbridge on the Appalachian Trail near Bastian, Virginia",
+  "by": "Carol M. Highsmith, Library of Congress",
+  "licence": "Public domain",
+  "look": "Plank deck, simple log posts and rails, stepping up onto it"
+ },
+ "gazebo": {
+  "photo": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:43000:43025/full/pct:25/0/default.jpg",
+  "page": "https://www.loc.gov/item/2017879929/",
+  "shows": "Gazebo at the Magnolia House and Gardens plantation site in North Charleston, South Carolina",
+  "by": "Carol M. Highsmith, Library of Congress",
+  "licence": "Public domain",
+  "look": "Slim posts, a pointed many-sided roof with a finial, open sides, set down in the grass"
+ },
+ "bench": {
+  "photo": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39600:39666/full/pct:25/0/default.jpg",
+  "page": "https://www.loc.gov/item/2016630484/",
+  "shows": "Bench and flowers in the sculpture garden at the James & Meryl Hearst Center for the Arts in Cedar Falls, Iowa",
+  "by": "Carol M. Highsmith, Library of Congress",
+  "licence": "Public domain",
+  "look": "A curved wooden back with upright slats, set among plants"
+ },
+ "pond": {
+  "photo": "https://tile.loc.gov/storage-services/service/pnp/highsm/51300/51349v.jpg",
+  "page": "https://www.loc.gov/item/2018699551/",
+  "shows": "Pond at the Caswell Sculpture Garden in Troutdale, Oregon",
+  "by": "Carol M. Highsmith, Library of Congress",
+  "licence": "Public domain",
+  "look": "Dark still water, reeds crowding the edge, trees mirrored"
+ },
+ "fence-picket": {
+  "photo": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:47400:47436/full/pct:25/0/default.jpg",
+  "page": "https://www.loc.gov/item/2017884067/",
+  "shows": "Even the picket fence has a dog theme at the Dog Chapel, indeed, a quite serious chapel devoted to departed and/or beloved canine pets. Opened in 1995 on a hillside (\"Dog Mountain\") in St. Johnsbury, Vermont by Stephen Huneck, the chapel welcomes visitors and hosts special devotionals for \"man's best friend\"",
+  "by": "Carol M. Highsmith, Library of Congress",
+  "licence": "Public domain",
+  "look": "White upright boards with gaps between, cast a little unevenly along the slope"
+ },
+ "stone-shore": {
+  "photo": "https://tile.loc.gov/storage-services/service/pnp/highsm/60700/60709v.jpg",
+  "page": "https://www.loc.gov/item/2020722938/",
+  "shows": "Footbridge across an inlet of Mott Lake near Stepping Stone Falls in Genesee, Michigan",
+  "by": "Carol M. Highsmith, Library of Congress",
+  "licence": "Public domain",
+  "look": "Rounded, uneven stones tumbled along the bank down into the water"
  }
 }

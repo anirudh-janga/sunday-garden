@@ -1,7 +1,7 @@
 import type * as THREE from 'three';
 import { lerp } from '../../core/random';
 import { Frame, GOLD, UP, V, ballDir, kite, oval, stalk, studded, thread, tri, type Kit, type Paint } from '../parts';
-import { blade, dir, type Plant, type Study } from './habits';
+import { blade, dir, type Plant, type Study, shields } from './habits';
 
 /**
  * Plants grown for their leaves. Drawn in the plant's own tint: a leaf left without a colour takes
@@ -156,16 +156,10 @@ const hosta: Study = (k) => {
   mound(k, 14, (p, d, z) => ribbed(k, p, d, 0.175 * z, 0.066 * z, { droop: 0.5 }), { r: 0.085, tall: [0.07, k.h * 0.72] });
   return k.h;
 };
+/** Round scalloped leaves, overlapping in a low loose mound (lady's mantle). */
+const roundLeaves = shields(13, 0.048, { lobes: 9, deep: 0.13, notch: true, tall: [0.25, 0.75], reach: [0.5, 2.7], flat: 68 });
 const clump: Study = (k) => {
-  const n = k.far ? 5 : 15;
-  for (let i = 0; i < n; i++) {
-    const az = i * GOLD + k.rng() * 0.4;
-    const L = lerp(0.13, 0.21, k.rng());
-    const d = dir(az, lerp(0.42, 1.05, k.rng()));
-    const p = dir(az).multiplyScalar(0.01);
-    if (k.far || k.q < 0.9) oval(k, p, d, L, L * 0.135 * (k.far ? 1.7 : 1), { droop: 0.4 });
-    else blade(k, p, d, L, L * 0.155, { shape: 'ovate', droop: 0.4, keel: 0.35, dark: 0.66 });
-  }
+  roundLeaves(k);
   return 0.16;
 };
 const fern = fronds({ n: 9, len: 0.47, rise: [0.85, 1.2], wide: 0.2, pairs: 17, droop: 0.42 });
