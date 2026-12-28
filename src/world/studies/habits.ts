@@ -7,6 +7,8 @@ import { Frame, GOLD, UP, V, calyx, cane, clamp, kite, oval, colour, stalk, type
 /** A plant while it is being drawn: its stem's line, so that leaves and flowers can sit on it. */
 export interface Plant extends Kit {
   H: Helpers;
+  /** Drawn as it is in autumn (hips on the roses, pods on the lotus). */
+  autumn?: boolean;
   /** The point `t` of the way up the stem. */
   up: (t: number) => THREE.Vector3;
 }

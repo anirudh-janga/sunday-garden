@@ -28,6 +28,8 @@ interface Bush {
   ruff?: number;
   arch?: number;
   buds?: number;
+  /** In autumn, how many of its blooms have turned to hips (a rose). */
+  hips?: number;
   twig?: string;
 }
 const bush = (bloom: Bloom, o: Bush): Study => (k) => {
@@ -91,7 +93,17 @@ const bush = (bloom: Bloom, o: Bush): Study => (k) => {
     if (!k.far) for (const n of knees) for (const f of [0.45, 0.62, 0.8, 0.95]) one(V(n.x * f, n.y * f, n.z * f), n.clone().normalize());
     if (o.ruff && !k.far) for (const t of tips) for (let i = 0; i < o.ruff; i++) one(t.b.clone().addScaledVector(t.d, -0.012), t.d, 0.85);
   }
+  // Hips where blooms were: all over a wild rose in autumn, and some among the last blooms of the rest.
+  const hips = (p: THREE.Vector3) => {
+    for (let i = 0; i < 1 + Math.floor(k.rng() * 2.4); i++) {
+      const F = new Frame(p.clone().add(V((k.rng() - 0.5) * 0.024, 0.004, (k.rng() - 0.5) * 0.024)), V((k.rng() - 0.5) * 1.2, 1, (k.rng() - 0.5) * 1.2));
+      stalk(k, p, F.o, 0.0016, k.stem);
+      turned(k, F, { profile: [[0.002, 0], [0.0092, 0.0095], [0.0036, 0.021]], sides: k.far ? 3 : 6, outside: true, solid: i % 2 ? '#d9582a' : '#c8361f' });
+      if (!k.far) calyx(k, F.move(0.02), { n: 4, len: 0.009, wid: 0.003, a: 0.6, c: '#4a3424' });
+    }
+  };
   const flower = (p: THREE.Vector3, young: number, size = 1) => {
+    if (o.hips && k.autumn && k.rng() < o.hips) return hips(p);
     const d = out(p);
     if (o.hang) {
       const q = p.clone().add(V(d.x * 0.02, -0.028, d.z * 0.02));
@@ -157,32 +169,32 @@ const GLOSSY = { len: 0.13, half: 0.031, shape: 'ovate', c: '#3a6f34', per: 4 } 
 const big = (m: number, b: Bloom): Bloom => (k, F, s, y) => b(k, F, s * m, y);
 export const SHRUBS: Record<string, Study> = {
   // --- Roses
-  'rose-tea': bush(rose({ size: 0.075, rows: [[5, 0.86, 0.86, 1.0, 2.1], [5, 0.86, 0.8, 0.7, 1.35], [4, 0.88, 0.72, 0.42, 0.55]], heart: 0.92 }), { n: 6, buds: 4, leaf: ROSE_LEAF, wide: 0.34, stems: 4, up: 0.9, twig: '#5f7a3a' }),
-  'rose-floribunda': bush(bunch(rose({ size: 0.052, rows: [[5, 0.86, 0.9, 1.15, 1.95], [5, 0.8, 0.8, 0.85, 1.2], [4, 0.72, 0.66, 0.5, 0.4]], heart: 0.62 }), 4, 0.052, { high: 0.03, buds: 0.2 }), { n: 6, leaf: ROSE_LEAF, stems: 4, up: 0.8, twig: '#5f7a3a' }),
+  'rose-tea': bush(rose({ size: 0.075, rows: [[5, 0.86, 0.86, 1.0, 2.1], [5, 0.86, 0.8, 0.7, 1.35], [4, 0.88, 0.72, 0.42, 0.55]], heart: 0.92 }), { n: 6, buds: 4, hips: 0.14, leaf: ROSE_LEAF, wide: 0.34, stems: 4, up: 0.9, twig: '#5f7a3a' }),
+  'rose-floribunda': bush(bunch(rose({ size: 0.052, rows: [[5, 0.86, 0.9, 1.15, 1.95], [5, 0.8, 0.8, 0.85, 1.2], [4, 0.72, 0.66, 0.5, 0.4]], heart: 0.62 }), 4, 0.052, { high: 0.03, buds: 0.2 }), { n: 6, hips: 0.14, leaf: ROSE_LEAF, stems: 4, up: 0.8, twig: '#5f7a3a' }),
   'rose-cabbage': bush((k, F, s, y) => {
     if (y > 0.5) return rose({ size: 0.07, rows: [] })(k, F, s, y);
     rose({ size: 0.078, rows: [[6, 0.82, 0.9, 1.15, 1.6], [6, 0.8, 0.8, 0.85, 0.5]] })(k, F, s, 0);
     // Packed to the rim with short folded petals, in quarters.
     whorls(k, F.move(0.008 * s), { n: 26, len: 0.042 * s, wid: 0.038 * s, a: [0.85, 0.12], curl: -0.35, small: 0.6, tip: 'notch', plain: true, cup: 0.5, wavy: 0.3, base: 0.6, edge: [0.1, 0.6], shade: [0.55, 1.02], r0: 0.2, rise: 0.1 });
-  }, { n: 6, buds: 5, leaf: ROSE_LEAF, stems: 4, up: 0.75, twig: '#5f7a3a' }),
+  }, { n: 6, buds: 5, hips: 0.14, leaf: ROSE_LEAF, stems: 4, up: 0.75, twig: '#5f7a3a' }),
   'rose-climber': bush(big(1.15, (k, F, s, y) => {
     if (y > 0.5) return rose({ size: 0.052, rows: [] })(k, F, s, y);
     rose({ size: 0.057, rows: [[5, 0.86, 0.9, 1.1, 1.75], [5, 0.78, 0.78, 0.8, 0.6]] })(k, F, s, 0);
     whorls(k, F.move(0.005 * s), { n: 13, len: 0.031 * s, wid: 0.031 * s, a: [0.75, 0.1], curl: -0.4, small: 0.6, tip: 'round', plain: true, cup: 0.5, base: 0.6, edge: [0, 0.5], shade: [0.55, 1], r0: 0.15, rise: 0.12 });
-  }), { n: 11, buds: 5, leaf: { ...ROSE_LEAF, per: 4 }, stems: 4, wide: 0.27, up: 0.25, arch: 0.15, twig: '#5f7a3a' }),
+  }), { n: 11, buds: 5, hips: 0.14, leaf: { ...ROSE_LEAF, per: 4 }, stems: 4, wide: 0.27, up: 0.25, arch: 0.15, twig: '#5f7a3a' }),
   'rose-wild': bush(big(1.2, (k, F, s, y) => {
     if (y > 0.5) return rose({ size: 0.045, rows: [] })(k, F, s, y);
     open({ n: 5, len: 0.046, wid: 0.049, a: [1.3, 1.48], tip: 'notch', base: 0.22, eye: ['#fbf4ea', 0.3], st: [k.q < 0.5 ? 9 : 15, 0.0165, 0.95, '#e8c860', '#eeb42a'] })(k, F, s, 0);
     speck(k, F.at(0, 0, 0.005 * s), F.y, 0.0056 * s, '#c8c86a');
-  }), { n: 10, buds: 5, leaf: { ...ROSE_LEAF, len: 0.05 }, stems: 4, wide: 0.42, arch: 0.12, twig: '#6a6a3a' }),
-  'rose-mini': bush(big(1.1, rose({ size: 0.036, rows: [[6, 0.88, 0.7, 1.15, 1.5, 'point'], [5, 0.76, 0.62, 0.85, 1.0, 'point']], st: ['#eeb42a', 9] })), { n: 8, buds: 4, leaf: { ...ROSE_LEAF, len: 0.058, half: 0.016 }, stems: 4, wide: 0.45, twig: '#5f7a3a' }),
+  }), { n: 10, buds: 5, hips: 1, leaf: { ...ROSE_LEAF, len: 0.05 }, stems: 4, wide: 0.42, arch: 0.12, twig: '#6a6a3a' }),
+  'rose-mini': bush(big(1.1, rose({ size: 0.036, rows: [[6, 0.88, 0.7, 1.15, 1.5, 'point'], [5, 0.76, 0.62, 0.85, 1.0, 'point']], st: ['#eeb42a', 9] })), { n: 8, buds: 4, hips: 0.14, leaf: { ...ROSE_LEAF, len: 0.058, half: 0.016 }, stems: 4, wide: 0.45, twig: '#5f7a3a' }),
   'damask-rose': bush((k, F, s, y) => {
     if (y > 0.5) return rose({ size: 0.06, rows: [] })(k, F, s, y);
     ring(k, F, { n: 7, len: 0.056 * s, wid: 0.056 * s, a0: 1.2, a1: 1.6, tip: 'notch', wavy: 0.35, plain: k.q < 0.6, base: 0.45, edge: [0, 0.5], shade: [0.66, 1.04] });
     whorls(k, F.move(0.004 * s), { n: 17, len: 0.046 * s, wid: 0.044 * s, a: [1.05, 0.35], curl: 0.12, small: 0.62, tip: 'notch', plain: true, wavy: 0.4, cup: 0.35, base: 0.5, edge: [0, 0.55], shade: [0.62, 1.04], r0: 0.12, rise: 0.12 });
     stamens(k, F, { n: 7, len: 0.021 * s, spread: 0.7, inner: 0.2, c: '#e8c860', tip: '#eeb42a', size: 0.18, w: 0.04 });
     calyx(k, F, { n: 5, len: 0.034 * s, wid: 0.01 * s, a: 1.8 });
-  }, { n: 8, buds: 4, leaf: ROSE_LEAF, stems: 4, wide: 0.4, up: 0.6, twig: '#5f7a3a' }),
+  }, { n: 8, buds: 4, hips: 0.14, leaf: ROSE_LEAF, stems: 4, wide: 0.4, up: 0.6, twig: '#5f7a3a' }),
   // --- Small, soft shrubs
   plumbago: bush(head(tiny(5, 0.021, { full: true, w: 0.85, a: 1.45, eye: '#4a72b8', eyeR: 0.13, shade: [0.72, 1.04] }), { n: 9, r: 0.034, high: 0.024, polar: 1.3, buds: 0.12, core: undefined }), { n: 11, leaf: { len: 0.072, half: 0.0165, per: 4, shape: 'spoon', c: '#5f9440' }, wide: 0.45, arch: 0.1, twig: '#6f8a4a' }),
   impatiens: bush((k, F, s, y) => {

@@ -61,7 +61,7 @@ export class Frame {
 }
 
 /** How a surface is coloured: `[shade, edge, own]`. `edge` runs to the flower's second colour; `own` is a colour of its own, whatever the flower's. */
-type Paint = [number, number, THREE.Color?];
+export type Paint = [number, number, THREE.Color?];
 export interface Point { p: THREE.Vector3; n: THREE.Vector3; c: Paint }
 export interface Hinge { hinge?: THREE.Vector3; axis?: THREE.Vector3; close?: number; petal?: boolean; color?: THREE.Color }
 
