@@ -1,5 +1,6 @@
 import { Frame, GOLD, V, bud, calyx, colour, disc, kite, oval, petal, ring, speck, stalk, stamens, thread, turned, whorls } from '../parts';
 import { blade, cut, dir, palms, shields, spire, stalked, swords, tuft, upStem, arching, type Bloom, type Leaves, type Study } from './habits';
+import { photoPetal, photoRing } from './photographed';
 import { funnel } from './spires';
 
 /** A bowl of broad petals round a boss of stamens and a middle. */
@@ -140,7 +141,7 @@ export const BLOOMS: Record<string, Study> = {
   }, { nod: [0, 0.08], r: 0.0075, sway: 0.03, leaves: [swords(7, 0.42, 0.018, { c: '#6f9a72' })] }),
   lily: stalked((k, F, s, y) => {
     if (y > 0.5) return bud(k, F, 0.0125 * s, 0.075 * s);
-    for (const i of [0, 1]) ring(k, F, { n: 3, len: 0.112 * s, wid: (i ? 0.047 : 0.036) * s, a0: 0.62, a1: 1.95, tip: 'point', from: 0.4 + i * 1.047, base: 0.4, uneven: 0.5, stripe: '#f0dc7a', edge: [0, 0.3] });
+    for (const i of [0, 1]) photoRing(k, F, i ? ['lily-1'] : ['lily-3', 'lily-2'], { n: 3, len: 0.114 * s, a0: 0.62, a1: 2.0, from: 0.4 + i * 1.047, uneven: 0.5, wide: i ? 0.95 : 0.88, cup: 0.3, wavy: 0.12, y: i * 0.002 });
     stamens(k, F, { n: 6, len: 0.076 * s, spread: 0.36, curve: 0.3, c: '#d8e0a8', tip: '#9a4a1c', size: 0.13, w: 0.022 });
     thread(k, F.o, F.at(0.008 * s, 0, 0.088 * s), 0.0022 * s, '#cfd890');
   }, { heads: 3, spread: 0.2, split: 0.68, nod: [0.7, 1.25], bud: true, r: 0.0068, leaves: [upStem(22, 0.12, 0.0115, { rise: 28, to: 0.74, droop: 0.35 })] }),
@@ -187,7 +188,15 @@ export const BLOOMS: Record<string, Study> = {
     calyx(k, F, { n: 5, len: 0.024 * s, wid: 0.0075 * s, a: 0.4 });
   }, { heads: 3, clump: true, spread: 0.7, nod: [0.1, 0.55], r: 0.0036, leaves: [tuft(16, 0.05, 0.0095, { shape: 'ovate', rise: [8, 42], droop: 0.15, spread: 0.035, c: '#4f8240' })] }),
   // --- Flowers with a face
-  pansy: stalked(face([[T - 0.52, 0.0444, 0.0516, 1.42, 1.5], [T + 0.52, 0.0444, 0.0516, 1.42, 1.5], [0.12, 0.0408, 0.0480, 1.32, 1.44], [Math.PI - 0.12, 0.0408, 0.0480, 1.32, 1.44], [-T, 0.0432, 0.0672, 1.3, 1.5]], { eye: ['#f1eaf5', 0.42], whiskOn: [2, 3, 4], whisk: '#24102e', mid: '#f6cf2e', midR: 0.0058, wavy: 0.16, base: 0.45 }), { heads: 4, clump: true, spread: 0.46, nod: [1.05, 1.35], r: 0.0036, leaves: [tuft(14, 0.08, 0.015, { shape: 'spoon', rise: [20, 65] })] }),
+  pansy: stalked((k, F, s, y) => {
+    // Two broad petals behind, one at either side over them, and the lip in front.
+    const one = (cut: string, az: number, len: number, wide: number, a0: number, a1: number, z: number, flip = false) => photoPetal(k, F, cut, az, { len: len * s, wide, a0: a0 - y * 0.8, a1: a1 - y, y: z * s, cup: 0.14, wavy: 0.1, flip, rows: [0, 2, 3, 4, 5, 6, 7, 8] });
+    one('pansy-wing', T + 0.42, 0.047, 1.05, 1.44, 1.52, -0.0016);
+    one('pansy-wing', T - 0.42, 0.047, 1.05, 1.44, 1.52, -0.0012, true);
+    one('pansy-wing', Math.PI - 0.24, 0.042, 1, 1.36, 1.46, 0.0004);
+    one('pansy-wing', 0.24, 0.042, 1, 1.36, 1.46, 0.0008, true);
+    one('pansy-lip', -T, 0.042, 1, 1.32, 1.5, 0.0016);
+  }, { heads: 4, clump: true, spread: 0.46, nod: [1.05, 1.35], r: 0.0036, leaves: [tuft(14, 0.08, 0.015, { shape: 'spoon', rise: [20, 65] })] }),
   'sweet-violet': stalked(face([[T - 0.42, 0.0245, 0.0175, 1.35, 1.75], [T + 0.42, 0.0245, 0.0175, 1.35, 1.75], [-0.12, 0.0235, 0.0165, 1.2, 1.35], [Math.PI + 0.12, 0.0235, 0.0165, 1.2, 1.35], [-T, 0.0275, 0.0245, 1.1, 1.3]], { eye: ['#ece6f6', 0.24], whiskOn: [2, 3, 4], whisk: '#2a1450', mid: '#f0a03a', midR: 0.0024, spur: [0.0145, 0.0062] }), { heads: 4, clump: true, spread: 0.62, nod: [1.35, 1.7], r: 0.0021, leaves: [tuft(3, 0.02, 0.004), (k) => { const n = k.far ? 4 : 9; for (let i = 0; i < n; i++) { const d = dir(i * GOLD); const p = d.clone().multiplyScalar(0.03 + 0.024 * k.rng()).setY(k.h * (0.25 + 0.35 * k.rng())); stalk(k, V(), p, 0.0015); blade(k, p, d.clone().setY(-0.12).normalize(), 0.048, 0.022, { shape: 'heart', droop: 0.2, c: '#3f7a36' }); } }] }),
   primrose: stalked((k, F, s) => {
     ring(k, F, { n: 5, len: 0.034 * s, wid: 0.0335 * s, a0: 1.38, a1: 1.5, tip: 'notch', base: 0.3, uneven: 0.6, eye: ['#eeb026', 0.24], edge: [0.2, 0.3] });

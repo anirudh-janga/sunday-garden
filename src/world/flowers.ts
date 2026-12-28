@@ -3,6 +3,7 @@ import { regrow } from '../core/regrow';
 import { createRng, lerp } from '../core/random';
 import { addWind } from '../render/wind';
 import type { FlowerSpecies } from './flowerSpecies';
+import { petalSheet } from '../render/petalSheet';
 import { FlowerMesh } from './flowerMesh';
 import { type Helpers } from './exotic';
 import { FILLERS } from './studies/foliage';
@@ -441,6 +442,8 @@ export class Flowers {
 
   private readonly material: THREE.MeshLambertMaterial;
   private readonly waterMaterial: THREE.MeshLambertMaterial;
+  /** For flowers whose petals are cut from photographs (see `studies/photographed.ts`). */
+  private readonly photoMaterial: THREE.MeshLambertMaterial;
   private readonly lodMeshes: THREE.InstancedMesh[] = [];
 
   /**
@@ -459,12 +462,13 @@ export class Flowers {
     this.material = this.makeMaterial(false);
     // Water flowers float: the same material, but they ride the ripples.
     this.waterMaterial = this.makeMaterial(true);
+    this.photoMaterial = this.makeMaterial(false, true);
     for (let v = 0; v < FOLIAGE_VARIANTS; v++) {
       this.foliage.push(this.patches(withFar(() => leafGeometry('clump', 500 + v * 31)), this.material, FOLIAGE_CAPACITY));
     }
   }
 
-  private makeMaterial(aquatic: boolean): THREE.MeshLambertMaterial {
+  private makeMaterial(aquatic: boolean, photo = false): THREE.MeshLambertMaterial {
     const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     addWind(
       material,
@@ -557,6 +561,24 @@ export class Flowers {
             }
             #endif`,
           );
+        if (photo) {
+          shader.uniforms.uPetals = petalSheet();
+          shader.vertexShader = shader.vertexShader
+            .replace('#include <common>', '#include <common>\nvarying vec2 vPetal;\nvarying float vShade;')
+            .replace('#include <color_vertex>', '#include <color_vertex>\nvPetal = uv;\nvShade = color.r;');
+          shader.fragmentShader = shader.fragmentShader
+            .replace('#include <common>', '#include <common>\nuniform sampler2D uPetals;\nvarying vec2 vPetal;\nvarying float vShade;')
+            .replace(
+              '#include <color_fragment>',
+              // The sheet holds how light each spot is against the petal's main colour (half: the same),
+              // and, where alpha is 1, a spot's own colour: a stripe, a blotch, the middle of a daisy.
+              /* glsl */ `vec4 cut = texture2D(uPetals, max(vPetal, 0.0));
+              // (Lighter than the main colour also means paler: a pure red has no lighter red to go to.)
+              vec3 light = 2.0 * cut.rgb;
+              vec3 dyed = vColor.rgb * min(light, 1.0) + max(light - 1.0, 0.0) * (vColor.rgb * 0.7 + 0.12);
+              diffuseColor.rgb *= vPetal.x < 0.0 ? vColor.rgb : mix(dyed, cut.rgb * vShade, cut.a);`,
+            );
+        }
         if (aquatic) shader.vertexShader = '#define AQUATIC\n' + shader.vertexShader;
         shader.fragmentShader = shader.fragmentShader
           .replace('#include <common>', '#include <common>\nvarying float vGlow;')
@@ -574,7 +596,7 @@ export class Flowers {
       0.17, // flowers sway very gently
     );
     const key = material.customProgramCacheKey.bind(material);
-    material.customProgramCacheKey = () => `${key()}|${aquatic ? 'water' : 'land'}`;
+    material.customProgramCacheKey = () => `${key()}|${aquatic ? 'water' : photo ? 'photo' : 'land'}`;
     return material;
   }
 
@@ -586,9 +608,10 @@ export class Flowers {
     let list = this.meshes.get(sp.id);
     if (!list) {
       list = [];
-      const material = sp.form.kind === 'aquatic' ? this.waterMaterial : this.material;
       for (let v = 0; v < VARIANTS; v++) {
-        list.push(this.patches(this.shape({ kind: 'flower', species: sp.id, variant: v }), material, CAPACITY, { species: sp.id, variant: v }));
+        const shape = this.shape({ kind: 'flower', species: sp.id, variant: v });
+        const material = sp.form.kind === 'aquatic' ? this.waterMaterial : shape[0].attributes.uv ? this.photoMaterial : this.material;
+        list.push(this.patches(shape, material, CAPACITY, { species: sp.id, variant: v }));
       }
       this.meshes.set(sp.id, list);
     }

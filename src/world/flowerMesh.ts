@@ -18,6 +18,9 @@ export class FlowerMesh {
   glow: number[] = [];
   /** How far toward the petal's edge (0 heart … 1 tip): bicolour flowers blend to their edge colour. */
   edge: number[] = [];
+  /** Where each corner is on the sheet of photographed petals; -1 where it's painted, not photographed. */
+  uv: number[] = [];
+  photo = false;
   /** Optional rotation applied to everything added (used to tilt a whole bloom, e.g. pansies). */
   /** Turn the automatic normals of `tri` over: for a bloom drawn upright and then hung upside down, so its outside still faces the light. */
   invert = false;
@@ -39,7 +42,7 @@ export class FlowerMesh {
     return this.xq ? v.clone().applyQuaternion(this.xq) : v;
   }
 
-  tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, opts: { n?: THREE.Vector3; ns?: [THREE.Vector3, THREE.Vector3, THREE.Vector3]; shade?: [number, number, number]; color: THREE.Color; petal?: boolean; hinge?: THREE.Vector3; axis?: THREE.Vector3; close?: number; glow?: number; edge?: [number, number, number]; /** Corners of a petal that keep a colour of their own, whatever the plant's (a yellow eye, a dark blotch). */ own?: [THREE.Color?, THREE.Color?, THREE.Color?] }) {
+  tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, opts: { n?: THREE.Vector3; ns?: [THREE.Vector3, THREE.Vector3, THREE.Vector3]; shade?: [number, number, number]; color: THREE.Color; petal?: boolean; hinge?: THREE.Vector3; axis?: THREE.Vector3; close?: number; glow?: number; edge?: [number, number, number]; /** Corners of a petal that keep a colour of their own, whatever the plant's (a yellow eye, a dark blotch). */ own?: [THREE.Color?, THREE.Color?, THREE.Color?]; uvs?: [[number, number], [number, number], [number, number]] }) {
     if (this.leafy && !opts.petal) {
       const c = opts.color;
       opts = { ...opts, petal: true, glow: 0.1, own: c.r + c.g + c.b > 2.999 ? undefined : [c, c, c] };
@@ -68,6 +71,8 @@ export class FlowerMesh {
       this.close.push(opts.close ?? 0);
       this.glow.push(opts.glow ?? (opts.petal ? 1 : 0));
       this.edge.push(opts.edge ? opts.edge[i] : 0);
+      this.uv.push(...(opts.uvs ? opts.uvs[i] : [-1, -1]));
+      if (opts.uvs) this.photo = true;
     });
   }
 
@@ -92,6 +97,7 @@ export class FlowerMesh {
       this.axis.push(0, 1, 0);
       this.close.push(0);
       this.glow.push(petal ? 1 : 0);
+      this.uv.push(-1, -1);
       this.edge.push(typeof edge === 'number' ? edge : edge(tv));
     }
   }
@@ -120,6 +126,7 @@ export class FlowerMesh {
     g.setAttribute('aInfo', new THREE.BufferAttribute(info, 4));
     g.setAttribute('aHinge', new THREE.Float32BufferAttribute(this.hinge, 3));
     g.setAttribute('aAxis', new THREE.Float32BufferAttribute(this.axis, 3));
+    if (this.photo) g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2));
 
     return g;
   }
