@@ -160,6 +160,7 @@ for name, c in spec['cuts'].items():
         a = a * (1 - np.clip((v - c.get('plain', 2)) / 0.12, 0, 1))[:, None, None]   # (past here, no markings)
         ratio = np.clip(px / np.maximum(main, 0.02), 0, 2) * c.get('hue', 0.35) + (lum / ml)[..., None] * (1 - c.get('hue', 0.35))
         ratio = np.clip(ratio, 0.02, 2) ** c.get('veins', 1)
+        if 'cap' in c: ratio = np.clip(ratio, *c['cap'])   # (no glints of dew, no dark holes)
         rgba = np.dstack([ratio * 0.5 * (1 - a) + px * a, a[..., 0]])
         ax = tip - base; ln = np.hypot(*ax); ax /= ln; nx = np.array([-ax[1], ax[0]])
         rows = []

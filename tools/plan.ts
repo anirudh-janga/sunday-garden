@@ -114,10 +114,10 @@ moves and by what maths, and the code that draws it. The game reads the same fil
 ## Where it stands
 
 - ${ENTRIES.length} objects have a size, a look and a movement written here.
-- ${ENTRIES.length - noPicture} are checked against a photograph; ${noPicture} have none yet and are judged by eye.
-- ${photographed} flowers have petals cut from their photograph. The rest are drawn by hand from theirs.
+- ${ENTRIES.length - noPicture} are checked against a photograph; ${noPicture} still without one (free photo libraries were turning requests away).
+- ${photographed} flowers have petals cut from their photograph. The rest are shaped by hand from theirs, and most of those wear the veins of a photographed petal (hibiscus for broad petals, sunflower for slim ones).
 - Most flowering plants wear leaf veins cut from one of three photographs (broad, smooth, or straight-veined), in their own outline and green.
-- **Next:** the petals of more flowers, and pictures for the objects that have none.
+- **Next:** the petals of more flowers, and a picture for what has none.
 
 Wings that beat faster than a screen can show are drawn slower, or they would seem to stand still:
 above 8 beats a second, the drawn beat is 8 · (f / 8)^0.2. Creatures are drawn a few times life size so that

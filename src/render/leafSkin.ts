@@ -17,6 +17,15 @@ export const skinOf = (shape: string, parallel = false): Skin => (parallel ? 'st
 
 const tiles = CUTS as unknown as Record<string, { tile: [number, number, number, number] }>;
 
+/**
+ * Petals drawn by hand wear a photographed petal's veins too, in their own shape and colours: a
+ * broad one's fan out from its base (hibiscus), a slim one's run along it (sunflower).
+ */
+export function petalUV(slim: boolean, t: number, w: number): [number, number] {
+  const [x, y, a, b] = tiles[slim ? 'skin-ray' : 'skin-fan'].tile;
+  return [x + a * (0.5 + 0.46 * Math.max(-1, Math.min(1, w))), y + b * (0.04 + 0.92 * t)];
+}
+
 /** Where on the sheet a spot of a leaf is: `t` from stalk to tip, `w` from edge (-1) to edge (1). */
 export function skinUV(skin: Skin, t: number, w: number): [number, number] {
   const [x, y, a, b] = tiles[`leaf-${skin}`].tile;
