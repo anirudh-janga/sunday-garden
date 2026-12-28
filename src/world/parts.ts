@@ -438,7 +438,7 @@ export function floret(k: Kit, F: Frame, o: FloretShape) {
     const nn = F.y.clone().addScaledVector(out, -0.35 * Math.cos(a)).normalize();
     const P = (l: number, w: number): Point => ({ p: F.o.clone().addScaledVector(out, Math.sin(a) * l * r).addScaledVector(F.y, Math.cos(a) * l * r).addScaledVector(s, w * half), n: nn.clone().addScaledVector(s, -w * 0.25).normalize(), c: [lerp(s0, s1, l), lerp(e0, e1, l)] });
     if (o.tip === 'point' && (o.w ?? 0.8) < 0.5) tri(k, P(0.3, -1), P(1, 0), P(0.3, 1), h);
-    else if (!k.far && k.q < 0.8 && o.tip !== 'point') {
+    else if (!k.far && k.q < 0.62 && o.tip !== 'point') {
       const [l, rr] = [P(0.95, -1), P(0.95, 1)];
       l.n = rr.n = nn;
       tri(k, heart, l, rr, h);
@@ -478,6 +478,7 @@ export function cane(k: Kit, pts: THREE.Vector3[], r0: number, r1: number, c: TH
 export function stalk(k: Kit, a: THREE.Vector3, b: THREE.Vector3, w: number, c: THREE.Color = k.stem) {
   const d = V().subVectors(b, a);
   if (d.lengthSq() < 1e-12) return;
+  if (w < 0.0013) return thread(k, a, b, w * 1.3, c);
   const F = new Frame(a, d);
   const P = (p: THREE.Vector3, az: number, r: number): Point => ({ p: p.clone().addScaledVector(F.out(az), r), n: F.out(az), c: [0.95, 0] });
   if (k.far && k.q < 0.7) return;
