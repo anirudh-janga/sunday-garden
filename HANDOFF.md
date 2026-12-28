@@ -5,6 +5,8 @@ the detail behind them. Delete it when both milestones are done.
 
 ## 0. Since then: Milestones 13 and 14 (28 Dec 2026)
 
+- **How things move** comes from `assets/movement/movement.json` (figure, unit, how sure, source), through `src/core/movement.ts`. Change it there, never in a creature's file. `PLAN.md` is written by `tools/plan.ts` from the same files; run it after changing any of them.
+
 - **The game opens on foot** (14.2): `core/walker.ts`, `ui/viewControls.ts`, `world/sky.ts`, `world/grass.ts`.
   `tools/perf/walkshot.cjs` takes pictures from eye level, `walktest.cjs` plays it. Tools that place
   `rig` themselves open with `?above`.

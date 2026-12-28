@@ -1,3 +1,4 @@
+import { TAU, drawnSway } from '../core/movement';
 import * as THREE from 'three';
 import { createRng } from '../core/random';
 
@@ -146,7 +147,7 @@ ${windCoreGLSL}
 varying float vWindAmt;
 
 /** Offset for a point h (0..1) of the way up a plant plantHeight tall, rooted at root. */
-vec3 gardenWind(vec3 root, float h, float plantHeight) {
+vec3 gardenWind(vec3 root, float h, float plantHeight, float turn) {
   float w = windAt(root.xz, 0.0);
   // A little spring: the plant lags behind the gust and settles back softly as it passes.
   float wLag = windAt(root.xz, 0.9);
@@ -156,9 +157,9 @@ vec3 gardenWind(vec3 root, float h, float plantHeight) {
   float along = dot(root.xz, uWindDir);
   float wave = 0.5 + 0.5 * sin(along * 0.9 - uWindTime * 2.0);
   push += wave * wave * 0.35 * uWindEnvelope;
-  // A soft, slow flutter that grows a little with the wind; never jittery.
+  // It sways back at its own pace (turn): a tall tree slowly, a short stem quickly but less far.
   float phase = root.x * 1.7 + root.z * 2.3;
-  float flutter = (sin(uWindTime * 1.6 + phase) * 0.65 + sin(uWindTime * 2.5 + phase * 1.9) * 0.35) * 0.05 * (0.25 + w);
+  float flutter = (sin(uWindTime * turn + phase) * 0.65 + sin(uWindTime * turn * 1.56 + phase * 1.9) * 0.35) * 0.05 * sqrt(1.6 / turn) * (0.25 + w);
   float bend = (push * 0.34 + flutter) * h * h * plantHeight;
   vWindAmt = w;
   return vec3(uWindDir.x * bend, -abs(bend) * 0.3, uWindDir.y * bend);
@@ -174,20 +175,24 @@ export function addWind(
   heightExpr: string,
   extra?: (s: THREE.WebGLProgramParametersWithUniforms) => void,
   heightScale = 1,
+  /** How tall these are, metres: the taller, the slower they sway. */
+  tall = 0.6,
 ) {
+  // (A uniform, so that plants of every height share one shader.)
+  const uSwayTurn = { value: TAU * drawnSway(tall) };
   const plantHeight = `(length(instanceMatrix[1].xyz) * ${heightScale.toFixed(3)})`;
   // Distinct cache key: three.js would otherwise share programs between patched materials.
   const key = `wind:${heightExpr}:${heightScale}:${extra ? extra.toString().length : 0}:${material.type}`;
   material.customProgramCacheKey = () => key;
   material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, uniforms);
+    Object.assign(shader.uniforms, uniforms, { uSwayTurn });
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\n${windGLSL}`)
+      .replace('#include <common>', `#include <common>\nuniform float uSwayTurn;\n${windGLSL}`)
       .replace(
         '#include <project_vertex>',
         /* glsl */ `
         vec4 mvPosition = instanceMatrix * vec4(transformed, 1.0);
-        mvPosition.xyz += gardenWind(instanceMatrix[3].xyz, ${heightExpr}, ${plantHeight});
+        mvPosition.xyz += gardenWind(instanceMatrix[3].xyz, ${heightExpr}, ${plantHeight}, uSwayTurn);
         mvPosition = modelViewMatrix * mvPosition;
         gl_Position = projectionMatrix * mvPosition;
         `,
@@ -196,7 +201,7 @@ export function addWind(
         '#include <worldpos_vertex>',
         /* glsl */ `
         vec4 worldPosition = instanceMatrix * vec4(transformed, 1.0);
-        worldPosition.xyz += gardenWind(instanceMatrix[3].xyz, ${heightExpr}, ${plantHeight});
+        worldPosition.xyz += gardenWind(instanceMatrix[3].xyz, ${heightExpr}, ${plantHeight}, uSwayTurn);
         worldPosition = modelMatrix * worldPosition;
         `,
       );

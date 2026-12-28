@@ -1,3 +1,4 @@
+import { TAU, figure } from '../core/movement';
 import * as THREE from 'three';
 import { createRng, lerp } from '../core/random';
 import { touch } from '../render/touch';
@@ -86,8 +87,10 @@ export class FallingPetals {
       let k = p.size;
       if (!p.landed) {
         // Falling slowly, drifting with the breeze, swaying side to side, tumbling over.
-        const sway = Math.sin(p.t * 3.1 + i) * 0.25;
-        p.vel.set(w.x * 0.6 + sway, -0.28 + Math.sin(p.t * 5 + i) * 0.08, w.y * 0.6 + Math.cos(p.t * 2.7 + i) * 0.2);
+        const fall = figure('falling', 'petal');
+        const turn = TAU * figure('falling', 'rate');
+        const sway = Math.sin(p.t * turn + i) * fall * figure('falling', 'swing');
+        p.vel.set(w.x * 0.6 + sway, -fall * (1 - 0.35 * Math.cos(p.t * turn * 2 + i * 2)), w.y * 0.6 + Math.cos(p.t * turn * 0.8 + i) * fall * 0.3);
         p.pos.addScaledVector(p.vel, dt);
         p.rot.x += p.spin.x * dt;
         p.rot.y += p.spin.y * dt;

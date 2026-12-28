@@ -1,3 +1,4 @@
+import { TAU, figure, span } from '../core/movement';
 import * as THREE from 'three';
 
 const NU = 13; // particles along the flag (from the pole out)
@@ -79,6 +80,8 @@ export class Flag {
     this.mesh.frustumCulled = false;
   }
 
+  private phase = 0;
+
   /** Step the cloth. `dir` is the world wind direction, `strength` the local gust (~0–1.2). */
   update(dt: number, dir: THREE.Vector2, strength: number) {
     this.time += dt;
@@ -87,6 +90,9 @@ export class Flag {
     this.local.set(dir.x, 0, dir.y).applyQuaternion(this.q);
     const steps = 2;
     const h = Math.min(dt, 1 / 30) / steps;
+    const [calm, gust] = span('flag', 'wind');
+    const turn = (TAU * figure('flag', 'strouhal') * (calm + (gust - calm) * strength)) / figure('flag', 'sweep');
+    this.phase += turn * dt;
     const push = 4 + strength * 16; // calm: a breath; a gust: streaming out
     for (let s = 0; s < steps; s++) {
       for (let i = 0; i < NU * NV; i++) {
@@ -99,7 +105,7 @@ export class Flag {
         }
         const u = (i % NU) / (NU - 1);
         // Flutter: a ripple travelling out along the cloth, livelier in a gust.
-        const flutter = Math.sin(this.time * (7 + strength * 6) - u * 7 + Math.floor(i / NU) * 0.4) * (0.6 + strength * 3) * u;
+        const flutter = Math.sin(this.phase - u * 7 + Math.floor(i / NU) * 0.4) * (0.6 + strength * 3) * u;
         const ax = this.local.x * push + -this.local.z * flutter;
         const ay = -3.6 + Math.sin(this.time * 3.1 + u * 4) * 0.4;
         const az = this.local.z * push + this.local.x * flutter;

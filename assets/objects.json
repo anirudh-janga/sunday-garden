@@ -1,0 +1,407 @@
+{
+ "note": "What PLAN.md says of everything that is not a flower. `moves`: a sentence, or the name of a figure in assets/movement/movement.json (see tools/plan.ts).",
+ "objects": {
+  "leaf-clump": {
+   "size": "0.2–0.3 m tall",
+   "match": "Soft rounded leaves in a loose mound, each tipped a different way",
+   "moves": "stem:0.3",
+   "code": "src/world/studies/foliage.ts"
+  },
+  "leaf-grass": {
+   "size": "0.25–0.4 m tall",
+   "match": "Thin arching blades, longest in the middle",
+   "moves": "stem:0.4",
+   "code": "src/world/studies/foliage.ts"
+  },
+  "leaf-fern": {
+   "size": "0.3–0.5 m tall",
+   "match": "Fronds cut into pairs of leaflets that shrink toward the tip",
+   "moves": "stem:0.5",
+   "code": "src/world/studies/foliage.ts"
+  },
+  "leaf-hosta": {
+   "size": "0.3–0.5 m tall",
+   "match": "Broad pleated leaves on short stalks",
+   "moves": "stem:0.4",
+   "code": "src/world/studies/foliage.ts"
+  },
+  "leaf-silver": {
+   "size": "0.15–0.3 m tall",
+   "match": "Felted silver-green leaves in rosettes",
+   "moves": "stem:0.2",
+   "code": "src/world/studies/foliage.ts"
+  },
+  "leaf-box": {
+   "size": "0.3–0.5 m across",
+   "match": "A clipped ball of tiny leaves with dark hollows between",
+   "moves": "stem:0.4",
+   "code": "src/world/studies/foliage.ts"
+  },
+  "vine-rose": {
+   "size": "as tall as what it climbs, up to about 5 m",
+   "match": "Leaf shape, how the flowers hang, and a stem that thickens low down",
+   "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
+   "code": "src/world/vines.ts"
+  },
+  "vine-clematis": {
+   "size": "as tall as what it climbs, up to about 5 m",
+   "match": "Leaf shape, how the flowers hang, and a stem that thickens low down",
+   "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
+   "code": "src/world/vines.ts"
+  },
+  "vine-honeysuckle": {
+   "size": "as tall as what it climbs, up to about 5 m",
+   "match": "Leaf shape, how the flowers hang, and a stem that thickens low down",
+   "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
+   "code": "src/world/vines.ts"
+  },
+  "vine-ivy": {
+   "size": "as tall as what it climbs, up to about 5 m",
+   "match": "Leaf shape, how the flowers hang, and a stem that thickens low down",
+   "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
+   "code": "src/world/vines.ts"
+  },
+  "vine-wisteria": {
+   "size": "as tall as what it climbs, up to about 5 m",
+   "match": "Leaf shape, how the flowers hang, and a stem that thickens low down",
+   "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
+   "code": "src/world/vines.ts"
+  },
+  "tree-broadleaf": {
+   "size": "8–11 m in the garden (woodland trees reach 20 m and more)",
+   "match": "A round, broken crown with sky between the boughs",
+   "moves": "stem:10",
+   "code": "src/world/trees.ts"
+  },
+  "tree-birch": {
+   "size": "8–11 m in the garden",
+   "match": "A white trunk with dark marks, fine drooping twigs",
+   "moves": "stem:10",
+   "code": "src/world/trees.ts"
+  },
+  "tree-pine": {
+   "size": "8–11 m in the garden",
+   "match": "Tiers of drooping boughs narrowing to a point",
+   "moves": "stem:10",
+   "code": "src/world/trees.ts"
+  },
+  "tree-bush": {
+   "size": "1–2 m",
+   "match": "A loose mound of leafy shoots, never a smooth lump",
+   "moves": "stem:10",
+   "code": "src/world/trees.ts"
+  },
+  "meadow-disc": {
+   "size": "0.1–0.3 m tall",
+   "match": "The flower shape in its name, thin stems, colours scattered unevenly",
+   "moves": "stem:0.6",
+   "code": "src/world/meadow.ts"
+  },
+  "meadow-cup": {
+   "size": "0.1–0.3 m tall",
+   "match": "The flower shape in its name, thin stems, colours scattered unevenly",
+   "moves": "stem:0.6",
+   "code": "src/world/meadow.ts"
+  },
+  "meadow-bell": {
+   "size": "0.1–0.3 m tall",
+   "match": "The flower shape in its name, thin stems, colours scattered unevenly",
+   "moves": "stem:0.6",
+   "code": "src/world/meadow.ts"
+  },
+  "meadow-spray": {
+   "size": "0.1–0.3 m tall",
+   "match": "The flower shape in its name, thin stems, colours scattered unevenly",
+   "moves": "stem:0.6",
+   "code": "src/world/meadow.ts"
+  },
+  "meadow-speck": {
+   "size": "1–2 cm across",
+   "match": "Pinpricks of colour among the grass",
+   "moves": "stem:0.6",
+   "code": "src/world/wildflowers.ts"
+  },
+  "clover": {
+   "size": "5–12 cm tall",
+   "match": "Three leaflets with a pale mark; daisies flat to the ground",
+   "moves": "stem:0.6",
+   "code": "src/world/edgePlants.ts"
+  },
+  "path-daisy": {
+   "size": "5–12 cm tall",
+   "match": "Three leaflets with a pale mark; daisies flat to the ground",
+   "moves": "stem:0.6",
+   "code": "src/world/edgePlants.ts"
+  },
+  "wood-fern": {
+   "size": "0.4–0.8 m tall",
+   "match": "A shuttlecock of arching fronds",
+   "moves": "stem:0.6",
+   "code": "src/world/forestFloor.ts"
+  },
+  "mushrooms": {
+   "size": "5–15 cm tall",
+   "match": "Domed caps, pale stems, in little groups",
+   "moves": "Stands still.",
+   "code": "src/world/forestFloor.ts"
+  },
+  "lily-pad": {
+   "size": "15–30 cm across",
+   "match": "A round pad with one cut to its middle, lying on the water",
+   "moves": "Floats: it stays with the level of the water.",
+   "code": "src/world/pondPlants.ts"
+  },
+  "pond-lily": {
+   "size": "15–30 cm across",
+   "match": "A round pad with one cut to its middle, lying on the water",
+   "moves": "Floats: it stays with the level of the water.",
+   "code": "src/world/pondPlants.ts"
+  },
+  "reeds": {
+   "size": "1–2 m tall",
+   "match": "Stiff upright blades and brown heads",
+   "moves": "stem:0.6",
+   "code": "src/world/pondPlants.ts"
+  },
+  "drift-spring": {
+   "size": "3–4.5 cm in the garden (a cherry petal is about 1.5 cm)",
+   "match": "A notched, cupped petal",
+   "moves": "falling:petal",
+   "code": "src/world/seasonFx.ts"
+  },
+  "drift-summer": {
+   "size": "2.6–3.6 cm",
+   "match": "A seed under a tuft of down",
+   "moves": "Drifts on the wind, sinking 0.12 m/s (judged by eye).",
+   "code": "src/world/seasonFx.ts"
+  },
+  "drift-autumn": {
+   "size": "5–7.5 cm",
+   "match": "A leaf with a midrib, curled at the edge",
+   "moves": "falling:leaf",
+   "code": "src/world/seasonFx.ts"
+  },
+  "fireflies": {
+   "size": "1–1.5 cm (drawn as a glow)",
+   "match": "A warm yellow-green light, not white",
+   "moves": "firefly",
+   "code": "src/world/nightMagic.ts"
+  },
+  "bird-overhead": {
+   "size": "about 0.25 m long, drawn 2.1 times life",
+   "match": "A plain dark shape, wings swept as it glides",
+   "moves": "overhead",
+   "code": "src/world/flyingBirds.ts"
+  },
+  "duck-drake": {
+   "size": "50–65 cm long, 81–98 cm across the wings",
+   "match": "The markings of its kind, a flat bill, a body that sits low in the water",
+   "moves": "duck",
+   "code": "src/world/ducks.ts"
+  },
+  "duck-hen": {
+   "size": "50–65 cm long, 81–98 cm across the wings",
+   "match": "The markings of its kind, a flat bill, a body that sits low in the water",
+   "moves": "duck",
+   "code": "src/world/ducks.ts"
+  },
+  "duck-white": {
+   "size": "50–65 cm long, 81–98 cm across the wings",
+   "match": "The markings of its kind, a flat bill, a body that sits low in the water",
+   "moves": "duck",
+   "code": "src/world/ducks.ts"
+  },
+  "duck-chick": {
+   "size": "about 15 cm long",
+   "match": "Round, downy, short-billed",
+   "moves": "chick",
+   "code": "src/world/ducks.ts"
+  },
+  "duck-whitechick": {
+   "size": "about 15 cm long",
+   "match": "Round, downy, short-billed",
+   "moves": "chick",
+   "code": "src/world/ducks.ts"
+  },
+  "bunny": {
+   "size": "36–38 cm long",
+   "match": "Long ears, a high rump, a white scut",
+   "moves": "bunny",
+   "code": "src/world/bunnies.ts"
+  },
+  "bunny-baby": {
+   "size": "about 20 cm long",
+   "match": "Shorter ears and a rounder head than its parents",
+   "moves": "bunny",
+   "code": "src/world/bunnies.ts"
+  },
+  "fish-1": {
+   "size": "40–60 cm long",
+   "match": "Its colour pattern, a net of scales, barbels, a forked tail",
+   "moves": "fish",
+   "code": "src/world/fish.ts"
+  },
+  "fish-2": {
+   "size": "40–60 cm long",
+   "match": "Its colour pattern, a net of scales, barbels, a forked tail",
+   "moves": "fish",
+   "code": "src/world/fish.ts"
+  },
+  "fish-3": {
+   "size": "40–60 cm long",
+   "match": "Its colour pattern, a net of scales, barbels, a forked tail",
+   "moves": "fish",
+   "code": "src/world/fish.ts"
+  },
+  "fish-4": {
+   "size": "40–60 cm long",
+   "match": "Its colour pattern, a net of scales, barbels, a forked tail",
+   "moves": "fish",
+   "code": "src/world/fish.ts"
+  },
+  "cottage": {
+   "size": "about 6 m to the ridge",
+   "match": "Steep roof, small-paned windows, stone and plaster, nothing quite straight",
+   "moves": "Stands still; the smoke rises from its chimney and leans with the wind.",
+   "code": "src/world/cottage/"
+  },
+  "cottage-climbers": {
+   "size": "about 6 m to the ridge",
+   "match": "Roses, wisteria and ivy, thickest low down",
+   "moves": "Stands still; the smoke rises from its chimney and leans with the wind.",
+   "code": "src/world/cottage/"
+  },
+  "gazebo": {
+   "size": "life size, judged by eye",
+   "match": "Worn wood, joints that show, edges softened by hand",
+   "moves": "Stands still.",
+   "code": "src/world/props.ts"
+  },
+  "bench": {
+   "size": "life size, judged by eye",
+   "match": "Worn wood, joints that show, edges softened by hand",
+   "moves": "Stands still.",
+   "code": "src/world/props.ts"
+  },
+  "lantern": {
+   "size": "life size, judged by eye",
+   "match": "Worn wood, joints that show, edges softened by hand",
+   "moves": "Stands still.",
+   "code": "src/world/props.ts"
+  },
+  "birdhouse": {
+   "size": "life size, judged by eye",
+   "match": "Worn wood, joints that show, edges softened by hand",
+   "moves": "Stands still.",
+   "code": "src/world/props.ts"
+  },
+  "flag": {
+   "size": "life size, judged by eye",
+   "match": "Cloth that folds and never stretches",
+   "moves": "flag",
+   "code": "src/world/flag.ts"
+  },
+  "chimes": {
+   "size": "tubes 28–48 cm",
+   "match": "Tubes hung on strings, each a little shorter than the last",
+   "moves": "chimes",
+   "code": "src/world/chimes.ts"
+  },
+  "fence-hedge": {
+   "size": "hedge about 1 m, edging about 0.3 m",
+   "match": "Clipped faces with leaves breaking the edge",
+   "moves": "stem:0.6",
+   "code": "src/world/fences.ts"
+  },
+  "fence-box-edge": {
+   "size": "hedge about 1 m, edging about 0.3 m",
+   "match": "Clipped faces with leaves breaking the edge",
+   "moves": "stem:0.6",
+   "code": "src/world/fences.ts"
+  },
+  "fence-picket": {
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "match": "No two pieces alike, and nothing quite level",
+   "moves": "Stands still.",
+   "code": "src/world/fences.ts"
+  },
+  "fence-rustic": {
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "match": "No two pieces alike, and nothing quite level",
+   "moves": "Stands still.",
+   "code": "src/world/fences.ts"
+  },
+  "fence-wall": {
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "match": "No two pieces alike, and nothing quite level",
+   "moves": "Stands still.",
+   "code": "src/world/fences.ts"
+  },
+  "fence-stone-edge": {
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "match": "No two pieces alike, and nothing quite level",
+   "moves": "Stands still.",
+   "code": "src/world/fences.ts"
+  },
+  "fence-brick-edge": {
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "match": "No two pieces alike, and nothing quite level",
+   "moves": "Stands still.",
+   "code": "src/world/fences.ts"
+  },
+  "fence-willow-edge": {
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "match": "No two pieces alike, and nothing quite level",
+   "moves": "Stands still.",
+   "code": "src/world/fences.ts"
+  },
+  "fence-picket-edge": {
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "match": "No two pieces alike, and nothing quite level",
+   "moves": "Stands still.",
+   "code": "src/world/fences.ts"
+  },
+  "bridge": {
+   "size": "life size, judged by eye",
+   "match": "Rounded edges, uneven tone, grain and moss",
+   "moves": "Bends with each gust as it passes over.",
+   "code": "src/game/bridgeBuilder.ts"
+  },
+  "path": {
+   "size": "life size, judged by eye",
+   "match": "Rounded edges, uneven tone, grain and moss",
+   "moves": "Bends with each gust as it passes over.",
+   "code": "src/world/stones.ts"
+  },
+  "lawn": {
+   "size": "life size, judged by eye",
+   "match": "Rounded edges, uneven tone, grain and moss",
+   "moves": "Bends with each gust as it passes over.",
+   "code": "src/world/grass.ts"
+  },
+  "stone-step": {
+   "size": "life size, judged by eye",
+   "match": "Rounded edges, uneven tone, grain and moss",
+   "moves": "Bends with each gust as it passes over.",
+   "code": "src/world/stones.ts"
+  },
+  "stone-shore": {
+   "size": "life size, judged by eye",
+   "match": "Rounded edges, uneven tone, grain and moss",
+   "moves": "Bends with each gust as it passes over.",
+   "code": "src/world/stones.ts"
+  },
+  "boulder": {
+   "size": "life size, judged by eye",
+   "match": "Rounded edges, uneven tone, grain and moss",
+   "moves": "Bends with each gust as it passes over.",
+   "code": "src/world/boulders.ts"
+  },
+  "pond": {
+   "size": "as large as it is dug",
+   "match": "Clear at the edge, darker with depth, the sky in it",
+   "moves": "Small waves run with the wind, and rings spread from whatever touches it (speeds judged by eye).",
+   "code": "src/world/pond.ts"
+  }
+ }
+}

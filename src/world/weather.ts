@@ -1,3 +1,4 @@
+import { dropSpeed, span } from '../core/movement';
 import * as THREE from 'three';
 import { createRng } from '../core/random';
 import { wetUniforms } from '../render/wet';
@@ -109,7 +110,7 @@ export class Weather {
         varying float vA;
         void main() {
           vec3 s = position;
-          float speed = mix(7.0, 9.5, s.z);
+          float speed = mix(${dropSpeed(span('rain', 'drops')[0]).toFixed(2)}, ${dropSpeed(span('rain', 'drops')[1]).toFixed(2)}, s.z);
           float fall = mod(s.y * ${RAIN_HEIGHT.toFixed(1)} - uTime * speed, ${RAIN_HEIGHT.toFixed(1)});
           vec2 slant = uWind * 1.6;
           vec2 home = (vec2(s.x, fract(s.x * 7.13 + s.z * 3.7)) * 2.0 - 1.0) * ${RAIN_RADIUS.toFixed(1)};

@@ -1,3 +1,4 @@
+import { TAU, birdBeat, butterflyBeat, drawnTurn, figure, songbirdBeat, swing } from '../core/movement';
 import * as THREE from 'three';
 import { createRng } from '../core/random';
 import { KINDS as BEES, buildBee } from '../world/bees';
@@ -33,7 +34,7 @@ const butterflies = BUTTERFLIES.map((k, i) =>
     pitch: 0.95,
     make: ({ look }) => {
       const b = new Butterflies(k.seasons[0], { beds: () => [], meadow: () => null, meadowCount: () => 0, stone: () => null, mud: () => null, edge: () => V(0, 0, 0), wind: () => new THREE.Vector2() });
-      const [open, amp, speed] = [[0.08, 0, 1], [0.3, 1, 11 * k.flap], [1.38, 0, 1], [0.75, 0.55, 1.3]][look];
+      const [open, amp, speed] = [[0.08, 0, 1], [0.3, swing(figure('butterfly', 'stroke')), drawnTurn(butterflyBeat(k.name))], [1.38, 0, 1], [0.75, 0.55, 1.3]][look];
       b.pose(i, V(0, 0.16, 0), k.size, open, amp, speed);
       const r = 0.032 * 3.6 * k.size;
       return { object: b.group, box: new THREE.Box3(V(-r, 0.16 - r * 0.3, -r), V(r, 0.16 + r * 0.5, r)), update: (dt) => b.beat(dt) };
@@ -65,7 +66,7 @@ const flier = (shelf: string, id: string, name: string, make: () => { group: THR
   });
 
 /** (A bee's second wing is the first turned round; the others are mirrored.) */
-const flap = (rate: number, amount: number) => (wings: THREE.Object3D[], t: number) => wings.forEach((w) => (w.rotation.z = (w.scale.x < 0 ? -1 : 1) * Math.sin(t * rate) * amount));
+const flap = (beat: number, stroke: number, behind = 0) => (wings: THREE.Object3D[], t: number) => wings.forEach((w, i) => (w.rotation.z = (w.scale.x < 0 ? -1 : 1) * Math.sin(t * drawnTurn(beat) - (i > 1 ? (behind * TAU) / 360 : 0)) * swing(stroke)));
 /** Wings folded back along the body, as when it perches. */
 const folded = (wings: THREE.Object3D[], turn: number, drop: number, lift = 0) => {
   wings[0].rotation.set(0, -turn, drop - lift);
@@ -97,7 +98,7 @@ const ducks = DUCKS.map(([look, name]) =>
         box: plot ? size : undefined,
         update: (dt) => {
           t += dt;
-          if (wide) folded(d.wings, 0, 0, 0.25 + Math.sin(t * 9) * 0.6);
+          if (wide) folded(d.wings, 0, 0, 0.25 + Math.sin(t * drawnTurn(birdBeat(figure('duck', 'mass'), figure('duck', 'span'), figure('duck', 'aspect')))) * 0.6);
           else d.wings.forEach((w, i) => foldWing(w, i ? 1 : -1, 1));
           d.head.rotation.y = Math.sin(t * 0.7) * 0.4;
           plot?.update(dt);
@@ -171,7 +172,7 @@ const songbirds = BIRDS.map((k) =>
         update: (dt) => {
           t += dt;
           b.head.rotation.y = Math.sin(t * 0.9) * 0.5;
-          if (look) folded(b.wings, 0, 0, Math.sin(t * 16) * 0.8);
+          if (look) folded(b.wings, 0, 0, Math.sin(t * drawnTurn(songbirdBeat(k.name))) * 0.8);
           else b.wings.forEach((w, i) => foldWing(w, i ? 1 : -1, 1));
         },
       };
@@ -213,11 +214,11 @@ const fireflies = entry('Insects', {
 
 export const CREATURES: Entry[] = [
   ...butterflies,
-  ...BEES.map((k) => flier('Insects', `bee-${slug(k.name)}`, k.name, () => buildBee(k), flap(60, 0.6))),
-  ...DRAGONFLIES.map((k) => flier('Insects', `dragonfly-${slug(k.name)}`, k.name, () => buildDragonfly(k), flap(45, 0.35))),
+  ...BEES.map((k) => flier('Insects', `bee-${slug(k.name)}`, k.name, () => buildBee(k), flap(figure('bee', `beat:${k.name}`), figure('bee', `stroke:${k.name}`)))),
+  ...DRAGONFLIES.map((k) => flier('Insects', `dragonfly-${slug(k.name)}`, k.name, () => buildDragonfly(k), flap(figure('dragonfly', `beat:${k.name}`), figure('dragonfly', `stroke:${k.name}`), figure('dragonfly', 'phase')))),
   fireflies,
   ...songbirds,
-  ...HUMMINGBIRDS.map((k) => flier('Birds', `hummingbird-${slug(k.name)}`, `${k.name} hummingbird`, () => buildHummingbird(k), flap(70, 0.9), (w) => folded(w, 1.3, 0.2))),
+  ...HUMMINGBIRDS.map((k) => flier('Birds', `hummingbird-${slug(k.name)}`, `${k.name} hummingbird`, () => buildHummingbird(k), flap(figure('hummingbird', 'beat'), figure('hummingbird', 'stroke')), (w) => folded(w, 1.3, 0.2))),
   overhead,
   ...ducks,
   ...bunnies,

@@ -1,3 +1,4 @@
+import { chimeLength } from '../core/movement';
 import * as THREE from 'three';
 import { createRng, lerp } from '../core/random';
 
@@ -37,7 +38,7 @@ export class ChimeSet {
     const top = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.025, 14), wood);
     top.castShadow = true;
     this.group.add(top);
-    const lengths = [0.48, 0.43, 0.38, 0.33, 0.28].map((l) => l * lerp(0.95, 1.05, rng()));
+    const lengths = NOTES.map((n) => chimeLength(n, NOTES[0]) * lerp(0.99, 1.01, rng()));
     lengths.forEach((len, i) => {
       const a = (i / lengths.length) * Math.PI * 2 + 0.3;
       const at = new THREE.Vector2(Math.cos(a) * 0.09, Math.sin(a) * 0.09);

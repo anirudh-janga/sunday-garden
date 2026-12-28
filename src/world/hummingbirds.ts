@@ -1,3 +1,4 @@
+import { drawnTurn, figure, swing } from '../core/movement';
 import * as THREE from 'three';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -238,7 +239,7 @@ export class Hummingbirds {
       h.group.rotation.set(tiltX - 0.35, h.yaw, 0, 'YXZ'); // hovering birds hold their bodies upright-ish
       // Wings: a blur (perched: folded away).
       const perched = h.state === 'perched';
-      const beat = Math.sin(this.time * 90 + h.phase) * 0.9;
+      const beat = Math.sin(this.time * drawnTurn(figure('hummingbird', 'beat')) + h.phase) * swing(figure('hummingbird', 'stroke'));
       h.wings[0].visible = h.wings[1].visible = true;
       h.wings[0].rotation.set(0, perched ? -1.3 : 0, perched ? 0.2 : -beat);
       h.wings[1].rotation.set(0, perched ? 1.3 : 0, perched ? -0.2 : beat);

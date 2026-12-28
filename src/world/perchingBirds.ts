@@ -1,3 +1,4 @@
+import { drawnTurn, figure, songbirdBeat, TAU } from '../core/movement';
 import * as THREE from 'three';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -240,11 +241,16 @@ export class PerchingBirds {
         if (dx * dx + dz * dz > 1e-4) b.yaw = Math.atan2(dx, dz);
         b.group.position.copy(p);
         b.group.rotation.set(0, b.yaw, 0);
-        // Flap hard to rise, glide in the middle, flare to land.
-        b.flap += dt * (u > 0.85 ? 10 : u < 0.3 ? 26 : 16);
-        const beat = u > 0.85 ? 0.9 + Math.sin(b.flap) * 0.4 : u > 0.45 && u < 0.7 ? 0.15 + Math.sin(b.flap) * 0.15 : Math.sin(b.flap) * 1.1;
-        b.wings[0].rotation.set(0, 0, -beat);
-        b.wings[1].rotation.set(0, 0, beat);
+        // Flap hard to rise; then bound along as small birds do, a few beats and the wings shut
+        // for a moment; and flare to land.
+        b.flap += dt * drawnTurn(songbirdBeat(b.kind.name));
+        const beats = b.flap / TAU / figure('songbird', 'beatsPerBound');
+        const shut = u > 0.3 && u < 0.8 && beats * figure('songbird', 'flapping') % 1 > figure('songbird', 'flapping');
+        const beat = u > 0.85 ? 0.9 + Math.sin(b.flap) * 0.4 : Math.sin(b.flap) * 1.05;
+        for (const [i, side] of [[0, -1], [1, 1]] as const) {
+          if (shut) foldWing(b.wings[i], side, 1);
+          else b.wings[i].rotation.set(0, 0, side * beat);
+        }
         b.head.rotation.set(0, 0, 0);
         if (b.t >= 1) {
           if (b.state === 'leaving') {
