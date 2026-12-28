@@ -3,6 +3,7 @@ import { SEASONS } from '../world/season';
 import { ENTRIES, GROUPS } from './entries';
 import type { Entry } from './entry';
 import { DIALS, LIGHTS, type Dial } from './lights';
+import { photoOf } from './photos';
 import { Stage } from './stage';
 
 // The catalogue: a list to choose from, and the buttons and sliders that turn and light whatever is
@@ -90,8 +91,25 @@ function choose(id: string, look = 0) {
   $('seasons').hidden = !entry.seasonal;
   document.body.classList.remove('listing');
   $('menu').setAttribute('aria-expanded', 'false');
+  photograph();
   if (!now.chosenLight) light(entry.time !== undefined ? 'night' : 'afternoon', false);
   wear(looks[look] ? look : 0, false);
+}
+/** The photograph it was drawn from, fetched from its source only while the panel is open. */
+function photograph() {
+  const p = photoOf(now.entry.id);
+  $('snap').hidden = !p;
+  $('photo').hidden = !p;
+  if (!p || !document.body.classList.contains('photographed')) return;
+  const img = $<HTMLImageElement>('photo-img');
+  if (img.src !== p.src) {
+    img.removeAttribute('src');
+    img.src = p.src;
+  }
+  img.alt = `Photograph: ${p.shows}`;
+  $<HTMLAnchorElement>('photo-link').href = p.page;
+  $('photo-look').textContent = p.look;
+  $('photo-by').textContent = `${p.shows}, by ${p.by}, ${p.licence}`;
 }
 function wear(look: number, keep = true) {
   now.look = look;
@@ -237,7 +255,7 @@ for (const d of Object.keys(DIALS) as Dial[]) {
   $('dials').append(label);
 }
 const clicks: Record<string, () => void> = {
-  menu: () => fold('menu', 'listing'), lamp: () => fold('lamp', 'lighting'), play: () => play(), reset: () => stage.home(),
+  snap: () => (fold('snap', 'photographed'), photograph()), menu: () => fold('menu', 'listing'), lamp: () => fold('lamp', 'lighting'), play: () => play(), reset: () => stage.home(),
   nearer: () => stage.zoom(0.75), further: () => stage.zoom(1.33), before: () => beside(-1), after: () => beside(1),
 };
 for (const [id, what] of Object.entries(clicks)) $(id).addEventListener('click', what);
@@ -248,7 +266,10 @@ press('blooms', 2);
 press('plants', 0);
 press('detail', 0);
 press('backdrops', 0);
-if (matchMedia('(min-width: 1000px)').matches) fold('lamp', 'lighting');
+if (matchMedia('(min-width: 1000px)').matches) {
+  fold('lamp', 'lighting');
+  fold('snap', 'photographed');
+}
 recall();
 
 let last = performance.now();
