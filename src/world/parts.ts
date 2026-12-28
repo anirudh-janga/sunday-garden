@@ -258,6 +258,8 @@ export interface TurnedShape {
   /** A colour of its own (not the flower's); or, with `eye`, only up to that step of the profile. */
   own?: string;
   eye?: number;
+  /** The rim in a colour of its own. */
+  rim?: string;
   /** Seen from outside (a bell, a bud, a pod), not into its mouth. */
   outside?: boolean;
   /** Which way the first lobe points. */
@@ -271,13 +273,15 @@ export interface TurnedShape {
 /** Something turned about the flower's axis: a bell, a funnel, a dome, a bud, a pod. */
 export function turned(k: Kit, F: Frame, o: TurnedShape) {
   const lobes = o.lobes && k.q < 0.7 && o.lobes > 5 ? 4 : (o.lobes ?? 0);
-  const sides = o.sides ?? (lobes ? lobes * (k.far ? 1 : 2) : k.far ? 4 : k.q < 0.7 ? 6 : 7);
+  const sides = o.sides ?? (lobes ? lobes * (k.far || k.q < 0.4 ? 1 : 2) : k.far ? 4 : k.q < 0.7 ? 6 : 7);
   let prof = o.profile;
   if ((k.far || k.q < 0.45) && prof.length > 3) prof = [prof[0], prof[Math.floor(prof.length / 2)], prof[prof.length - 1]];
+  if (k.far && k.q < 0.5 && prof.length > 2) prof = prof[prof.length - 1][0] > 1e-5 ? [prof[0], prof[prof.length - 1]] : prof.slice(1);
   const from = o.from ?? 0;
   const [s0, s1] = o.shade ?? [0.78, 1];
   const [e0, e1] = o.edge ?? [0, 0];
   const own = o.own ? colour(o.own) : undefined;
+  const rim = o.rim ? colour(o.rim) : undefined;
   const L = prof.length - 1;
   const slope = prof.map((_, i) => {
     const a = prof[Math.max(0, i - 1)];
@@ -292,7 +296,7 @@ export function turned(k: Kit, F: Frame, o: TurnedShape) {
     const t = slope[i];
     const n = F.out(az).multiplyScalar(t.y).addScaledVector(F.y, -t.x);
     if (!o.outside) n.negate();
-    return { p: F.at(Math.max(0, r + t.x * reach), az, y + t.y * reach), n, c: [lerp(s0, s1, i / L) * (reach < 0 ? 0.93 : 1), lerp(e0, e1, i / L), o.eye === undefined || i <= o.eye ? own : undefined] };
+    return { p: F.at(Math.max(0, r + t.x * reach), az, y + t.y * reach), n, c: [lerp(s0, s1, i / L) * (reach < 0 ? 0.93 : 1), lerp(e0, e1, i / L), i === L && rim ? rim : o.eye === undefined || i <= o.eye ? own : undefined] };
   };
   const h: Hinge = o.solid ? { petal: false, color: typeof o.solid === 'string' ? colour(o.solid) : o.solid } : { hinge: o.hinge ?? F.o };
   for (let i = 0; i < L; i++) {
@@ -455,7 +459,7 @@ export function floret(k: Kit, F: Frame, o: FloretShape) {
 
 /** A stem through points, tapering, four-sided and smoothly shaded. */
 export function cane(k: Kit, pts: THREE.Vector3[], r0: number, r1: number, c: THREE.Color = k.stem) {
-  if (k.far && pts.length > 3) pts = [pts[0], pts[Math.floor(pts.length / 2)], pts[pts.length - 1]];
+  if (k.far && pts.length > 4) pts = [pts[0], pts[Math.floor(pts.length / 2)], pts[pts.length - 1]];
   const sides = k.far || k.q < 0.8 ? 3 : 4;
   const L = pts.length - 1;
   const rings = pts.map((p, i) => {
@@ -512,4 +516,46 @@ export function ballDir(i: number, n: number, polar: number, phase = 0): THREE.V
   const y = 1 - ((i + 0.5) / n) * (1 - Math.cos(polar));
   const r = Math.sqrt(Math.max(0, 1 - y * y));
   return V(Math.cos(i * GOLD + phase) * r, y, Math.sin(i * GOLD + phase) * r);
+}
+
+/** A small flap: two triangles folded along the middle, from a point outward. For small petals, lips, buds and tufts. */
+export function kite(k: Kit, p: THREE.Vector3, d: THREE.Vector3, len: number, wid: number, o: { up?: THREE.Vector3; c?: string | THREE.Color; own?: string; shade?: [number, number]; edge?: [number, number]; hinge?: THREE.Vector3; at?: number; fold?: number; bend?: number } = {}) {
+  const u = o.up ?? UP;
+  const s = V().crossVectors(d, u);
+  if (s.lengthSq() < 1e-6) s.set(1, 0, 0);
+  s.normalize();
+  const n = V().crossVectors(s, d).normalize();
+  const a = o.at ?? 0.6;
+  const [s0, s1] = o.shade ?? [0.78, 1.05];
+  const [e0, e1] = o.edge ?? [0, 0];
+  const own = o.own ? colour(o.own) : undefined;
+  const P = (t: number, w: number, lift: number): Point => ({ p: p.clone().addScaledVector(d, len * t).addScaledVector(s, (w * wid) / 2).addScaledVector(n, lift), n: n.clone().addScaledVector(s, w * -0.4).normalize(), c: [lerp(s0, s1, t), lerp(e0, e1, t), own] });
+  const h: Hinge = o.c ? { petal: false, color: typeof o.c === 'string' ? colour(o.c) : o.c } : { hinge: o.hinge ?? p };
+  const lift = (o.fold ?? 0.25) * wid * 0.5;
+  const [b, tip, l, r] = [P(0, 0, 0), P(1, 0, (o.bend ?? 0) * len), P(a, -1, lift), P(a, 1, lift)];
+  tri(k, b, l, tip, h);
+  tri(k, b, tip, r, h);
+}
+/** A plump bud. */
+export function bud(k: Kit, F: Frame, r: number, len: number, c?: string | THREE.Color, o: { edge?: number; shade?: [number, number] } = {}) {
+  turned(k, F, { profile: [[r * 0.35, 0], [r, len * 0.42], [0, len]], sides: k.far ? 3 : 5, outside: true, solid: c, shade: o.shade ?? [0.75, 1], edge: [o.edge ?? 0, o.edge ?? 0] });
+}
+
+/** A broad leaf in four triangles: rounded along its sides and curving over. */
+export function oval(k: Kit, p: THREE.Vector3, d: THREE.Vector3, len: number, half: number, o: { side?: THREE.Vector3; c?: string | THREE.Color; droop?: number; dark?: number; wide?: [number, number] } = {}) {
+  const s = (o.side ?? V().crossVectors(d, UP)).clone().normalize();
+  if (!s.lengthSq()) s.set(1, 0, 0);
+  const n = V().crossVectors(s, d).normalize();
+  if (n.y < 0) n.negate();
+  const c = typeof o.c === 'string' ? colour(o.c) : (o.c ?? k.leaf);
+  const g = o.droop ?? 0.25;
+  const [w0, w1] = o.wide ?? [0.9, 0.95];
+  const dk = o.dark ?? 1;
+  const P = (t: number, w: number, sh: number): Point => ({ p: p.clone().addScaledVector(d, len * t).addScaledVector(UP, -g * len * t * t).addScaledVector(s, w * half), n: n.clone().addScaledVector(d, g * t * 1.4).addScaledVector(s, w * 0.4).normalize(), c: [sh * dk, 0] });
+  const [b, l0, r0, l1, r1, tip] = [P(0, 0, 0.72), P(0.3, -w0, 0.86), P(0.3, w0, 0.94), P(0.66, -w1, 0.95), P(0.66, w1, 1.04), P(1, 0, 1.08)];
+  const h: Hinge = { petal: false, color: c };
+  tri(k, b, l0, r0, h);
+  tri(k, l0, l1, r1, h);
+  tri(k, l0, r1, r0, h);
+  tri(k, l1, tip, r1, h);
 }

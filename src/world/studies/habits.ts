@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { lerp } from '../../core/random';
 import { OUTLINE, basalLeaves, farOutline, leafBlade, type Helpers, type LeafShape, type Outline } from '../exotic';
 import type { LeafHabit } from '../flowerSpecies';
-import { Frame, GOLD, UP, V, calyx, cane, clamp, colour, stalk, type Kit } from '../parts';
+import { Frame, GOLD, UP, V, calyx, cane, clamp, kite, oval, colour, stalk, type Kit } from '../parts';
 
 /** A plant while it is being drawn: its stem's line, so that leaves and flowers can sit on it. */
 export interface Plant extends Kit {
@@ -38,6 +38,16 @@ export function blade(k: Kit, at: THREE.Vector3, d: THREE.Vector3, len: number, 
   const shape = o.shape ?? 'lance';
   const side = o.side ?? V().crossVectors(d, UP);
   if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
+  // (Small leaves, and those of plants with a great many flowers, are a simple folded blade.)
+  if (!k.far && len < 0.3 && shape !== 'heart' && (len < 0.045 || k.q < 0.62)) {
+    const c = o.c ? colour(o.c) : k.leaf;
+    const slim = shape === 'thin' || shape === 'strap' || shape === 'blade' || shape === 'ribbon';
+    if (!slim && len > 0.03) {
+      const wide: Record<string, [number, number]> = { ovate: [1, 0.8], spoon: [0.45, 1], paddle: [0.85, 0.9], lance: [0.85, 0.75] };
+      return oval(k, at, d, len, half, { side, c, droop: o.droop, dark: o.dark, wide: wide[shape] });
+    }
+    return kite(k, at, d, len, half * (slim ? 1.9 : 2.1), { c, at: slim ? 0.35 : 0.48, bend: -(o.droop ?? 0.25) * 0.7, shade: [0.78 * (o.dark ?? 1), 1.06 * (o.dark ?? 1)], up: UP });
+  }
   const st = SHAPES[shape];
   const slim = shape === 'strap' || shape === 'blade' || shape === 'ribbon' || shape === 'thin';
   leafBlade(k.m, at, d, side, len, half * (k.far ? 1.2 : 1), k.far ? farOutline(st) : st, o.c ? colour(o.c) : k.leaf, { droop: o.droop ?? 0.25, twist: o.twist ?? (k.rng() - 0.5) * 0.3, dark: o.dark, keel: o.keel ?? 0.2, flat: k.far || slim || k.q < 0.55, rib: k.q >= 0.6 && (o.rib ?? (!slim && half > 0.014)) });
@@ -78,6 +88,11 @@ export const palms = (n: number, fingers: number, len: number, half: number, o: 
     const top = dir(az).multiplyScalar((o.reach ?? len) * more(k, 0.7, 1.1)).add(V(0, k.h * more(k, lo, hi), 0));
     stalk(k, root, top, 0.0028);
     const F = new Frame(top, dir(az, more(k, 50, 78) * DEG));
+    if (!k.far) {
+      const c = o.c ? colour(o.c) : k.leaf;
+      for (let j = 0; j < f; j++) kite(k, top, F.out((j / f) * Math.PI * 2 + 0.3).addScaledVector(F.y, o.tilt ?? 0.25).normalize(), len * more(k, 0.85, 1.08), half * 2.1, { up: F.y, c, at: 0.62, bend: -0.12 });
+      continue;
+    }
     for (let j = 0; j < f; j++) {
       const a = (j / fingers) * Math.PI * 2 * (k.far ? fingers / f : 1) + 0.3;
       blade(k, top, F.out(a).addScaledVector(F.y, o.tilt ?? 0.25).normalize(), len * more(k, 0.85, 1.05), half * (k.far ? 1.5 : 1), { droop: 0.18, side: F.out(a + Math.PI / 2), rib: false, ...o });
@@ -227,6 +242,147 @@ export const stalked = (bloom: Bloom, o: Stalked = {}): Study => (k) => {
   if (o.clump) k.up = (t) => V(0, h * t, 0);
   o.leaves?.forEach((l) => l(k));
   return headY;
+};
+
+export interface Spire {
+  n: number;
+  /** Where on the stem the flowers begin. */
+  from: number;
+  /** Size at the bottom and at the top. */
+  size?: [number, number];
+  /** How far each stands off the stem, bottom and top. */
+  stalk?: [number, number];
+  /** How the flowers are held, in degrees above level, bottom and top. */
+  rise?: [number, number];
+  /** Set in rings of this many, not a spiral. */
+  per?: number;
+  /** All to one side, spread over this many radians. */
+  side?: number;
+  /** From this far up (0…1) they are still buds. */
+  buds?: number;
+  /** Several stems to a plant. */
+  stems?: number;
+  spread?: number;
+  r?: number;
+  /** How far the top of the stem bows over. */
+  bow?: number;
+  leaves?: Leaves[];
+  c?: string;
+  /** Flowers crowd toward the top (above 1) or the bottom. */
+  crowd?: number;
+  shape?: (f: number) => number;
+}
+/** Flowers up a stem. */
+export const spire = (bloom: Bloom, o: Spire): Study => (k) => {
+  const green = o.c ? colour(o.c) : k.stem;
+  const all = o.stems ?? 1;
+  const stems = k.far ? Math.min(3, all) : k.q < 0.5 && all > 3 ? all - 1 : all;
+  const a0 = k.rng() * 6;
+  let main: Plant['up'] | null = null;
+  for (let j = 0; j < stems; j++) {
+    const h = k.h * (j ? more(k, 0.68, 0.95) : 1);
+    const lean = a0 + j * GOLD;
+    const out = (j ? (o.spread ?? 0.22) : 0.05) * h * more(k, 0.6, 1.1);
+    const bow = (o.bow ?? 0) * h;
+    const root = j ? dir(lean).multiplyScalar(0.014) : V();
+    const up = (t: number) => root.clone().add(dir(lean).multiplyScalar(out * Math.pow(t, 1.5) + bow * Math.pow(Math.max(0, t - 0.35) / 0.65, 2.2))).add(V(0, h * t - bow * 0.75 * Math.pow(Math.max(0, t - 0.45) / 0.55, 2.4), 0));
+    main ??= up;
+    const r = o.r ?? 0.006;
+    cane(k, (k.q < 0.6 || k.far ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.72, 0.88, 1]).map(up), r, r * 0.4, green);
+    const thin = k.far ? Math.max(0.3, Math.min(1, 11 / o.n)) * Math.min(1, k.q + 0.1) : Math.max(0.45, Math.min(1, k.q + 0.15));
+    const per = o.per ? Math.max(3, Math.round(o.per * (o.per > 4 ? Math.sqrt(thin) : 1))) : 0;
+    const n = per ? Math.max(3, Math.round((o.n / o.per!) * (o.per! > 4 ? Math.sqrt(thin) : thin))) * per : Math.max(3, Math.round(o.n * thin));
+    const grow = Math.min(1.5, Math.sqrt(o.n / n));
+    const rows = per ? n / per : n;
+    const [z0, z1] = o.size ?? [1, 0.5];
+    const [q0, q1] = o.stalk ?? [0.01, 0.004];
+    const [p0, p1] = o.rise ?? [10, 50];
+    for (let i = 0; i < n; i++) {
+      const row = per ? Math.floor(i / per) : i;
+      const f = clamp((row + (k.rng() - 0.5) * (per ? 0.12 : 0.5)) / Math.max(1, rows - 1));
+      const t = lerp(o.from, 1, Math.pow(f, 1 / (o.crowd ?? 1.22)));
+      const az = o.side ? lean + ((i % 2) - 0.5) * o.side + (k.rng() - 0.5) * 0.4 : per ? a0 + (row % 2) * (Math.PI / per) + ((i % per) / per) * Math.PI * 2 + (k.rng() - 0.5) * 0.2 : a0 + i * GOLD;
+      const s = lerp(z0, z1, o.shape ? 1 - o.shape(f) : f) * grow * more(k, 0.92, 1.08);
+      const d = dir(az, lerp(p0, p1, f) * DEG);
+      const b = up(t);
+      const stick = lerp(q0, q1, f);
+      const p = b.clone().add(dir(az, Math.max(0.35, lerp(p0, p1, f) * DEG)).multiplyScalar(stick));
+      if (stick > 0.008 && !k.far) stalk(k, b, p, Math.min(0.0022, r * 0.45), green);
+      const young = o.buds === undefined ? 0 : clamp((f - o.buds) / (1 - o.buds + 0.001));
+      bloom(k, new Frame(p, d), s, young);
+    }
+  }
+  k.up = main!;
+  o.leaves?.forEach((l) => l(k));
+  return k.h * 0.92;
+};
+
+export interface Arch {
+  /** How many flowers to a stem, and how many stems. */
+  n: number;
+  stems?: number;
+  from?: number;
+  /** How far the stem reaches out, for its height. */
+  reach?: number;
+  hang?: number;
+  size?: [number, number];
+  /** Flowers at each place along it. */
+  each?: number;
+  leaves?: Leaves[];
+  /** Leaves in two rows along it: length and half-width. */
+  wing?: [number, number, number, Blade?];
+  r?: number;
+  c?: string;
+  /** Upright and only nodding at the end. */
+  upright?: number;
+}
+/** Flowers hung in a row beneath arching stems. */
+export const arching = (bloom: Bloom, o: Arch): Study => (k) => {
+  const green = o.c ? colour(o.c) : k.stem;
+  const all = o.stems ?? 2;
+  const stems = k.far ? Math.min(2, all) : k.q < 0.5 && all > 2 ? all - 1 : all;
+  const a0 = k.rng() * 6;
+  let top = 0;
+  for (let j = 0; j < stems; j++) {
+    const az = a0 + (j * Math.PI * 2) / stems + (k.rng() - 0.5) * 0.5;
+    const h = k.h * (j ? more(k, 0.72, 0.95) : 1);
+    const reach = (o.reach ?? 0.75) * h * more(k, 0.88, 1.1);
+    const pow = o.upright ?? 1.6;
+    const up = (t: number) => dir(az).multiplyScalar(reach * Math.pow(t, pow)).add(V(0, h * Math.sin(Math.min(1, t * 1.02) * Math.PI * 0.6) * (1 / Math.sin(Math.PI * 0.5)), 0));
+    if (!j) k.up = up;
+    cane(k, (k.far ? [0, 0.4, 0.75, 1] : [0, 0.25, 0.45, 0.6, 0.74, 0.87, 1]).map(up), o.r ?? 0.006, 0.0022, green);
+    const n = Math.max(2, Math.round(o.n * (k.far ? 0.45 : Math.max(0.6, Math.min(1, k.q + 0.15)))));
+    const [z0, z1] = o.size ?? [1, 0.55];
+    if (o.wing) {
+      const m = Math.round(o.wing[0] * (k.far ? 0.5 : Math.max(0.7, Math.min(1, k.q + 0.2))));
+      for (let i = 0; i < m; i++) {
+        const t = lerp(0.25, 0.98, i / Math.max(1, m - 1));
+        const along = up(Math.min(1, t + 0.03)).sub(up(t - 0.03)).normalize();
+        const s = dir(az + Math.PI / 2).multiplyScalar(i % 2 ? 1 : -1);
+        blade(k, up(t), s.addScaledVector(along, 0.6).add(V(0, 0.3, 0)).normalize(), o.wing[1] * more(k, 0.85, 1.1) * (1 - t * 0.3), o.wing[2], { shape: 'ovate', droop: 0.3, ...o.wing[3] });
+      }
+    }
+    for (let i = 0; i < n; i++) {
+      const f = n > 1 ? i / (n - 1) : 1;
+      const t = lerp(o.from ?? 0.45, 1, f);
+      const b = up(t);
+      const each = k.far ? 1 : (o.each ?? 1);
+      for (let e = 0; e < each; e++) {
+        const sway = dir(az + Math.PI / 2).multiplyScalar(((e - (each - 1) / 2) * 0.6 + (k.rng() - 0.5) * 0.25) * (o.hang ?? 0.02));
+        const p = b.clone().add(V(0, -(o.hang ?? 0.02) * more(k, 0.85, 1.15), 0)).add(sway);
+        if (!k.far) stalk(k, b, p, 0.0013, green);
+        const tilt = V((k.rng() - 0.5) * 0.35, -1, (k.rng() - 0.5) * 0.35).addScaledVector(sway, 6);
+        const F = new Frame(p, tilt);
+        // (Turned to show its face to the side of the stem.)
+        F.u.copy(dir(az)).addScaledVector(F.y, -dir(az).dot(F.y)).normalize();
+        F.x.crossVectors(F.u, F.y);
+        bloom(k, F, lerp(z0, z1, f) * more(k, 0.92, 1.06), clamp(f * 1.6 - 1));
+      }
+    }
+    top = Math.max(top, h);
+  }
+  o.leaves?.forEach((l) => l(k));
+  return top;
 };
 
 /** A cup of green sepals behind the flower: the usual one. */
