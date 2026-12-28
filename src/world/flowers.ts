@@ -1230,12 +1230,20 @@ export function flowerGeometry(sp: FlowerSpecies, seed: number, plantSeed?: numb
     if (q === undefined) {
       const bushy = sp.form.kind === 'rose' || sp.form.kind === 'bush';
       const limit = (far ? (bushy ? 400 : 250) : bushy ? 2000 : 900) * 0.92;
-      q = 1;
-      for (let i = 0; i < 7; i++) {
+      const fits = (f: number) => {
         const trial = new FlowerMesh();
-        draw(trial, createRng(11), q);
-        if (trial.triangles <= limit) break;
-        q *= Math.max(0.6, Math.min(0.92, limit / trial.triangles));
+        draw(trial, createRng(11), f);
+        return trial.triangles <= limit;
+      };
+      q = 1;
+      if (!fits(1)) {
+        let [lo, hi] = [0.1, 1];
+        for (let i = 0; i < 5; i++) {
+          const mid = (lo + hi) / 2;
+          if (fits(mid)) lo = mid;
+          else hi = mid;
+        }
+        q = lo;
       }
       fineness.set(key, q);
     }
