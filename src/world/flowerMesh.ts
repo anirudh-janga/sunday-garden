@@ -21,6 +21,8 @@ export class FlowerMesh {
   /** Optional rotation applied to everything added (used to tilt a whole bloom, e.g. pansies). */
   /** Turn the automatic normals of `tri` over: for a bloom drawn upright and then hung upside down, so its outside still faces the light. */
   invert = false;
+  /** A plant grown for its leaves: anything drawn in plain white takes the plant's own tint, and any other colour is kept. */
+  leafy = false;
   private xo: THREE.Vector3 | null = null;
   private xq: THREE.Quaternion | null = null;
 
@@ -38,6 +40,10 @@ export class FlowerMesh {
   }
 
   tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, opts: { n?: THREE.Vector3; ns?: [THREE.Vector3, THREE.Vector3, THREE.Vector3]; shade?: [number, number, number]; color: THREE.Color; petal?: boolean; hinge?: THREE.Vector3; axis?: THREE.Vector3; close?: number; glow?: number; edge?: [number, number, number]; /** Corners of a petal that keep a colour of their own, whatever the plant's (a yellow eye, a dark blotch). */ own?: [THREE.Color?, THREE.Color?, THREE.Color?] }) {
+    if (this.leafy && !opts.petal) {
+      const c = opts.color;
+      opts = { ...opts, petal: true, glow: 0.1, own: c.r + c.g + c.b > 2.999 ? undefined : [c, c, c] };
+    }
     let n = opts.n ?? new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).normalize();
     if (n.y < 0 && !opts.n) n.negate();
     if (this.invert && !opts.n) n.negate();

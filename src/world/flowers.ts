@@ -5,6 +5,8 @@ import { addWind } from '../render/wind';
 import type { AquaticType, FlowerSpecies, LeafHabit } from './flowerSpecies';
 import { FlowerMesh } from './flowerMesh';
 import { basalLeaves, exoticGeometry, isExotic, type Helpers } from './exotic';
+import { FILLERS } from './studies/foliage';
+import type { Study } from './studies/habits';
 import { STUDIES } from './studies';
 import { Patches, sharedGeometry, swapDetail } from '../render/patches';
 import type { Season } from './season';
@@ -324,146 +326,13 @@ function leafStrip(m: FlowerMesh, at: (t: number, w: number) => THREE.Vector3, w
   }
 }
 
-/** An ornamental grass: a fountain of thin arching blades (~0.6 m), some with a feathery plume. */
-function grassGeometry(seed: number): THREE.BufferGeometry {
-  const rng = createRng(seed);
-  const m = new FlowerMesh();
-  const base = new THREE.Vector3();
-  const n = 22 + Math.floor(rng() * 8);
-  for (let i = 0; i < n; i++) {
-    const az = rng() * Math.PI * 2;
-    const len = lerp(0.42, 0.7, rng());
-    const lean = lerp(0.15, 0.75, rng());
-    const d = new THREE.Vector3(Math.cos(az), 0, Math.sin(az));
-    const sd = new THREE.Vector3(-d.z, 0, d.x);
-    const root = d.clone().multiplyScalar(rng() * 0.04);
-    const at = (t: number, w: number) => root.clone().addScaledVector(UP, Math.sin((1 - lean * t) * Math.PI / 2) * t * len).addScaledVector(d, t * t * len * lean).addScaledVector(sd, w);
-    leafStrip(m, at, (t) => 0.008 * (1 - t * 0.85), 5, base, 0.55);
-    if (rng() < 0.18) {
-      // A soft seed plume at the tip.
-      const tip = at(1, 0);
-      for (let k = 0; k < 3; k++) {
-        const a2 = rng() * Math.PI * 2;
-        const o = new THREE.Vector3(Math.cos(a2) * 0.02, -0.05, Math.sin(a2) * 0.02);
-        m.tri(tip, tip.clone().add(o), tip.clone().add(o).add(new THREE.Vector3(0.015, 0.02, 0)), leafOpts(1.25, 1.35, 1.3, base));
-      }
-    }
-  }
-  return m.build();
-}
-
-/** A fern: arching fronds of paired leaflets, low and lacy (~0.4 m). */
-function fernGeometry(seed: number): THREE.BufferGeometry {
-  const rng = createRng(seed);
-  const m = new FlowerMesh();
-  const base = new THREE.Vector3();
-  const n = 7 + Math.floor(rng() * 3);
-  for (let i = 0; i < n; i++) {
-    const az = (i / n) * Math.PI * 2 + (rng() - 0.5) * 0.4;
-    const len = lerp(0.32, 0.46, rng());
-    const rise = lerp(0.6, 1.0, rng());
-    const d = new THREE.Vector3(Math.cos(az), 0, Math.sin(az));
-    const sd = new THREE.Vector3(-d.z, 0, d.x);
-    const spine = (t: number) => new THREE.Vector3().addScaledVector(d, t * len).addScaledVector(UP, Math.sin(t * Math.PI * 0.85) * len * 0.55 * rise);
-    const pairs = 9;
-    for (let k = 1; k <= pairs; k++) {
-      const t = k / (pairs + 1);
-      const p = spine(t);
-      const ahead = spine(Math.min(1, t + 0.06));
-      const leafLen = 0.075 * Math.sin(t * Math.PI) + 0.012;
-      for (const side of [-1, 1]) {
-        const tip = p.clone().addScaledVector(sd, side * leafLen).addScaledVector(d, leafLen * 0.35).addScaledVector(UP, -leafLen * 0.25);
-        m.tri(p, ahead, tip, leafOpts(lerp(0.7, 0.9, t), lerp(0.75, 0.95, t), 1.05, base));
-      }
-    }
-    // The midrib.
-    leafStrip(m, (t, w) => spine(t).addScaledVector(sd, w), () => 0.004, 4, base, 0.5);
-  }
-  return m.build();
-}
-
-/** A hosta: a low mound of broad, ribbed, heart-shaped leaves (~0.3 m). */
-function hostaGeometry(seed: number): THREE.BufferGeometry {
-  const rng = createRng(seed);
-  const m = new FlowerMesh();
-  const base = new THREE.Vector3();
-  const n = 8 + Math.floor(rng() * 4);
-  for (let i = 0; i < n; i++) {
-    const az = (i / n) * Math.PI * 2 + (rng() - 0.5) * 0.5;
-    const len = lerp(0.2, 0.3, rng());
-    const lift = lerp(0.5, 1.0, rng());
-    const d = new THREE.Vector3(Math.cos(az), 0, Math.sin(az));
-    const sd = new THREE.Vector3(-d.z, 0, d.x);
-    // A short stalk up, then the leaf blade curving out and down.
-    const at = (t: number, w: number) => new THREE.Vector3().addScaledVector(d, 0.04 + t * len).addScaledVector(UP, 0.08 * lift + Math.sin(t * Math.PI) * 0.08 * lift - t * 0.06).addScaledVector(sd, w).addScaledVector(UP, -Math.abs(w) * 0.25);
-    leafStrip(m, at, (t) => 0.085 * Math.sin(Math.min(1, t * 1.15) * Math.PI) ** 0.7 + 0.004, 6, base, 0.65);
-  }
-  return m.build();
-}
-
-/** Lamb's ear: a low rosette of soft, silvery tongue-shaped leaves (~0.12 m). */
-function silverGeometry(seed: number): THREE.BufferGeometry {
-  const rng = createRng(seed);
-  const m = new FlowerMesh();
-  const base = new THREE.Vector3();
-  const n = 11 + Math.floor(rng() * 5);
-  for (let i = 0; i < n; i++) {
-    const az = (i / n) * Math.PI * 2 * 2.3 + rng() * 0.3;
-    const len = lerp(0.1, 0.17, rng()) * (i < 4 ? 0.7 : 1);
-    const tilt = lerp(0.15, 0.6, rng()) * (i < 4 ? 2 : 1);
-    const d = new THREE.Vector3(Math.cos(az), 0, Math.sin(az));
-    const sd = new THREE.Vector3(-d.z, 0, d.x);
-    const at = (t: number, w: number) => new THREE.Vector3().addScaledVector(d, Math.cos(tilt) * t * len).addScaledVector(UP, Math.sin(tilt) * t * len + 0.01).addScaledVector(sd, w);
-    leafStrip(m, at, (t) => 0.03 * Math.sin(Math.min(1, t * 1.1 + 0.08) * Math.PI) ** 0.6, 4, base, 0.8);
-  }
-  return m.build();
-}
-
-/** A clipped box ball: a dense, slightly lumpy sphere of tiny leaves (~0.35 m across). */
-function boxGeometry(seed: number): THREE.BufferGeometry {
-  const rng = createRng(seed);
-  const m = new FlowerMesh();
-  const base = new THREE.Vector3();
-  const ico = new THREE.IcosahedronGeometry(0.17, isFar() ? 1 : 3); // (already non-indexed)
-  const pos = ico.attributes.position;
-  // Soft lumps where the shears missed a bit, and a fine leafy roughness (the same at shared
-  // corners, so the surface stays whole).
-  const ph = [rng() * 6, rng() * 6, rng() * 6];
-  const bump = (v: THREE.Vector3) => {
-    const k = 1 + Math.sin(v.x * 22 + ph[0]) * Math.sin(v.y * 19 + ph[1]) * 0.06 + Math.sin(v.z * 25 + ph[2]) * 0.04 + Math.sin((v.x + v.z) * 95 + v.y * 80) * 0.025;
-    return new THREE.Vector3(v.x * k, v.y * k * 0.92 + 0.15, v.z * k);
-  };
-  for (let i = 0; i < pos.count; i += 3) {
-    const a = bump(new THREE.Vector3().fromBufferAttribute(pos, i));
-    const b = bump(new THREE.Vector3().fromBufferAttribute(pos, i + 1));
-    const c = bump(new THREE.Vector3().fromBufferAttribute(pos, i + 2));
-    // Lighter on top where the sun gets in, a little darker underneath, with only a faint leafy
-    // flicker (a strong speckle read as dirt).
-    const h = (v: THREE.Vector3) => lerp(0.78, 1.1, Math.min(1, v.y / 0.3)) * (0.96 + 0.07 * (0.5 + 0.5 * Math.sin(v.x * 140 + v.z * 120 + v.y * 90)));
-    const n = new THREE.Vector3().addVectors(a, b).add(c).sub(new THREE.Vector3(0, 0.45, 0)).normalize();
-    // Smoothly rounded (a normal at each corner), not faceted: facets read as dirty patches.
-    const ns = [a, b, c].map((v) => v.clone().sub(new THREE.Vector3(0, 0.15, 0)).normalize()) as [THREE.Vector3, THREE.Vector3, THREE.Vector3];
-    m.tri(a, b, c, { ...leafOpts(h(a), h(b), h(c), base), n, ns });
-  }
-  return m.build();
-}
-
 /** The geometry for one variant of a foliage kind. */
+/** (A bed is woven thick with these, so each keeps to far fewer triangles than a plant of its own.) */
 function leafGeometry(kind: LeafKind, seed: number): THREE.BufferGeometry {
-  switch (kind) {
-    case 'grass':
-      return grassGeometry(seed);
-    case 'fern':
-      return fernGeometry(seed);
-    case 'hosta':
-      return hostaGeometry(seed);
-    case 'silver':
-      return silverGeometry(seed);
-    case 'box':
-      return boxGeometry(seed);
-    default:
-      return foliageGeometry(seed);
-  }
+  const m = new FlowerMesh();
+  const [study, height] = FILLERS[kind];
+  drawStudy(study, m, `leaf:${kind}`, kind === 'clump' ? [130, 40] : [330, 90], height, createRng(seed), true);
+  return m.build();
 }
 
 const ROSE_STEM = new THREE.Color('#4a6a32');
@@ -1212,6 +1081,38 @@ const helpers = (): Helpers => ({
 /** How finely each kind of plant can be drawn, near and far, and stay within its share of triangles. */
 const fineness = new Map<string, number>();
 
+/** Draw a plant's study as finely as its limit allows (triangles near by, and far off). */
+function drawStudy(study: Study, m: FlowerMesh, id: string, limits: [number, number], height: number, rng: () => number, leafy = false): number {
+  const far = isFar();
+  const draw = (mesh: FlowerMesh, random: () => number, q: number) => {
+    mesh.leafy = leafy;
+    return study({ m: mesh, rng: random, far, q, h: height, stem: leafy ? WHITE : STEM, leaf: leafy ? WHITE : LEAF, H: helpers(), autumn: plantSeason === 'autumn', up: (t) => new THREE.Vector3(0, height * t, 0) });
+  };
+  // The first time a kind is drawn, find how finely it can be.
+  const key = `${id}${far}`;
+  let q = fineness.get(key);
+  if (q === undefined) {
+    const limit = limits[far ? 1 : 0] * 0.92;
+    const fits = (f: number) => {
+      const trial = new FlowerMesh();
+      draw(trial, createRng(11), f);
+      return trial.triangles <= limit;
+    };
+    q = 1;
+    if (!fits(1)) {
+      let [lo, hi] = [0.1, 1];
+      for (let i = 0; i < 5; i++) {
+        const mid = (lo + hi) / 2;
+        if (fits(mid)) lo = mid;
+        else hi = mid;
+      }
+      q = lo;
+    }
+    fineness.set(key, q);
+  }
+  return draw(m, rng, q);
+}
+
 export function flowerGeometry(sp: FlowerSpecies, seed: number, plantSeed?: number): THREE.BufferGeometry {
   // Up close, a plant's own seed mixes in after its height is set, so each one is unique.
   const shared = createRng(seed);
@@ -1222,34 +1123,12 @@ export function flowerGeometry(sp: FlowerSpecies, seed: number, plantSeed?: numb
   const height = lerp(sp.height[0], sp.height[1], rng());
   const study = STUDIES[sp.id];
   if (study) {
-    const far = isFar();
-    const draw = (mesh: FlowerMesh, random: () => number, q: number) => study({ m: mesh, rng: random, far, q, h: height, stem: STEM, leaf: LEAF, H: helpers(), up: (t) => new THREE.Vector3(0, height * t, 0) });
-    // The first time a kind is drawn, find how finely it can be: near and far plants each have a limit.
-    const key = `${sp.id}${far}`;
-    let q = fineness.get(key);
-    if (q === undefined) {
-      const bushy = sp.form.kind === 'rose' || sp.form.kind === 'bush';
-      const limit = (far ? (bushy ? 400 : 250) : bushy ? 2000 : 900) * 0.92;
-      const fits = (f: number) => {
-        const trial = new FlowerMesh();
-        draw(trial, createRng(11), f);
-        return trial.triangles <= limit;
-      };
-      q = 1;
-      if (!fits(1)) {
-        let [lo, hi] = [0.1, 1];
-        for (let i = 0; i < 5; i++) {
-          const mid = (lo + hi) / 2;
-          if (fits(mid)) lo = mid;
-          else hi = mid;
-        }
-        q = lo;
-      }
-      fineness.set(key, q);
-    }
-    const headY = draw(m, rng, q);
+    const kind = sp.form.kind;
+    const bushy = kind === 'rose' || kind === 'bush';
+    const headY = drawStudy(study, m, sp.id, bushy ? [2000, 400] : [900, 250], height, rng, kind === 'foliage');
+    if (kind === 'aquatic' && plantSeason === 'autumn') m.tintLeaves(WATER_BRONZE, 0.6);
     const geo = m.build();
-    geo.userData.headY = headY;
+    geo.userData.headY = kind === 'foliage' ? 0 : headY;
     return geo;
   }
   denseHeads = sp.form.kind === 'rose' || (sp.form.kind === 'radial' && sp.form.petals[1] * Math.max(1, sp.form.layers) > 14);
@@ -1513,7 +1392,7 @@ export class Flowers {
     // Water flowers float: the same material, but they ride the ripples.
     this.waterMaterial = this.makeMaterial(true);
     for (let v = 0; v < FOLIAGE_VARIANTS; v++) {
-      this.foliage.push(this.patches(withFar(() => foliageGeometry(500 + v * 31)), this.material, FOLIAGE_CAPACITY));
+      this.foliage.push(this.patches(withFar(() => leafGeometry('clump', 500 + v * 31)), this.material, FOLIAGE_CAPACITY));
     }
   }
 
