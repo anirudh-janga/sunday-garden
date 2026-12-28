@@ -361,12 +361,19 @@ function buildPine(rng: Rng, lod: Lod): Archetype {
 }
 
 function buildBush(rng: Rng): Archetype {
-  const clusters = [];
-  for (let i = 0; i < 4; i++) {
-    const a = rng() * Math.PI * 2;
-    clusters.push({ center: new THREE.Vector3(Math.cos(a) * 0.5, lerp(0.3, 0.7, rng()), Math.sin(a) * 0.5), radius: 0.45, count: 4, size: 0.85 });
+  // (Its old shape is still drawn, and thrown away, so the forest stands where it always has.)
+  const spent = [];
+  for (let i = 0; i < 4; i++) spent.push({ center: new THREE.Vector3(rng() * Math.PI * 2, rng(), 0), radius: 0.45, count: 4, size: 0.85 });
+  leafCards(rng, spent, new THREE.Vector3(0, 0.3, 0), 1.2);
+  const own = createRng(Math.floor(spent[0].center.y * 1e6));
+  // A low dome of leaves, thick to the ground, a little lopsided.
+  const clusters = [{ center: new THREE.Vector3(0, 0.55, 0), radius: 0.35, count: 6, size: 0.9 }];
+  const turn = own() * Math.PI * 2;
+  for (let i = 0; i < 6; i++) {
+    const a = turn + ((i + own() * 0.6) / 6) * Math.PI * 2;
+    clusters.push({ center: new THREE.Vector3(Math.cos(a) * 0.5, lerp(0.25, 0.55, own()), Math.sin(a) * 0.5), radius: 0.32, count: 5, size: 0.75 });
   }
-  return { parts: [{ geometry: leafCards(rng, clusters, new THREE.Vector3(0, 0.3, 0), 1.2), kind: 'leaf' }] };
+  return { parts: [{ geometry: leafCards(own, clusters, new THREE.Vector3(0, 0.3, 0), 1.2), kind: 'leaf' }] };
 }
 
 // --- Materials --------------------------------------------------------------------------------

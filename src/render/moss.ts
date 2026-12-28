@@ -58,6 +58,8 @@ export function addMoss(mat: THREE.MeshLambertMaterial, o: MossOptions) {
         '#include <color_fragment>',
         /* glsl */ `#include <color_fragment>
         {
+          // The stone itself: fine grain, and faint cloudy staining.
+          diffuseColor.rgb *= 0.87 + mossNoise(vMossPos * 62.0) * 0.13 + mossNoise(vMossPos * 11.0 + 5.0) * 0.12;
           vec3 p = vMossPos * 7.0;
           float patches = mossNoise(p) * 0.7 + mossNoise(p * 2.6) * 0.3;
           float up = smoothstep(0.25, 0.75, vMossUp.y);

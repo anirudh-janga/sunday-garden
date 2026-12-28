@@ -233,8 +233,8 @@ const drifting: Entry[] = DRIFTING.map(([season, name]) => ({
   looks: DRIFT[season].colors,
   pitch: 0.6,
   make: ({ look }) => {
-    const { leaf, size, colors } = DRIFT[season];
-    const one = new THREE.Mesh(leafGeometry(leaf), new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, color: colors[look] }));
+    const { size, colors } = DRIFT[season];
+    const one = new THREE.Mesh(leafGeometry(season), new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, vertexColors: true, color: colors[look] }));
     one.scale.setScalar(size[1] * 2.2);
     one.position.y = size[1] * 2.5;
     one.castShadow = one.receiveShadow = true;

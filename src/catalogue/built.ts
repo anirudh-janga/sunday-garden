@@ -38,6 +38,7 @@ const cottage = (id: string, name: string, about: string, climbers: boolean) =>
       object.add(vines.group);
       if (climbers) settled(() => house.vinePaths().forEach((v) => vines.climb(v.points, { kind: v.kind, owner: -1, seed: v.seed, face: v.face })));
       house.group.updateMatrixWorld(true);
+      for (let i = 0; i < 60; i++) house.update(0.1, wind); // (its smoke already rising)
       const box = new THREE.Box3().setFromObject(house.group);
       return {
         object,
@@ -188,7 +189,7 @@ const lawn = entry('Ponds and paths', {
 const path = entry('Ponds and paths', {
   id: 'path',
   name: 'Stone path',
-  about: 'Stepping stones in worn earth, with clover and daisies along the edge.',
+  about: 'Stepping stones set in the lawn, with clover and daisies along the edge.',
   pitch: 0.7,
   make: (ask) => {
     const plot = new Plot(ask);
@@ -228,7 +229,7 @@ const stones = (Object.keys(STONES) as StoneKind[]).map((kind) =>
       const all = new Stones(() => {});
       settled(() => {
         const s = kind === 'step' ? V(1.27, 0.9, 1.27) : V(0.4, 0.36, 0.39);
-        all.add(kind, 0, 0, 0, s, 0.5, 0.26, new THREE.Color('#ffffff'), 0, 0, look);
+        all.add(kind, 0, 0, 0, s, 0.5, 0.26, new THREE.Color(kind === 'step' ? '#c9c2b4' : '#b4aea2'), 0, 0, look);
         for (let i = 0; i < 20; i++) all.update(0.25);
       });
       all.group.traverse((o) => {

@@ -523,7 +523,7 @@ export class FenceBuilder {
         }
         for (let k = 0; k < 5; k++) {
           const h = 0.05 + k * 0.035;
-          const side = (k % 2 ? 1 : -1) * 0.01;
+          const side = 0;
           const pa = at(0, side);
           const pb = at(len, side);
           pa.y += h + (this.rng() - 0.5) * 0.015;
@@ -532,7 +532,8 @@ export class FenceBuilder {
           mid.y -= len * 0.01;
           const d = pb.clone().sub(pa);
           const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), d.clone().normalize());
-          this.fences.add('log', mid, q, new THREE.Vector3(d.length() + 0.06, 0.24, 0.24), WILLOW_TINTS[Math.floor(this.rng() * 4)].clone().multiplyScalar(lerp(0.92, 1.05, this.rng())), 'pop', delay + 0.35 + k * 0.06, seg.id, d.length() / 2);
+          // (Each rod passes the stakes on the side the last one didn't.)
+          this.fences.add('withy', mid, q, new THREE.Vector3(d.length() + 0.05, 1, k % 2 ? -1 : 1), WILLOW_TINTS[Math.floor(this.rng() * 4)].clone().multiplyScalar(lerp(0.92, 1.05, this.rng())), 'pop', delay + 0.35 + k * 0.06, seg.id, d.length() / 2);
         }
         break;
       }

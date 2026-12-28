@@ -49,7 +49,7 @@ function boulderGeometry(seed: number): THREE.BufferGeometry {
     const y = pos.getY(i);
     const band = Math.sin((y + pos.getX(i) * tilt) * 26 + phase) * 0.5 + 0.5;
     // Mid grey: lit stone should read as stone, not bleach white in the sun.
-    const t = 0.5 + band * 0.08 + Math.min(0.1, Math.max(0, y) * 0.2);
+    const t = 0.42 + band * 0.08 + Math.min(0.1, Math.max(0, y) * 0.2);
     col[i * 3] = t * 1.02;
     col[i * 3 + 1] = t;
     col[i * 3 + 2] = t * 0.96;
