@@ -158,7 +158,7 @@ const shade = (c: Ctx, p: Path2D, col: string, alpha: number) => {
 
 const S = (fore: number, sweep: number, hind: number, round: number, tail = false): Shape => ({ fore, sweep, hind, round, tail });
 
-const KINDS: Kind[] = [
+export const KINDS: Kind[] = [
   {
     name: 'monarch', size: 1.25, body: '#1e1a18', seasons: ['summer', 'autumn'], weight: 1.2, flap: 0.8, shape: S(0.98, 0.7, 0.78, 0.6), likes: ['aster', 'cosmos', 'sedum'],
     top: (c, p, s) => {
@@ -574,6 +574,27 @@ export class Butterflies {
       this.hide(i);
     }
     this.group.add(this.wings, this.bodies);
+  }
+
+  /** Holds one butterfly of a kind still in the middle, beating its wings this way (for the catalogue). */
+  pose(kind: number, at: THREE.Vector3, size: number, open: number, amp: number, speed: number) {
+    this.kindAttr.setX(0, kind);
+    this.kindAttr.needsUpdate = true;
+    this.flap.setXYZW(0, open, amp, speed, 0);
+    this.flap.needsUpdate = true;
+    this.bodies.setColorAt(0, new THREE.Color(KINDS[kind].body));
+    this.m.compose(at, this.q.identity(), this.s.setScalar(SCALE * size));
+    this.wings.setMatrixAt(0, this.m);
+    this.bodies.setMatrixAt(0, this.m);
+    this.wings.count = this.bodies.count = 1;
+    this.wings.instanceMatrix.needsUpdate = true;
+    this.bodies.instanceMatrix.needsUpdate = true;
+    if (this.bodies.instanceColor) this.bodies.instanceColor.needsUpdate = true;
+  }
+
+  /** Moves the flap on (for the catalogue). */
+  beat(dt: number) {
+    this.uniforms.uFlyTime.value += dt;
   }
 
   private hide(slot: number) {

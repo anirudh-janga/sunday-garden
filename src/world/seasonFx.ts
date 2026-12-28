@@ -23,13 +23,13 @@ interface Drifter {
 }
 
 /** What drifts through the air in each season: how often, how big, what colours, how it falls. */
-const DRIFT: Record<Season, { rate: number; size: [number, number]; colors: string[]; fall: number; flutter: number; stay: number; leaf: boolean }> = {
+export const DRIFT: Record<Season, { rate: number; size: [number, number]; colors: string[]; fall: number; flutter: number; stay: number; leaf: boolean }> = {
   spring: { rate: 1.6, size: [0.03, 0.045], colors: ['#f6c6d4', '#fbe2ea', '#f2a6c0', '#ffffff'], fall: 0.32, flutter: 0.9, stay: 25, leaf: false },
   summer: { rate: 0.35, size: [0.018, 0.026], colors: ['#fbfbf4', '#f4f0e0'], fall: 0.12, flutter: 0.5, stay: 6, leaf: false },
   autumn: { rate: 3.2, size: [0.05, 0.075], colors: ['#c98236', '#b25a3a', '#d8a948', '#a8703f', '#cf9440', '#9c4a33', '#c9a04a', '#e0b050'], fall: 0.55, flutter: 1.3, stay: Infinity, leaf: true },
 };
 
-function leafGeometry(leaf: boolean): THREE.BufferGeometry {
+export function leafGeometry(leaf: boolean): THREE.BufferGeometry {
   // A leaf (pointed oval with a centre fold) or a petal (a rounded cup); both very small.
   const shape = new THREE.Shape();
   if (leaf) {

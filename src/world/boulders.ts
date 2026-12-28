@@ -5,7 +5,7 @@ import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createRng, lerp } from '../core/random';
 import { regrow } from '../core/regrow';
 
-const SHAPES = 10;
+export const SHAPES = 10;
 const CAPACITY = 400; // per shape
 const MOSS_TIME = 150; // seconds for moss to creep over a new rock's top
 
@@ -166,8 +166,9 @@ export class Boulders {
   }
 
   /** Place a rock about `size` metres across, sunk a little into the ground at height y. */
-  add(x: number, y: number, z: number, size: number, delay: number) {
-    const mesh = this.meshes[Math.floor(this.rng() * SHAPES)];
+  add(x: number, y: number, z: number, size: number, delay: number, which?: number) {
+    const any = Math.floor(this.rng() * SHAPES);
+    const mesh = this.meshes[which ?? any];
     if (mesh.count >= CAPACITY) return;
     const index = mesh.count++;
     const tone = lerp(0.85, 1.12, this.rng());

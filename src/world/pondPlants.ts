@@ -181,8 +181,9 @@ export class PondPlants {
   }
 
   /** A pad of radius `r` floating at height y. */
-  pad(x: number, y: number, z: number, r: number, delay: number) {
-    const mesh = this.pads[Math.floor(this.rng() * this.pads.length)];
+  pad(x: number, y: number, z: number, r: number, delay: number, which?: number) {
+    const any = Math.floor(this.rng() * this.pads.length);
+    const mesh = this.pads[which ?? any];
     this.add(mesh, x, y, z, r, new THREE.Color(1, 1, 1).multiplyScalar(lerp(0.85, 1.1, this.rng())), delay, false);
   }
 
@@ -191,8 +192,9 @@ export class PondPlants {
     this.add(this.lilies, x, y, z, r, new THREE.Color(color), delay, false);
   }
 
-  reed(x: number, y: number, z: number, h: number, delay: number) {
-    const mesh = this.reeds[Math.floor(this.rng() * this.reeds.length)];
+  reed(x: number, y: number, z: number, h: number, delay: number, which?: number) {
+    const any = Math.floor(this.rng() * this.reeds.length);
+    const mesh = this.reeds[which ?? any];
     this.add(mesh, x, y, z, h, new THREE.Color(1, 1, 1).multiplyScalar(lerp(0.85, 1.1, this.rng())), delay, true);
   }
 

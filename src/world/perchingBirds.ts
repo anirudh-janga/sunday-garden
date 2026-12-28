@@ -24,7 +24,7 @@ interface Kind {
   size: number;
 }
 
-const KINDS: Kind[] = [
+export const KINDS: Kind[] = [
   { name: 'robin', back: '#8a6a4a', breast: '#e4733a', head: '#8a6a4a', wing: '#7a5c40', beak: '#3a3028', size: 1 },
   { name: 'blue tit', back: '#8aa25a', breast: '#f0d548', head: '#4a7ccf', wing: '#5a86c8', beak: '#2e2a26', size: 0.85 },
   { name: 'sparrow', back: '#9a7650', breast: '#cfc5b4', head: '#7a6a5a', wing: '#8a6038', beak: '#4a3a2a', size: 0.95 },
@@ -50,7 +50,7 @@ function paint(g: THREE.BufferGeometry, color: (x: number, y: number, z: number)
 }
 
 /** A plump little songbird (forward +z, feet at the origin), plus its head and wings as parts. */
-function buildBird(kind: Kind, rng: () => number) {
+export function buildBird(kind: Kind, rng: () => number) {
   const back = new THREE.Color(kind.back);
   const breast = new THREE.Color(kind.breast);
   const head = new THREE.Color(kind.head);

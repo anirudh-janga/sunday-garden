@@ -6,13 +6,13 @@ import { createRng, lerp } from '../core/random';
 /** Storybook scale, like the birds and bees, so a bunny reads from the garden camera. */
 const ADULT = 1.7;
 const BABY = 0.95;
-const COATS = [
+export const COATS = [
   { coat: '#b89a72', belly: '#e8dccb' }, // sandy brown
   { coat: '#8f8272', belly: '#d8d0c4' }, // grey-brown
   { coat: '#a47e5a', belly: '#e6d4bc' }, // warm brown
   { coat: '#e6d6ba', belly: '#f4ece0' }, // cream
 ];
-const WHITE = { coat: '#f4f1ea', belly: '#fbf9f4' };
+export const WHITE = { coat: '#f4f1ea', belly: '#fbf9f4' };
 
 type Rng = () => number;
 
@@ -38,7 +38,7 @@ interface Body {
 }
 
 /** A round, soft rabbit (forward +z, feet at the origin). Babies are rounder, with bigger heads. */
-function buildBunny(coat: { coat: string; belly: string }, baby: boolean, rng: Rng): Body {
+export function buildBunny(coat: { coat: string; belly: string }, baby: boolean, rng: Rng): Body {
   const c = new THREE.Color(coat.coat).multiplyScalar(lerp(0.94, 1.05, rng()));
   const b = new THREE.Color(coat.belly);
   const dark = new THREE.Color('#2a2220');

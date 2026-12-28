@@ -325,11 +325,17 @@ export class Props {
     return this.props.some((p) => !p.gone && p.t !== null && (p.pos.x - x) ** 2 + (p.pos.z - z) ** 2 < r * r);
   }
 
-  /** Start carrying a new prop under the finger. Returns a handle for move/drop. */
-  pick(kind: PropKind): Prop {
+  /** How many different ones of a kind there are. */
+  shapes(kind: PropKind): number {
+    return this.variants[kind].length;
+  }
+
+  /** Start carrying a new prop under the finger (one at random, or `which`). Returns a handle for move/drop. */
+  pick(kind: PropKind, which?: number): Prop {
     const list = this.variants[kind];
     const group = new THREE.Group();
-    for (const m of list[Math.floor(this.rng() * list.length)]()) group.add(m);
+    const any = Math.floor(this.rng() * list.length);
+    for (const m of list[which ?? any]()) group.add(m);
     // Hand-made: each one leans a hair and sits a touch differently.
     group.userData.tilt = new THREE.Euler((this.rng() - 0.5) * 0.04, 0, (this.rng() - 0.5) * 0.04);
     group.userData.size = lerp(0.95, 1.05, this.rng());

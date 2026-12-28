@@ -28,7 +28,7 @@ function leaf(r: number, x: number, y: number, z: number, tilt: number, yaw: num
 }
 
 /** A loose patch of clover: a few trefoil clusters at slightly different heights. */
-function cloverGeometry(seed: number): THREE.BufferGeometry {
+export function cloverGeometry(seed: number): THREE.BufferGeometry {
   const rng = createRng(seed);
   const parts: THREE.BufferGeometry[] = [];
   const greens = ['#5f9a3f', '#6fa848', '#578f3a'];
@@ -47,7 +47,7 @@ function cloverGeometry(seed: number): THREE.BufferGeometry {
 }
 
 /** A couple of tiny daisies with a leaf or two. */
-function daisyGeometry(seed: number): THREE.BufferGeometry {
+export function daisyGeometry(seed: number): THREE.BufferGeometry {
   const rng = createRng(seed);
   const parts: THREE.BufferGeometry[] = [];
   for (let f = 0; f < 3; f++) {

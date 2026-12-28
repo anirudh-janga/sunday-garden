@@ -17,7 +17,7 @@ interface Variety {
 }
 
 /** Goldfish and a few koi: plain orange, red-on-white, gold, and red-and-black on white. */
-const VARIETIES: Variety[] = [
+export const VARIETIES: Variety[] = [
   { base: '#ff7410', fin: '#ff9a40' },
   { base: '#fbf6ec', patch: '#f04418', fin: '#fbf3ea' },
   { base: '#ffbf2a', fin: '#ffd770' },
@@ -150,6 +150,16 @@ export class Fish {
       this.swim.push(swim);
       this.group.add(mesh);
     });
+  }
+
+  /** Holds one fish of a variety in the middle, swimming on the spot (for the catalogue). */
+  pose(variety: number, at: THREE.Vector3, time: number, sway: number) {
+    const mesh = this.meshes[variety];
+    mesh.setMatrixAt(0, this.m.compose(at, this.q.identity(), this.s.setScalar(1)));
+    mesh.instanceMatrix.needsUpdate = true;
+    this.swim[variety].setXY(0, time * 6, sway);
+    this.swim[variety].needsUpdate = true;
+    mesh.count = 1;
   }
 
   /** Back to an untouched garden (before an undo replays what remains). */

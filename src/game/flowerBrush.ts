@@ -57,7 +57,7 @@ interface BedPlan {
 }
 
 /** Foliage tints by kind (autumn turns grasses to straw). */
-const LEAF_TINTS: Record<LeafKind, string[]> = {
+export const LEAF_TINTS: Record<LeafKind, string[]> = {
   clump: ['#4f8a36', '#5e9a3f', '#6aa548', '#47803a'],
   grass: ['#7f9f4c', '#94a75a', '#6f8f74', '#8a9a52'],
   fern: ['#5f9a3e', '#6aa548', '#579238'],

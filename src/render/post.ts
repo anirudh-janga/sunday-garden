@@ -194,12 +194,13 @@ export class PostFX {
   }
 
   /** The colour grade (lift/gain/saturation) and bloom strength, e.g. for the time of day. */
-  setGrade(lift: THREE.Color, gain: THREE.Color, saturation: number, bloom: number) {
+  setGrade(lift: THREE.Color, gain: THREE.Color, saturation: number, bloom: number, vignette = 0.22) {
     const u = this.final.uniforms;
     (u.uLift.value as THREE.Color).copy(lift);
     (u.uGain.value as THREE.Color).copy(gain);
     u.uSaturation.value = saturation;
     u.uBloom.value = bloom;
+    u.uVignette.value = vignette;
   }
 
   /** `screenRatio`: the screen's own pixel ratio (how much the picture will be stretched). */

@@ -17,14 +17,14 @@ interface BeeKind {
   buzz: number; // relative buzz pitch
 }
 
-const KINDS: BeeKind[] = [
+export const KINDS: BeeKind[] = [
   { name: 'honeybee', length: 0.016, girth: 0.42, stripes: ['#d99a2b', '#3a2a1a'], speed: 1.5, hover: [1.2, 2.6], buzz: 1.15 },
   { name: 'bumblebee', length: 0.022, girth: 0.62, stripes: ['#f2c230', '#1e1a16'], tail: '#f4efe4', speed: 1.0, hover: [2.2, 4.5], buzz: 0.75 },
   { name: 'mason bee', length: 0.013, girth: 0.45, stripes: ['#2a3550', '#1a1d28'], speed: 1.7, hover: [1.0, 2.2], buzz: 1.3 },
 ];
 
 /** A little striped bee: a soft body (stripes in vertex colour), a head, and two glassy wings. */
-function buildBee(kind: BeeKind): { group: THREE.Group; wings: THREE.Mesh[] } {
+export function buildBee(kind: BeeKind): { group: THREE.Group; wings: THREE.Mesh[] } {
   const group = new THREE.Group();
   const L = kind.length;
   const body = new THREE.SphereGeometry(0.5, 12, 8);

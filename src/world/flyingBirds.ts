@@ -91,8 +91,8 @@ interface Flight {
   birds: Bird[];
 }
 
-const SONGBIRD_COLORS = ['#8a6448', '#7a5a42', '#9a7656', '#6b5446', '#a88462'];
-const FLOCK_COLORS = ['#4a423c', '#3f3a36', '#55493f'];
+export const SONGBIRD_COLORS = ['#8a6448', '#7a5a42', '#9a7656', '#6b5446', '#a88462'];
+export const FLOCK_COLORS = ['#4a423c', '#3f3a36', '#55493f'];
 
 /**
  * Rare little visitors: a single songbird, a pair, or a small flock crossing the sky over the
@@ -203,6 +203,18 @@ export class FlyingBirds {
   /** For testing: send some birds over right now. */
   launchNow() {
     this.launch();
+  }
+
+  /** Holds one bird in the middle, flapping or gliding (for the catalogue). */
+  pose(color: string, at: THREE.Vector3, flap: number, dt: number) {
+    this.time += dt;
+    this.uniforms.uTime.value = this.time;
+    this.mesh.setMatrixAt(0, new THREE.Matrix4().compose(at, new THREE.Quaternion(), new THREE.Vector3().setScalar(BIRD_SCALE)));
+    this.mesh.setColorAt(0, new THREE.Color(color));
+    this.flapAttr.setX(0, flap);
+    this.mesh.count = 1;
+    this.mesh.instanceMatrix.needsUpdate = this.flapAttr.needsUpdate = true;
+    if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true;
   }
 
   /** How many fly over (busier at dawn, few in the rain, none at night). */
