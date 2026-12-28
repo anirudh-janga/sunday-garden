@@ -8,7 +8,7 @@ const OUT = process.env.OUT || '.';
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   page.on('pageerror', (e) => console.log('pageerror', e.message));
   await page.addInitScript(() => localStorage.clear());
-  await page.goto(`http://localhost:${process.env.PORT || 4173}/?debug&q=5&season=${process.env.SEASON || 'summer'}`, { timeout: 600000 });
+  await page.goto(`http://localhost:${process.env.PORT || 4173}/?debug&above&q=5&season=${process.env.SEASON || 'summer'}`, { timeout: 600000 });
   await page.waitForFunction(() => !document.getElementById('loader'), null, { timeout: 600000 });
   await page.evaluate(() => { const e = { clientX: 5, clientY: 5, pointerId: 9, isPrimary: true, pointerType: 'touch', button: 0, buttons: 1, deltaY: 0, timeStamp: performance.now() }; window.world.pointer('pointerdown', e); window.world.pointer('pointerup', e); });
   await page.evaluate(() => document.querySelectorAll('body > *:not(canvas)').forEach((e) => (e.style.display = 'none')));

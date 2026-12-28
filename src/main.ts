@@ -3,6 +3,7 @@ import { mountWeatherPicker } from './ui/weatherPicker';
 import { clearAddress, linkFor, packGarden, sharedInAddress, unpackGarden } from './game/share';
 import { mountVisitBanner } from './ui/visitBanner';
 import { mountAdmire } from './ui/admire';
+import { mountViewControls } from './ui/viewControls';
 import { mountTimeDial } from './ui/timeDial';
 import { SPECIES, type FlowerSpecies } from './world/flowerSpecies';
 import { REGION_MIXES, WORLD_MIX_ID, WORLD_WATER_ID, regionMixId } from './world/mixes';
@@ -374,6 +375,16 @@ mountAdmire(
   },
   () => world.admire(false),
 );
+// You stand in the garden: walk with a thumb, or go up and look on from above.
+mountViewControls(
+  (walking) => {
+    world.setWalking(walking);
+    ambience.tap(walking ? 0.95 : 1.15);
+    toolbar.showLabel(walking ? 'In the garden' : 'From above', 1600);
+  },
+  (x, y) => world.stroll(x, y),
+  !params.has('above'),
+);
 let weatherNow: WeatherKind = 'clear';
 let firstWeather = true;
 mountWeatherPicker(
@@ -485,6 +496,7 @@ const init = (): WorldInit => ({
   debug,
   fixedTier: params.get('q') !== null ? Number(params.get('q')) : null,
   fps: params.has('fps'),
+  above: params.has('above'),
   keepMown,
   meadowGrown: Number(stored(MEADOW_KEY)) || 0,
   time: dayTime,

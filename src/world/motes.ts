@@ -43,6 +43,8 @@ export function createMotes(count: number, seed: number): THREE.Points {
         gl_Position = projectionMatrix * mv;
         gl_PointSize = (2.0 + aRnd * 2.5) * uPixelRatio * (40.0 / -mv.z);
         float twinkle = 0.5 + 0.5 * sin(uTime * (1.0 + aRnd * 2.0) + aRnd * 20.0);
+        // (One right by our eyes would be a blob: those fade out.)
+        twinkle *= smoothstep(1.2, 4.0, -mv.z);
         float edge = 1.0 - smoothstep(14.0, 17.0, length(p.xz));
         vAlpha = (0.25 + 0.75 * twinkle) * edge;
       }`,

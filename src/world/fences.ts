@@ -486,6 +486,12 @@ export class Fences {
     return { count: at.length, owners, at };
   }
 
+  /** Whether anything that `owner` built still stands. */
+  has(owner: number): boolean {
+    for (const p of this.parts.values()) if (p.owner === owner) return true;
+    return false;
+  }
+
   ownedBy(owner: number): Part[] {
     return [...this.parts.values()].filter((p) => p.owner === owner);
   }

@@ -7,7 +7,7 @@ const mode = process.env.MODE || '';
   page.on('pageerror', (e) => console.log('pageerror', e.message));
   page.on('console', (m) => { if (m.type() === 'error') console.log('console', m.text()); });
   await page.addInitScript(() => { if (!sessionStorage.getItem('x')) { localStorage.clear(); sessionStorage.setItem('x', '1'); } });
-  await page.goto(`http://localhost:${process.env.PORT || 4173}/?debug&q=6&season=summer${mode}`, { timeout: 600000 });
+  await page.goto(`http://localhost:${process.env.PORT || 4173}/?debug&above&q=6&season=summer${mode}`, { timeout: 600000 });
   await page.waitForFunction(() => !document.getElementById('loader'), null, { timeout: 600000 });
   const inWorker = await page.evaluate(() => window.inWorker);
   const W = () => (inWorker ? page.workers()[0] : page);

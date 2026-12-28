@@ -76,6 +76,9 @@ export function sharedGeometry(base: THREE.BufferGeometry): THREE.BufferGeometry
   return g;
 }
 
+/** How much smaller than usual things look (a wider view): 1 is the view from above. */
+export const detail = { scale: 1 };
+
 /**
  * Meshes far from the camera use their simpler geometry (`mesh.userData.lod = { near, far }`):
  * at that distance the fine shape can't be seen. Decided per mesh, by its nearest instance (so a
@@ -87,7 +90,7 @@ export function swapDetail(meshes: Iterable<THREE.InstancedMesh>, camera: THREE.
     if (mesh.count === 0) continue;
     if (!mesh.boundingSphere) mesh.computeBoundingSphere();
     const b = mesh.boundingSphere!;
-    const d = camera.distanceTo(b.center) - b.radius;
+    const d = (camera.distanceTo(b.center) - b.radius) * detail.scale;
     const { near, far } = mesh.userData.lod as { near: THREE.BufferGeometry; far: THREE.BufferGeometry };
     if (mesh.geometry === near && d > farDistance + 2) mesh.geometry = far;
     else if (mesh.geometry === far && d < farDistance - 2) mesh.geometry = near;

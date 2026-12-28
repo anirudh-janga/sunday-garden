@@ -17,6 +17,7 @@ export class BridgeBuilder {
   private start: THREE.Vector2 | null = null;
   private to = new THREE.Vector2();
   private nextOwner = 1_000_000;
+  private readonly decks: { a: THREE.Vector2; dir: THREE.Vector2; span: number; ya: number; yb: number; rise: number; owner: number }[] = [];
 
   constructor(
     private readonly fences: Fences,
@@ -31,6 +32,19 @@ export class BridgeBuilder {
     this.rng = createRng(5151);
     this.start = null;
     this.nextOwner = 1_000_000;
+    this.decks.length = 0;
+  }
+
+  /** The height of a bridge's planks at (x, z), or null where there's none to stand on. */
+  deckAt(x: number, z: number): number | null {
+    for (const d of this.decks) {
+      const dx = x - d.a.x;
+      const dz = z - d.a.y;
+      const t = (dx * d.dir.x + dz * d.dir.y) / d.span;
+      if (t < 0 || t > 1 || Math.abs(dx * d.dir.y - dz * d.dir.x) > WIDTH / 2) continue;
+      if (this.fences.has(d.owner)) return lerp(d.ya, d.yb, t) + d.rise * Math.sin(Math.PI * t) + 0.02;
+    }
+    return null;
   }
 
   begin(p: THREE.Vector3) {
@@ -64,6 +78,7 @@ export class BridgeBuilder {
     const ya = this.heightAt(a.x, a.y) + 0.06;
     const yb = this.heightAt(b.x, b.y) + 0.06;
     const rise = 0.22 + span * 0.08;
+    this.decks.push({ a: a.clone(), dir: dir.clone(), span, ya, yb, rise, owner });
     const pointAt = (t: number) => new THREE.Vector3(a.x + (b.x - a.x) * t, lerp(ya, yb, t) + rise * Math.sin(Math.PI * t), a.y + (b.y - a.y) * t);
     const tangentAt = (t: number) => new THREE.Vector3(dir.x * span, yb - ya + rise * Math.PI * Math.cos(Math.PI * t), dir.y * span).normalize();
     const wood = () => new THREE.Color(WOODS[Math.floor(this.rng() * WOODS.length)]).multiplyScalar(lerp(0.85, 1.05, this.rng()));

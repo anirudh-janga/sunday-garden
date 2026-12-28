@@ -8,7 +8,7 @@ const EACH = Number(process.env.EACH || 8);
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.on('pageerror', (e) => console.log('pageerror', e.message));
   await page.addInitScript(() => localStorage.clear());
-  await page.goto(`http://localhost:${process.env.PORT || 4173}/?debug&q=7&season=${process.env.SEASON || 'summer'}`, { timeout: 600000 });
+  await page.goto(`http://localhost:${process.env.PORT || 4173}/?debug&above&q=7&season=${process.env.SEASON || 'summer'}`, { timeout: 600000 });
   await page.waitForFunction(() => !document.getElementById('loader'), null, { timeout: 600000 });
   const w = page.workers()[0];
   const r = await w.evaluate(async ({ each, region }) => {
