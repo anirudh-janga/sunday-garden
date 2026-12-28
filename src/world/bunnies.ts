@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { ball, loft, speckle, tinted, type Spot } from './loft';
 import { createRng, lerp } from '../core/random';
 
 /** Storybook scale, like the birds and bees, so a bunny reads from the garden camera. */
@@ -16,19 +17,6 @@ export const WHITE = { coat: '#f4f1ea', belly: '#fbf9f4' };
 
 type Rng = () => number;
 
-function paint(g: THREE.BufferGeometry, color: (x: number, y: number, z: number) => THREE.Color): THREE.BufferGeometry {
-  const g2 = g.index ? g.toNonIndexed() : g;
-  if (g2.attributes.uv) g2.deleteAttribute('uv');
-  const p = g2.attributes.position;
-  const col = new Float32Array(p.count * 3);
-  for (let i = 0; i < p.count; i++) {
-    const c = color(p.getX(i), p.getY(i), p.getZ(i));
-    col.set([c.r, c.g, c.b], i * 3);
-  }
-  g2.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  return g2;
-}
-
 interface Body {
   root: THREE.Group;
   torso: THREE.Group;
@@ -41,28 +29,37 @@ interface Body {
 export function buildBunny(coat: { coat: string; belly: string }, baby: boolean, rng: Rng): Body {
   const c = new THREE.Color(coat.coat).multiplyScalar(lerp(0.94, 1.05, rng()));
   const b = new THREE.Color(coat.belly);
-  const dark = new THREE.Color('#2a2220');
-  const pink = new THREE.Color('#e9a3a6');
-  const fur = (y: number, z: number, y0: number) => (y < y0 + z * 0.15 ? b : c);
+  const pale = coat.coat === WHITE.coat;
+  // Fur is never one colour: darker hairs through it, and a rusty nape.
+  const ticked = c.clone().multiplyScalar(pale ? 0.97 : 0.86);
+  const nape = pale ? c : c.clone().lerp(new THREE.Color('#a8683a'), 0.4);
+  const fur = (s: Spot, share = 0.32) => (speckle(s.x, s.y, s.z, share) ? ticked : c);
+  const inner = new THREE.Color(pale ? '#eebcb8' : '#c79f8c');
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
 
   const torsoGeo = mergeGeometries([
-    paint(new THREE.SphereGeometry(0.1, 12, 9).scale(0.85, 0.78, 1.25).translate(0, 0.095, -0.01), (_x, y, z) => fur(y, z, 0.06)),
-    ...[-1, 1].map((s) => paint(new THREE.SphereGeometry(0.068, 9, 7).scale(0.8, 1, 1.2).translate(s * 0.052, 0.07, -0.05), (_x, y) => (y < 0.035 ? b : c))),
-    ...[-1, 1].map((s) => paint(new THREE.SphereGeometry(0.022, 6, 5).scale(1, 0.7, 1.6).translate(s * 0.03, 0.015, 0.085), () => b)),
+    // Hunched: high over the haunches, lower at the shoulders.
+    loft([[-0.138, 0.07, 0.012, 0.014], [-0.112, 0.08, 0.06, 0.056], [-0.055, 0.096, 0.084, 0.08], [0.02, 0.094, 0.074, 0.075], [0.075, 0.102, 0.052, 0.06], [0.108, 0.125, 0.024, 0.03]], (s) => (Math.sin(s.a) < -0.45 || (s.z > 0.06 && Math.sin(s.a) < -0.1) ? b : s.z > 0.055 && Math.sin(s.a) > 0.5 ? nape : fur(s)), { sides: 30, detail: 7, soft: true }),
+    // Haunches, long hind feet, and small forepaws.
+    ...[-1, 1].flatMap((sd) => [
+      loft([[-0.125, 0.06, 0.012, 0.02], [-0.095, 0.066, 0.042, 0.054], [-0.04, 0.066, 0.05, 0.062], [0.012, 0.054, 0.032, 0.042], [0.03, 0.046, 0.006, 0.01]], (s) => (s.y < 0.022 ? b : fur(s)), { sides: 14, detail: 3, soft: true }).translate(sd * 0.056, 0, 0),
+      loft([[-0.075, 0.012, 0.008, 0.008], [-0.03, 0.013, 0.017, 0.013], [0.035, 0.012, 0.018, 0.012], [0.056, 0.01, 0.006, 0.006]], () => b, { sides: 10, detail: 3, soft: true }).translate(sd * 0.068, 0, 0),
+      loft([[0, 0.002, 0.014, 0.017], [0.04, 0, 0.0155, 0.017], [0.075, 0.004, 0.017, 0.018], [0.088, 0.006, 0.006, 0.008]], (s) => (s.z > 0.055 ? b : c), { sides: 10, detail: 3, soft: true }).rotateX(Math.PI / 2 - 0.12).translate(sd * 0.031, 0.088, 0.07),
+    ]),
   ]);
   const torso = new THREE.Group();
   torso.add(new THREE.Mesh(torsoGeo, mat));
-  const tail = new THREE.Mesh(paint(new THREE.SphereGeometry(baby ? 0.032 : 0.028, 8, 6), () => new THREE.Color('#fbf8f2')), mat);
-  tail.position.set(0, 0.11, -0.13);
+  const tail = new THREE.Mesh(tinted(new THREE.SphereGeometry(baby ? 0.032 : 0.028, 10, 8), (s) => (speckle(s.x, s.y, s.z, 0.3) ? '#ece6da' : '#fdfbf6')), mat);
+  tail.position.set(0, 0.1, -0.132);
   torso.add(tail);
 
   const hs = baby ? 1.22 : 1; // babies: bigger heads for their size
   const headGeo = mergeGeometries([
-    paint(new THREE.SphereGeometry(0.06, 11, 8).scale(0.92, 0.88, 1.08), (_x, y, z) => (z > 0.035 && y < -0.005 ? b : c)),
-    paint(new THREE.SphereGeometry(0.026, 7, 5).scale(1.2, 0.8, 0.9).translate(0, -0.02, 0.05), () => b),
-    paint(new THREE.SphereGeometry(0.008, 5, 4).translate(0, -0.006, 0.066), () => pink),
-    ...[-1, 1].map((s) => paint(new THREE.SphereGeometry(0.011, 6, 5).translate(s * 0.036, 0.012, 0.035), () => dark)),
+    // Long in the face, full in the cheek.
+    loft([[-0.06, -0.004, 0.012, 0.014], [-0.045, 0, 0.036, 0.038], [-0.008, 0.004, 0.05, 0.049], [0.032, -0.006, 0.037, 0.037], [0.058, -0.015, 0.024, 0.023], [0.07, -0.017, 0.004, 0.005]], (s) => (s.y < -0.022 && s.z > -0.03 ? b : s.z > 0.048 && s.y < -0.012 ? b : (Math.abs(s.x) > 0.026 && Math.hypot(s.y - 0.008, s.z - 0.021) < 0.0165 && !pale) ? b : fur(s, 0.28)), { sides: 30, detail: 7, soft: true }),
+    ...[-1, 1].flatMap((s) => [ball(0.0125, s * 0.0355, 0.0085, 0.021, '#1c1412', 10, 8), ball(0.0032, s * 0.0455, 0.0145, 0.0255, '#ffffff', 5, 4), ball(0.0125, s * 0.01, -0.021, 0.0575, `#${b.getHexString()}`, 8, 6)]),
+    // A Y-shaped nose.
+    tinted(new THREE.SphereGeometry(0.007, 7, 5).scale(1.25, 0.75, 0.7).translate(0, -0.0105, 0.0685), inner),
   ]);
   const head = new THREE.Group();
   head.position.set(0, 0.17, 0.1);
@@ -70,14 +67,13 @@ export function buildBunny(coat: { coat: string; belly: string }, baby: boolean,
   head.add(new THREE.Mesh(headGeo, mat));
   torso.add(head);
 
-  const earLen = baby ? 0.8 : 1;
-  const earGeo = mergeGeometries([
-    paint(new THREE.SphereGeometry(0.022, 7, 6).scale(1, 3.3 * earLen, 0.45).translate(0, 0.066 * earLen, 0), () => c),
-    paint(new THREE.SphereGeometry(0.014, 6, 5).scale(1, 3.6 * earLen, 0.3).translate(0, 0.064 * earLen, 0.007), () => pink),
-  ]);
+  const L = (baby ? 0.8 : 1) * 0.142;
+  const rim = c.clone().multiplyScalar(pale ? 0.96 : 0.62);
+  // Ears: a long scoop, bare and pinkish inside, dark-rimmed at the tip.
+  const earGeo = loft([[0, 0, 0.011, 0.009], [L * 0.25, 0, 0.0185, 0.0095], [L * 0.6, -0.002, 0.021, 0.0075], [L * 0.88, -0.005, 0.0125, 0.005], [L, -0.007, 0.001, 0.001]], (s) => (Math.sin(s.a) < -0.72 && s.t < 0.9 && s.t > 0.04 ? inner : s.t > 0.86 ? rim : fur(s, 0.25)), { sides: 14, detail: 4, soft: true }).rotateX(-Math.PI / 2);
   const ears = [-1, 1].map((s) => {
     const pivot = new THREE.Group();
-    pivot.position.set(s * 0.024, 0.04, -0.012);
+    pivot.position.set(s * 0.022, 0.04, -0.016);
     pivot.add(new THREE.Mesh(earGeo, mat));
     head.add(pivot);
     return pivot;

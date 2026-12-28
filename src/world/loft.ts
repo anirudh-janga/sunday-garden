@@ -12,7 +12,7 @@ const hue = (c: string | THREE.Color) => (typeof c === 'string' ? (shades.get(c)
  * A smooth body drawn through rings from tail to nose. Each facet is coloured whole, so that
  * markings (a cheek, a wing bar, a stripe) have clean edges, like feathers or fur, and don't smear.
  */
-export function loft(rings: Ring[], color: (s: Spot) => string | THREE.Color, o: { sides?: number; detail?: number } = {}): THREE.BufferGeometry {
+export function loft(rings: Ring[], color: (s: Spot) => string | THREE.Color, o: { sides?: number; detail?: number; soft?: boolean } = {}): THREE.BufferGeometry {
   const sides = o.sides ?? 12;
   const detail = o.detail ?? 3;
   // Smoothly through the rings (a Catmull-Rom curve in each measure).
@@ -50,6 +50,26 @@ export function loft(rings: Ring[], color: (s: Spot) => string | THREE.Color, o:
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setIndex(idx);
   g.computeVertexNormals();
+  if (o.soft) {
+    // Fur and feathers: colours melt into one another. Each corner takes the average of a few spots round it.
+    const n = all.length;
+    const col = new Float32Array(n * sides * 3);
+    const [sum, near] = [new THREE.Color(), [[0, 0], [0.33, 0.33], [-0.33, 0.33], [0.33, -0.33], [-0.33, -0.33]]];
+    for (let i = 0; i < n; i++)
+      for (let s = 0; s < sides; s++) {
+        sum.setRGB(0, 0, 0);
+        for (const [di, ds] of near) {
+          const f = Math.max(0, Math.min(n - 1, i + di));
+          const [lo, hi, u] = [all[Math.floor(f)], all[Math.ceil(f)], f % 1];
+          const m = (k: number) => lo[k] + (hi[k] - lo[k]) * u;
+          const a = ((s + ds + sides) % sides / sides) * Math.PI * 2;
+          sum.add(hue(color({ x: Math.cos(a) * m(2), y: m(1) + Math.sin(a) * m(3), z: m(0), t: f / (n - 1), a })));
+        }
+        sum.multiplyScalar(1 / near.length).toArray(col, (i * sides + s) * 3);
+      }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    return g.toNonIndexed();
+  }
   const flat = g.toNonIndexed();
   const col = new Float32Array(cols.length * 9);
   cols.forEach((c, i) => { for (let v = 0; v < 3; v++) col.set([c.r, c.g, c.b], i * 9 + v * 3); });
@@ -114,4 +134,44 @@ export const blade = (len: number, wid: number, o: { at?: number; sweep?: number
   out.push([len, z(1)]);
   for (let i = n - 1; i > 0; i--) out.push([(i / n) * len, z(i / n) - half(i / n)]);
   return out;
+};
+
+/**
+ * A thin feathered or finned vane lying flat, `len` long out along x, its front and back edges given for each step
+ * `u` along it. Painted in little cells, so bars and tips have clean edges. `lift` bends it up or down along its length.
+ */
+export function vane(o: { len: number; lead: (u: number) => number; trail: (u: number) => number; color: (u: number, v: number) => string; nx?: number; nz?: number; lift?: (u: number, v: number) => number }): THREE.BufferGeometry {
+  const [nx, nz] = [o.nx ?? 12, o.nz ?? 4];
+  const pos: number[] = [];
+  const idx: number[] = [];
+  const cols: THREE.Color[] = [];
+  for (let i = 0; i <= nx; i++)
+    for (let j = 0; j <= nz; j++) {
+      const [u, v] = [i / nx, j / nz];
+      pos.push(u * o.len, o.lift?.(u, v) ?? 0, o.trail(u) + (o.lead(u) - o.trail(u)) * v);
+      if (i === nx || j === nz) continue;
+      const a = i * (nz + 1) + j;
+      idx.push(a, a + 1, a + nz + 2, a, a + nz + 2, a + nz + 1);
+      const c = hue(o.color(u + 0.5 / nx, v + 0.5 / nz));
+      cols.push(c, c);
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  const flat = g.toNonIndexed();
+  const col = new Float32Array(cols.length * 9);
+  cols.forEach((c, i) => { for (let v = 0; v < 3; v++) col.set([c.r, c.g, c.b], i * 9 + v * 3); });
+  flat.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  return flat;
+}
+
+/** Fold a bird's wing back along its flank (`fold` 1), leading edge down, or open it out (0), raised by `up`. */
+export function foldWing(pivot: THREE.Object3D, side: number, fold: number, up = 0) {
+  pivot.rotation.set(1.12 * fold, side * 1.46 * fold, side * (up - 0.16 * fold), 'YZX');
+}
+/** A steady speckle: true for about `share` of the spots it's asked about. */
+export const speckle = (x: number, y: number, z: number, share: number) => {
+  const n = Math.sin(x * 1271.3 + y * 3117.7 + z * 2741.1) * 43758.5453;
+  return n - Math.floor(n) < share;
 };

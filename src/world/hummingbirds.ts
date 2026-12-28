@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { ball, blade, loft, pane, speckle, vane, type Spot } from './loft';
 import { createRng, lerp } from '../core/random';
 import type { Season } from './season';
 import type { Perch } from './perchingBirds';
@@ -9,11 +10,15 @@ import type { Perch } from './perchingBirds';
 const SCALE = 3.0;
 const MAX = 1;
 
+const topSide = (s: Spot) => Math.sin(s.a) > 0.12;
+/** Feathers like tiny scales: each catches the light a little differently. */
+const sheen = (s: Spot, a: string, b: string) => (speckle(s.x, s.y, s.z, 0.45) ? a : b);
 export const KINDS = [
-  { name: 'ruby-throated', back: '#3f8a4a', belly: '#e8e6dc', throat: '#e0203a', spec: '#ff6a7a' },
-  { name: 'violet-green', back: '#2f9a6a', belly: '#f0f0e8', throat: '#8a3ae0', spec: '#c08aff' },
-  { name: 'rufous', back: '#c8682a', belly: '#f2e2c8', throat: '#ff5a1a', spec: '#ffb070' },
-  { name: 'emerald', back: '#2aa060', belly: '#7ac88a', throat: '#2ae0a0', spec: '#9affd8' },
+  { name: 'ruby-throated', throat: '#e0203a', spec: '#ff6a7a', bill: '#1a1614', billTip: '#1a1614', tail: '#2a3a30', body: (s: Spot) => (topSide(s) ? sheen(s, '#4a9a4c', '#3a8242') : Math.abs(s.x) > 0.006 && s.t < 0.6 ? '#a8b094' : '#ece9df'), head: (s: Spot) => (s.y > 0.006 ? sheen(s, '#4a9a4c', '#35703a') : '#ece9df') },
+  // All glittering green, with a violet-blue breast and a violet flash behind the eye.
+  { name: 'violet-green', throat: '#2a5ad8', spec: '#8ab4ff', bill: '#1a1614', billTip: '#1a1614', tail: '#1c5a78', body: (s: Spot) => (!topSide(s) && Math.abs(s.x) < 0.006 && s.t > 0.35 ? '#4a34d0' : sheen(s, '#1fae8a', '#168a72')), head: (s: Spot) => (Math.abs(s.x) > 0.005 && s.y < 0.0085 && s.z < 0.0215 ? '#6a34d8' : sheen(s, '#1fae8a', '#168a72')) },
+  { name: 'rufous', throat: '#ff4a12', spec: '#ffb070', bill: '#1a1614', billTip: '#1a1614', tail: '#9a4a1c', body: (s: Spot) => (topSide(s) ? sheen(s, '#cc6c26', '#b85a1e') : s.t > 0.62 ? '#f6f0e4' : '#e0985a'), head: (s: Spot) => (s.y > 0.0125 ? '#8a8a3a' : '#cc6c26') },
+  { name: 'emerald', throat: '#1fa0c8', spec: '#8ae8ff', bill: '#e0452c', billTip: '#2a1a16', tail: '#18304e', body: (s: Spot) => (topSide(s) ? sheen(s, '#2fa860', '#1f8a50') : sheen(s, '#22a07c', '#2a8a9a')), head: (s: Spot) => sheen(s, '#2fa860', '#1f8a50') },
 ];
 
 /** Tubular, bright flowers they love most (others will do in a pinch). */
@@ -23,44 +28,33 @@ const FAVOURITE: Record<string, number> = {
   fuchsia: 3, 'cardinal-flower': 3, 'bee-balm': 3, penstemon: 2.5, 'bush-sage': 2.5, hibiscus: 2, heliconia: 2, 'kangaroo-paw': 2, crocosmia: 2, columbine: 2, 'scarlet-sage': 2, 'red-hot-poker': 2, 'angels-trumpet': 1.5, agapanthus: 1, snapdragon: 1,
 };
 
-function paint(g: THREE.BufferGeometry, color: (x: number, y: number, z: number) => THREE.Color): THREE.BufferGeometry {
-  const g2 = g.index ? g.toNonIndexed() : g;
-  if (g2.attributes.uv) g2.deleteAttribute('uv');
-  const p = g2.attributes.position;
-  const col = new Float32Array(p.count * 3);
-  for (let i = 0; i < p.count; i++) {
-    const c = color(p.getX(i), p.getY(i), p.getZ(i));
-    col.set([c.r, c.g, c.b], i * 3);
-  }
-  g2.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  return g2;
-}
-
 /** A tiny hummingbird (forward +z): sleek body, round head, a long fine bill, a jewel throat, blurred wings. */
 export function build(kind: (typeof KINDS)[number]) {
-  const back = new THREE.Color(kind.back);
-  const belly = new THREE.Color(kind.belly);
   const body = mergeGeometries([
-    paint(new THREE.SphereGeometry(0.012, 9, 7).scale(0.85, 0.85, 1.7), (_x, y) => (y > -0.002 ? back : belly)),
-    paint(new THREE.SphereGeometry(0.0095, 8, 6).translate(0, 0.006, 0.018), (_x, y) => (y > 0.004 ? back : belly)),
-    paint(new THREE.ConeGeometry(0.0016, 0.03, 4).rotateX(Math.PI / 2).translate(0, 0.005, 0.04), () => new THREE.Color('#1a1614')),
-    paint(new THREE.ConeGeometry(0.008, 0.024, 5).scale(1, 1, 0.25).rotateX(-Math.PI / 2 - 0.25).translate(0, 0.002, -0.026), () => back.clone().multiplyScalar(0.7)),
-    ...[-1, 1].map((s) => paint(new THREE.SphereGeometry(0.0022, 5, 4).translate(s * 0.0072, 0.009, 0.023), () => new THREE.Color('#0e0c0a'))),
+    loft([[-0.024, -0.0015, 0.0016, 0.0014], [-0.014, -0.001, 0.0068, 0.0062], [0.001, 0, 0.0102, 0.0102], [0.012, 0.0024, 0.0076, 0.0078], [0.018, 0.005, 0.004, 0.004]], kind.body, { sides: 26, detail: 7, soft: true }),
+    loft([[0.0095, 0.004, 0.0045, 0.0045], [0.0135, 0.0056, 0.0078, 0.0076], [0.0195, 0.0068, 0.009, 0.0086], [0.0255, 0.0064, 0.0062, 0.006], [0.0295, 0.0052, 0.0018, 0.0018]], kind.head, { sides: 26, detail: 6, soft: true }),
+    loft([[0.028, 0.0054, 0.0016, 0.0015], [0.043, 0.0052, 0.0011, 0.001], [0.0585, 0.0038, 0.0002, 0.0002]], (s) => (s.t > 0.72 ? kind.billTip : kind.bill), { sides: 6, detail: 3 }),
+    // The tail: a notched fan of narrow feathers.
+    vane({ len: 0.022, lead: (u) => 0.0032 + u * 0.0058, trail: (u) => -0.0032 - u * 0.0058, color: (u, v) => (kind.name === 'ruby-throated' && u > 0.85 && Math.abs(v - 0.5) > 0.3 ? '#f0ede4' : kind.tail), nx: 4, nz: 6, lift: (u, v) => -Math.abs(v - 0.5) * 0.004 * u }).rotateY(Math.PI / 2).rotateX(-0.12).translate(0, -0.001, -0.0195),
+    ...[-1, 1].flatMap((s) => [ball(0.0019, s * 0.0076, 0.0082, 0.0226, '#0e0c0a', 7, 5), ball(0.0006, s * 0.0091, 0.0092, 0.0232, '#ffffff', 4, 3)]),
   ]);
   const group = new THREE.Group();
-  group.add(new THREE.Mesh(body, new THREE.MeshLambertMaterial({ vertexColors: true })));
+  group.add(new THREE.Mesh(body, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })));
   // The gorget: glossy, so it flashes as the bird turns to the light.
   const throat = new THREE.Mesh(
-    new THREE.SphereGeometry(0.0085, 8, 6, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.4).scale(1, 0.8, 1).rotateX(-0.5).translate(0, 0.004, 0.02),
-    new THREE.MeshPhongMaterial({ color: kind.throat, specular: kind.spec, shininess: 70, emissive: kind.throat, emissiveIntensity: 0.15 }),
+    new THREE.SphereGeometry(0.0091, 14, 7, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.4).scale(0.96, 0.86, 1).rotateX(-0.5).translate(0, 0.0055, 0.0195),
+    new THREE.MeshPhongMaterial({ color: kind.throat, specular: kind.spec, shininess: 70, emissive: kind.throat, emissiveIntensity: 0.15, flatShading: true }),
   );
   group.add(throat);
-  // Wings: soft translucent blurs, beating too fast to see.
-  const wingMat = new THREE.MeshBasicMaterial({ color: '#e8f0f0', transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false });
-  const wingGeo = new THREE.CircleGeometry(0.5, 12).scale(0.034, 0.012, 1).translate(0.017, 0, 0).rotateX(-Math.PI / 2);
+  // Wings: long narrow blades, half seen, beating too fast to follow.
+  const wingMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+  const wingGeo = pane([
+    { points: blade(0.037, 0.0125, { at: 0.42, sweep: -0.008, n: 9 }), color: '#b8c0ba', alpha: 0.42 },
+    { points: blade(0.034, 0.006, { at: 0.4, sweep: -0.003, n: 7 }), color: '#5a625c', alpha: 0.4, y: 0.0002 },
+  ]);
   const wings = [-1, 1].map((s) => {
     const w = new THREE.Mesh(wingGeo, wingMat);
-    w.position.set(s * 0.006, 0.008, 0.004);
+    w.position.set(s * 0.0064, 0.0055, 0.0065);
     if (s < 0) w.scale.x = -1;
     group.add(w);
     return w;
