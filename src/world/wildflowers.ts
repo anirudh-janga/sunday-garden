@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { pencil } from '../render/drawnLight';
 import { createRng, lerp } from '../core/random';
 import { addWind } from '../render/wind';
 import { lawnFlower } from './studies/small';
@@ -134,7 +135,7 @@ function buildWildflowers(
   const head = lawnFlower();
 
   const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
-  addWind(material, '1.0', undefined, 3.0);
+  addWind(material, '1.0', (s) => pencil(s, '0.0'), 3.0);
   const mesh = new THREE.InstancedMesh(head, material, count);
   mesh.frustumCulled = false;
 

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Cottage } from '../world/cottage';
 import { SPECIES } from '../world/flowerSpecies';
-import { useSoftLight } from '../render/softLight';
+import { SKY_SHARE, SUN_SHARE, useDrawnLight } from '../render/drawnLight';
 import { PALETTES, type Season } from '../world/season';
 import { Quality, TIERS, fpsCounter } from '../render/quality';
 import type { Ambience } from '../audio/ambience';
@@ -154,8 +154,8 @@ export type World = ReturnType<typeof createWorld>;
  */
 export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: Link, init: WorldInit) {
   const surface = new Surface();
-  // (Before anything is compiled: soft light changes how every material is lit.)
-  useSoftLight();
+  // (Before anything is compiled: the drawn light changes how every material is lit.)
+  useDrawnLight();
   // --- Renderer ---------------------------------------------------------------------------
   const renderer = new THREE.WebGLRenderer({ canvas: canvas as HTMLCanvasElement, antialias: false, powerPreference: 'high-performance' });
   // Neutral keeps the hand-picked palette's hues intact (ACES pushes everything orange-grey).
@@ -718,17 +718,12 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
   const weatherWind = new THREE.Vector2();
   const lastSun = new THREE.Vector3(Infinity, 0, 0);
   let sunMoved = false;
-  const SOFT_SKY = new THREE.Color('#f2eee6');
-  const SOFT_GROUND = new THREE.Color('#9a8e72');
   const applyTime = (p: number) => {
     dayTime = p;
     const l = timeOfDay.light(p);
     weather.shade(l);
     sun.color.copy(l.sun);
-    // Soft light, as on a bright cloudy day or by a window: the sun only a gentle direction, the
-    // sky's broad light doing most of the work (by night the moon stays as it was).
-    const soft = 1 - l.night;
-    sun.intensity = l.sunIntensity * THREE.MathUtils.lerp(1, 0.38, soft);
+    sun.intensity = l.sunIntensity * SUN_SHARE;
     sun.position.copy(l.sunDir).multiplyScalar(60);
     // The shadow map only holds depth: it needs redrawing when the sun moves, not when the light
     // merely changes colour (weather sweeping in, dusk tints).
@@ -736,9 +731,9 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
       lastSun.copy(sun.position);
       sunMoved = true;
     }
-    hemi.color.copy(l.sky).lerp(SOFT_SKY, 0.55 * soft);
-    hemi.groundColor.copy(l.ground).lerp(SOFT_GROUND, 0.6 * soft);
-    hemi.intensity = l.skyIntensity * THREE.MathUtils.lerp(1, 1.75, soft);
+    hemi.color.copy(l.shade);
+    hemi.groundColor.copy(l.ground);
+    hemi.intensity = l.skyIntensity * SKY_SHARE;
     haze.copy(l.haze);
     mist = l.mist;
     if (scene.fog instanceof THREE.Fog) {

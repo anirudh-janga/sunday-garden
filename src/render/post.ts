@@ -4,7 +4,8 @@ import * as THREE from 'three';
  * A lean post pipeline for phones. The scene is rendered once (with MSAA) into a half-float
  * target, a soft bloom is built at quarter resolution or below (bright pass, then a short
  * dual-filter blur chain), and one final full-screen pass adds the bloom, tone maps, converts to
- * sRGB and applies the storybook grade. Only two passes touch every pixel.
+ * sRGB, grades it, and draws a fine warm-brown pencil line where one thing stands in front of another
+ * (from the scene's depth), as in Pocketful of Light. Only two passes touch every pixel.
  */
 
 const fullscreenVert = /* glsl */ `
@@ -71,7 +72,26 @@ uniform vec3 uLift, uGain;
 uniform float uSaturation, uVignette, uAspect;
 uniform vec2 uTexel;
 uniform float uSharpen;
+uniform sampler2D tDepth;
+uniform vec2 uNear;
+uniform float uLine, uScale;
 varying vec2 vUv;
+/** How far off (0 at the lens … 1 far away), so that a step in depth counts for less the farther it is. */
+float far(vec2 uv) {
+  float z = texture2D(tDepth, uv).r;
+  return log2(1.0 + uScale * uNear.x * uNear.y / (uNear.y - z * (uNear.y - uNear.x))) * 0.1;
+}
+float h21(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * 0.1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+/** The pencil's pressure, wandering slowly over the paper. */
+float press(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y);
+}
 vec3 neutral(vec3 color) {
   const float startCompression = 0.8 - 0.04;
   const float desaturation = 0.15;
@@ -92,17 +112,25 @@ vec3 toSRGB(vec3 c) {
 void main() {
   // Gentle contrast-aware sharpening: the screen shows this image upscaled (phone screens are
   // 3x), so lift fine detail back, clamped to the neighbourhood so edges never ring or halo.
-  vec3 c = texture2D(tScene, vUv).rgb;
-  vec3 n = texture2D(tScene, vUv + vec2(0.0, uTexel.y)).rgb;
-  vec3 s = texture2D(tScene, vUv - vec2(0.0, uTexel.y)).rgb;
-  vec3 e = texture2D(tScene, vUv + vec2(uTexel.x, 0.0)).rgb;
-  vec3 w = texture2D(tScene, vUv - vec2(uTexel.x, 0.0)).rgb;
+  vec2 dx = vec2(uTexel.x, 0.0), dy = vec2(0.0, uTexel.y);
+  vec4 c4 = texture2D(tScene, vUv), n4 = texture2D(tScene, vUv + dy), s4 = texture2D(tScene, vUv - dy);
+  vec4 e4 = texture2D(tScene, vUv + dx), w4 = texture2D(tScene, vUv - dx);
+  vec3 c = c4.rgb, n = n4.rgb, s = s4.rgb, e = e4.rgb, w = w4.rgb;
   vec3 lo = min(c, min(min(n, s), min(e, w)));
   vec3 hi = max(c, max(max(n, s), max(e, w)));
   c = clamp(c + (c - (n + s + e + w) * 0.25) * uSharpen, lo, hi);
   c += texture2D(tBloom, vUv).rgb * uBloom;
   c = toSRGB(clamp(neutral(c), 0.0, 1.0));
-  // Lift shadows toward a warm brown so darks never go dead black.
+  // The pencil: a line where the depth steps, a lighter one where only the colour does.
+  float d0 = far(vUv);
+  float step2 = abs(far(vUv + dx) + far(vUv - dx) - 2.0 * d0) + abs(far(vUv + dy) + far(vUv - dy) - 2.0 * d0);
+  float line = smoothstep(0.0035, 0.014, step2);
+  line = max(line, smoothstep(0.16, 0.42, length(sqrt(max(w, 0.0)) - sqrt(max(e, 0.0))) + length(sqrt(max(n, 0.0)) - sqrt(max(s, 0.0)))) * 0.4 * smoothstep(0.62, 0.3, d0));
+  // (Alpha says what is too fine for a line: grass and stems. Lines are fainter far off.)
+  line *= smoothstep(0.55, 1.0, min(c4.a, min(min(n4.a, s4.a), min(e4.a, w4.a)))) * mix(0.22, 1.0, smoothstep(0.86, 0.34, d0));
+  line *= (0.72 + 0.28 * press(gl_FragCoord.xy * 0.11)) * uLine;
+  c = mix(c, c * vec3(0.4, 0.3, 0.27) + vec3(0.05, 0.025, 0.02), line);
+  // Darks lean to blue, so they never go dead black.
   c = uLift * 0.35 + c * (uGain - uLift * 0.35);
   float l = dot(c, vec3(0.299, 0.587, 0.114));
   c = mix(vec3(l), c, uSaturation);
@@ -116,7 +144,10 @@ const LEVELS = 3; // bloom chain: 1/4, 1/8, 1/16 of full resolution
 
 /** (The scene's own target always needs a depth buffer, whatever its antialiasing: without one, nearer things don't hide what's behind them.) */
 function target(w: number, h: number, samples = 0, depth = false) {
-  return new THREE.WebGLRenderTarget(Math.max(1, w), Math.max(1, h), {
+  w = Math.max(1, w);
+  h = Math.max(1, h);
+  return new THREE.WebGLRenderTarget(w, h, {
+    depthTexture: depth ? new THREE.DepthTexture(w, h, THREE.UnsignedIntType) : null,
     type: THREE.HalfFloatType,
     samples,
     depthBuffer: depth,
@@ -149,6 +180,10 @@ export class PostFX {
     uAspect: { value: 1 },
     uTexel: { value: new THREE.Vector2(1, 1) },
     uSharpen: { value: 0.6 },
+    tDepth: { value: null },
+    uNear: { value: new THREE.Vector2(0.3, 400) },
+    uLine: { value: 0.74 },
+    uScale: { value: 1 },
   });
   private samples = 4;
   bloomEnabled = true;
@@ -157,7 +192,7 @@ export class PostFX {
   constructor(
     private readonly renderer: THREE.WebGLRenderer,
     private readonly scene: THREE.Scene,
-    private readonly camera: THREE.Camera,
+    private readonly camera: THREE.PerspectiveCamera,
   ) {
     this.sceneRT = target(1, 1, this.samples, true);
     for (let i = 0; i < LEVELS; i++) {
@@ -189,18 +224,25 @@ export class PostFX {
     if (samples === this.samples) return;
     this.samples = samples;
     const { width, height } = this.sceneRT;
+    this.sceneRT.depthTexture?.dispose();
     this.sceneRT.dispose();
     this.sceneRT = target(width, height, samples, true);
   }
 
   /** The colour grade (lift/gain/saturation) and bloom strength, e.g. for the time of day. */
-  setGrade(lift: THREE.Color, gain: THREE.Color, saturation: number, bloom: number, vignette = 0.22) {
+  setGrade(lift: THREE.Color, gain: THREE.Color, saturation: number, bloom: number, vignette = 0.08) {
     const u = this.final.uniforms;
     (u.uLift.value as THREE.Color).copy(lift);
     (u.uGain.value as THREE.Color).copy(gain);
     u.uSaturation.value = saturation;
     u.uBloom.value = bloom;
     u.uVignette.value = vignette;
+  }
+
+  /** The pencil line's strength, and how much the scene is scaled up for judging it (small things looked at closely). */
+  setLine(strength: number, scale = 1) {
+    this.final.uniforms.uLine.value = strength;
+    this.final.uniforms.uScale.value = scale;
   }
 
   /** `screenRatio`: the screen's own pixel ratio (how much the picture will be stretched). */
@@ -256,6 +298,8 @@ export class PostFX {
 
     this.final.uniforms.tScene.value = this.sceneRT.texture;
     this.final.uniforms.tBloom.value = bloomTex;
+    this.final.uniforms.tDepth.value = this.sceneRT.depthTexture;
+    this.final.uniforms.uNear.value.set(this.camera.near, this.camera.far);
     this.blit(this.final, null);
   }
 }

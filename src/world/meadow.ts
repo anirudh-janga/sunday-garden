@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { pencil } from '../render/drawnLight';
 import { cullers, InstanceCuller } from '../render/cull';
 import { createNoise2D } from '../core/noise';
 import { createRng, lerp } from '../core/random';
@@ -56,7 +57,7 @@ export class Meadow {
     const rng = createRng(seed);
     const kinds = SEASONAL[season];
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
-    addWind(mat, 'clamp(position.y * 4.0, 0.0, 1.0)', undefined, 0.6);
+    addWind(mat, 'clamp(position.y * 4.0, 0.0, 1.0)', (s) => pencil(s, '0.0'), 0.6);
     const meshes = kinds.map(([kind], k) => {
       const mesh = new THREE.InstancedMesh(meadowFlowers(createRng(seed + 10 + k), kind), mat, SITES);
       mesh.count = 0;

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { pencil } from '../render/drawnLight';
 import { Patches, sharedGeometry } from '../render/patches';
 import { touch, tintable } from '../render/touch';
 import { regrow } from '../core/regrow';
@@ -41,7 +42,7 @@ export class EdgePlants {
 
   constructor(private readonly flowerTints: string[]) {
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
-    addWind(mat, 'clamp(position.y * 4.0, 0.0, 1.0)', undefined, 0.9);
+    addWind(mat, 'clamp(position.y * 4.0, 0.0, 1.0)', (s) => pencil(s, '0.0'), 0.9);
     const patches = (shape: THREE.BufferGeometry) =>
       new Patches(() => {
         const mesh = tintable(new THREE.InstancedMesh(sharedGeometry(shape), mat, CAPACITY));
