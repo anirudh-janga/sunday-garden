@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Patches, sharedGeometry } from '../render/patches';
+import { Patches, sharedGeometry, swapDetail } from '../render/patches';
 import { touch, tintable } from '../render/touch';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -12,19 +12,20 @@ export type FenceStyle = 'picket' | 'rustic' | 'hedge' | 'wall' | EdgeStyle;
 /** Low edgings for flower beds and paths, drawn just like a fence. */
 export type EdgeStyle = 'boxEdge' | 'stoneEdge' | 'brickEdge' | 'willowEdge' | 'picketEdge';
 export const EDGE_STYLES = new Set<FenceStyle>(['boxEdge', 'stoneEdge', 'brickEdge', 'willowEdge', 'picketEdge']);
-export type PartShape = 'picketPost' | 'picket' | 'rail' | 'logPost' | 'log' | 'hedge' | 'wallStone';
+export type PartShape = 'picketPost' | 'picket' | 'rail' | 'logPost' | 'log' | 'withy' | 'hedge' | 'wallStone';
 /** How a part arrives: knocked in from above, popped into place, or grown up out of the lawn. */
 import type { Perch } from './perchingBirds';
 
 /** Shapes that stand on the ground (as opposed to rails and pickets hung between posts). */
 const SOLID = new Set<PartShape>(['picketPost', 'logPost', 'hedge', 'wallStone']);
+const HEDGE_FAR = 16; // metres from the camera beyond which a hedge is drawn without its separate leaves
 const cellKey = (x: number, z: number) => Math.floor(x) * 4096 + Math.floor(z);
 
 export type Arrival = 'drop' | 'pop' | 'grow';
 
 /** Per shape in one patch of ground (a full patch gets another mesh). */
-const CAPACITY: Record<PartShape, number> = { picketPost: 64, picket: 512, rail: 128, logPost: 64, log: 128, hedge: 256, wallStone: 256 };
-const VARIANTS: Record<PartShape, number> = { picketPost: 3, picket: 4, rail: 2, logPost: 4, log: 4, hedge: 5, wallStone: 6 };
+const CAPACITY: Record<PartShape, number> = { picketPost: 64, picket: 512, rail: 128, logPost: 64, log: 128, withy: 128, hedge: 256, wallStone: 256 };
+const VARIANTS: Record<PartShape, number> = { picketPost: 3, picket: 4, rail: 2, logPost: 4, log: 4, withy: 4, hedge: 5, wallStone: 6 };
 
 /** As separate triangles (some stock shapes already are: they'd warn if asked again). */
 const flat = (g: THREE.BufferGeometry) => (g.index ? g.toNonIndexed() : g);
@@ -125,10 +126,28 @@ function logGeometry(seed: number): THREE.BufferGeometry {
   return colorize(flat(g), (x, y, z) => base(x, y, z).multiplyScalar(Math.sin(x * 23 + ph) > 0.93 ? 0.75 : 1));
 }
 
-/** A clipped section of hedge, 1 m cube before scaling: soft rounded corners, gently lumpy. */
-function hedgeGeometry(seed: number): THREE.BufferGeometry {
+/** Two peeled willow rods, one passing each stake in front and the next behind, 1 m long before scaling, bent in and out round four stakes a third of its length apart. */
+function withyGeometry(seed: number): THREE.BufferGeometry {
   const rng = createRng(seed);
-  let g: THREE.BufferGeometry = new RoundedBoxGeometry(1, 1, 1, 4, 0.32);
+  return mergeGeometries([withyRod(rng, 1, 0), withyRod(rng, -1, 0.0185)]);
+}
+function withyRod(rng: () => number, way: number, lift: number): THREE.BufferGeometry {
+  const [ph, bow] = [rng() * 6, way * lerp(0.85, 1.1, rng())];
+  const g = new THREE.CylinderGeometry(0.0085, 0.0115, 1, 5, 15, false).rotateZ(Math.PI / 2);
+  const pos = g.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    pos.setY(i, pos.getY(i) + lift + Math.sin(x * 7 + ph) * 0.004);
+    pos.setZ(i, pos.getZ(i) + Math.cos((x + 0.5) * Math.PI * 3) * 0.027 * bow);
+  }
+  g.computeVertexNormals();
+  return colorize(flat(g), weathered('#8f806c', rng, 0));
+}
+
+/** A clipped section of hedge, 1 m cube before scaling: soft rounded corners, gently lumpy, and leaves all over it. */
+function hedgeGeometry(seed: number, leaves = true): THREE.BufferGeometry {
+  const rng = createRng(seed);
+  let g: THREE.BufferGeometry = new RoundedBoxGeometry(1, 1, 1, 3, 0.32);
   g.deleteAttribute('uv');
   g.deleteAttribute('normal');
   g = mergeVertices(g, 1e-4);
@@ -146,7 +165,55 @@ function hedgeGeometry(seed: number): THREE.BufferGeometry {
   g.computeVertexNormals();
   const dark = new THREE.Color('#3b6a2c');
   const light = new THREE.Color('#5f9440');
-  return colorize(g, (_x, y) => dark.clone().lerp(light, Math.min(1, Math.max(0, y))));
+  const at = (y: number) => dark.clone().lerp(light, Math.min(1, Math.max(0, y)));
+  if (!leaves) return colorize(g, (_x, y) => at(y));
+  // The heart of it is shady; small leaves stand out all over, each its own way.
+  const heart = colorize(g.clone().toNonIndexed(), (_x, y) => at(y).multiplyScalar(0.7));
+  const out: number[][] = [[], [], []];
+  const nrm = g.attributes.normal;
+  const index = g.index!;
+  const tris = index.count / 3;
+  const area = Array.from({ length: tris }, (_, t) => {
+    const [a, b, c] = [0, 1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(pos, index.getX(t * 3 + k)));
+    return a.y + b.y + c.y < 0.06 ? 0 : b.sub(a).cross(c.sub(a)).length();
+  });
+  const total = area.reduce((a, b) => a + b, 0);
+  let [t, sum] = [0, area[0]];
+  const N = 330;
+  const [n, p, side, along] = [0, 1, 2, 3].map(() => new THREE.Vector3());
+  for (let i = 0; i < N; i++) {
+    // Evenly over its skin.
+    const want = ((i + rng()) / N) * total;
+    while (sum < want && t < tris - 1) sum += area[++t];
+    let [u, w] = [rng(), rng()];
+    if (u + w > 1) [u, w] = [1 - u, 1 - w];
+    p.set(0, 0, 0);
+    n.set(0, 0, 0);
+    [1 - u - w, u, w].forEach((k, j) => {
+      const q = index.getX(t * 3 + j);
+      p.addScaledVector(v.fromBufferAttribute(pos, q), k);
+      n.addScaledVector(v.fromBufferAttribute(nrm, q), k);
+    });
+    n.normalize();
+    along.set(rng() - 0.5, rng() - 0.2, rng() - 0.5).cross(n).cross(n).negate().normalize().addScaledVector(n, lerp(0.15, 0.8, rng())).normalize();
+    side.crossVectors(along, n).normalize();
+    const len = lerp(0.105, 0.15, rng());
+    const c = at(p.y).multiplyScalar(lerp(0.85, 1.4, rng()));
+    if (rng() < 0.15) c.lerp(new THREE.Color('#a8c458'), 0.45); // new growth
+    p.addScaledVector(n, -0.008);
+    const [tipP, l, r] = [p.clone().addScaledVector(along, len), p.clone().addScaledVector(along, len * 0.45).addScaledVector(side, len * 0.37), p.clone().addScaledVector(along, len * 0.45).addScaledVector(side, -len * 0.37)];
+    const facing = side.cross(along).normalize();
+    if (facing.dot(n) < 0) facing.negate();
+    const lit = facing.lerp(n, 0.45).normalize();
+    for (const q of [p, l, tipP, p, tipP, r]) {
+      out[0].push(q.x, q.y, q.z);
+      out[1].push(lit.x, lit.y, lit.z);
+      out[2].push(c.r, c.g, c.b);
+    }
+  }
+  const foliage = new THREE.BufferGeometry();
+  ['position', 'normal', 'color'].forEach((k, i) => foliage.setAttribute(k, new THREE.Float32BufferAttribute(out[i], 3)));
+  return mergeGeometries([heart, foliage]);
 }
 
 /**
@@ -181,6 +248,7 @@ const BUILD: Record<PartShape, (seed: number) => THREE.BufferGeometry> = {
   rail: railGeometry,
   logPost: logPostGeometry,
   log: logGeometry,
+  withy: withyGeometry,
   hedge: hedgeGeometry,
   wallStone: wallStoneGeometry,
 };
@@ -211,6 +279,7 @@ export class Fences {
   readonly group = new THREE.Group();
   /** Each shape's pieces, a mesh per patch of ground (so only patches on screen are drawn). */
   private readonly meshes = new Map<PartShape, Patches[]>();
+  private readonly lodMeshes: THREE.InstancedMesh[] = [];
   private readonly parts = new Map<number, Part>();
   /** Posts, hedges and wall stones by 1 m cell, so "is anything solid here?" needn't scan every part. */
   private readonly cells = new Map<number, Part[]>();
@@ -231,7 +300,8 @@ export class Fences {
     // Wall and edging stones gather moss on their tops over a few minutes, as boulders do.
     const stone = new THREE.MeshLambertMaterial({ vertexColors: true });
     addMoss(stone, { time: 240, amount: 0.75, trodden: false });
-    const hedge = new THREE.MeshLambertMaterial({ vertexColors: true });
+    const hedge = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+    // (Its leaves are lit the way the hedge faces, whichever side of them shows.)
     // Leafy, clipped-box texture: small-leaf speckle and darker hollows, from world position, so
     // neighbouring sections blend into one hedge. A barely-there sway in the wind.
     addWind(hedge, 'clamp(position.y, 0.0, 1.0)', (shader) => {
@@ -254,17 +324,20 @@ export class Fences {
         .replace(
           '#include <color_fragment>',
           /* glsl */ `#include <color_fragment>
-          float leaves = hNoise(vLeaf * 34.0);
+          float leaves = hNoise(vLeaf * 34.0) * 0.5 + 0.25;
           float clumps = hNoise(vLeaf * 7.0 + 3.0);
           diffuseColor.rgb *= 0.72 + leaves * 0.42;
           diffuseColor.rgb *= 0.85 + clumps * 0.25;
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.15, 1.2, 0.85), smoothstep(0.8, 0.95, leaves) * 0.6); // sunlit leaf tips`,
         );
     }, 0.12);
-    (Object.keys(BUILD) as PartShape[]).forEach((shape, si) => {
+    // (In the order that gives each shape the seeds it has always had; the withy came later.)
+    (['picketPost', 'picket', 'rail', 'logPost', 'log', 'hedge', 'wallStone', 'withy'] as PartShape[]).forEach((shape, si) => {
       const list: Patches[] = [];
       for (let k = 0; k < VARIANTS[shape]; k++) {
         const built = BUILD[shape](900 + si * 40 + k * 7);
+        // (From across the garden a hedge's leaves are its texture.)
+        const plain = shape === 'hedge' ? hedgeGeometry(900 + si * 40 + k * 7, false) : null;
         list.push(
           new Patches(() => {
             const geo = sharedGeometry(built);
@@ -273,6 +346,10 @@ export class Fences {
             mesh.castShadow = true;
             mesh.receiveShadow = true;
             mesh.frustumCulled = false;
+            if (plain) {
+              mesh.userData.lod = { near: geo, far: sharedGeometry(plain) };
+              this.lodMeshes.push(mesh);
+            }
             this.group.add(mesh);
             return mesh;
           }),
@@ -291,6 +368,11 @@ export class Fences {
     this.leaving.length = 0;
     this.rng = createRng(1717);
     this.nextId = 1;
+  }
+
+  /** Hedges far from the camera are drawn with their simpler shape. */
+  updateDetail(camera: THREE.Vector3) {
+    swapDetail(this.lodMeshes, camera, HEDGE_FAR);
   }
 
   /** Is anything still arriving or leaving (so shadows need redrawing)? */

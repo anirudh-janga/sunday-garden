@@ -109,6 +109,37 @@ function birdhouseGeometry(rng: Rng): THREE.BufferGeometry {
   return mergeGeometries(parts);
 }
 
+/** One side of the gazebo's roof in hand-split shingles: rows overlapping, no two quite alike. */
+function shingled(k: number, from: number, r: number, eave: number, rise: number, a: THREE.Color, b: THREE.Color): THREE.BufferGeometry {
+  const rng = createRng(7100 + k * 31);
+  const parts: THREE.BufferGeometry[] = [];
+  const [e0, e1] = [from, from + Math.PI / 4].map((t) => new THREE.Vector3(Math.sin(t), 0, Math.cos(t)));
+  // A spot on the slope: `t` up it (0 at the eaves), `u` across.
+  const at = (t: number, u: number, lift: number) => e0.clone().lerp(e1, u).multiplyScalar(lerp(r, 0.02, t)).setY(eave + t * rise - Math.sin(t * Math.PI) * 0.08 + lift);
+  const ROWS = 9;
+  for (let row = 0; row < ROWS; row++) {
+    const [t0, t1] = [row / ROWS - (row ? 0.012 : 0.008), (row + 1) / ROWS + 0.005];
+    const n = Math.max(1, Math.round((1 - row / ROWS) * 7));
+    let u = 0;
+    for (let i = 0; i < n; i++) {
+      const next = i === n - 1 ? 1 : (i + 1 + (rng() - 0.5) * 0.35) / n;
+      const gap = 0.05 / n;
+      const low = t0 + (rng() - 0.5) * 0.012;
+      const c = a.clone().lerp(b, rng()).multiplyScalar(lerp(0.86, 1.1, rng()));
+      const [p, q, s, w] = [at(low, u + (i ? gap : 0), 0.024), at(low, next - (i < n - 1 ? gap : 0), 0.024), at(t1, next, 0.01), at(t1, u, 0.01)];
+      const [p2, q2] = [at(low, u + (i ? gap : 0), 0.004), at(low, next - (i < n - 1 ? gap : 0), 0.004)];
+      const g = new THREE.BufferGeometry().setFromPoints([p, q, s, p, s, w, p2, q2, q, p2, q, p]);
+      g.computeVertexNormals();
+      const col = new Float32Array(36);
+      for (let v = 0; v < 12; v++) col.set(c.clone().multiplyScalar(v < 6 ? 1 : 0.6).toArray(), v * 3);
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      parts.push(g);
+      u = next;
+    }
+  }
+  return mergeGeometries(parts);
+}
+
 /**
  * An octagonal garden gazebo, ~3.6 m across, entrance facing +z. Returned as separate pieces in
  * the order it goes together: deck and step, eight posts, railings, top beams, eight roof
@@ -171,6 +202,7 @@ function gazeboPieces(rng: Rng): { geo: THREE.BufferGeometry; roof?: boolean }[]
       pos.setY(i, pos.getY(i) - Math.sin(t * Math.PI) * 0.08);
     }
     g.computeVertexNormals();
+    const shingles = shingled(k, ang(k), R + 0.5, eave, rise, roofA, roofB);
     const col = new Float32Array(pos.count * 3);
     for (let i = 0; i < pos.count; i++) {
       const row = Math.floor(((pos.getY(i) - eave) / rise) * 6 + 0.01);
@@ -179,7 +211,7 @@ function gazeboPieces(rng: Rng): { geo: THREE.BufferGeometry; roof?: boolean }[]
     }
     g.deleteAttribute('uv');
     g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    pieces.push({ geo: g.index ? g.toNonIndexed() : g, roof: true });
+    pieces.push({ geo: mergeGeometries([g.toNonIndexed(), shingles]), roof: true });
   }
   const top = eave + rise - 0.05;
   pieces.push({ geo: mergeGeometries([paint(new THREE.CylinderGeometry(0.06, 0.09, 0.14, 8).translate(0, top + 0.05, 0), white), paint(new THREE.SphereGeometry(0.08, 10, 8).translate(0, top + 0.18, 0), white)]) });

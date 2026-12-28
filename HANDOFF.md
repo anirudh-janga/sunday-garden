@@ -3,6 +3,19 @@
 Written 12 Nov 2026, updated 14 Nov after the review. Read `CLAUDE.md` and the Status section of `BACKLOG.md` first; this file is
 the detail behind them. Delete it when both milestones are done.
 
+## 0. Since then: Milestone 13 (28 Dec 2026)
+
+Rows 13.1–13.4 of the backlog. How things are drawn changed, so where a note below disagrees, this wins:
+
+- **Flowers and greenery** are drawn plant by plant in `src/world/studies/`, out of the pieces in
+  `src/world/parts.ts`. `STUDIES[id]` holds each plant; `small.ts` has climbers, meadow flowers and
+  the like. The older drawing code (`leafBlade` and friends) is gone.
+- **Creatures** are drawn with `src/world/loft.ts`: `loft` (a body through rings, coloured by place;
+  `soft` for fur and feathers), `vane` (wings, fins, tails), `pane` (clear insect wings).
+- **To check an object**, open `catalogue.html`, find it, and press **Photo**. `tools/perf/catalogue.cjs`
+  opens every entry; `PART=1/4` to `4/4` side by side is quickest.
+- **Triangle budgets** are in `tools/perf/shapebudget.ts`.
+
 ## 1. Where things stand
 
 Milestones 11 (the cottage, 11.1–11.7) and 12 (the flowers, 12.1–12.13) are built and live. On
