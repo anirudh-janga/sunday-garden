@@ -19,9 +19,9 @@ interface Head {
   heart?: number;
 }
 /** A head of small flowers on a dome, a plate or a ball. */
-const head = (one: Bloom, o: Head): Bloom => (k, F, s) => {
-  const n = Math.max(4, Math.round(k.far ? Math.min(12, o.n * 0.35) * k.q : o.n * Math.max(0.3, k.q)));
-  const grow = Math.min(k.far ? 2 : 1.6, Math.sqrt(o.n / n));
+export const head = (one: Bloom, o: Head): Bloom => (k, F, s) => {
+  const n = Math.max(k.far ? 2 : 4, Math.round(k.far ? Math.min(12, o.n * 0.35) * k.q : o.n * Math.max(0.3, k.q)));
+  const grow = Math.min(k.far ? 2.6 : 1.6, Math.sqrt(o.n / n));
   if (o.core !== undefined) studded(k, F, o.r * 0.86 * s, o.high * 0.86 * s, o.core, { to: Math.min(3, o.polar), rows: 3, sides: 8, deep: 0.1, shade: [0.58, 0.84], hinge: F.o });
   for (let i = 0; i < n; i++) {
     const d = ballDir(i, n, o.polar, 0.4);
@@ -34,12 +34,12 @@ const head = (one: Bloom, o: Head): Bloom => (k, F, s) => {
     one(k, new Frame(p, face, k.rng() * 6), s * grow * (0.92 + k.rng() * 0.16), o.buds && k.rng() < o.buds ? 1 : o.heart && i / n < o.heart ? 0.3 : 0);
   }
 };
-const tiny = (n: number, r: number, o: { w?: number; a?: number; eye?: string; eyeR?: number; tip?: 'round' | 'point' | 'notch'; edge?: [number, number]; shade?: [number, number]; from?: number } = {}): Bloom => (k, F, s, y) => {
+export const tiny = (n: number, r: number, o: { w?: number; a?: number; eye?: string; eyeR?: number; tip?: 'round' | 'point' | 'notch'; edge?: [number, number]; shade?: [number, number]; from?: number; full?: boolean } = {}): Bloom => (k, F, s, y) => {
   if (y > 0.6) return bud(k, F, r * 0.3 * s, r * 0.7 * s);
   floret(k, F, { n, r: r * s, ...o });
 };
 /** A trumpet of six petals on its own stalk. */
-const trumpet = (len: number, wid: number, o: { throat?: string; a0?: number; a1?: number; n?: number } = {}): Bloom => (k, F, s, y) => {
+export const trumpet = (len: number, wid: number, o: { throat?: string; a0?: number; a1?: number; n?: number } = {}): Bloom => (k, F, s, y) => {
   if (y > 0.6) return bud(k, F, len * 0.13 * s, len * 0.8 * s);
   ring(k, F, { n: o.n ?? 6, len: len * s, wid: wid * s, a0: o.a0 ?? 0.3, a1: o.a1 ?? 1.05, tip: 'round', plain: true, base: 0.4, uneven: 0.5, eye: o.throat ? [o.throat, 0.32] : undefined, edge: [0, 0.4] });
 };
