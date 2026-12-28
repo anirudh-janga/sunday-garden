@@ -120,6 +120,11 @@ export class Wildflowers {
   }
 }
 
+/** A tiny bloom sitting just above the lawn (its radius is 1 before scaling). */
+export function speckGeometry(): THREE.BufferGeometry {
+  return new THREE.IcosahedronGeometry(1, 0).scale(1, 0.55, 1).translate(0, 1.6, 0);
+}
+
 function buildWildflowers(
   ground: Ground,
   palette: string[],
@@ -130,9 +135,7 @@ function buildWildflowers(
   positions: THREE.Vector2[],
 ): THREE.InstancedMesh {
   const rng = createRng(seed);
-  const head = new THREE.IcosahedronGeometry(1, 0);
-  head.scale(1, 0.55, 1);
-  head.translate(0, 1.6, 0); // tiny blooms sitting just above the lawn
+  const head = speckGeometry();
 
   const material = new THREE.MeshLambertMaterial();
   addWind(material, '1.0', undefined, 3.0);

@@ -18,7 +18,7 @@ function colored(g: THREE.BufferGeometry, c: THREE.Color): THREE.BufferGeometry 
 }
 
 /** A fern: a ring of arching fronds, each a tapering, slightly curled strip. */
-function fernGeometry(rng: Rng, tone: THREE.Color): THREE.BufferGeometry {
+export function fernGeometry(rng: Rng, tone: THREE.Color): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
   const fronds = 6 + Math.floor(rng() * 4);
   for (let f = 0; f < fronds; f++) {
@@ -49,7 +49,7 @@ function fernGeometry(rng: Rng, tone: THREE.Color): THREE.BufferGeometry {
 }
 
 /** A little huddle of mushrooms: pale stems and domed caps of one colour. */
-function mushroomGeometry(rng: Rng, capC: THREE.Color): THREE.BufferGeometry {
+export function mushroomGeometry(rng: Rng, capC: THREE.Color): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
   const n = 2 + Math.floor(rng() * 3);
   const stemC = new THREE.Color('#efe6d2');
@@ -67,6 +67,9 @@ function mushroomGeometry(rng: Rng, capC: THREE.Color): THREE.BufferGeometry {
   return mergeGeometries(parts);
 }
 
+export const FERN_TONE: Record<Season, string> = { spring: '#6fa045', summer: '#4f8a3a', autumn: '#9a8a3e' };
+export const MUSHROOM_CAPS = ['#b5493a', '#c9a27a', '#a8784e', '#e8dcc4'];
+
 /**
  * The shady fringe where the meadow meets the trees: ferns arching out of the forest floor and,
  * here and there, a huddle of mushrooms. Grows thickest just inside the tree line.
@@ -74,7 +77,7 @@ function mushroomGeometry(rng: Rng, capC: THREE.Color): THREE.BufferGeometry {
 export function createForestFloor(ground: Ground, season: Season, seed: number, avoid: (x: number, z: number) => boolean): THREE.Group {
   const group = new THREE.Group();
   const rng = createRng(seed);
-  const fernTone = new THREE.Color(season === 'autumn' ? '#9a8a3e' : season === 'spring' ? '#6fa045' : '#4f8a3a');
+  const fernTone = new THREE.Color(FERN_TONE[season]);
   const fernMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
   addWind(fernMat, 'clamp(position.y * 2.5, 0.0, 1.0)', undefined, 0.5);
   const VARIANTS = 3;
@@ -87,7 +90,7 @@ export function createForestFloor(ground: Ground, season: Season, seed: number, 
     return m;
   });
   const shroomMat = new THREE.MeshLambertMaterial({ vertexColors: true });
-  const shrooms = ['#b5493a', '#c9a27a', '#a8784e', '#e8dcc4'].map((c, k) => {
+  const shrooms = MUSHROOM_CAPS.map((c, k) => {
     const mesh = new THREE.InstancedMesh(mushroomGeometry(createRng(seed + 20 + k), new THREE.Color(c)), shroomMat, 24);
     mesh.count = 0;
     mesh.frustumCulled = false;

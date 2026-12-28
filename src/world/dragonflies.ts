@@ -6,7 +6,7 @@ import { createRng, lerp } from '../core/random';
 /** Storybook scale: ~25 cm long, so they read from the garden camera. */
 const SCALE = 3.4;
 
-const KINDS = [
+export const KINDS = [
   { name: 'azure damsel', body: '#3f8fe0', band: '#1c2430', eye: '#2a5aa0', wing: '#dfeefa' },
   { name: 'broad-bodied chaser', body: '#7aa6d8', band: '#2a3a4a', eye: '#3a3a3a', wing: '#f2ead6' },
   { name: 'common darter', body: '#d8452b', band: '#7a2418', eye: '#8a3020', wing: '#f6eee0' },
@@ -29,7 +29,7 @@ function colorize(g: THREE.BufferGeometry, color: (z: number) => THREE.Color): T
 type Kind = (typeof KINDS)[number];
 
 /** A long slender body (banded abdomen), big round eyes, and two pairs of glassy wings. */
-function build(kind: Kind) {
+export function build(kind: Kind) {
   const body = new THREE.Color(kind.body);
   const band = new THREE.Color(kind.band);
   const abdomen = new THREE.CylinderGeometry(0.0022, 0.0016, 0.05, 6, 8).rotateX(Math.PI / 2).translate(0, 0, -0.03);

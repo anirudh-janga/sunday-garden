@@ -9,7 +9,7 @@ import type { Perch } from './perchingBirds';
 const SCALE = 3.0;
 const MAX = 1;
 
-const KINDS = [
+export const KINDS = [
   { name: 'ruby-throated', back: '#3f8a4a', belly: '#e8e6dc', throat: '#e0203a', spec: '#ff6a7a' },
   { name: 'violet-green', back: '#2f9a6a', belly: '#f0f0e8', throat: '#8a3ae0', spec: '#c08aff' },
   { name: 'rufous', back: '#c8682a', belly: '#f2e2c8', throat: '#ff5a1a', spec: '#ffb070' },
@@ -37,7 +37,7 @@ function paint(g: THREE.BufferGeometry, color: (x: number, y: number, z: number)
 }
 
 /** A tiny hummingbird (forward +z): sleek body, round head, a long fine bill, a jewel throat, blurred wings. */
-function build(kind: (typeof KINDS)[number]) {
+export function build(kind: (typeof KINDS)[number]) {
   const back = new THREE.Color(kind.back);
   const belly = new THREE.Color(kind.belly);
   const body = mergeGeometries([

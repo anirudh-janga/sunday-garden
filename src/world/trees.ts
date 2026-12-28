@@ -381,6 +381,26 @@ function skirtMaterial(): THREE.MeshLambertMaterial {
   return mat;
 }
 
+export type TreeKind = 'broadleaf' | 'birch' | 'pine' | 'bush';
+export const BARK: Record<TreeKind, string> = { broadleaf: '#6e4c34', birch: '#ece5da', pine: '#5a3e2c', bush: '#000' };
+
+/** One tree on its own, built just as the forest builds its own (for the catalogue). */
+export function oneTree(kind: TreeKind, seed: number, foliage: string, lod: Lod = 'near'): THREE.Group {
+  const rng = createRng(seed);
+  const arch = kind === 'pine' ? buildPine(rng, lod) : kind === 'bush' ? buildBush(rng) : buildBroadleaf(rng, { birch: kind === 'birch', lod });
+  const mats = { wood: woodMaterial, leaf: () => foliageMaterial(leafClusterTexture(rng)), needle: () => foliageMaterial(needleTexture(rng)), skirt: skirtMaterial };
+  const group = new THREE.Group();
+  for (const part of arch.parts) {
+    // (Instanced, as in the forest: the wind bends each instance about its own foot.)
+    const mesh = new THREE.InstancedMesh(part.geometry, mats[part.kind](), 1);
+    mesh.setMatrixAt(0, new THREE.Matrix4());
+    mesh.setColorAt(0, new THREE.Color(part.kind === 'wood' ? BARK[kind] : foliage));
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  }
+  return group;
+}
+
 // --- Forest -----------------------------------------------------------------------------------
 
 interface Species {
@@ -405,9 +425,9 @@ export function createForest(ground: Ground, palette: SeasonPalette, seed: numbe
   const pine = palette.pine.map((c) => new THREE.Color(c));
 
   const build = (lod: Lod) => ({
-    broadleaf: { archetypes: Array.from({ length: lod === 'near' ? 6 : 4 }, () => buildBroadleaf(rng, { birch: false, lod })), foliage: canopy, bark: new THREE.Color('#6e4c34') },
-    birch: { archetypes: Array.from({ length: 3 }, () => buildBroadleaf(rng, { birch: true, lod })), foliage: canopy, bark: new THREE.Color('#ece5da') },
-    pine: { archetypes: Array.from({ length: 4 }, () => buildPine(rng, lod)), foliage: pine, bark: new THREE.Color('#5a3e2c') },
+    broadleaf: { archetypes: Array.from({ length: lod === 'near' ? 6 : 4 }, () => buildBroadleaf(rng, { birch: false, lod })), foliage: canopy, bark: new THREE.Color(BARK.broadleaf) },
+    birch: { archetypes: Array.from({ length: 3 }, () => buildBroadleaf(rng, { birch: true, lod })), foliage: canopy, bark: new THREE.Color(BARK.birch) },
+    pine: { archetypes: Array.from({ length: 4 }, () => buildPine(rng, lod)), foliage: pine, bark: new THREE.Color(BARK.pine) },
   });
   const speciesByLod: Record<Lod, Record<string, Species>> = { near: build('near'), far: build('far') };
   const bushes: Species = { archetypes: Array.from({ length: 4 }, () => buildBush(rng)), foliage: canopy, bark: new THREE.Color('#000') };

@@ -8,7 +8,7 @@ import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createRng, hashJitter, lerp } from '../core/random';
 
 export type StoneKind = 'step' | 'shore';
-const SHAPES: Record<StoneKind, number> = { step: 8, shore: 7 };
+export const SHAPES: Record<StoneKind, number> = { step: 8, shore: 7 };
 const CAPACITY = 256; // per shape in one patch of ground (a full patch gets another mesh)
 const FAR_DETAIL = 40; // metres from the camera beyond which a stone is drawn simpler
 const CELL = 0.5; // spatial hash cell, metres
@@ -277,9 +277,10 @@ export class Stones {
     return gone;
   }
 
-  add(kind: StoneKind, x: number, y: number, z: number, scale: THREE.Vector3, yaw: number, r: number, tone: THREE.Color, delay: number, owner = 0) {
+  add(kind: StoneKind, x: number, y: number, z: number, scale: THREE.Vector3, yaw: number, r: number, tone: THREE.Color, delay: number, owner = 0, which?: number) {
     const list = this.meshes.get(kind)!;
-    const mesh = list[Math.floor(this.rng() * list.length)].at(x, z);
+    const any = Math.floor(this.rng() * list.length);
+    const mesh = list[which ?? any].at(x, z);
     const index = mesh.count++;
     mesh.setColorAt(index, tone);
     if (mesh.instanceColor) touch(mesh.instanceColor, index);

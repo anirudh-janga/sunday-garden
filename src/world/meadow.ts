@@ -27,7 +27,7 @@ function colored(g: THREE.BufferGeometry, c: THREE.Color): THREE.BufferGeometry 
  * of one kind. Bloom petals are white in the geometry and take their colour from the instance;
  * hearts, stems and leaves keep theirs (slightly tinted, which only warms them a touch).
  */
-function clumpGeometry(rng: Rng, kind: 'disc' | 'cup' | 'bell' | 'spray'): THREE.BufferGeometry {
+export function clumpGeometry(rng: Rng, kind: 'disc' | 'cup' | 'bell' | 'spray'): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
   const stemC = new THREE.Color('#5e8e3e');
   const leafC = new THREE.Color('#6a9c45');
@@ -73,7 +73,7 @@ function clumpGeometry(rng: Rng, kind: 'disc' | 'cup' | 'bell' | 'spray'): THREE
 }
 
 /** What flowers the meadow brings in each season: [shape, colours]. */
-const SEASONAL: Record<Season, ['disc' | 'cup' | 'bell' | 'spray', string[]][]> = {
+export const SEASONAL: Record<Season, ['disc' | 'cup' | 'bell' | 'spray', string[]][]> = {
   spring: [['disc', ['#ffffff', '#fff4f6']], ['cup', ['#f6d743', '#f9e36a']], ['bell', ['#7d8ee0', '#9aa6ea']], ['spray', ['#f6f1e4']]],
   summer: [['cup', ['#e8402f', '#f05b3a']], ['disc', ['#ffffff']], ['disc', ['#5e7fe0', '#6f8cf0']], ['spray', ['#f3e9d6', '#e9c6d6']]],
   autumn: [['disc', ['#9b7fd6', '#b49be6', '#c78bc9']], ['spray', ['#f1e7cf', '#e6d6b8']], ['cup', ['#f2b51c']], ['disc', ['#ffffff']]],

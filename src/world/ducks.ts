@@ -10,7 +10,7 @@ const CHICK = 1.25;
 const MIN_POND_CELLS = 150; // ~6 m² of open water
 
 type Rng = () => number;
-type Look = 'drake' | 'hen' | 'white' | 'chick' | 'whiteChick';
+export type Look = 'drake' | 'hen' | 'white' | 'chick' | 'whiteChick';
 
 function paint(g: THREE.BufferGeometry, color: (x: number, y: number, z: number) => THREE.Color): THREE.BufferGeometry {
   const g2 = g.index ? g.toNonIndexed() : g;
@@ -37,7 +37,7 @@ interface Model {
  * up, a head on a short neck, and folded wings. Ducklings are round balls of fluff with big
  * heads and stubby bills.
  */
-function buildDuck(look: Look, rng: Rng): Model {
+export function buildDuck(look: Look, rng: Rng): Model {
   const C = (h: string) => new THREE.Color(h);
   const n = createNoise2D(Math.floor(rng() * 1e6));
   const chick = look === 'chick' || look === 'whiteChick';
