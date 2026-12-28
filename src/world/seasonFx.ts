@@ -1,3 +1,4 @@
+import { figure } from '../core/movement';
 import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createRng, lerp } from '../core/random';
@@ -25,9 +26,9 @@ interface Drifter {
 
 /** What drifts through the air in each season: how often, how big, what colours, how it falls. */
 export const DRIFT: Record<Season, { rate: number; size: [number, number]; colors: string[]; fall: number; flutter: number; stay: number }> = {
-  spring: { rate: 1.6, size: [0.03, 0.045], colors: ['#f6c6d4', '#fbe2ea', '#f2a6c0', '#ffffff'], fall: 0.32, flutter: 0.9, stay: 25 },
+  spring: { rate: 1.6, size: [0.03, 0.045], colors: ['#f6c6d4', '#fbe2ea', '#f2a6c0', '#ffffff'], fall: figure('falling', 'petal') * 0.8, flutter: 0.9, stay: 25 },
   summer: { rate: 0.35, size: [0.026, 0.036], colors: ['#fbfbf4', '#f4f0e0'], fall: 0.12, flutter: 0.5, stay: 6 },
-  autumn: { rate: 3.2, size: [0.05, 0.075], colors: ['#c98236', '#b25a3a', '#d8a948', '#a8703f', '#cf9440', '#9c4a33', '#c9a04a', '#e0b050'], fall: 0.55, flutter: 1.3, stay: Infinity },
+  autumn: { rate: 3.2, size: [0.05, 0.075], colors: ['#c98236', '#b25a3a', '#d8a948', '#a8703f', '#cf9440', '#9c4a33', '#c9a04a', '#e0b050'], fall: figure('falling', 'leaf') * 0.85, flutter: 1.3, stay: Infinity },
 };
 
 export function leafGeometry(season: Season): THREE.BufferGeometry {

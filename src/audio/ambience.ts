@@ -1,3 +1,4 @@
+import { span } from '../core/movement';
 import { createRng, lerp } from '../core/random';
 import type { Season } from '../world/season';
 import { Birds } from './birds';
@@ -252,7 +253,7 @@ export class Ambience {
     }
     const now = ctx.currentTime;
     this.buzzGain!.gain.setTargetAtTime(level * 0.05, now, 0.35);
-    this.buzzOsc.frequency.setTargetAtTime(190 * pitch + Math.sin(now * 3.1) * 6, now, 0.2);
+    this.buzzOsc.frequency.setTargetAtTime(pitch + Math.sin(now * 3.1) * 6, now, 0.2);
   }
 
   private lastBloom = 0;
@@ -362,7 +363,7 @@ export class Ambience {
     lp.frequency.value = 6000;
     out.connect(lp).connect(this.master);
     // Tube modes ring at about 1, 2.76, 5.4 and 8.9 times the fundamental, the high ones dying first.
-    for (const [mult, gain, decay] of [[1, 1, 3.2], [2.76, 0.5, 1.8], [5.4, 0.22, 0.9], [8.93, 0.08, 0.5]] as const) {
+    for (const [mult, gain, decay] of [[1, 3.2], [0.5, 1.8], [0.22, 0.9], [0.08, 0.5]].map(([g, d], i) => [span('chimes', 'overtones')[i], g, d])) {
       const osc = ctx.createOscillator();
       osc.type = 'sine';
       osc.frequency.value = freq * mult;

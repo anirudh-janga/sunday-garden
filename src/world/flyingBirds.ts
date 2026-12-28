@@ -1,3 +1,4 @@
+import { drawnTurn, songbirdBeat } from '../core/movement';
 import * as THREE from 'three';
 import { tintable } from '../render/touch';
 import { createRng, lerp } from '../core/random';
@@ -140,14 +141,14 @@ export class FlyingBirds {
           if (aWing != 0.0) {
             // Flap the wing around the body's long axis: a strong downstroke while flapping,
             // a gentle raised "V" while gliding.
-            float beat = sin(uTime * 19.0 + aPhase);
+            float beat = sin(uTime * ${drawnTurn(songbirdBeat('blackbird')).toFixed(2)} + aPhase);
             float ang = beat * 0.95 * aFlap + 0.18;
             float r = abs(transformed.x) - ${WING_ROOT.toFixed(3)};
             transformed.x = aWing * (${WING_ROOT.toFixed(3)} + r * cos(ang));
             transformed.y += r * sin(ang);
             // Body lifts slightly with each downstroke.
           }
-          transformed.y += sin(uTime * 19.0 + aPhase) * 0.012 * aFlap;`,
+          transformed.y += sin(uTime * ${drawnTurn(songbirdBeat('blackbird')).toFixed(2)} + aPhase) * 0.012 * aFlap;`,
         );
     };
 

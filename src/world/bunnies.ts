@@ -1,3 +1,4 @@
+import { TAU, figure, leapHeight } from '../core/movement';
 import * as THREE from 'three';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -303,7 +304,7 @@ export class Bunnies {
       if (b.earTwitch[e] > 0) b.earTwitch[e] = Math.max(0, b.earTwitch[e] - dt);
       else if (this.rng() < dt * 0.25) b.earTwitch[e] = 0.25;
     }
-    b.head.position.y = 0.17 + Math.sin(t * 22) * 0.0012;
+    b.head.position.y = 0.17 + Math.sin(t * TAU * figure('bunny', 'nose')) * 0.0012;
   }
 
   private startHop(b: Bunny, goal: THREE.Vector2, fam: Family) {
@@ -318,7 +319,7 @@ export class Bunnies {
       // Going home, the woods are fine; otherwise, keep to the garden.
       if (!this.world.walkable(to.x, to.y) && !(fam.leaving && this.world.inWoods(to.x, to.y))) continue;
       const dur = (b.baby ? lerp(0.26, 0.34, this.rng()) : lerp(0.38, 0.48, this.rng())) * (b.flee ? 0.85 : 1);
-      b.hop = { from: b.pos.clone(), to, t: 0, dur, h: (b.baby ? 0.06 : 0.09) * (b.flee ? 1.2 : 1), yaw0: b.yaw, yaw1: a };
+      b.hop = { from: b.pos.clone(), to, t: 0, dur, h: leapHeight(dur * 0.67), yaw0: b.yaw, yaw1: a };
       return;
     }
     // Hemmed in: if it's the leader, it'll pick somewhere else to go.
@@ -378,10 +379,10 @@ export class Bunnies {
         earBack = 0.15 + 0.2 * k;
       } else if (u < 0.85) {
         const k = (u - 0.18) / 0.67;
-        const e = k * k * (3 - 2 * k);
+        const e = k; // (thrown: it covers the ground evenly, and rises and falls in a parabola)
         x = lerp(h.from.x, h.to.x, e);
         z = lerp(h.from.y, h.to.y, e);
-        lift = Math.sin(k * Math.PI) * h.h;
+        lift = 4 * k * (1 - k) * h.h;
         sy = 1.08 - Math.abs(k - 0.5) * 0.12;
         sz = 1.1 - Math.abs(k - 0.5) * 0.15;
         pitch = lerp(-0.35, 0.3, k); // nose up as it springs, down as it lands

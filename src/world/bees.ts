@@ -1,3 +1,4 @@
+import { drawnTurn, figure, swing } from '../core/movement';
 import * as THREE from 'three';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -20,13 +21,12 @@ interface BeeKind {
   wing: string;
   speed: number; // m/s
   hover: [number, number]; // seconds spent on each flower
-  buzz: number; // relative buzz pitch
 }
 
 export const KINDS: BeeKind[] = [
-  { name: 'honeybee', length: 0.016, girth: 0.36, fur: '#a87a3c', face: '#4a3420', bands: [[0.16, '#d0923c'], [0.28, '#3a2616'], [0.42, '#d0923c'], [0.52, '#3a2616'], [0.66, '#c08434'], [0.76, '#33210f'], [0.86, '#9a6a2c'], [1, '#2a1b0e']], wing: '#ecdcc0', speed: 1.5, hover: [1.2, 2.6], buzz: 1.15 },
-  { name: 'bumblebee', length: 0.022, girth: 0.56, fur: '#1c1815', collar: '#e8b41e', face: '#1c1815', bands: [[0.16, '#1c1815'], [0.36, '#e8b41e'], [0.72, '#1c1815'], [1, '#f4efe4']], wing: '#cfc4b4', speed: 1.0, hover: [2.2, 4.5], buzz: 0.75 },
-  { name: 'mason bee', length: 0.013, girth: 0.44, fur: '#a8814e', face: '#d8c49c', bands: [[0.14, '#5a3018'], [0.62, '#c06a2c'], [0.84, '#8a4420'], [1, '#2a1a14']], wing: '#d8c8ac', speed: 1.7, hover: [1.0, 2.2], buzz: 1.3 },
+  { name: 'honeybee', length: 0.016, girth: 0.36, fur: '#a87a3c', face: '#4a3420', bands: [[0.16, '#d0923c'], [0.28, '#3a2616'], [0.42, '#d0923c'], [0.52, '#3a2616'], [0.66, '#c08434'], [0.76, '#33210f'], [0.86, '#9a6a2c'], [1, '#2a1b0e']], wing: '#ecdcc0', speed: 1.5, hover: [1.2, 2.6] },
+  { name: 'bumblebee', length: 0.022, girth: 0.56, fur: '#1c1815', collar: '#e8b41e', face: '#1c1815', bands: [[0.16, '#1c1815'], [0.36, '#e8b41e'], [0.72, '#1c1815'], [1, '#f4efe4']], wing: '#cfc4b4', speed: 1.0, hover: [2.2, 4.5] },
+  { name: 'mason bee', length: 0.013, girth: 0.44, fur: '#a8814e', face: '#d8c49c', bands: [[0.14, '#5a3018'], [0.62, '#c06a2c'], [0.84, '#8a4420'], [1, '#2a1a14']], wing: '#d8c8ac', speed: 1.7, hover: [1.0, 2.2] },
 ];
 
 /** A little bee: a banded abdomen, a furry thorax, a head with feelers, six legs, and two pairs of glassy wings. */
@@ -102,15 +102,15 @@ export class Bees {
     this.group.add(rehearse(buildBee(KINDS[0]).group));
   }
 
-  /** How loud the buzz should be for a listener at `ear` (0 when no bee is close). */
+  /** How loud the buzz should be for a listener at `ear` (0 when no bee is close), and its pitch: the beat of that bee's wings. */
   buzzNear(ear: THREE.Vector3): { level: number; pitch: number } {
     let level = 0;
-    let pitch = 1;
+    let pitch = 190;
     for (const b of this.bees) {
       const l = Math.max(0, 1 - b.pos.distanceTo(ear) / 7);
       if (l > level) {
         level = l;
-        pitch = b.kind.buzz;
+        pitch = figure('bee', `beat:${b.kind.name}`);
       }
     }
     return { level: level * level, pitch };
@@ -203,7 +203,7 @@ export class Bees {
 
       b.group.position.copy(b.pos);
       // Wings beat far faster than the frame rate: the flicker reads as a soft blur.
-      const beat = Math.sin(this.time * 70 + b.phase) * 0.9;
+      const beat = Math.sin(this.time * drawnTurn(figure('bee', `beat:${b.kind.name}`)) + b.phase) * swing(figure('bee', `stroke:${b.kind.name}`));
       // (The second wing is the first turned half round, so the same angle mirrors it.)
       b.wings[0].rotation.z = beat;
       b.wings[1].rotation.z = beat;

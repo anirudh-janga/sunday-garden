@@ -1,9 +1,13 @@
+import { figure, span } from '../core/movement';
 import * as THREE from 'three';
 import { createRng, lerp } from '../core/random';
 import { touch } from '../render/touch';
 
 const POOLS = 48;
-const FIREFLIES = 140;
+const FIREFLIES = 220;
+/** Seconds between a firefly's flashes, and how long one lasts. */
+const EVERY = span('firefly', 'every');
+const FLASH = figure('firefly', 'flash');
 const STARS = 900;
 const SKY_RADIUS = 300;
 const SOURCE_REFRESH = 0.5;
@@ -164,13 +168,17 @@ export class NightMagic {
               sin(t + s.x) * 0.7 + sin(t * 2.3 + s.y) * 0.25,
               sin(t * 1.7 + s.z) * 0.22 + 0.1 * sin(t * 3.1 + s.x),
               cos(t * 0.9 + s.y) * 0.7 + cos(t * 2.1 + s.z) * 0.25);
+            // One flash every few seconds, given on the way up: dip, then climb alight, so that the
+            // light draws a J. Dark between; some only come out deep in the night.
+            float since = fract(uTime / mix(${EVERY[0].toFixed(2)}, ${EVERY[1].toFixed(2)}, aSeed.x) + aSeed.y) * mix(${EVERY[0].toFixed(2)}, ${EVERY[1].toFixed(2)}, aSeed.x);
+            float lit = since / ${FLASH.toFixed(2)};
+            float blink = smoothstep(0.0, 0.25, lit) * (1.0 - smoothstep(0.55, 1.0, lit));
+            p.y += ${figure('firefly', 'rise').toFixed(2)} * (lit < 1.0 ? lit * lit : 1.0 - smoothstep(1.0, 4.0, lit));
+            p.x += 0.12 * (lit < 1.0 ? lit : 1.0 - smoothstep(1.0, 4.0, lit)) * cos(s.x);
             vec4 mv = modelViewMatrix * vec4(p, 1.0);
             gl_Position = projectionMatrix * mv;
-            // Blink: mostly dim, then a slow swell and fade; some only come out deep in the night.
-            float beat = sin(uTime * mix(0.7, 1.4, aSeed.x) + s.y * 3.0);
-            float blink = smoothstep(0.2, 1.0, beat);
             float wake = smoothstep(aSeed.z * 0.6, aSeed.z * 0.6 + 0.4, uDark);
-            vLight = (0.04 + blink) * wake;
+            vLight = (0.09 + blink) * wake;
             gl_PointSize = min((2.5 + 6.0 * blink) * 70.0 / -mv.z, 10.0 + 16.0 * blink) * uPixel;
           }`,
         fragmentShader: /* glsl */ `
@@ -304,8 +312,9 @@ export class NightMagic {
         const i = Math.floor(this.rng() * FIREFLIES);
         const sd = this.flySeeds!;
         // Only one that's between blinks, so nobody sees it jump.
-        const beat = Math.sin(this.time * lerp(0.7, 1.4, sd[i * 3]) + sd[i * 3 + 1] * Math.PI * 2 * 3);
-        const at = beat < -0.3 ? this.flowerSpot(this.rng) : null;
+        const every = lerp(EVERY[0], EVERY[1], sd[i * 3]);
+        const since = ((this.time / every + sd[i * 3 + 1]) % 1) * every;
+        const at = since > FLASH * 1.2 && since < every - 0.5 ? this.flowerSpot(this.rng) : null;
         if (at) {
           const p = this.flies.geometry.attributes.position as THREE.BufferAttribute;
           p.setXYZ(i, at.x + (this.rng() - 0.5) * 0.6, at.y + lerp(0.15, 0.7, this.rng()), at.z + (this.rng() - 0.5) * 0.6);

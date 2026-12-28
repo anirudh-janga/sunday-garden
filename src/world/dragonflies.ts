@@ -1,3 +1,4 @@
+import { drawnTurn, figure, swing } from '../core/movement';
 import * as THREE from 'three';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -6,6 +7,8 @@ import { createRng, lerp } from '../core/random';
 
 /** Storybook scale: ~25 cm long, so they read from the garden camera. */
 const SCALE = 3.4;
+/** How far behind the front wings the back pair beats, radians. */
+const HIND = (figure('dragonfly', 'phase') * Math.PI) / 180;
 
 interface Kind {
   name: string;
@@ -78,6 +81,7 @@ export function build(kind: Kind) {
 }
 
 interface Dragonfly {
+  kind: Kind;
   group: THREE.Group;
   wings: THREE.Mesh[];
   body: number;
@@ -166,7 +170,7 @@ export class Dragonflies {
         const pos = at.clone().add(new THREE.Vector3(Math.cos(a) * 6, 3, Math.sin(a) * 6));
         group.position.copy(pos);
         this.group.add(group);
-        const f: Dragonfly = { group, wings, body, pos, from: new THREE.Vector3(), to: new THREE.Vector3(), t: 0, dur: 1, hover: 0, yaw: 0, dip: false, perched: false, leaving: false, phase: this.rng() * 50 };
+        const f: Dragonfly = { kind, group, wings, body, pos, from: new THREE.Vector3(), to: new THREE.Vector3(), t: 0, dur: 1, hover: 0, yaw: 0, dip: false, perched: false, leaving: false, phase: this.rng() * 50 };
         this.aim(f);
         f.dur = Math.max(f.dur, 1.2); // a calmer arrival
         this.flies.push(f);
@@ -224,7 +228,7 @@ export class Dragonflies {
       for (let w = 0; w < 4; w++) {
         const side = w % 2 ? 1 : -1;
         // (Resting on a flower: wings held still, flat out.)
-        const beat = f.perched && f.hover > 0 ? 0.04 : Math.sin(this.time * 60 + (w < 2 ? 0 : 1.6)) * 0.45;
+        const beat = f.perched && f.hover > 0 ? 0.04 : Math.sin(this.time * drawnTurn(figure('dragonfly', `beat:${f.kind.name}`)) - (w < 2 ? 0 : HIND)) * swing(figure('dragonfly', `stroke:${f.kind.name}`));
         f.wings[w].rotation.z = side * beat;
       }
     }

@@ -1,3 +1,4 @@
+import { figure } from '../core/movement';
 import * as THREE from 'three';
 import { Cottage } from '../world/cottage';
 import { SPECIES } from '../world/flowerSpecies';
@@ -1186,7 +1187,7 @@ export function createWorld(canvas: HTMLCanvasElement | OffscreenCanvas, link: L
     const buzz = bees.buzzNear(camera.position);
     const hum = hummingbirds.humNear(camera.position);
     // One soft buzz voice: the bees', or a hummingbird's higher, airier hum when one is closer.
-    if (hum > buzz.level) ambience.buzz(hum * 0.7, 2.3);
+    if (hum > buzz.level) ambience.buzz(hum * 0.7, figure('hummingbird', 'beat') * figure('hummingbird', 'humHarmonic'));
     else ambience.buzz(buzz.level, buzz.pitch);
     // Shadows are drawn from the whole scene (the forest too), so while things settle they're
     // redrawn a few times a second rather than every frame, then once more when all is still.

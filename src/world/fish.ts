@@ -1,3 +1,4 @@
+import { TAU, figure, tailBeat } from '../core/movement';
 import * as THREE from 'three';
 import { tintable } from '../render/touch';
 import { regrow } from '../core/regrow';
@@ -132,7 +133,7 @@ export class Fish {
           /* glsl */ `#include <begin_vertex>
           // The body swings side to side, more towards the tail.
           float sway = smoothstep(0.08, -0.21, transformed.x);
-          transformed.z += sin(aSwim.x - transformed.x * 24.0) * aSwim.y * sway * 0.04;`,
+          transformed.z += sin(aSwim.x - transformed.x * 24.0) * aSwim.y * sway * ${(figure('fish', 'sweep') * 0.33 * 0.5).toFixed(4)};`,
         );
     };
     VARIETIES.forEach((v, k) => {
@@ -153,7 +154,7 @@ export class Fish {
     const mesh = this.meshes[variety];
     mesh.setMatrixAt(0, this.m.compose(at, this.q.identity(), this.s.setScalar(1)));
     mesh.instanceMatrix.needsUpdate = true;
-    this.swim[variety].setXY(0, time * 6, sway);
+    this.swim[variety].setXY(0, time * TAU * tailBeat(0.25, 0.33), sway);
     this.swim[variety].needsUpdate = true;
     mesh.count = 1;
   }
@@ -296,10 +297,10 @@ export class Fish {
           }
         }
         f.y += (level - below - f.y) * Math.min(1, dt * 1.2);
-        f.phase += dt * (3 + f.speed * 22);
+        f.phase += dt * TAU * tailBeat(f.speed, 0.33 * f.scale);
       }
       const sw = this.swim[this.meshes.indexOf(f.mesh)];
-      sw.setXY(f.index, f.phase, f.jump ? 1.4 : 0.35 + f.speed * 3);
+      sw.setXY(f.index, f.phase, f.jump ? 1.5 : Math.min(1, 0.4 + f.speed * 3));
       sw.needsUpdate = true;
       this.e.set(0, -f.heading, pitch);
       this.q.setFromEuler(this.e);

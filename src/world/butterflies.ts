@@ -1,3 +1,4 @@
+import { butterflyBeat, drawnTurn, figure, swing } from '../core/movement';
 import * as THREE from 'three';
 import { tintable } from '../render/touch';
 import { makeCanvas } from '../engine/env';
@@ -34,8 +35,6 @@ interface Kind {
   /** Paint the upper side (and the underside, which is often duller). */
   top: (c: Ctx, p: Path2D, s: Shape) => void;
   under: (c: Ctx, p: Path2D, s: Shape) => void;
-  /** Glides more, flaps slower (big wings) or flits (small ones). */
-  flap: number;
   /** Flowers it particularly likes. */
   likes?: string[];
   shimmer?: boolean;
@@ -193,7 +192,7 @@ const S = (fore: number, sweep: number, hind: number, round: number, tail = fals
 
 export const KINDS: Kind[] = [
   {
-    name: 'monarch', size: 1.25, body: '#1e1a18', seasons: ['summer', 'autumn'], weight: 1.2, flap: 0.8, shape: S(0.98, 0.7, 0.78, 0.6), likes: ['aster', 'cosmos', 'sedum'],
+    name: 'monarch', size: 1.25, body: '#1e1a18', seasons: ['summer', 'autumn'], weight: 1.2, shape: S(0.98, 0.7, 0.78, 0.6), likes: ['aster', 'cosmos', 'sedum'],
     top: (c, p, s) => {
       fill(c, p, '#f08020');
       veins(c, p, '#1e1a18', 2.4);
@@ -211,7 +210,7 @@ export const KINDS: Kind[] = [
     },
   },
   {
-    name: 'swallowtail', size: 1.3, body: '#2a2622', seasons: ['spring', 'summer'], weight: 1, flap: 0.85, shape: S(0.95, 0.85, 0.8, 0.4, true), likes: ['salvia', 'lavender'],
+    name: 'swallowtail', size: 1.3, body: '#2a2622', seasons: ['spring', 'summer'], weight: 1, shape: S(0.95, 0.85, 0.8, 0.4, true), likes: ['salvia', 'lavender'],
     top: (c, p, s) => {
       fill(c, p, '#f8ebae');
       veins(c, p, '#1e1b18', 2.6);
@@ -233,7 +232,7 @@ export const KINDS: Kind[] = [
     },
   },
   {
-    name: 'blue morpho', size: 1.45, body: '#3a2a20', seasons: ['summer'], weight: 0.5, flap: 0.7, shape: S(1.0, 0.75, 0.82, 0.8), shimmer: true,
+    name: 'blue morpho', size: 1.45, body: '#3a2a20', seasons: ['summer'], weight: 0.5, shape: S(1.0, 0.75, 0.82, 0.8), shimmer: true,
     top: (c, p, s) => {
       fill(c, p, '#2a7cec');
       shade(c, p, '#0e2f6a', 0.55);
@@ -251,7 +250,7 @@ export const KINDS: Kind[] = [
     },
   },
   {
-    name: 'painted lady', size: 1.05, body: '#3a3028', seasons: ['spring', 'summer', 'autumn'], weight: 1.2, flap: 1, shape: S(0.92, 0.8, 0.74, 0.55), likes: ['cosmos', 'aster', 'lavender'],
+    name: 'painted lady', size: 1.05, body: '#3a3028', seasons: ['spring', 'summer', 'autumn'], weight: 1.2, shape: S(0.92, 0.8, 0.74, 0.55), likes: ['cosmos', 'aster', 'lavender'],
     top: (c, p, s) => {
       fill(c, p, '#ea9348');
       shade(c, p, '#8a5a34', 0.85);
@@ -276,7 +275,7 @@ export const KINDS: Kind[] = [
     },
   },
   {
-    name: 'cabbage white', size: 0.95, body: '#3a3a36', seasons: ['spring', 'summer', 'autumn'], weight: 1.4, flap: 1.1, shape: S(0.88, 0.75, 0.72, 0.6),
+    name: 'cabbage white', size: 0.95, body: '#3a3a36', seasons: ['spring', 'summer', 'autumn'], weight: 1.4, shape: S(0.88, 0.75, 0.72, 0.6),
     top: (c, p, s) => {
       fill(c, p, '#fbf9ee');
       shade(c, p, '#8a8674', 0.55);
@@ -289,7 +288,7 @@ export const KINDS: Kind[] = [
     under: (c, p) => fill(c, p, '#eef0d8'),
   },
   {
-    name: 'brimstone', size: 1.05, body: '#7a7a3a', seasons: ['spring', 'summer', 'autumn'], weight: 1, flap: 1, shape: S(0.9, 0.95, 0.8, 0.5),
+    name: 'brimstone', size: 1.05, body: '#7a7a3a', seasons: ['spring', 'summer', 'autumn'], weight: 1, shape: S(0.9, 0.95, 0.8, 0.5),
     top: (c, p) => {
       fill(c, p, '#f3ec62');
       shade(c, p, '#c8c23c', 0.4);
@@ -303,7 +302,7 @@ export const KINDS: Kind[] = [
     },
   },
   {
-    name: 'orange tip', size: 0.9, body: '#3a3a36', seasons: ['spring', 'summer'], weight: 0.8, flap: 1.1, shape: S(0.86, 0.75, 0.7, 0.6),
+    name: 'orange tip', size: 0.9, body: '#3a3a36', seasons: ['spring', 'summer'], weight: 0.8, shape: S(0.86, 0.75, 0.7, 0.6),
     top: (c, p, s) => {
       fill(c, p, '#fbf9f0');
       shade(c, p, '#4a4a4e', 0.75);
@@ -328,7 +327,7 @@ export const KINDS: Kind[] = [
     },
   },
   {
-    name: 'peacock', size: 1.15, body: '#3a2420', seasons: ['spring', 'summer', 'autumn'], weight: 0.9, flap: 1, shape: S(0.94, 0.8, 0.78, 0.55), likes: ['lavender', 'sedum'],
+    name: 'peacock', size: 1.15, body: '#3a2420', seasons: ['spring', 'summer', 'autumn'], weight: 0.9, shape: S(0.94, 0.8, 0.78, 0.55), likes: ['lavender', 'sedum'],
     top: (c, p, s) => {
       fill(c, p, '#bf4426');
       shade(c, p, '#6a2a1c', 0.7);
@@ -350,7 +349,7 @@ export const KINDS: Kind[] = [
     },
   },
   {
-    name: 'red admiral', size: 1.1, body: '#24201c', seasons: ['summer', 'autumn'], weight: 1, flap: 1, shape: S(0.93, 0.78, 0.75, 0.55), likes: ['sedum', 'aster'],
+    name: 'red admiral', size: 1.1, body: '#24201c', seasons: ['summer', 'autumn'], weight: 1, shape: S(0.93, 0.78, 0.75, 0.55), likes: ['sedum', 'aster'],
     top: (c, p, s) => {
       fill(c, p, '#241d1a');
       shade(c, p, '#5a4030', 0.6);
@@ -375,7 +374,7 @@ export const KINDS: Kind[] = [
     },
   },
   {
-    name: 'common blue', size: 0.7, body: '#2a2e40', seasons: ['spring', 'summer', 'autumn'], weight: 1, flap: 1.35, shape: S(0.85, 0.8, 0.74, 0.7),
+    name: 'common blue', size: 0.7, body: '#2a2e40', seasons: ['spring', 'summer', 'autumn'], weight: 1, shape: S(0.85, 0.8, 0.74, 0.7),
     top: (c, p) => {
       fill(c, p, '#7d9cf6');
       shade(c, p, '#a9c0ff', 0.7);
@@ -390,7 +389,7 @@ export const KINDS: Kind[] = [
     },
   },
   {
-    name: 'small copper', size: 0.68, body: '#3a2a20', seasons: ['spring', 'summer', 'autumn'], weight: 0.9, flap: 1.35, shape: S(0.86, 0.78, 0.72, 0.6),
+    name: 'small copper', size: 0.68, body: '#3a2a20', seasons: ['spring', 'summer', 'autumn'], weight: 0.9, shape: S(0.86, 0.78, 0.72, 0.6),
     top: (c, p) => {
       fill(c, p, '#f28a24');
       shade(c, p, '#a85a20', 0.4);
@@ -417,7 +416,7 @@ export const KINDS: Kind[] = [
     },
   },
   {
-    name: 'glasswing', size: 1.0, body: '#2a2420', seasons: ['summer'], weight: 0.25, flap: 0.9, shape: S(0.95, 0.7, 0.8, 0.5), glass: true,
+    name: 'glasswing', size: 1.0, body: '#2a2420', seasons: ['summer'], weight: 0.25, shape: S(0.95, 0.7, 0.8, 0.5), glass: true,
     top: (c, p) => {
       // Clear panes (faintly tinted, mostly see-through) framed in brown, a white bar at the tip.
       c.fillStyle = 'rgba(220, 232, 240, 0.16)';
@@ -852,16 +851,17 @@ export class Butterflies {
         dh = Math.atan2(Math.sin(dh), Math.cos(dh));
         f.heading += dh * Math.min(1, dt * 2.5);
         f.glide -= dt;
-        if (f.glide < -lerp(0.8, 2, this.rng()) && this.rng() < dt * 0.8) f.glide = lerp(0.4, 1.0, this.rng());
+        // (Glides last about 0.7 s, and take up the share of its flight that real ones do.)
+        if (f.glide < 0 && this.rng() < (dt / 0.7) * (figure('butterfly', 'gliding') / (1 - figure('butterfly', 'gliding')))) f.glide = lerp(0.4, 1.0, this.rng());
         const gliding = f.glide > 0;
-        const flapRate = 11 * kind.flap;
-        const sp = Math.min(1.1, 0.35 + dist * 0.6) * (f.shoo > 0 ? 1.4 : 1);
+        const flapRate = drawnTurn(butterflyBeat(kind.name));
+        const sp = Math.min(figure('butterfly', 'cruise'), 0.35 + dist * 0.6) * (f.shoo > 0 ? 1.4 : 1);
         // Each downstroke gives a little lift: a fluttery up-and-down (a gentle sink in a glide).
         const lift = gliding ? -0.25 : Math.max(0, Math.sin(this.time * flapRate + f.phase)) * 1.2 - 0.45;
         f.vel.set(Math.sin(f.heading) * sp + wind.x * 0.45, lift + (climbTo - f.pos.y) * (dist < 0.8 ? 3 : 0.8), Math.cos(f.heading) * sp + wind.y * 0.45);
         f.pos.addScaledVector(f.vel, dt);
         base = gliding ? 0.15 : 0.3;
-        amp = gliding ? 0.04 : 1.0;
+        amp = gliding ? 0.04 : swing(figure('butterfly', 'stroke'));
         speed = gliding ? 3 : flapRate;
         pitch = -0.25;
         f.tilt += (dh * 0.8 - f.tilt) * Math.min(1, dt * 4);

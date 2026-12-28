@@ -1,0 +1,852 @@
+{
+ "note": "How things in the garden move: the maths, the figures, and where each comes from. The game reads its numbers from here (src/core/movement.ts). measured: published. derived: worked out from published figures. estimated: no figure found, so judged or scaled from a relative.",
+ "sources": {
+  "dudley-1990": {
+   "title": "Dudley 1990, J. Exp. Biol. 150:37 (37 butterflies of Panama)",
+   "url": ""
+  },
+  "monarch": {
+   "title": "NSF public access record 10232733 (monarch free flight)",
+   "url": "https://par.nsf.gov/biblio/10232733"
+  },
+  "pieris": {
+   "title": "PNAS, article 0807223105 (Pieris rapae with and without scales on its hind wings)",
+   "url": "https://doi.org/10.1073/pnas.0807223105"
+  },
+  "glide": {
+   "title": "arXiv 2404.16985 (cabbage white flight, glides)",
+   "url": "https://arxiv.org/abs/2404.16985"
+  },
+  "wikipedia": {
+   "title": "Wikipedia, the page for the species (sizes)",
+   "url": ""
+  },
+  "altshuler-2005": {
+   "title": "Altshuler et al. 2005, PNAS (hovering honeybees)",
+   "url": ""
+  },
+  "bumblebee": {
+   "title": "J. Exp. Biol. 208:447, citing Dudley & Ellington 1990 (bumblebees)",
+   "url": ""
+  },
+  "odonata": {
+   "title": "Aracheloff et al. 2024 (kinematics of dragonflies and damselflies)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11496952/"
+  },
+  "damselflies": {
+   "title": "Wakeling & Ellington 1997 (dragonfly and damselfly flight)",
+   "url": ""
+  },
+  "tobalske-2007": {
+   "title": "Tobalske et al. 2007 (rufous hummingbird, 0 to 12 m/s)",
+   "url": "https://doi.org/10.1242/jeb.005686"
+  },
+  "hummingbird-hover": {
+   "title": "PMC4233705 (ruby-throated hummingbird, stroke in hovering)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4233705/"
+  },
+  "pennycuick-1996": {
+   "title": "Pennycuick 1996, J. Exp. Biol. 199:1613 (wingbeat frequency of birds)",
+   "url": "https://doi.org/10.1242/jeb.199.7.1613"
+  },
+  "tobalske-1999": {
+   "title": "Tobalske, Peacock & Dial 1999, J. Exp. Biol. 202:1725 (flap-bounding zebra finches)",
+   "url": ""
+  },
+  "swimming": {
+   "title": "Sanchez-Rodriguez et al. 2023 (scaling of undulatory swimming)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10492801/"
+  },
+  "ducklings": {
+   "title": "Aigeldinger & Fish 1995, J. Exp. Biol. 198:1567 (ducklings and hull speed)",
+   "url": ""
+  },
+  "rabbit": {
+   "title": "Hall et al. 2022 (rabbit gait)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9208372/"
+  },
+  "sycamore": {
+   "title": "Jackson et al. 2019 (tree sway)",
+   "url": ""
+  },
+  "moore-2004": {
+   "title": "Moore & Maguire 2004, Trees 18:195 (natural frequency of 602 trees)",
+   "url": ""
+  },
+  "belmonte-1998": {
+   "title": "Belmonte et al. 1998 (from flutter to tumble)",
+   "url": ""
+  },
+  "plates": {
+   "title": "Andersen, Pesavento & Wang 2005 (falling plates and cards)",
+   "url": ""
+  },
+  "photinus": {
+   "title": "Descriptions of Photinus pyralis courtship (big dipper firefly)",
+   "url": ""
+  },
+  "atlas-1973": {
+   "title": "Atlas et al. 1973, a fit to Gunn & Kinzer 1949 (speed of raindrops)",
+   "url": ""
+  },
+  "flag": {
+   "title": "arXiv 2602.06237 (flapping flags)",
+   "url": "https://arxiv.org/abs/2602.06237"
+  },
+  "textbook": {
+   "title": "Standard physics, derived rather than looked up",
+   "url": ""
+  },
+  "judged": {
+   "title": "No figure found: judged by eye, or scaled from a relative",
+   "url": ""
+  },
+  "cereal": {
+   "title": "Published mean for cereal stems (noted while reading; the paper itself was not kept)",
+   "url": ""
+  }
+ },
+ "kinds": {
+  "butterfly": {
+   "maths": [
+    "wing angle(t) = middle + amplitude · sin(2π f t)",
+    "f = 12.04 · (span / 46 mm)^-0.24, a line through the two species measured (monarch and cabbage white)",
+    "height rises on the downstroke and sinks between beats; about a fifth of the time it glides"
+   ],
+   "values": {
+    "beatOfWhite": {
+     "value": 12.04,
+     "unit": "Hz",
+     "how": "measured",
+     "from": [
+      "pieris"
+     ]
+    },
+    "spanOfWhite": {
+     "value": 46,
+     "unit": "mm",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    },
+    "beatBySpan": {
+     "value": -0.24,
+     "unit": "power",
+     "how": "derived",
+     "from": [
+      "pieris",
+      "monarch"
+     ]
+    },
+    "stroke": {
+     "value": 103,
+     "unit": "degrees, top to bottom",
+     "how": "measured",
+     "from": [
+      "dudley-1990"
+     ]
+    },
+    "gliding": {
+     "value": 0.2,
+     "unit": "share of the time",
+     "how": "measured",
+     "from": [
+      "glide"
+     ]
+    },
+    "cruise": {
+     "value": 1.1,
+     "unit": "m/s",
+     "how": "measured",
+     "from": [
+      "dudley-1990"
+     ]
+    },
+    "span:monarch": {
+     "value": 95,
+     "unit": "mm",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span:swallowtail": {
+     "value": 75,
+     "unit": "mm",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span:blue morpho": {
+     "value": 120,
+     "unit": "mm",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span:painted lady": {
+     "value": 60,
+     "unit": "mm",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    },
+    "span:cabbage white": {
+     "value": 46,
+     "unit": "mm",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    },
+    "span:brimstone": {
+     "value": 67,
+     "unit": "mm",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span:orange tip": {
+     "value": 45,
+     "unit": "mm",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    },
+    "span:peacock": {
+     "value": 68,
+     "unit": "mm",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span:red admiral": {
+     "value": 54,
+     "unit": "mm",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span:common blue": {
+     "value": 32,
+     "unit": "mm",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span:small copper": {
+     "value": 30,
+     "unit": "mm",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    },
+    "span:glasswing": {
+     "value": 58,
+     "unit": "mm",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    }
+   }
+  },
+  "bee": {
+   "maths": [
+    "wing angle(t) = amplitude · sin(2π f t)",
+    "the hum's pitch is the wingbeat itself: buzz = f",
+    "f ∝ mass^(-1/4) between bees of one build"
+   ],
+   "values": {
+    "beat:honeybee": {
+     "value": 230,
+     "unit": "Hz",
+     "how": "measured",
+     "from": [
+      "altshuler-2005"
+     ]
+    },
+    "stroke:honeybee": {
+     "value": 90,
+     "unit": "degrees",
+     "how": "measured",
+     "from": [
+      "altshuler-2005"
+     ]
+    },
+    "beat:bumblebee": {
+     "value": 155,
+     "unit": "Hz",
+     "how": "measured",
+     "from": [
+      "bumblebee"
+     ]
+    },
+    "stroke:bumblebee": {
+     "value": 116,
+     "unit": "degrees",
+     "how": "measured",
+     "from": [
+      "bumblebee"
+     ]
+    },
+    "beat:mason bee": {
+     "value": 235,
+     "unit": "Hz",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    },
+    "stroke:mason bee": {
+     "value": 100,
+     "unit": "degrees",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    }
+   }
+  },
+  "dragonfly": {
+   "maths": [
+    "fore wing(t) = A · sin(2π f t)",
+    "hind wing(t) = A · sin(2π f t + phase)",
+    "a damselfly beats slower and wider than a dragonfly"
+   ],
+   "values": {
+    "beat:emperor": {
+     "value": 38,
+     "unit": "Hz",
+     "how": "measured",
+     "from": [
+      "odonata"
+     ]
+    },
+    "stroke:emperor": {
+     "value": 80,
+     "unit": "degrees",
+     "how": "measured",
+     "from": [
+      "odonata"
+     ]
+    },
+    "beat:common darter": {
+     "value": 38.7,
+     "unit": "Hz",
+     "how": "measured",
+     "from": [
+      "odonata"
+     ]
+    },
+    "stroke:common darter": {
+     "value": 90.5,
+     "unit": "degrees",
+     "how": "measured",
+     "from": [
+      "odonata"
+     ]
+    },
+    "beat:broad-bodied chaser": {
+     "value": 28,
+     "unit": "Hz",
+     "how": "estimated",
+     "from": [
+      "odonata"
+     ]
+    },
+    "stroke:broad-bodied chaser": {
+     "value": 85,
+     "unit": "degrees",
+     "how": "estimated",
+     "from": [
+      "odonata"
+     ]
+    },
+    "beat:azure damsel": {
+     "value": 20,
+     "unit": "Hz",
+     "how": "estimated",
+     "from": [
+      "odonata",
+      "damselflies"
+     ]
+    },
+    "stroke:azure damsel": {
+     "value": 120,
+     "unit": "degrees",
+     "how": "measured",
+     "from": [
+      "odonata"
+     ]
+    },
+    "phase": {
+     "value": 120,
+     "unit": "degrees, hind behind fore",
+     "how": "measured",
+     "from": [
+      "odonata"
+     ]
+    }
+   }
+  },
+  "hummingbird": {
+   "maths": [
+    "wing angle(t) = A · sin(2π f t), the same at every speed from 0 to 12 m/s",
+    "the tip draws a figure of eight"
+   ],
+   "values": {
+    "beat": {
+     "value": 41,
+     "unit": "Hz",
+     "how": "measured",
+     "from": [
+      "tobalske-2007"
+     ]
+    },
+    "stroke": {
+     "value": 112,
+     "unit": "degrees",
+     "how": "measured",
+     "from": [
+      "tobalske-2007",
+      "hummingbird-hover"
+     ]
+    },
+    "humHarmonic": {
+     "value": 4,
+     "unit": "th harmonic (what a phone can sound)",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    }
+   }
+  },
+  "songbird": {
+   "maths": [
+    "f = m^(3/8) · g^(1/2) · b^(-23/24) · S^(-1/3) · ρ^(-3/8)",
+    "wing area S = b² / aspect ratio",
+    "small birds bound: a few beats, then the wings shut for a moment, again and again"
+   ],
+   "values": {
+    "aspect": {
+     "value": 5.2,
+     "unit": "span² / area",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    },
+    "flapping": {
+     "value": 0.6,
+     "unit": "share of the time",
+     "how": "measured",
+     "from": [
+      "tobalske-1999"
+     ]
+    },
+    "beatsPerBound": {
+     "value": 4.5,
+     "unit": "beats",
+     "how": "measured",
+     "from": [
+      "tobalske-1999"
+     ]
+    },
+    "mass:robin": {
+     "value": 0.019,
+     "unit": "kg",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span:robin": {
+     "value": 0.21,
+     "unit": "m",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "mass:blue tit": {
+     "value": 0.011,
+     "unit": "kg",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span:blue tit": {
+     "value": 0.188,
+     "unit": "m",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "mass:sparrow": {
+     "value": 0.031,
+     "unit": "kg",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span:sparrow": {
+     "value": 0.22,
+     "unit": "m",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "mass:goldfinch": {
+     "value": 0.0165,
+     "unit": "kg",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span:goldfinch": {
+     "value": 0.23,
+     "unit": "m",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "mass:blackbird": {
+     "value": 0.1,
+     "unit": "kg",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span:blackbird": {
+     "value": 0.36,
+     "unit": "m",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    }
+   }
+  },
+  "duck": {
+   "maths": [
+    "hull speed = sqrt(g · L / 2π): a floating body gets no faster by paddling harder",
+    "wingbeat by the same rule as the songbirds"
+   ],
+   "values": {
+    "waterline": {
+     "value": 0.33,
+     "unit": "m",
+     "how": "measured",
+     "from": [
+      "ducklings"
+     ]
+    },
+    "paddleChick": {
+     "value": 3.78,
+     "unit": "Hz",
+     "how": "measured",
+     "from": [
+      "ducklings"
+     ]
+    },
+    "mass": {
+     "value": 1.1,
+     "unit": "kg",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "span": {
+     "value": 0.9,
+     "unit": "m",
+     "how": "measured",
+     "from": [
+      "wikipedia"
+     ]
+    },
+    "aspect": {
+     "value": 9,
+     "unit": "span² / area",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    }
+   }
+  },
+  "fish": {
+   "maths": [
+    "speed U = 0.7 · L · f, so tail beat f = U / (0.7 L)",
+    "tail sweep, side to side = 0.2 · L",
+    "y(x, t) = A(x) · sin(2π f t − k x), growing toward the tail"
+   ],
+   "values": {
+    "stride": {
+     "value": 0.7,
+     "unit": "body lengths a beat",
+     "how": "measured",
+     "from": [
+      "swimming"
+     ]
+    },
+    "sweep": {
+     "value": 0.2,
+     "unit": "body lengths",
+     "how": "measured",
+     "from": [
+      "swimming"
+     ]
+    },
+    "idle": {
+     "value": 0.45,
+     "unit": "Hz, holding still",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    }
+   }
+  },
+  "bunny": {
+   "maths": [
+    "a leap is a throw: height = g · t² / 8 for t seconds in the air"
+   ],
+   "values": {
+    "nose": {
+     "value": 2.5,
+     "unit": "twitches a second, at most",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    },
+    "gravity": {
+     "value": 9.81,
+     "unit": "m/s²",
+     "how": "measured",
+     "from": [
+      "textbook"
+     ]
+    }
+   }
+  },
+  "stem": {
+   "maths": [
+    "real sway f = 1.37 Hz · (0.8 m / height), never below a tall tree's 0.26 Hz",
+    "a stem is a cantilever: the taller, the slower it sways back"
+   ],
+   "values": {
+    "cereal": {
+     "value": 1.37,
+     "unit": "Hz",
+     "how": "measured",
+     "from": [
+      "cereal"
+     ]
+    },
+    "cerealHeight": {
+     "value": 0.8,
+     "unit": "m",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    },
+    "tree": {
+     "value": 0.26,
+     "unit": "Hz",
+     "how": "measured",
+     "from": [
+      "sycamore",
+      "moore-2004"
+     ]
+    },
+    "calm": {
+     "value": 0.6,
+     "unit": "Hz: anything quicker is drawn gentler, 0.6 · (f / 0.6)^0.3",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    }
+   }
+  },
+  "falling": {
+   "maths": [
+    "below a Froude number of 0.67 a falling sheet flutters side to side; above it, it tumbles",
+    "drifts at a steady speed once air drag matches its weight"
+   ],
+   "values": {
+    "petal": {
+     "value": 0.78,
+     "unit": "m/s",
+     "how": "derived",
+     "from": [
+      "plates"
+     ]
+    },
+    "leaf": {
+     "value": 1.0,
+     "unit": "m/s",
+     "how": "measured",
+     "from": [
+      "plates"
+     ]
+    },
+    "swing": {
+     "value": 0.5,
+     "unit": "of its fall speed, side to side",
+     "how": "estimated",
+     "from": [
+      "judged",
+      "belmonte-1998"
+     ]
+    },
+    "rate": {
+     "value": 1.1,
+     "unit": "swings a second",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    }
+   }
+  },
+  "firefly": {
+   "maths": [
+    "one flash every 5 to 7 s, given while climbing: the light draws a J"
+   ],
+   "values": {
+    "every": {
+     "value": [
+      5,
+      7
+     ],
+     "unit": "s",
+     "how": "measured",
+     "from": [
+      "photinus"
+     ]
+    },
+    "flash": {
+     "value": 0.8,
+     "unit": "s",
+     "how": "measured",
+     "from": [
+      "photinus"
+     ]
+    },
+    "rise": {
+     "value": 0.35,
+     "unit": "m",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    }
+   }
+  },
+  "rain": {
+   "maths": [
+    "V = 9.65 − 10.3 · e^(−0.6 D) m/s, for a drop D mm across"
+   ],
+   "values": {
+    "drops": {
+     "value": [
+      1.2,
+      2.6
+     ],
+     "unit": "mm",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    }
+   }
+  },
+  "flag": {
+   "maths": [
+    "flutter f = St · U / A, with St about 0.2",
+    "the cloth itself is simulated thread by thread"
+   ],
+   "values": {
+    "strouhal": {
+     "value": 0.2,
+     "unit": "",
+     "how": "measured",
+     "from": [
+      "flag"
+     ]
+    },
+    "sweep": {
+     "value": 0.18,
+     "unit": "m",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    },
+    "wind": {
+     "value": [
+      1,
+      4
+     ],
+     "unit": "m/s, calm to gust",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    }
+   }
+  },
+  "chimes": {
+   "maths": [
+    "a free tube rings at f ∝ 1 / L², with overtones 1 : 2.76 : 5.40 : 8.93",
+    "each tube swings as a pendulum, ω = sqrt(g / L)"
+   ],
+   "values": {
+    "longest": {
+     "value": 0.48,
+     "unit": "m",
+     "how": "estimated",
+     "from": [
+      "judged"
+     ]
+    },
+    "overtones": {
+     "value": [
+      1,
+      2.76,
+      5.4,
+      8.93
+     ],
+     "unit": "× the lowest",
+     "how": "derived",
+     "from": [
+      "textbook"
+     ]
+    }
+   }
+  }
+ }
+}

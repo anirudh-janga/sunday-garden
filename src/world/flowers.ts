@@ -443,7 +443,7 @@ export class Flowers {
   private readonly material: THREE.MeshLambertMaterial;
   private readonly waterMaterial: THREE.MeshLambertMaterial;
   /** For flowers whose petals are cut from photographs (see `studies/photographed.ts`). */
-  private readonly photoMaterial: THREE.MeshLambertMaterial;
+  private readonly byHeight = new Map<string, THREE.MeshLambertMaterial>();
   private readonly lodMeshes: THREE.InstancedMesh[] = [];
 
   /**
@@ -462,13 +462,22 @@ export class Flowers {
     this.material = this.makeMaterial(false);
     // Water flowers float: the same material, but they ride the ripples.
     this.waterMaterial = this.makeMaterial(true);
-    this.photoMaterial = this.makeMaterial(false, true);
     for (let v = 0; v < FOLIAGE_VARIANTS; v++) {
       this.foliage.push(this.patches(withFar(() => leafGeometry('clump', 500 + v * 31)), this.material, FOLIAGE_CAPACITY));
     }
   }
 
-  private makeMaterial(aquatic: boolean, photo = false): THREE.MeshLambertMaterial {
+  /** One material for all the plants of a height, so that each sways at its own pace. */
+  private materialFor(sp: FlowerSpecies, photo: boolean) {
+    if (sp.form.kind === 'aquatic') return this.waterMaterial;
+    const tall = Math.max(0.1, Math.round(sp.height[1] * 10) / 10);
+    const key = `${tall}:${photo}`;
+    let m = this.byHeight.get(key);
+    if (!m) this.byHeight.set(key, (m = this.makeMaterial(false, photo, tall)));
+    return m;
+  }
+
+  private makeMaterial(aquatic: boolean, photo = false, tall = 0.6): THREE.MeshLambertMaterial {
     const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     addWind(
       material,
@@ -594,6 +603,7 @@ export class Flowers {
           );
       },
       0.17, // flowers sway very gently
+      tall,
     );
     const key = material.customProgramCacheKey.bind(material);
     material.customProgramCacheKey = () => `${key()}|${aquatic ? 'water' : photo ? 'photo' : 'land'}`;
@@ -610,7 +620,7 @@ export class Flowers {
       list = [];
       for (let v = 0; v < VARIANTS; v++) {
         const shape = this.shape({ kind: 'flower', species: sp.id, variant: v });
-        const material = sp.form.kind === 'aquatic' ? this.waterMaterial : shape[0].attributes.uv ? this.photoMaterial : this.material;
+        const material = this.materialFor(sp, !!shape[0].attributes.uv);
         list.push(this.patches(shape, material, CAPACITY, { species: sp.id, variant: v }));
       }
       this.meshes.set(sp.id, list);

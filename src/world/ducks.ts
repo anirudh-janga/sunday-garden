@@ -1,3 +1,4 @@
+import { TAU, birdBeat, drawnTurn, figure, hullSpeed } from '../core/movement';
 import * as THREE from 'three';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -134,6 +135,9 @@ export function buildDuck(look: Look, rng: Rng): Model {
   root.scale.setScalar((chick ? CHICK : ADULT) * lerp(0.92, 1.08, rng()) * tone);
   return { root, body, head, wings };
 }
+
+/** A duck's wingbeat in flight, as it is drawn. */
+const WINGBEAT = drawnTurn(birdBeat(figure('duck', 'mass'), figure('duck', 'span'), figure('duck', 'aspect')));
 
 type Act = 'none' | 'dabble' | 'preen' | 'flap' | 'drift' | 'doze' | 'dive' | 'chase' | 'sit';
 
@@ -489,6 +493,7 @@ export class Ducks {
     const to = goal.clone().sub(d.pos);
     const dist = to.length();
     const want = new THREE.Vector2();
+    if (!d.chick) speed = Math.min(speed, hullSpeed(figure('duck', 'waterline')));
     if (!busy && dist > 0.05) want.copy(to).divideScalar(dist).multiplyScalar(Math.min(speed, dist * 1.5));
     want.addScaledVector(this.world.wind(), d.act === 'drift' ? 0.06 : 0.02);
     d.vel.lerp(want, 1 - Math.exp(-dt * (d.chick ? 4 : 2)));
@@ -520,7 +525,7 @@ export class Ducks {
   private poseSwim(d: Duck, t: number, sp: number) {
     let pitch = 0;
     let sink = 0;
-    let headX = Math.sin(t * (d.chick ? 7 : 3.5)) * 0.06 * Math.min(1, sp * 4); // a little nod as it paddles
+    let headX = Math.sin(t * (TAU * (d.chick ? figure('duck', 'paddleChick') : figure('duck', 'paddleChick') / 3))) * 0.06 * Math.min(1, sp * 4); // a little nod as it paddles
     let headY = 0;
     let wingOpen = 0;
     let roll = Math.sin(t * 1.3) * 0.04;
@@ -645,7 +650,7 @@ export class Ducks {
     d.body.rotation.set(arriving && u > 0.85 ? -0.5 : -0.1, 0, 0, 'YXZ');
     d.head.rotation.set(0.25, 0, 0, 'YXZ');
     // Steady beats; wings held out to glide in at the end, feet down.
-    const beat = arriving && u > 0.8 ? 0.35 : 0.1 + Math.sin(this.time * 14 + d.phase) * 0.75;
+    const beat = arriving && u > 0.8 ? 0.35 : 0.1 + Math.sin(this.time * WINGBEAT + d.phase) * 0.75;
     this.wings(d, 1, beat);
     if (u >= 1) {
       d.flight = null;
