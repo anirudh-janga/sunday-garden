@@ -412,6 +412,8 @@ export function stamens(k: Kit, F: Frame, o: { n: number; len: number; spread: n
 }
 
 export interface FloretShape {
+  /** Keeps its rounded petals however plainly the plant is drawn. */
+  full?: boolean;
   n: number;
   r: number;
   /** How wide each petal is for its length. */
@@ -443,7 +445,7 @@ export function floret(k: Kit, F: Frame, o: FloretShape) {
     const nn = F.y.clone().addScaledVector(out, -0.35 * Math.cos(a)).normalize();
     const P = (l: number, w: number): Point => ({ p: F.o.clone().addScaledVector(out, Math.sin(a) * l * r).addScaledVector(F.y, Math.cos(a) * l * r).addScaledVector(s, w * half), n: nn.clone().addScaledVector(s, -w * 0.25).normalize(), c: [lerp(s0, s1, l), lerp(e0, e1, l)] });
     if (o.tip === 'point' && (o.w ?? 0.8) < 0.5) tri(k, P(0.3, -1), P(1, 0), P(0.3, 1), h);
-    else if (!k.far && k.q < 0.62 && o.tip !== 'point') {
+    else if (!k.far && k.q < 0.62 && !o.full && o.tip !== 'point') {
       const [l, rr] = [P(0.95, -1), P(0.95, 1)];
       l.n = rr.n = nn;
       tri(k, heart, l, rr, h);
