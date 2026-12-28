@@ -488,7 +488,6 @@ export class Flowers {
             #define aBloomMax aLife.y
             attribute vec3 aHinge, aAxis, aPetalColor, aEdgeColor;
             varying float vGlow;
-            varying float vLine;
             float fHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }`,
           )
           .replace(
@@ -515,7 +514,6 @@ export class Flowers {
             /* glsl */ `#include <begin_vertex>
             {
               vGlow = aGlow;
-              vLine = 0.8 * aIsPetal;
               float age = uFlowerTime - aBirth;
               // Sprout: the whole plant rises from the soil with a little overshoot.
               float g = clamp(age / ${SPROUT_END.toFixed(2)}, 0.0, 1.0);
@@ -561,9 +559,7 @@ export class Flowers {
           );
         if (aquatic) shader.vertexShader = '#define AQUATIC\n' + shader.vertexShader;
         shader.fragmentShader = shader.fragmentShader
-          .replace('#include <common>', '#include <common>\nvarying float vGlow;\nvarying float vLine;')
-          // (A light pencil line round petals; none on stems and leaves, too fine for one.)
-          .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a = vLine;')
+          .replace('#include <common>', '#include <common>\nvarying float vGlow;')
           .replace(
             '#include <normal_fragment_begin>',
             // Petals and leaves are thin and double-sided: keep their normals facing the light.
