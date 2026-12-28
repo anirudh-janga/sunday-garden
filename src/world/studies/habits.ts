@@ -153,7 +153,7 @@ export const shields = (n: number, r: number, o: { lobes?: number; deep?: number
     for (let j = 0; j < m; j++) {
       const [a, b] = [at(j), at(j + 1)];
       const fold = 0.92 + 0.12 * (j % 2);
-      if (o.ring && !k.far) {
+      if (o.ring && !k.far && k.q > 0.45) {
         const mid = colour(o.ring);
         const [a2, b2] = [F.o.clone().lerp(a, 0.55), F.o.clone().lerp(b, 0.55)];
         k.m.tri(F.o, a2, b2, { color, n: F.y, shade: [0.95, 0.9, 0.9] });
