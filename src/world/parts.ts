@@ -68,6 +68,8 @@ interface Hinge { hinge?: THREE.Vector3; axis?: THREE.Vector3; close?: number; p
 /** One smoothly shaded triangle. */
 function tri(k: Kit, a: Point, b: Point, c: Point, o: Hinge) {
   const petal = o.petal ?? true;
+  // (Petals are thin: one that hangs face down still glows with the light from above.)
+  if (petal) for (const v of [a, b, c]) if (v.n.y < 0) v.n = v.n.clone().setY(v.n.y * -0.6).normalize();
   k.m.tri(a.p, b.p, c.p, { color: o.color ?? WHITE, petal, n: a.n, ns: [a.n, b.n, c.n], shade: [a.c[0], b.c[0], c.c[0]], edge: [a.c[1], b.c[1], c.c[1]], own: petal ? [a.c[2], b.c[2], c.c[2]] : undefined, hinge: o.hinge, axis: o.axis, close: o.close });
 }
 
@@ -90,6 +92,8 @@ export interface PetalShape {
   edge?: [number, number];
   /** A colour of its own at the base, reaching this far along (0…1). */
   eye?: [string, number];
+  /** All of it in a colour of its own. */
+  own?: string;
   /** The very tip in a colour of its own. */
   tipC?: string;
   /** A stripe down the middle, in its own colour. */
@@ -128,6 +132,7 @@ export function petal(k: Kit, F: Frame, az: number, o: PetalShape) {
   const [e0, e1] = o.edge ?? [0, 1];
   const cup = o.cup ?? 0.12;
   const eye = o.eye ? colour(o.eye[0]) : undefined;
+  const all = o.own ? colour(o.own) : undefined;
   const tipC = o.tipC ? colour(o.tipC) : undefined;
   const stripe = o.stripe ? colour(o.stripe) : undefined;
   const ph = o.wavy ? k.rng() * 6 : 0;
@@ -145,7 +150,7 @@ export function petal(k: Kit, F: Frame, az: number, o: PetalShape) {
     const lift = cup * w * w * half * (o.wavy ? 1 : Math.sin(Math.min(1, t * 1.25) * Math.PI * 0.5)) + (o.wavy ? Math.sin(t * 9 + w * 4 + ph) * o.wavy * half * Math.abs(w) * t : 0);
     const p = hinge.clone().addScaledVector(out, r * len).addScaledVector(F.y, y * len).addScaledVector(s, w * half).addScaledVector(nrm, lift);
     const n = nrm.clone().addScaledVector(side, -w * (0.35 + cup)).normalize();
-    const own = tipC && t > 0.85 ? tipC : eye && t < o.eye![1] ? eye : stripe && Math.abs(w) < 0.01 && t < 0.9 ? stripe : undefined;
+    const own = all ?? (tipC && t > 0.85 ? tipC : eye && t < o.eye![1] ? eye : stripe && Math.abs(w) < 0.01 && t < 0.9 ? stripe : undefined);
     return { p, n, c: [lerp(s0, s1, Math.pow(t, 0.7)) * (1 - 0.05 * Math.abs(w)), clamp(lerp(e0, e1, Math.pow(t, 1.5))), own] };
   };
   const axis = V().crossVectors(out, F.y).normalize();

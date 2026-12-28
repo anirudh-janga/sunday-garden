@@ -56,7 +56,7 @@ export const DAISIES: Record<string, Study> = {
   sunflower: stalked((k, F, s, y) => {
     for (const [i, a] of [[0, 1.5], [1, 1.32]] as const) ring(k, F, { n: 18, len: 0.105 * s, wid: 0.034 * s, a0: y ? 0.3 : a, a1: y ? 0.1 : a + 0.22, tip: 'point', plain: i === 1, r: 0.062 * s, y: i * 0.004 });
     studded(k, F, 0.076 * s, 0.02 * s, '#4a2a14', { top: '#7a6a2e', rows: 6, sides: 18, dark: 0.24, deep: 0.05 });
-    ring(k, F.move(0.002), { n: k.far ? 6 : 18, len: 0.02 * s, wid: 0.012 * s, a0: 1, r: 0.06 * s, y: 0.008 * s, plain: true, tip: 'point', eye: ['#c98a1c', 1.1] });
+    ring(k, F.move(0.002), { n: k.far ? 6 : 18, len: 0.02 * s, wid: 0.012 * s, a0: 1, r: 0.06 * s, y: 0.008 * s, plain: true, tip: 'point', own: '#c98a1c' });
     calyx(k, F, { n: 11, len: 0.13 * s, wid: 0.05 * s, a: 1.62, a1: 1.4 });
   }, { nod: [0.75, 1.0], r: 0.011, sway: 0.03, leaves: [upStem(7, 0.24, 0.09, { shape: 'heart', rise: 18, droop: 0.45, from: 0.14, to: 0.82, shrink: 0.6 })] }),
   zinnia: stalked((k, F, s) => {
