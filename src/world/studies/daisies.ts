@@ -1,4 +1,5 @@
 import { Frame, GOLD, ballDir, studded, calyx, disc, floret, petal, ring, stamens, thread, turned, whorls, V, type PetalShape } from '../parts';
+import { photoDisc, photoRing } from './photographed';
 import { cut, shields, stalked, tuft, upStem, type Bloom, type Study } from './habits';
 
 /** A daisy: rays in one or two rows, laid out round a domed disc of tiny buds. */
@@ -34,7 +35,11 @@ const packed = (r: number, high: number, polar: number, n: number, draw: (k: Par
 const GOLDEN = '#efb11c';
 export const DAISIES: Record<string, Study> = {
   aster: stalked(daisy({ n: 26, len: 0.075, wid: 0.011, a0: 1.5, a1: 1.64, tip: 'round', edge: [0, 0.3], disc: { r: 0.021, high: 0.011, c: '#e8a020', top: '#f2c540', dots: 14, dot: '#c9742a' } }), { heads: 4, spread: 0.3, leaves: [upStem(9, 0.11, 0.013, { rise: 35 })] }),
-  daisy: stalked(daisy({ n: 30, len: 0.072, wid: 0.012, a0: 1.5, a1: 1.62, rows: 2, tip: 'round', disc: { r: 0.03, high: 0.02, c: '#f0b41a', top: '#f6cf45', dots: 16 } }), { nod: [0.2, 0.5], r: 0.005, leaves: [tuft(10, 0.1, 0.02, { shape: 'spoon', rise: [12, 35], droop: 0.2 })] }),
+  daisy: stalked((k, F, s, y) => {
+    for (const i of [0, 1]) photoRing(k, F, ['daisy-1', 'daisy-2'], { n: 17, len: (0.074 - i * 0.008) * s, a0: Math.max(0.15, 1.5 - i * 0.14 - y * 1.1), a1: Math.max(0.05, 1.64 - i * 0.12 - y * 1.1), r: 0.02 * s, y: i * 0.004, wide: 0.88, rows: [0, 3, 6, 8] });
+    if (y < 0.5) photoDisc(k, F.move(0.004 * s), 'daisy-disc', 0.03 * s, 0.02 * s);
+    calyx(k, F, { n: 6, len: 0.05 * s, wid: 0.02 * s, a: 1.45, a1: 1.6 });
+  }, { nod: [0.2, 0.5], r: 0.005, leaves: [tuft(10, 0.1, 0.02, { shape: 'spoon', rise: [12, 35], droop: 0.2 })] }),
   shasta: stalked(daisy({ n: 24, len: 0.115, wid: 0.026, a0: 1.54, a1: 1.68, tip: 'round', rows: 2, disc: { r: 0.042, high: 0.022, c: '#eeb01c', top: '#e0c03a', dots: 20 } }), { heads: 2, spread: 0.24, leaves: [tuft(7, 0.15, 0.016, { rise: [25, 55] }), upStem(4, 0.1, 0.012)] }),
   rudbeckia: stalked(daisy({ n: 14, len: 0.1, wid: 0.028, a0: 1.5, a1: 1.86, tip: 'round', disc: { r: 0.032, high: 0.036, c: '#3a2018', top: '#4c2c1e', dots: 22, dot: '#6a3a22' } }), { heads: 3, spread: 0.26, leaves: [tuft(5, 0.14, 0.028, { shape: 'ovate' }), upStem(5, 0.11, 0.02, { shape: 'ovate' })] }),
   echinacea: stalked((k, F, s, y) => {
@@ -54,8 +59,8 @@ export const DAISIES: Record<string, Study> = {
     studded(k, F, 0.0185 * s, 0.112 * s, '#7a6a4c', { top: '#9aa07a', rows: 8, sides: 10, to: 1.6, deep: 0.07, dark: 0.16 });
   }, { heads: 4, spread: 0.24, leaves: [cut(6, 0.16, { pairs: 4, reach: 0.4, wide: 0.03 })] }),
   sunflower: stalked((k, F, s, y) => {
-    for (const [i, a] of [[0, 1.5], [1, 1.32]] as const) ring(k, F, { n: 18, len: 0.105 * s, wid: 0.034 * s, a0: y ? 0.3 : a, a1: y ? 0.1 : a + 0.22, tip: 'point', plain: i === 1, r: 0.062 * s, y: i * 0.004 });
-    studded(k, F, 0.076 * s, 0.02 * s, '#4a2a14', { top: '#7a6a2e', rows: 6, sides: 18, dark: 0.24, deep: 0.05 });
+    for (const [i, a] of [[0, 1.5], [1, 1.32]] as const) photoRing(k, F, ['sunflower-1', 'sunflower-2', 'sunflower-3'], { n: 17, len: 0.112 * s, a0: y ? 0.3 : a, a1: y ? 0.1 : a + 0.26, r: 0.06 * s, y: i * 0.004, wide: 1.05, wavy: 0.12, rows: [0, 2, 4, 6, 8] });
+    photoDisc(k, F, 'sunflower-disc', 0.079 * s, 0.02 * s);
     ring(k, F.move(0.002), { n: k.far ? 6 : 18, len: 0.02 * s, wid: 0.012 * s, a0: 1, r: 0.06 * s, y: 0.008 * s, plain: true, tip: 'point', own: '#c98a1c' });
     calyx(k, F, { n: 11, len: 0.13 * s, wid: 0.05 * s, a: 1.62, a1: 1.4 });
   }, { nod: [0.75, 1.0], r: 0.011, sway: 0.03, leaves: [upStem(7, 0.24, 0.09, { shape: 'heart', rise: 18, droop: 0.45, from: 0.14, to: 0.82, shrink: 0.6 })] }),

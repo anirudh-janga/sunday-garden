@@ -62,7 +62,7 @@ export class Frame {
 
 /** How a surface is coloured: `[shade, edge, own]`. `edge` runs to the flower's second colour; `own` is a colour of its own, whatever the flower's. */
 export type Paint = [number, number, THREE.Color?];
-export interface Point { p: THREE.Vector3; n: THREE.Vector3; c: Paint }
+export interface Point { p: THREE.Vector3; n: THREE.Vector3; c: Paint; /** Where it is on the sheet of photographed petals. */ uv?: [number, number] }
 export interface Hinge { hinge?: THREE.Vector3; axis?: THREE.Vector3; close?: number; petal?: boolean; color?: THREE.Color }
 
 /** One smoothly shaded triangle. */
@@ -70,7 +70,7 @@ export function tri(k: Kit, a: Point, b: Point, c: Point, o: Hinge) {
   const petal = o.petal ?? true;
   // (Petals are thin: one that hangs face down still glows with the light from above.)
   if (petal) for (const v of [a, b, c]) if (v.n.y < 0) v.n = v.n.clone().setY(v.n.y * -0.6).normalize();
-  k.m.tri(a.p, b.p, c.p, { color: o.color ?? WHITE, petal, n: a.n, ns: [a.n, b.n, c.n], shade: [a.c[0], b.c[0], c.c[0]], edge: [a.c[1], b.c[1], c.c[1]], own: petal ? [a.c[2], b.c[2], c.c[2]] : undefined, hinge: o.hinge, axis: o.axis, close: o.close });
+  k.m.tri(a.p, b.p, c.p, { color: o.color ?? WHITE, petal, n: a.n, ns: [a.n, b.n, c.n], shade: [a.c[0], b.c[0], c.c[0]], edge: [a.c[1], b.c[1], c.c[1]], own: petal ? [a.c[2], b.c[2], c.c[2]] : undefined, uvs: a.uv && b.uv && c.uv ? [a.uv, b.uv, c.uv] : undefined, hinge: o.hinge, axis: o.axis, close: o.close });
 }
 
 export type Tip = 'round' | 'point' | 'notch' | 'blunt' | 'teeth';

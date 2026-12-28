@@ -1,3 +1,4 @@
+import { photoRing } from './photographed';
 import * as THREE from 'three';
 import { lerp } from '../../core/random';
 import { Frame, GOLD, UP, V, ballDir, bud, calyx, cane, clamp, colour, disc, floret, kite, oval, petal, ring, speck, stalk, stamens, studded, thread, turned, whorls } from '../parts';
@@ -274,7 +275,8 @@ export const SHRUBS: Record<string, Study> = {
   }), { n: 9, leaf: { ...GLOSSY, len: 0.11, half: 0.028, per: 5 }, wide: 0.46, up: 0.6 }),
   hibiscus: bush(big(1.15, (k, F, s, y) => {
     if (y > 0.5) return bud(k, F, 0.0095 * s, 0.042 * s);
-    ring(k, F, { n: 5, len: 0.074 * s, wid: 0.068 * s, a0: 0.92, a1: 1.52, tip: 'round', wavy: 0.24, base: 0.28, eye: ['#7a0c1e', 0.22], edge: [0, 0.4], shade: [0.72, 1.04] });
+    photoRing(k, F, ['hibiscus-1', 'hibiscus-2', 'hibiscus-3'], { n: 5, len: 0.078 * s, a0: 0.92, a1: 1.56, wide: 0.92, wavy: 0.16, cup: 0.16, rows: [0, 2, 4, 6, 7, 8], twist: 0.16 });
+    turned(k, F.move(0.002 * s), { profile: [[0.013 * s, 0.01 * s], [0.002 * s, 0.002 * s]], own: '#7a0c1e', sides: 5 });
     // One long column out of the throat, dotted gold, with five red knobs.
     const d = F.y.clone().addScaledVector(F.u, -0.25).normalize();
     const L = 0.066 * s;

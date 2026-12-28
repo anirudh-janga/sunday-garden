@@ -1,7 +1,8 @@
 # Reference pictures
 
 Photographs of the real things, kept so that what we draw is right. **They are for looking at only.**
-None is used in the game, and the built site does not include this folder. Study the shapes, then draw
+A few are cut from: the petals of some flowers are taken straight from their photograph (`assets/petals/`,
+by `tools/petals.py`), and `photo-credits.txt` on the site credits their makers. The built site does not include this folder. Study the shapes, then draw
 your own. The [catalogue](../catalogue.html) shows each photograph beside the object drawn from it.
 
 ## Rules for adding one
