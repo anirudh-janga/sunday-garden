@@ -66,10 +66,10 @@ function twig(m: FlowerMesh, a: THREE.Vector3, b: THREE.Vector3, r: number, colo
   }
 }
 
-type LeafShape = 'lance' | 'ovate' | 'strap' | 'paddle' | 'blade';
+export type LeafShape = 'lance' | 'ovate' | 'strap' | 'paddle' | 'blade';
 /** A leaf's outline: stations along its midrib, each [how far along, how wide there] (both 0…1). */
-type Outline = [number, number][];
-const OUTLINE: Record<LeafShape, Outline> = {
+export type Outline = [number, number][];
+export const OUTLINE: Record<LeafShape, Outline> = {
   // (A leaf widens quickly from its stalk, runs full, and draws out to a point.)
   lance: [[0, 0.16], [0.22, 0.82], [0.5, 1], [0.8, 0.6], [1, 0]],
   ovate: [[0, 0.2], [0.15, 0.78], [0.4, 1], [0.68, 0.86], [0.9, 0.4], [1, 0]],
@@ -80,7 +80,7 @@ const OUTLINE: Record<LeafShape, Outline> = {
 };
 const VEIN = new THREE.Color('#c4dc96');
 /** An outline cut down for far off: its stalk end, its widest point, a shoulder beyond that, and its tip (so it is still a leaf, not a kite). */
-function farOutline(o: Outline): Outline {
+export function farOutline(o: Outline): Outline {
   if (o.length <= 4) return o;
   let w = 0;
   for (let i = 1; i < o.length - 1; i++) if (o[i][1] > o[w][1]) w = i;
@@ -97,7 +97,7 @@ function farOutline(o: Outline): Outline {
  * touch. Shaded smoothly across each half, so no facets show. `flat` is the plain outline used
  * from far off.
  */
-function leafBlade(m: FlowerMesh, base: THREE.Vector3, dir: THREE.Vector3, sideIn: THREE.Vector3, len: number, half: number, stations: Outline, color: THREE.Color, o: { droop: number; keel?: number; twist?: number; dark?: number; flat?: boolean; rib?: boolean }) {
+export function leafBlade(m: FlowerMesh, base: THREE.Vector3, dir: THREE.Vector3, sideIn: THREE.Vector3, len: number, half: number, stations: Outline, color: THREE.Color, o: { droop: number; keel?: number; twist?: number; dark?: number; flat?: boolean; rib?: boolean }) {
   const side = sideIn.clone().normalize();
   const up = V().crossVectors(side, dir);
   if (up.y < 0) up.negate();

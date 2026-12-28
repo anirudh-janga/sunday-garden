@@ -5,6 +5,7 @@ import { addWind } from '../render/wind';
 import type { AquaticType, FlowerSpecies, LeafHabit } from './flowerSpecies';
 import { FlowerMesh } from './flowerMesh';
 import { basalLeaves, exoticGeometry, isExotic, type Helpers } from './exotic';
+import { STUDIES } from './studies';
 import { Patches, sharedGeometry, swapDetail } from '../render/patches';
 import type { Season } from './season';
 
@@ -1208,6 +1209,9 @@ const helpers = (): Helpers => ({
   WHITE,
 });
 
+/** How finely each kind of plant can be drawn, near and far, and stay within its share of triangles. */
+const fineness = new Map<string, number>();
+
 export function flowerGeometry(sp: FlowerSpecies, seed: number, plantSeed?: number): THREE.BufferGeometry {
   // Up close, a plant's own seed mixes in after its height is set, so each one is unique.
   const shared = createRng(seed);
@@ -1216,6 +1220,30 @@ export function flowerGeometry(sp: FlowerSpecies, seed: number, plantSeed?: numb
   const rng = () => (own && draws++ > 0 ? (shared() + own()) % 1 : shared());
   const m = new FlowerMesh();
   const height = lerp(sp.height[0], sp.height[1], rng());
+  const study = STUDIES[sp.id];
+  if (study) {
+    const far = isFar();
+    const draw = (mesh: FlowerMesh, random: () => number, q: number) => study({ m: mesh, rng: random, far, q, h: height, stem: STEM, leaf: LEAF, H: helpers(), up: (t) => new THREE.Vector3(0, height * t, 0) });
+    // The first time a kind is drawn, find how finely it can be: near and far plants each have a limit.
+    const key = `${sp.id}${far}`;
+    let q = fineness.get(key);
+    if (q === undefined) {
+      const bushy = sp.form.kind === 'rose' || sp.form.kind === 'bush';
+      const limit = (far ? (bushy ? 400 : 250) : bushy ? 2000 : 900) * 0.92;
+      q = 1;
+      for (let i = 0; i < 7; i++) {
+        const trial = new FlowerMesh();
+        draw(trial, createRng(11), q);
+        if (trial.triangles <= limit) break;
+        q *= Math.max(0.6, Math.min(0.92, limit / trial.triangles));
+      }
+      fineness.set(key, q);
+    }
+    const headY = draw(m, rng, q);
+    const geo = m.build();
+    geo.userData.headY = headY;
+    return geo;
+  }
   denseHeads = sp.form.kind === 'rose' || (sp.form.kind === 'radial' && sp.form.petals[1] * Math.max(1, sp.form.layers) > 14);
   if (sp.form.kind === 'aquatic') {
     const top = aquatic(m, sp.form.type, height, sp.form.size * HEAD, rng);
@@ -1495,7 +1523,9 @@ export class Flowers {
             uniform float uFlowerTime;
             attribute vec4 aInfo;
             attribute vec2 aLife;
-            #define aIsPetal aInfo.x
+            // (1: a petal in the plant's colour; 2: one that keeps its own.)
+            #define aIsPetal step(0.5, aInfo.x)
+            #define aTint (aInfo.x * (2.0 - aInfo.x))
             #define aClose aInfo.y
             #define aGlow aInfo.z
             #define aEdge aInfo.w
@@ -1508,10 +1538,10 @@ export class Flowers {
           .replace(
             '#include <color_vertex>',
             /* glsl */ `#include <color_vertex>
-            vColor.rgb = mix(vColor.rgb, vColor.rgb * mix(aPetalColor, aEdgeColor, aEdge), aIsPetal);
+            vColor.rgb = mix(vColor.rgb, vColor.rgb * mix(aPetalColor, aEdgeColor, aEdge), aTint);
             // Light catching the rims: a little paler towards each petal's edge (so even a pure
             // red rose runs from deep crimson in the cup to a lighter rim, not one flat red).
-            vColor.rgb = mix(vColor.rgb, vColor.rgb + (1.0 - vColor.rgb) * 0.15, aEdge * aEdge * aIsPetal);
+            vColor.rgb = mix(vColor.rgb, vColor.rgb * 1.12 + 0.02, aEdge * aEdge * aTint);
             {
               // No two alike: each petal a shade lighter or deeper, warmer or cooler; and now and
               // then a bloom past its best, its colour fading and its edges browning.

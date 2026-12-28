@@ -1,0 +1,5 @@
+import type { Study } from './habits';
+import { DAISIES } from './daisies';
+
+/** Plants drawn from the photographs in `references/`, by species. (A species not here yet uses its general shape.) */
+export const STUDIES: Record<string, Study> = { ...DAISIES };
