@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { rehearse } from '../render/warm';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { blade, limb, loft, pane, tinted } from './loft';
 import { createRng, lerp } from '../core/random';
 
 /** Storybook scale: real bees would be invisible specks from the garden camera. */
@@ -10,54 +12,54 @@ interface BeeKind {
   name: string;
   length: number; // body length, metres (before BEE_SCALE)
   girth: number; // body width relative to length
-  stripes: [string, string];
-  tail?: string;
+  /** The furry thorax, the face, and the abdomen from its waist to its tip. */
+  fur: string;
+  collar?: string;
+  face: string;
+  bands: [until: number, color: string][];
+  wing: string;
   speed: number; // m/s
   hover: [number, number]; // seconds spent on each flower
   buzz: number; // relative buzz pitch
 }
 
 export const KINDS: BeeKind[] = [
-  { name: 'honeybee', length: 0.016, girth: 0.42, stripes: ['#d99a2b', '#3a2a1a'], speed: 1.5, hover: [1.2, 2.6], buzz: 1.15 },
-  { name: 'bumblebee', length: 0.022, girth: 0.62, stripes: ['#f2c230', '#1e1a16'], tail: '#f4efe4', speed: 1.0, hover: [2.2, 4.5], buzz: 0.75 },
-  { name: 'mason bee', length: 0.013, girth: 0.45, stripes: ['#2a3550', '#1a1d28'], speed: 1.7, hover: [1.0, 2.2], buzz: 1.3 },
+  { name: 'honeybee', length: 0.016, girth: 0.36, fur: '#a87a3c', face: '#4a3420', bands: [[0.16, '#d0923c'], [0.28, '#3a2616'], [0.42, '#d0923c'], [0.52, '#3a2616'], [0.66, '#c08434'], [0.76, '#33210f'], [0.86, '#9a6a2c'], [1, '#2a1b0e']], wing: '#ecdcc0', speed: 1.5, hover: [1.2, 2.6], buzz: 1.15 },
+  { name: 'bumblebee', length: 0.022, girth: 0.56, fur: '#1c1815', collar: '#e8b41e', face: '#1c1815', bands: [[0.16, '#1c1815'], [0.36, '#e8b41e'], [0.72, '#1c1815'], [1, '#f4efe4']], wing: '#cfc4b4', speed: 1.0, hover: [2.2, 4.5], buzz: 0.75 },
+  { name: 'mason bee', length: 0.013, girth: 0.44, fur: '#a8814e', face: '#d8c49c', bands: [[0.14, '#5a3018'], [0.62, '#c06a2c'], [0.84, '#8a4420'], [1, '#2a1a14']], wing: '#d8c8ac', speed: 1.7, hover: [1.0, 2.2], buzz: 1.3 },
 ];
 
-/** A little striped bee: a soft body (stripes in vertex colour), a head, and two glassy wings. */
+/** A little bee: a banded abdomen, a furry thorax, a head with feelers, six legs, and two pairs of glassy wings. */
 export function buildBee(kind: BeeKind): { group: THREE.Group; wings: THREE.Mesh[] } {
   const group = new THREE.Group();
   const L = kind.length;
-  const body = new THREE.SphereGeometry(0.5, 12, 8);
-  body.scale(kind.girth * L, kind.girth * L * 0.95, L);
-  const pos = body.attributes.position;
-  const col = new Float32Array(pos.count * 3);
-  const a = new THREE.Color(kind.stripes[0]);
-  const b = new THREE.Color(kind.stripes[1]);
-  const tail = kind.tail ? new THREE.Color(kind.tail) : null;
-  for (let i = 0; i < pos.count; i++) {
-    const t = pos.getZ(i) / L + 0.5; // 0 = tail, 1 = front
-    let c = Math.sin(t * Math.PI * 5) > 0 ? a : b;
-    if (tail && t < 0.18) c = tail;
-    if (t > 0.82) c = b; // dark thorax
-    col.set([c.r, c.g, c.b], i * 3);
-  }
-  body.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const bodyMat = new THREE.MeshLambertMaterial({ vertexColors: true });
-  group.add(new THREE.Mesh(body, bodyMat));
+  const w = kind.girth * L * 0.5;
+  const band = (t: number) => kind.bands.find(([until]) => t < until)?.[1] ?? kind.bands[kind.bands.length - 1][1];
+  const black = '#1a1512';
+  const parts = [
+    // From the waist back to a blunt tip, drooping a little.
+    loft([[-0.02 * L, 0, w * 0.4, w * 0.4], [-0.14 * L, 0, w * 0.92, w * 0.88], [-0.3 * L, -0.01 * L, w, w * 0.94], [-0.46 * L, -0.035 * L, w * 0.7, w * 0.64], [-0.57 * L, -0.06 * L, w * 0.08, w * 0.08]], (s) => band(s.t), { sides: 12, detail: 5 }),
+    loft([[-0.06 * L, 0.01 * L, w * 0.3, w * 0.3], [0.03 * L, 0.03 * L, w * 0.88, w * 0.9], [0.14 * L, 0.03 * L, w * 0.92, w * 0.94], [0.25 * L, 0.005 * L, w * 0.42, w * 0.42]], (s) => (kind.collar && s.t > 0.7 && s.t < 0.92 ? kind.collar : kind.fur), { sides: 12, detail: 3 }),
+    loft([[0.2 * L, 0, w * 0.5, w * 0.5], [0.29 * L, -0.005 * L, w * 0.6, w * 0.56], [0.36 * L, -0.03 * L, w * 0.46, w * 0.5], [0.4 * L, -0.06 * L, w * 0.02, w * 0.02]], (s) => (s.t > 0.55 ? kind.face : black), { sides: 10, detail: 2 }),
+    ...[-1, 1].flatMap((s) => [
+      tinted(new THREE.SphereGeometry(w * 0.26, 7, 5).scale(0.7, 1.35, 1).translate(s * w * 0.5, 0, 0.32 * L), '#0d0a08'),
+      ...limb([[s * w * 0.18, w * 0.3, 0.37 * L], [s * w * 0.4, w * 0.62, 0.45 * L], [s * w * 0.62, w * 0.3, 0.56 * L]], 0.012 * L, 0.01 * L, black, 3),
+      ...[0.2, 0.08, -0.03].flatMap((z, i) => limb([[s * w * 0.5, -w * 0.6, z * L], [s * w * 1.25, -w * 0.72, (z + (i - 0.8) * -0.07) * L], [s * w * 1.15, -w * 1.6, (z + (i - 0.8) * -0.16) * L]], 0.024 * L, 0.012 * L, kind.name === 'honeybee' && i === 2 ? '#8a5a28' : black, 3)),
+    ]),
+  ];
+  group.add(new THREE.Mesh(mergeGeometries(parts), new THREE.MeshLambertMaterial({ vertexColors: true })));
 
-  const head = new THREE.Mesh(new THREE.SphereGeometry(kind.girth * L * 0.42, 8, 6), new THREE.MeshLambertMaterial({ color: kind.stripes[1] }));
-  head.position.z = L * 0.55;
-  group.add(head);
-
-  const wingGeo = new THREE.CircleGeometry(L * 0.42, 10);
-  wingGeo.scale(1, 0.55, 1);
-  wingGeo.rotateX(-Math.PI / 2);
-  wingGeo.translate(L * 0.35, 0, 0); // hinge at the body
-  const wingMat = new THREE.MeshBasicMaterial({ color: '#eef6ff', transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false });
+  // A long forewing and a short hindwing, swept back.
+  const wing = pane([
+    { points: blade(L * 0.68, L * 0.22, { at: 0.68, sweep: -L * 0.14 }), color: kind.wing, alpha: 0.5 },
+    { points: blade(L * 0.44, L * 0.17, { at: 0.6, sweep: -L * 0.26 }), color: kind.wing, alpha: 0.42, y: -L * 0.008 },
+    { points: [[0, 0], [L * 0.3, L * 0.07], [L * 0.6, L * 0.018], [L * 0.3, L * 0.05]], color: '#5a4630', alpha: 0.8, y: L * 0.004 },
+  ]);
+  const wingMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, side: THREE.DoubleSide, depthWrite: false });
   const wings: THREE.Mesh[] = [];
   for (const side of [-1, 1]) {
-    const pivot = new THREE.Mesh(wingGeo, wingMat);
-    pivot.position.set(0, kind.girth * L * 0.42, L * 0.15);
+    const pivot = new THREE.Mesh(side < 0 ? wing.clone().scale(1, 1, -1) : wing, wingMat);
+    pivot.position.set(side * w * 0.3, w * 0.95 + L * 0.02, L * 0.12);
     if (side < 0) pivot.rotation.y = Math.PI; // mirror to the other side
     group.add(pivot);
     wings.push(pivot);

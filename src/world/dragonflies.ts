@@ -1,55 +1,72 @@
 import * as THREE from 'three';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { ball, blade, limb, loft, pane, type Ring } from './loft';
 import { createRng, lerp } from '../core/random';
 
 /** Storybook scale: ~25 cm long, so they read from the garden camera. */
 const SCALE = 3.4;
 
-export const KINDS = [
-  { name: 'azure damsel', body: '#3f8fe0', band: '#1c2430', eye: '#2a5aa0', wing: '#dfeefa' },
-  { name: 'broad-bodied chaser', body: '#7aa6d8', band: '#2a3a4a', eye: '#3a3a3a', wing: '#f2ead6' },
-  { name: 'common darter', body: '#d8452b', band: '#7a2418', eye: '#8a3020', wing: '#f6eee0' },
-  { name: 'emperor', body: '#5fb070', band: '#2a4a8a', eye: '#4a8a9a', wing: '#e6f2ee' },
+interface Kind {
+  name: string;
+  eye: string;
+  thorax: string;
+  /** Marks along the sides of the thorax. */
+  side: string;
+  wing: string;
+  /** Half the abdomen's width along its length (waist to tip), and how flat it is. */
+  girth: number[];
+  flat: number;
+  tail: (s: { t: number; a: number }) => string;
+  /** Dark patches where the wings join. */
+  roots?: boolean;
+  /** A damselfly: slighter, its eyes wide apart. */
+  slight?: boolean;
+}
+const above = (a: number, half: number) => Math.abs(a - Math.PI / 2) < half;
+export const KINDS: Kind[] = [
+  // Sky blue ringed with black, the last joints blue again.
+  { name: 'azure damsel', eye: '#2f6cae', thorax: '#1a1e26', side: '#58a8ea', wing: '#dfeefa', girth: [0.0013, 0.0011, 0.0011, 0.0011, 0.0013, 0.0009], flat: 1, tail: ({ t }) => (t > 0.94 ? '#1a1e26' : t > 0.82 ? '#58b0f0' : t > 0.7 ? '#1a1e26' : (t * 7.2) % 1 > 0.72 ? '#1a1e26' : '#58a8ea'), slight: true },
+  // A broad, flat, powder-blue abdomen with yellow spots down its edges.
+  { name: 'broad-bodied chaser', eye: '#4a2e20', thorax: '#5a4028', side: '#c8c0a0', wing: '#f2ead6', girth: [0.003, 0.0056, 0.0062, 0.0056, 0.0036, 0.001], flat: 0.5, tail: ({ t, a }) => (t > 0.93 ? '#3a3a44' : !above(a, 1.15) && a < Math.PI * 1.15 && t > 0.16 && t < 0.72 && (t * 9) % 1 > 0.4 ? '#e8c84a' : '#a9c0de'), roots: true },
+  { name: 'common darter', eye: '#7a2a1c', thorax: '#8a4a2a', side: '#d8c070', wing: '#f6eee0', girth: [0.0022, 0.0016, 0.0015, 0.0019, 0.0021, 0.0009], flat: 0.95, tail: ({ t, a }) => (above(a, 0.5) && t > 0.78 ? '#4a1810' : (t * 8) % 1 > 0.88 ? '#a03a1c' : '#d8482a') },
+  // An apple-green thorax, a sky-blue abdomen, and a black line all down its back.
+  { name: 'emperor', eye: '#4f8f9a', thorax: '#6fb04a', side: '#8ac85a', wing: '#e6f2ee', girth: [0.0029, 0.0021, 0.002, 0.0021, 0.0022, 0.0012], flat: 0.95, tail: ({ t, a }) => (above(a, 0.42) || (t * 9) % 1 > 0.88 ? '#1c2a44' : '#3f8fdc') },
 ];
 
-function colorize(g: THREE.BufferGeometry, color: (z: number) => THREE.Color): THREE.BufferGeometry {
-  const g2 = g.index ? g.toNonIndexed() : g;
-  if (g2.attributes.uv) g2.deleteAttribute('uv');
-  const p = g2.attributes.position;
-  const col = new Float32Array(p.count * 3);
-  for (let i = 0; i < p.count; i++) {
-    const c = color(p.getZ(i));
-    col.set([c.r, c.g, c.b], i * 3);
-  }
-  g2.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  return g2;
-}
-
-type Kind = (typeof KINDS)[number];
-
-/** A long slender body (banded abdomen), big round eyes, and two pairs of glassy wings. */
+/** A long jointed abdomen, a deep thorax, great round eyes, six legs, and two pairs of glassy wings. */
 export function build(kind: Kind) {
-  const body = new THREE.Color(kind.body);
-  const band = new THREE.Color(kind.band);
-  const abdomen = new THREE.CylinderGeometry(0.0022, 0.0016, 0.05, 6, 8).rotateX(Math.PI / 2).translate(0, 0, -0.03);
-  const thorax = new THREE.SphereGeometry(0.0045, 7, 5).scale(1, 1, 1.5);
-  const eyes = [-1, 1].map((s) => new THREE.SphereGeometry(0.0034, 6, 5).translate(s * 0.0028, 0.001, 0.0075));
-  const geo = mergeGeometries([
-    colorize(abdomen, (z) => (Math.sin(z * 900) > 0.55 ? band : body)),
-    colorize(thorax, () => body.clone().multiplyScalar(0.85)),
-    ...eyes.map((e) => colorize(e, () => new THREE.Color(kind.eye))),
-  ]);
+  const n = kind.girth.length;
+  const T = kind.slight ? 0.0032 : 0.0044;
+  const dark = '#1e1a18';
+  const parts = [
+    loft(kind.girth.map((g, i): Ring => [-0.004 - (i / (n - 1)) * 0.05, 0.0004 - (i / (n - 1)) * 0.001, g, g * kind.flat]), kind.tail, { sides: 12, detail: 7 }),
+    loft([[-0.0065, 0, T * 0.35, T * 0.35], [-0.0035, 0.0008, T * 0.85, T * 0.95], [0.0015, 0.0006, T * 0.95, T * 1.08], [0.0055, 0, T * 0.35, T * 0.4]], (s) => (above(s.a, 0.5) || Math.sin(s.t * 14) < 0.1 ? kind.thorax : kind.side), { sides: 12, detail: 4 }),
+    ball(T * 0.48, 0, -0.0004, 0.0074, kind.side),
+    ...[-1, 1].flatMap((s) => [
+      ball(kind.slight ? 0.0018 : 0.0031, s * (kind.slight ? 0.0029 : 0.0022), 0.0008, 0.0072, kind.eye, 9, 7),
+      ...[0.004, 0.002, 0].flatMap((z, i) => limb([[s * T * 0.4, -T * 0.7, z], [s * T * 1.1, -T * 1.25, z + 0.003 - i * 0.002], [s * T * 0.9, -T * 2, z + 0.0045 - i * 0.0034]], 0.00036, 0.00022, dark, 3)),
+    ]),
+  ];
   const group = new THREE.Group();
-  group.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true })));
-  // Wings: four long narrow blades, faintly tinted, with darker tips.
-  const blade = new THREE.CircleGeometry(0.5, 12).scale(0.034, 0.0075, 1).translate(0.018, 0, 0).rotateX(-Math.PI / 2);
-  const mat = new THREE.MeshBasicMaterial({ color: kind.wing, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false });
+  group.add(new THREE.Mesh(mergeGeometries(parts), new THREE.MeshLambertMaterial({ vertexColors: true })));
+  const len = kind.slight ? 0.03 : 0.035;
+  // Each wing: a clear blade, a dark leading edge, a dark cell near the tip, a few veins.
+  const wing = (wid: number) =>
+    pane([
+      { points: blade(len, wid, { at: 0.66, n: 9 }), color: kind.wing, alpha: 0.42 },
+      { points: [[0, 0.0002], [len * 0.45, wid * 0.36], [len * 0.9, wid * 0.36], [len * 0.45, wid * 0.44]], color: '#4a4034', alpha: 0.85, y: 0.0001 },
+      { points: [[len * 0.78, wid * 0.3], [len * 0.87, wid * 0.28], [len * 0.87, wid * 0.4], [len * 0.78, wid * 0.42]], color: '#3a2a1c', alpha: 0.95, y: 0.0002 },
+      ...[-0.28, 0, 0.2].map((v) => ({ points: [[len * 0.03, 0], [len * 0.88, wid * v], [len * 0.88, wid * v + 0.00016]] as [number, number][], color: '#5a5044', alpha: 0.6, y: 0.0001 })),
+      ...(kind.roots ? [{ points: [[0, 0.0004], [len * 0.2, wid * 0.32], [len * 0.17, -wid * 0.3], [0, -0.0004]] as [number, number][], color: '#3a2618', alpha: 0.85, y: 0.0003 }] : []),
+    ]);
+  const [fore, hind] = [wing(0.0072), wing(kind.slight ? 0.0066 : 0.0094)];
+  const mat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, side: THREE.DoubleSide, depthWrite: false });
   const wings: THREE.Mesh[] = [];
-  for (const z of [0.003, -0.004]) {
+  for (const z of [0.002, -0.0032]) {
     for (const s of [-1, 1]) {
-      const w = new THREE.Mesh(blade, mat);
-      w.position.set(s * 0.002, 0.003, z);
+      const w = new THREE.Mesh(z > 0 ? fore : hind, mat);
+      w.position.set(s * T * 0.4, T * 0.95, z);
       if (s < 0) w.scale.x = -1;
       w.rotation.y = s * (z > 0 ? -0.12 : 0.18); // forewings swept a touch forward, hind back
       group.add(w);
