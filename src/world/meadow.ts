@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { cullers, InstanceCuller } from '../render/cull';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createNoise2D } from '../core/noise';
 import { createRng, lerp } from '../core/random';
+import { meadowFlowers, type MeadowKind } from './studies/small';
 import { addWind } from '../render/wind';
 import type { Ground } from './ground';
 import type { Season } from './season';
@@ -11,69 +11,8 @@ const SITES = 1500;
 const GROW_PER_SECOND = 1.3; // the meadow fills over ~20 minutes of play
 const CHECKS_PER_FRAME = 16;
 
-type Rng = () => number;
-
-function colored(g: THREE.BufferGeometry, c: THREE.Color): THREE.BufferGeometry {
-  const n = g.attributes.position.count;
-  const col = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
-  if (g.attributes.uv) g.deleteAttribute('uv');
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  return g.index ? g.toNonIndexed() : g;
-}
-
-/**
- * A little clump of wildflowers, ~25 cm tall: thin stems, a couple of leaves, and a few blooms
- * of one kind. Bloom petals are white in the geometry and take their colour from the instance;
- * hearts, stems and leaves keep theirs (slightly tinted, which only warms them a touch).
- */
-export function clumpGeometry(rng: Rng, kind: 'disc' | 'cup' | 'bell' | 'spray'): THREE.BufferGeometry {
-  const parts: THREE.BufferGeometry[] = [];
-  const stemC = new THREE.Color('#5e8e3e');
-  const leafC = new THREE.Color('#6a9c45');
-  const white = new THREE.Color('#ffffff');
-  const heart = new THREE.Color(kind === 'disc' ? '#f2c230' : '#3a3020');
-  const n = kind === 'spray' ? 5 : 4;
-  for (let i = 0; i < n; i++) {
-    const h = lerp(0.14, 0.28, rng());
-    const x = (rng() - 0.5) * 0.12;
-    const z = (rng() - 0.5) * 0.12;
-    const lean = (rng() - 0.5) * 0.4;
-    const stem = new THREE.PlaneGeometry(0.008, h, 1, 2).translate(0, h / 2, 0);
-    stem.rotateZ(lean * 0.3);
-    stem.rotateY(rng() * 3);
-    stem.translate(x, 0, z);
-    parts.push(colored(stem, stemC));
-    const top = new THREE.Vector3(x - Math.sin(lean * 0.3) * h, h, z);
-    if (kind === 'disc') {
-      const petals = new THREE.CircleGeometry(lerp(0.026, 0.036, rng()), 9).rotateX(-Math.PI / 2 + 0.3).translate(top.x, top.y, top.z);
-      parts.push(colored(petals, white));
-      parts.push(colored(new THREE.CircleGeometry(0.009, 6).rotateX(-Math.PI / 2 + 0.3).translate(top.x, top.y + 0.003, top.z + 0.001), heart));
-    } else if (kind === 'cup') {
-      const cup = new THREE.ConeGeometry(0.026, 0.03, 6, 1, true).rotateX(Math.PI).translate(top.x, top.y + 0.012, top.z);
-      parts.push(colored(cup, white));
-      parts.push(colored(new THREE.CircleGeometry(0.008, 5).rotateX(-Math.PI / 2).translate(top.x, top.y + 0.006, top.z), heart));
-    } else if (kind === 'bell') {
-      for (let b = 0; b < 3; b++) {
-        const bell = new THREE.ConeGeometry(0.012, 0.025, 5, 1, true).translate(top.x + 0.012 * (b - 1), top.y - b * 0.03, top.z);
-        parts.push(colored(bell, white));
-      }
-    } else {
-      for (let b = 0; b < 4; b++) {
-        const dot = new THREE.OctahedronGeometry(0.012, 0).translate(top.x + (rng() - 0.5) * 0.04, top.y + (rng() - 0.5) * 0.02, top.z + (rng() - 0.5) * 0.04);
-        parts.push(colored(dot, white));
-      }
-    }
-  }
-  for (let l = 0; l < 2; l++) {
-    const leaf = new THREE.CircleGeometry(0.035, 5).scale(0.45, 1, 1).rotateX(-Math.PI / 2 + 0.7).rotateY(rng() * 6).translate((rng() - 0.5) * 0.1, 0.03, (rng() - 0.5) * 0.1);
-    parts.push(colored(leaf, leafC));
-  }
-  return mergeGeometries(parts);
-}
-
 /** What flowers the meadow brings in each season: [shape, colours]. */
-export const SEASONAL: Record<Season, ['disc' | 'cup' | 'bell' | 'spray', string[]][]> = {
+export const SEASONAL: Record<Season, [MeadowKind, string[]][]> = {
   spring: [['disc', ['#ffffff', '#fff4f6']], ['cup', ['#f6d743', '#f9e36a']], ['bell', ['#7d8ee0', '#9aa6ea']], ['spray', ['#f6f1e4']]],
   summer: [['cup', ['#e8402f', '#f05b3a']], ['disc', ['#ffffff']], ['disc', ['#5e7fe0', '#6f8cf0']], ['spray', ['#f3e9d6', '#e9c6d6']]],
   autumn: [['disc', ['#9b7fd6', '#b49be6', '#c78bc9']], ['spray', ['#f1e7cf', '#e6d6b8']], ['cup', ['#f2b51c']], ['disc', ['#ffffff']]],
@@ -119,7 +58,7 @@ export class Meadow {
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     addWind(mat, 'clamp(position.y * 4.0, 0.0, 1.0)', undefined, 0.6);
     const meshes = kinds.map(([kind], k) => {
-      const mesh = new THREE.InstancedMesh(clumpGeometry(createRng(seed + 10 + k), kind), mat, SITES);
+      const mesh = new THREE.InstancedMesh(meadowFlowers(createRng(seed + 10 + k), kind), mat, SITES);
       mesh.count = 0;
       mesh.frustumCulled = false;
       mesh.receiveShadow = true;

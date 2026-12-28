@@ -40,8 +40,6 @@ const isFar = () => detail === 'far';
  * of patio roses was over a million triangles otherwise).
  */
 let denseHeads = false;
-/** A rose bloom made on its own (for fences and walls) keeps its petals even in its light form. */
-let standalone = false;
 const lightPetals = () => isFar() || denseHeads;
 
 /** Builds a plant's geometry twice: in full, and simplified for when it's far away. */
@@ -245,23 +243,6 @@ function petal(m: FlowerMesh, hinge: THREE.Vector3, az: number, open: number, le
   }
 }
 
-
-/** Small green sepals cupping the underside of a bloom. */
-function sepals(m: FlowerMesh, top: THREE.Vector3, size: number, rng: () => number) {
-  const n = 5;
-  const off = rng() * Math.PI * 2;
-  for (let i = 0; i < n; i++) {
-    const az = off + (i / n) * Math.PI * 2;
-    const d = new THREE.Vector3(Math.cos(az), 0, Math.sin(az));
-    const s = new THREE.Vector3(-d.z, 0, d.x).multiplyScalar(size * 0.28);
-    const base = top.clone().add(new THREE.Vector3(0, -size * 0.15, 0));
-    const tip = base.clone().addScaledVector(d, size).add(new THREE.Vector3(0, -size * 0.35, 0));
-    const mid = base.clone().addScaledVector(d, size * 0.5).add(new THREE.Vector3(0, -size * 0.1, 0));
-    m.tri(base, mid.clone().add(s), tip, { color: LEAF, shade: [0.75, 0.95, 1] });
-    m.tri(base, tip, mid.clone().sub(s), { color: LEAF, shade: [0.75, 1, 0.95] });
-  }
-}
-
 /**
  * A leafy clump of foliage that fills a bed between the flowers, so beds read lush and green
  * rather than bare soil. Leaves are tinted per clump (they use the "petal" tint channel).
@@ -323,110 +304,6 @@ function leafGeometry(kind: LeafKind, seed: number): THREE.BufferGeometry {
 let plantSeason: Season = 'summer';
 export function setPlantSeason(season: Season) {
   plantSeason = season;
-}
-
-/** One rose bloom on its own (plain colours, no growth data), for climbing roses on fences and walls. */
-export function climbingRoseGeometry(size: number, opened: number, seed: number): THREE.BufferGeometry {
-  const m = new FlowerMesh();
-  detail = 'far';
-  standalone = true;
-  try {
-    roseBloom(m, new THREE.Vector3(), size, 14, opened, false, createRng(seed));
-  } finally {
-    detail = 'near';
-    standalone = false;
-  }
-  const g = m.build();
-  for (const name of Object.keys(g.attributes)) if (name !== 'position' && name !== 'normal' && name !== 'color') g.deleteAttribute(name);
-  // Thin petals light by whichever way they happen to face (the bed roses' shader sorts that out;
-  // the climbers' plain material can't): light the bloom as a soft dome instead.
-  // Each triangle is also turned to face outward (a double-sided material lights a triangle's
-  // back as its back).
-  const pos = g.attributes.position;
-  const nrm = g.attributes.normal;
-  const col = g.attributes.color;
-  const below = new THREE.Vector3(0, -size * 0.9, 0);
-  const a = new THREE.Vector3();
-  const b = new THREE.Vector3();
-  const c = new THREE.Vector3();
-  const face = new THREE.Vector3();
-  const out = new THREE.Vector3();
-  for (let t = 0; t < pos.count; t += 3) {
-    a.fromBufferAttribute(pos, t);
-    b.fromBufferAttribute(pos, t + 1);
-    c.fromBufferAttribute(pos, t + 2);
-    face.subVectors(b, a).cross(c.clone().sub(a));
-    out.addVectors(a, b).add(c).divideScalar(3).sub(below);
-    if (face.dot(out) < 0) {
-      for (const attr of [pos, col]) {
-        const x = [attr.getX(t + 1), attr.getY(t + 1), attr.getZ(t + 1)];
-        attr.setXYZ(t + 1, attr.getX(t + 2), attr.getY(t + 2), attr.getZ(t + 2));
-        attr.setXYZ(t + 2, x[0], x[1], x[2]);
-      }
-    }
-    for (let k = 0; k < 3; k++) {
-      a.fromBufferAttribute(pos, t + k).sub(below).normalize();
-      nrm.setXYZ(t + k, a.x, a.y, a.z);
-    }
-  }
-  return g;
-}
-
-/**
- * A rose bloom at `top`: petals in a golden-angle spiral, wrapped tight and cupped at the heart,
- * opening and curling back toward the outside. `opened` (0 bud … 1 full) sets how far this bloom
- * has opened, so one bush carries buds, half-open and open roses together.
- */
-function roseBloom(m: FlowerMesh, top: THREE.Vector3, size: number, petals: number, opened: number, wild: boolean, rng: () => number) {
-  if (isFar() && !wild && !standalone) {
-    // From far off a rose is a soft dome of colour (a bud a smaller one): 20 triangles, not 100+.
-    const dome = new THREE.IcosahedronGeometry(size * (opened < 0.2 ? 0.45 : 0.68), 0).scale(1, 0.78, 1).translate(top.x, top.y + size * 0.12, top.z);
-    m.addGeometry(dome, WHITE, true, top);
-    return;
-  }
-  sepals(m, top, size * 0.7, rng);
-  if (wild) {
-    // A simple open five-petalled rose with a boss of golden stamens.
-    const off = rng() * Math.PI * 2;
-    for (let i = 0; i < 5; i++) {
-      const az = off + (i / 5) * Math.PI * 2 + (rng() - 0.5) * 0.15;
-      petal(m, top.clone(), az, lerp(0.5, 1.35, opened), size * lerp(0.92, 1.08, rng()), size * 1.05, 0.12, 0.1, rng, { notch: true });
-    }
-    m.addGeometry(new THREE.IcosahedronGeometry(size * 0.18, 1).scale(1, 0.5, 1).translate(top.x, top.y + size * 0.05, top.z), new THREE.Color('#d8c050'), false, top);
-    for (let i = 0; i < (isFar() ? 0 : 14); i++) {
-      const a = (i / 14) * Math.PI * 2;
-      const dot = new THREE.IcosahedronGeometry(size * 0.05, 0).translate(top.x + Math.cos(a) * size * 0.26, top.y + size * 0.1, top.z + Math.sin(a) * size * 0.26);
-      m.addGeometry(dot, new THREE.Color('#f2c230'), false, top);
-    }
-    return;
-  }
-  // Three whorls, as a real rose is built: a tight spiral cone of wrapped petals at the heart,
-  // a ring of cupped petals round it, and broad outer petals opening out, their tips and edges
-  // rolled back (that rolled point is what makes a rose read as a rose).
-  const off = rng() * Math.PI * 2;
-  const heart = Math.max(4, Math.round(petals * 0.24));
-  const middle = Math.max(4, Math.round(petals * 0.38));
-  const outer = Math.max(4, petals - heart - middle);
-  const jitter = () => (rng() - 0.5) * 0.18;
-  for (let i = 0; i < outer; i++) {
-    const az = off + (i / outer) * Math.PI * 2 + jitter();
-    const len = size * lerp(0.92, 1.08, rng());
-    const hinge = top.clone().add(new THREE.Vector3(Math.cos(az) * size * 0.16, size * 0.02, Math.sin(az) * size * 0.16));
-    petal(m, hinge, az, lerp(0.4, 1.1, opened) + jitter(), len, len * lerp(1.1, 1.3, rng()), 0.18, 0.06, rng, { round: true, reflex: lerp(0.2, 0.85, opened) * lerp(0.7, 1.2, rng()) });
-  }
-  for (let i = 0; i < middle; i++) {
-    const az = off + ((i + 0.5) / middle) * Math.PI * 2 + jitter();
-    const len = size * lerp(0.72, 0.84, rng());
-    const hinge = top.clone().add(new THREE.Vector3(Math.cos(az) * size * 0.11, size * 0.08, Math.sin(az) * size * 0.11));
-    petal(m, hinge, az, lerp(0.25, 0.6, opened) + jitter(), len, len * lerp(1.15, 1.35, rng()), 0.4, 0.06, rng, { round: true, reflex: 0.3 * opened });
-  }
-  for (let i = 0; i < heart; i++) {
-    const k = i / heart;
-    const az = off + i * 2.39996 + jitter();
-    const len = size * lerp(0.42, 0.6, k);
-    const hinge = top.clone().add(new THREE.Vector3(Math.cos(az) * size * 0.05 * k, size * 0.16, Math.sin(az) * size * 0.05 * k));
-    petal(m, hinge, az, lerp(0.04, 0.3, k) * (0.6 + opened * 0.6), len, len * 1.35, 0.6, 0.04, rng, { round: true });
-  }
 }
 
 /**

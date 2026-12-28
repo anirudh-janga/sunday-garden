@@ -50,7 +50,7 @@ const raft = (k: Kit, n: number, r: [number, number], out: [number, number], o: 
   for (let i = 0; i < m; i++) pad(k, dir(a + (i * Math.PI * 2) / m + (k.rng() - 0.5) * 0.4).multiplyScalar(lerp(...out, k.rng())).setY(FLOAT + i * 0.0012), lerp(...r, k.rng()), { slit: true, wavy: 0.012, ...o });
 };
 /** A star of many narrow petals in rows, round a brush of stamens. */
-const star = (o: { rows: [number, number, number, number][]; tip?: 'point' | 'round'; st: [number, number, string, string]; eye?: string; blush?: boolean }): Bloom => (k, F, s) => {
+export const star = (o: { rows: [number, number, number, number][]; tip?: 'point' | 'round'; st: [number, number, string, string]; eye?: string; blush?: boolean }): Bloom => (k, F, s) => {
   ring(k, F, { n: 4, len: o.rows[0][1] * 0.95 * s, wid: o.rows[0][2] * s, a0: 1.5, a1: 1.62, tip: 'point', plain: true, own: '#6f8f4a', from: 0.2 });
   o.rows.forEach(([n, len, wid, a], i) => ring(k, F.move(i * 0.0025 * s), { n, len: len * s, wid: wid * s, a0: a + 0.12, a1: a - 0.12, tip: o.tip ?? 'point', plain: i > 0 || k.q < 0.6, cup: 0.45, base: 0.5, from: i * 0.4, edge: o.blush ? [0.6 - i * 0.2, 0] : [0, 0.4], shade: [0.8, 1.03], uneven: 0.6 }));
   const [n, len, c, tip] = o.st;

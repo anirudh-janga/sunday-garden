@@ -2,70 +2,15 @@ import * as THREE from 'three';
 import { Patches, sharedGeometry } from '../render/patches';
 import { touch, tintable } from '../render/touch';
 import { regrow } from '../core/regrow';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createRng, lerp } from '../core/random';
+import { clover, lawnDaisies } from './studies/small';
 import { addWind } from '../render/wind';
 
 const CAPACITY = 256; // per patch of ground (a full patch gets another mesh)
 
-function colored(g: THREE.BufferGeometry, hex: string): THREE.BufferGeometry {
-  const c = new THREE.Color(hex);
-  const n = g.attributes.position.count;
-  const col = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
-  g.deleteAttribute('uv');
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  return g;
-}
-
-/** A leaf: a small flat disc, tilted up a little. */
-function leaf(r: number, x: number, y: number, z: number, tilt: number, yaw: number, hex: string) {
-  const g = new THREE.CircleGeometry(r, 7);
-  g.rotateX(-Math.PI / 2 + tilt);
-  g.rotateY(yaw);
-  g.translate(x, y, z);
-  return colored(g, hex);
-}
-
-/** A loose patch of clover: a few trefoil clusters at slightly different heights. */
-export function cloverGeometry(seed: number): THREE.BufferGeometry {
-  const rng = createRng(seed);
-  const parts: THREE.BufferGeometry[] = [];
-  const greens = ['#5f9a3f', '#6fa848', '#578f3a'];
-  for (let c = 0; c < 4; c++) {
-    const cx = lerp(-0.12, 0.12, rng());
-    const cz = lerp(-0.12, 0.12, rng());
-    const y = lerp(0.03, 0.08, rng());
-    const yaw0 = rng() * Math.PI * 2;
-    const hex = greens[c % greens.length];
-    for (let k = 0; k < 3; k++) {
-      const a = yaw0 + (k / 3) * Math.PI * 2;
-      parts.push(leaf(0.032, cx + Math.cos(a) * 0.028, y, cz + Math.sin(a) * 0.028, 0.35, -a, hex));
-    }
-  }
-  return mergeGeometries(parts);
-}
-
-/** A couple of tiny daisies with a leaf or two. */
-export function daisyGeometry(seed: number): THREE.BufferGeometry {
-  const rng = createRng(seed);
-  const parts: THREE.BufferGeometry[] = [];
-  for (let f = 0; f < 3; f++) {
-    const x = lerp(-0.1, 0.1, rng());
-    const z = lerp(-0.1, 0.1, rng());
-    const y = lerp(0.07, 0.13, rng());
-    const petals = new THREE.CircleGeometry(0.03, 10);
-    petals.rotateX(-Math.PI / 2 + 0.25);
-    petals.translate(x, y, z);
-    parts.push(colored(petals, '#ffffff'));
-    const eye = new THREE.CircleGeometry(0.011, 6);
-    eye.rotateX(-Math.PI / 2 + 0.25);
-    eye.translate(x, y + 0.004, z + 0.001);
-    parts.push(colored(eye, '#f2c94c'));
-    parts.push(leaf(0.026, x + 0.03, 0.03, z, 0.5, rng() * 6, '#6aa245'));
-  }
-  return mergeGeometries(parts);
-}
+/** Clover and lawn daisies, a little patch of each. */
+export const cloverGeometry = (seed: number) => clover(createRng(seed));
+export const daisyGeometry = (seed: number) => lawnDaisies(createRng(seed));
 
 interface Growing {
   mesh: THREE.InstancedMesh;
@@ -96,7 +41,7 @@ export class EdgePlants {
 
   constructor(private readonly flowerTints: string[]) {
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
-    addWind(mat, 'clamp(position.y * 7.0, 0.0, 1.0)', undefined, 2.0);
+    addWind(mat, 'clamp(position.y * 4.0, 0.0, 1.0)', undefined, 0.9);
     const patches = (shape: THREE.BufferGeometry) =>
       new Patches(() => {
         const mesh = tintable(new THREE.InstancedMesh(sharedGeometry(shape), mat, CAPACITY));

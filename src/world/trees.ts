@@ -27,7 +27,7 @@ type Lod = 'near' | 'far';
 
 interface Part {
   geometry: THREE.BufferGeometry;
-  kind: 'wood' | 'leaf' | 'needle' | 'skirt';
+  kind: 'wood' | 'leaf' | 'boughs';
 }
 interface Archetype {
   parts: Part[];
@@ -67,35 +67,6 @@ function leafClusterTexture(rng: Rng): THREE.CanvasTexture {
     ctx.lineTo(len / 2, 0);
     ctx.stroke();
     ctx.restore();
-  }
-  return finishTexture(canvas);
-}
-
-/** A tuft of needles radiating from a twig. */
-function needleTexture(rng: Rng): THREE.CanvasTexture {
-  const size = 256;
-  const canvas = makeCanvas(size, size);
-  const ctx = canvas.getContext('2d')!;
-  ctx.lineCap = 'round';
-  for (let twig = 0; twig < 5; twig++) {
-    const sx = size * lerp(0.3, 0.7, rng());
-    const sy = size * lerp(0.3, 0.7, rng());
-    const dir = rng() * Math.PI * 2;
-    for (let i = 0; i < 70; i++) {
-      const t = rng();
-      const bx = sx + Math.cos(dir) * t * 70;
-      const by = sy + Math.sin(dir) * t * 70;
-      const side = rng() < 0.5 ? -1 : 1;
-      const a = dir + side * lerp(0.5, 1.1, rng());
-      const len = lerp(16, 30, rng()) * (1 - t * 0.4);
-      const shade = Math.round(lerp(150, 245, rng()));
-      ctx.strokeStyle = `rgb(${shade},${shade},${shade})`;
-      ctx.lineWidth = lerp(2.5, 4, rng());
-      ctx.beginPath();
-      ctx.moveTo(bx, by);
-      ctx.lineTo(bx + Math.cos(a) * len, by + Math.sin(a) * len);
-      ctx.stroke();
-    }
   }
   return finishTexture(canvas);
 }
@@ -193,6 +164,42 @@ function tiltDir(dir: THREE.Vector3, tilt: number, az: number): THREE.Vector3 {
   return dir.clone().multiplyScalar(Math.cos(tilt)).add(perp.multiplyScalar(Math.sin(tilt))).normalize();
 }
 
+/** The dark dashes and scars on a birch's white bark, lying round the two lengths of its trunk. */
+function birchMarks(low: THREE.BufferGeometry, high: THREE.BufferGeometry, seed: number): THREE.BufferGeometry {
+  const own = createRng(Math.floor(seed * 1e6));
+  const pos: number[] = [];
+  const nrm: number[] = [];
+  for (const [g, n] of [[low, 24], [high, 17]] as const) {
+    // (Each length is an open tube: a ring of points at its top, then the same ring at its foot.)
+    const P = g.attributes.position;
+    const ring = P.count / 2;
+    const v = (i: number) => new THREE.Vector3().fromBufferAttribute(P, i);
+    const axis = (off: number) => { const c = new THREE.Vector3(); for (let i = 0; i < ring - 1; i++) c.add(v(off + i)); return c.divideScalar(ring - 1); };
+    const [top, foot] = [axis(0), axis(ring)];
+    for (let k = 0; k < n; k++) {
+      const i = Math.floor(own() * (ring - 1));
+      const t = own();
+      const at = (u: number, w: number) => v(i).lerp(v(ring + i), w).lerp(v(i + 1).lerp(v(ring + i + 1), w), u);
+      const [u0, u1] = [own() * 0.45, 0.6 + own() * 0.4];
+      const mid = top.clone().lerp(foot, t);
+      const lift = (p: THREE.Vector3) => p.addScaledVector(p.clone().sub(mid).normalize(), 0.006);
+      const h = lerp(0.01, 0.045, own() * own());
+      const [a, b, c, d] = [lift(at(u0, t)), lift(at((u0 + u1) / 2, t - h)), lift(at(u1, t)), lift(at((u0 + u1) / 2, t + h * 0.7))];
+      const out = b.clone().sub(mid).setY(0).normalize();
+      for (const q of [a, d, c, a, c, b]) {
+        pos.push(q.x, q.y, q.z);
+        nrm.push(out.x, out.y, out.z);
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(new Array(pos.length).fill(0.13), 3));
+  g.setIndex(Array.from({ length: pos.length / 3 }, (_, i) => i));
+  return g;
+}
+
 interface BroadleafOpts {
   birch: boolean;
   lod: Lod;
@@ -244,6 +251,8 @@ function buildBroadleaf(rng: Rng, o: BroadleafOpts): Archetype {
   const lean = tiltDir(UP, lerp(0, 0.12, rng()), rng() * Math.PI * 2);
   grow(new THREE.Vector3(0, -0.2, 0), lean, trunkLen, trunkRad, 0);
 
+  if (o.birch && o.lod === 'near') wood.push(birchMarks(wood[0], wood[1], trunkLen));
+
   const crownCenter = tips.reduce((acc, t) => acc.add(t), new THREE.Vector3()).divideScalar(tips.length);
   const crownRadius = Math.max(...tips.map((t) => t.distanceTo(crownCenter))) + 0.9;
 
@@ -263,65 +272,92 @@ function buildBroadleaf(rng: Rng, o: BroadleafOpts): Archetype {
   return { parts };
 }
 
+/**
+ * A spruce: whorls of boughs up a straight trunk, each bough dipping and then lifting at its tip,
+ * with sprays combed forward along both sides. A dark core keeps the light from shining through.
+ */
 function buildPine(rng: Rng, lod: Lod): Archetype {
+  const near = lod === 'near';
   const height = lerp(8, 11, rng());
-  const wood = [woodSegment(new THREE.Vector3(0, -0.2, 0), new THREE.Vector3(0, height * 0.92, 0), 0.26, 0.05, lod === 'near' ? 6 : 4)];
+  const own = createRng(Math.floor(height * 1e6));
+  // (As many draws as the older drawing took, so that every tree of the forest still stands where it stood.)
+  for (let i = 0; i < (near ? 6 * 38 : 5 * 26); i++) rng();
+  if (near) leafCards(rng, Array.from({ length: 36 }, () => ({ center: new THREE.Vector3(), radius: 0, count: 1, size: 0 })), new THREE.Vector3(), 1);
 
-  // Layered, drooping, jagged tiers: the classic storybook fir.
-  const tiers = lod === 'near' ? 6 : 5;
-  const base = height * 0.16;
-  const span = height - base;
+  const wood = [woodSegment(new THREE.Vector3(0, -0.2, 0), new THREE.Vector3(0, height * 0.95, 0), 0.26, 0.03, near ? 6 : 4)];
   const pos: number[] = [];
+  const nrm: number[] = [];
   const col: number[] = [];
-  const idx: number[] = [];
-  const tufts: { center: THREE.Vector3; radius: number; count: number; size: number }[] = [];
-  const rimN = lod === 'near' ? 18 : 12;
-  for (let t = 0; t < tiers; t++) {
-    const k = t / tiers;
-    const radius = lerp(2.5, 0.7, Math.pow(k, 0.9)) * lerp(0.9, 1.1, rng());
-    const yTop = base + span * (k + 1.25 / tiers);
-    const yRim = base + span * k - radius * 0.18;
-    const top = pos.length / 3;
-    pos.push(0, Math.min(yTop, height), 0);
-    col.push(1, 1, 1);
-    const twist = rng() * Math.PI * 2;
-    for (let i = 0; i < rimN; i++) {
-      const a = twist + (i / rimN) * Math.PI * 2;
-      const jag = i % 2 === 0 ? lerp(0.95, 1.12, rng()) : lerp(0.72, 0.85, rng());
-      const r = radius * jag;
-      const droop = (i % 2 === 0 ? 0 : 0.18) + rng() * 0.12;
-      // Mid ring bulges the skirt outward so tiers look soft and full.
-      pos.push(Math.cos(a) * r * 0.55, lerp(yRim, yTop, 0.5) + 0.12, Math.sin(a) * r * 0.55);
-      col.push(0.92, 0.92, 0.92);
-      pos.push(Math.cos(a) * r, yRim - droop, Math.sin(a) * r);
-      col.push(0.66, 0.66, 0.66);
-      if (lod === 'near' && i % 3 === 0) {
-        tufts.push({ center: new THREE.Vector3(Math.cos(a) * r * 0.85, yRim + 0.05, Math.sin(a) * r * 0.85), radius: 0.25, count: 1, size: 0.9 });
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  const tri = (p: THREE.Vector3[], n: THREE.Vector3, s: number[]) => {
+    const flip = a.subVectors(p[1], p[0]).cross(b.subVectors(p[2], p[0])).dot(n) < 0;
+    for (const i of flip ? [0, 2, 1] : [0, 1, 2]) {
+      pos.push(p[i].x, p[i].y, p[i].z);
+      nrm.push(n.x, n.y, n.z);
+      // (New growth at the tips is a yellower green.)
+      col.push(s[i] * (s[i] > 0.95 ? 1.06 : 1), s[i], s[i] * 0.92);
+    }
+  };
+  const low = height * 0.09;
+  const widest = height * lerp(0.25, 0.3, own());
+  const reach = (y: number) => widest * Math.pow(Math.max(0, 1 - (y - low) / (height - low)), 0.88) * Math.min(1, 0.82 + ((y - low) / height) * 1.6) + 0.2;
+  // The core.
+  const sides = near ? 8 : 6;
+  const core = (y: number, f: number, i: number) => {
+    const az = (i / sides) * Math.PI * 2;
+    return new THREE.Vector3(Math.cos(az) * reach(y) * f, y, Math.sin(az) * reach(y) * f);
+  };
+  for (let i = 0; i < sides; i++) {
+    const az = ((i + 0.5) / sides) * Math.PI * 2;
+    const n = new THREE.Vector3(Math.cos(az), 0.4, Math.sin(az)).normalize();
+    const [p, q] = [core(low + 0.35, 0.5, i), core(low + 0.35, 0.5, i + 1)];
+    tri([p, q, new THREE.Vector3(0, height * 0.94, 0)], n, [0.34, 0.34, 0.42]);
+  }
+  const whorls = near ? 17 : 10;
+  let turn = own() * 6;
+  for (let w = 0; w < whorls; w++) {
+    // Whorls crowd together toward the top.
+    const f = Math.pow((w + 0.2) / whorls, 0.92);
+    const y0 = lerp(low, height * 0.955, f);
+    const n = near ? Math.round(lerp(9, 5, f)) : Math.round(lerp(7, 4, f));
+    turn += 0.7 + own();
+    for (let i = 0; i < n; i++) {
+      const az = turn + ((i + (own() - 0.5) * 0.5) / n) * Math.PI * 2;
+      const L = reach(y0) * lerp(0.82, 1.14, own());
+      const out = new THREE.Vector3(Math.cos(az), 0, Math.sin(az));
+      const side = new THREE.Vector3(-out.z, 0, out.x);
+      const y = y0 + (own() - 0.5) * 0.25;
+      const dip = lerp(0.5, 0.05, f) * lerp(0.8, 1.2, own());
+      const spine = (t: number) => out.clone().multiplyScalar(L * t).setY(y + L * (-dip * t + 0.42 * dip * t * t * t) + (1 - t) * 0.1);
+      const up = new THREE.Vector3(out.x * 0.55, 1, out.z * 0.55).normalize();
+      const shade = (t: number) => lerp(0.4, 1.04, Math.pow(t, 1.1)) * lerp(0.92, 1.06, f);
+      const rows = near ? 4 : 1;
+      for (let j = 0; j < rows; j++) {
+        const t = near ? 0.22 + j * 0.18 : 0.42;
+        const wid = (near ? 0.36 : 0.44) * L * (1.12 - t * 0.7);
+        for (const s of [-1, 1]) {
+          const tip = spine(Math.min(0.98, t + (near ? 0.24 : 0.3))).addScaledVector(side, s * wid * lerp(0.85, 1.15, own()));
+          tip.y -= wid * 0.28;
+          tri([spine(t - 0.13), tip, spine(t + 0.13)], up.clone().addScaledVector(side, s * 0.45).normalize(), [shade(t - 0.13), shade(Math.min(1, t + 0.3)), shade(t + 0.1)]);
+        }
       }
-    }
-    for (let i = 0; i < rimN; i++) {
-      const j = (i + 1) % rimN;
-      const m0 = top + 1 + i * 2;
-      const r0 = m0 + 1;
-      const m1 = top + 1 + j * 2;
-      const r1 = m1 + 1;
-      idx.push(top, m1, m0, m0, m1, r1, m0, r1, r0);
+      const e = spine(near ? 0.62 : 0.4);
+      const wd = L * (near ? 0.1 : 0.16);
+      tri([e.clone().addScaledVector(side, -wd), spine(1.04), e.clone().addScaledVector(side, wd)], up, [shade(0.6), 1.12, shade(0.6)]);
     }
   }
-  const skirt = new THREE.BufferGeometry();
-  skirt.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  skirt.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  skirt.setIndex(idx);
-  skirt.computeVertexNormals();
-
-  const parts: Part[] = [
-    { geometry: mergeGeometries(wood), kind: 'wood' },
-    { geometry: skirt, kind: 'skirt' },
-  ];
-  if (tufts.length) {
-    parts.push({ geometry: leafCards(rng, tufts, new THREE.Vector3(0, height * 0.45, 0), height * 0.5), kind: 'needle' });
+  // The leading shoot.
+  for (let i = 0; i < 3; i++) {
+    const az = i * 2.1;
+    const s = new THREE.Vector3(Math.cos(az), 0, Math.sin(az));
+    tri([s.clone().multiplyScalar(0.09).setY(height * 0.93), s.clone().multiplyScalar(-0.05).setY(height * 0.93), new THREE.Vector3(0, height * 1.005, 0)], new THREE.Vector3(-s.z, 0.3, s.x).normalize(), [0.8, 0.8, 1.1]);
   }
-  return { parts };
+  const boughs = new THREE.BufferGeometry();
+  boughs.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  boughs.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+  boughs.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  return { parts: [{ geometry: mergeGeometries(wood), kind: 'wood' }, { geometry: boughs, kind: 'boughs' }] };
 }
 
 function buildBush(rng: Rng): Archetype {
@@ -375,7 +411,7 @@ function woodMaterial(): THREE.MeshLambertMaterial {
   return mat;
 }
 
-function skirtMaterial(): THREE.MeshLambertMaterial {
+function boughMaterial(): THREE.MeshLambertMaterial {
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
   addWind(mat, `clamp(position.y / ${TREE_REF_HEIGHT.toFixed(1)}, 0.0, 1.0)`, undefined, TREE_SWAY);
   return mat;
@@ -388,7 +424,7 @@ export const BARK: Record<TreeKind, string> = { broadleaf: '#6e4c34', birch: '#e
 export function oneTree(kind: TreeKind, seed: number, foliage: string, lod: Lod = 'near'): THREE.Group {
   const rng = createRng(seed);
   const arch = kind === 'pine' ? buildPine(rng, lod) : kind === 'bush' ? buildBush(rng) : buildBroadleaf(rng, { birch: kind === 'birch', lod });
-  const mats = { wood: woodMaterial, leaf: () => foliageMaterial(leafClusterTexture(rng)), needle: () => foliageMaterial(needleTexture(rng)), skirt: skirtMaterial };
+  const mats = { wood: woodMaterial, leaf: () => foliageMaterial(leafClusterTexture(rng)), boughs: boughMaterial };
   const group = new THREE.Group();
   for (const part of arch.parts) {
     // (Instanced, as in the forest: the wind bends each instance about its own foot.)
@@ -496,12 +532,10 @@ export function createForest(ground: Ground, palette: SeasonPalette, seed: numbe
   // Build one InstancedMesh per archetype part.
   const group = new THREE.Group();
   const leafTex = leafClusterTexture(rng);
-  const needleTex = needleTexture(rng);
   const mats = {
     wood: woodMaterial(),
     leaf: foliageMaterial(leafTex),
-    needle: foliageMaterial(needleTex),
-    skirt: skirtMaterial(),
+    boughs: boughMaterial(),
   };
   for (const [sp, perArchetype] of sets) {
     const isNear = sp === bushes || Object.values(speciesByLod.near).includes(sp);
