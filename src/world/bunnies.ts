@@ -1,5 +1,6 @@
 import { TAU, figure, leapHeight } from '../core/movement';
 import * as THREE from 'three';
+import { photoSurface } from '../render/surface';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ball, loft, speckle, tinted, type Spot } from './loft';
@@ -37,6 +38,7 @@ export function buildBunny(coat: { coat: string; belly: string }, baby: boolean,
   const fur = (s: Spot, share = 0.32) => (speckle(s.x, s.y, s.z, share) ? ticked : c);
   const inner = new THREE.Color(pale ? '#eebcb8' : '#c79f8c');
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  photoSurface(mat, 'fur');
 
   const torsoGeo = mergeGeometries([
     // Hunched: high over the haunches, lower at the shoulders.

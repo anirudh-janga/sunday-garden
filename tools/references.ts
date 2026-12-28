@@ -12,7 +12,7 @@ const flowers = new Map(SPECIES.map((s) => [s.id, s]));
 const OTHERS: [string, RegExp][] = [
   ['Climbers', /^vine-/], ['Trees and bushes', /^(tree-|leaf-)/], ['Meadow, lawn, water and what blows about', /^(clover|mushrooms|reeds|meadow-|drift-|lawn|pond|stone-shore)/],
   ['Things people make', /^(cottage|gazebo|bench|bridge|fence-|birdhouse|lantern|flag$|chimes|path|boulder)/],
-  ['Butterflies', /^butterfly-/], ['Bees, dragonflies and glow-worms', /^(bee|dragonfly|fireflies)/], ['Birds', /^(bird|hummingbird|duck)/], ['Rabbit and koi', /^(bunny|fish)/],
+  ['Butterflies', /^butterfly-/], ['Bees, dragonflies and glow-worms', /^(bee|dragonfly|fireflies)/], ['Birds', /^(bird|hummingbird|duck)/], ['Rabbit and koi', /^(bunny|fish)/], ['Surfaces', /^surface-/],
 ];
 const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/([_*[\]<>])/g, '\\$1');
 const table = (title: string, rows: [string, Picture][]) =>

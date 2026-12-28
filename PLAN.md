@@ -9,6 +9,7 @@ moves and by what maths, and the code that draws it. The game reads the same fil
 |---|---|---|
 | Pictures, with makers and licences | `references/` | The catalogue, beside each object |
 | Petals and leaves cut from photographs | `assets/petals/` | `src/render/petalSheet.ts` |
+| Stone, wood, bark, fur and feathers cut from photographs | `assets/surfaces/` | `src/render/surface.ts` |
 | Figures and maths of movement | `assets/movement/movement.json` | `src/core/movement.ts`, then each creature and plant |
 | Size, form and colour of each flower | `src/world/species/` | `src/world/flowers.ts` |
 
@@ -18,6 +19,7 @@ moves and by what maths, and the code that draws it. The game reads the same fil
 - 324 are checked against a photograph; 1 still without one (free photo libraries were turning requests away).
 - 5 flowers have petals cut from their photograph. The rest are shaped by hand from theirs, and most of those wear the veins of a photographed petal (hibiscus for broad petals, sunflower for slim ones).
 - Most flowering plants wear leaf veins cut from one of three photographs (broad, smooth, or straight-veined), in their own outline and green.
+- Stones, walls, timber, tree trunks, bunnies, ducks and songbirds wear the grain of a photograph (granite, boards, oak bark, fur, feathers) over their own shapes and colours. Butterflies, bees, dragonflies, hummingbirds and fish are still drawn by hand.
 - **Next:** the petals of more flowers, and a picture for what has none.
 
 Wings that beat faster than a screen can show are drawn slower, or they would seem to stand still:
@@ -1373,11 +1375,11 @@ knowledge, not looked up.
 
 - **Footbridge** (`bridge`): life size, judged by eye
   - Look: Plank deck, simple log posts and rails, stepping up onto it. Picture: [bridge](references/pictures/bridge.jpg).
-  - Movement: Bends with each gust as it passes over.
+  - Movement: Stands still.
   - Code: [src/game/bridgeBuilder.ts](src/game/bridgeBuilder.ts)
 - **Stone path** (`path`): life size, judged by eye
   - Look: Flat stones of every size and shape, turf and earth showing between them. Picture: [path](references/pictures/path.jpg).
-  - Movement: Bends with each gust as it passes over.
+  - Movement: Stands still.
   - Code: [src/world/stones.ts](src/world/stones.ts)
 - **Pond** (`pond`): as large as it is dug
   - Look: Dark still water, reeds crowding the edge, trees mirrored. Picture: [pond](references/pictures/pond.jpg).
@@ -1392,15 +1394,15 @@ knowledge, not looked up.
 
 - **Stepping stone** (`stone-step`): life size, judged by eye
   - Look: Flat stones of every size and shape, turf and earth showing between them. Picture: [path](references/pictures/path.jpg) (shared).
-  - Movement: Bends with each gust as it passes over.
+  - Movement: Stands still.
   - Code: [src/world/stones.ts](src/world/stones.ts)
 - **Shore stone** (`stone-shore`): life size, judged by eye
   - Look: Rounded, uneven stones tumbled along the bank down into the water. Picture: [stone-shore](references/pictures/stone-shore.jpg).
-  - Movement: Bends with each gust as it passes over.
+  - Movement: Stands still.
   - Code: [src/world/stones.ts](src/world/stones.ts)
 - **Boulder** (`boulder`): life size, judged by eye
   - Look: A rounded back, patched with pale lichen, moss creeping up from below. Picture: [boulder](references/pictures/boulder.jpg).
-  - Movement: Bends with each gust as it passes over.
+  - Movement: Stands still.
   - Code: [src/world/boulders.ts](src/world/boulders.ts)
 
 # The maths of movement

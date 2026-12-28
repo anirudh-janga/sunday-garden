@@ -1,5 +1,6 @@
 import { drawnTurn, figure, songbirdBeat, TAU } from '../core/movement';
 import * as THREE from 'three';
+import { photoSurface } from '../render/surface';
 import { rehearse } from '../render/warm';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ball, foldWing, limb, loft, tinted, vane, type Spot } from './loft';
@@ -78,6 +79,7 @@ export function buildBird(kind: Kind, rng: () => number) {
   const C = LEG + 0.04;
   const T = kind.tail;
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  photoSurface(mat, 'feather', 0.45);
   const body = loft(
     [[-0.07, C - 0.004, 0.006, 0.005], [-0.052, C - 0.003, 0.02, 0.017], [-0.022, C - 0.002, 0.038, 0.037], [0.014, C + 0.003, 0.044, 0.045], [0.04, C + 0.015, 0.036, 0.038], [0.056, C + 0.03, 0.014, 0.018]],
     kind.body, { sides: 28, detail: 7, soft: true },

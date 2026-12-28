@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { lerp } from '../../core/random';
+import { WOOD, elsewhere } from '../../render/surface';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
@@ -12,6 +13,11 @@ export class Kit {
   private readonly pos: number[] = [];
   private readonly nor: number[] = [];
   private readonly col: number[] = [];
+  private readonly skin: number[] = [];
+  /** What's being built: timber (which way it runs), or stone, plaster and tile (how rough: 0 to 1). See `render/surface.ts`. */
+  private run: THREE.Vector3 | null = null;
+  private rough = 0.45;
+  private at: [number, number] = [0, 0];
   private readonly ab = V();
   private readonly ac = V();
   private readonly n = V();
@@ -33,7 +39,15 @@ export class Kit {
   }
 
   private push(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, color: THREE.Color) {
+    const n = this.n;
     for (const p of [a, b, c]) {
+      if (this.run) {
+        this.skin.push(p.dot(this.run) + this.at[0], p.dot(this.ab.crossVectors(n, this.run)) + this.at[1], WOOD);
+      } else {
+        const [x, y, z] = [Math.abs(n.x), Math.abs(n.y), Math.abs(n.z)];
+        const [u, v] = y > x && y > z ? [p.x, p.z] : x > z ? [p.z, p.y] : [p.x, p.y];
+        this.skin.push(u + this.at[0], v + this.at[1], this.rough);
+      }
       this.pos.push(p.x, p.y, p.z);
       this.nor.push(this.n.x, this.n.y, this.n.z);
       this.col.push(color.r, color.g, color.b);
@@ -98,6 +112,8 @@ export class Kit {
     const len = d.length();
     if (len < 1e-4) return;
     d.divideScalar(len);
+    this.run = d.clone();
+    this.at = elsewhere();
     const ref = Math.abs(d.y) < 0.9 ? V(0, 1, 0) : V(1, 0, 0);
     const p1 = V().crossVectors(d, ref).normalize();
     const p2 = V().crossVectors(d, p1).normalize();
@@ -134,6 +150,8 @@ export class Kit {
     const end = (ring: THREE.Vector3[], dir: THREE.Vector3, col: THREE.Color) => this.quad(ring[0], ring[1], ring[2], ring[3], col, dir);
     end(rings[0], V().copy(d).negate(), tones[0]);
     end(rings[segs], d, color.clone().lerp(new THREE.Color('#d9c9a8'), 0.25)); // the sawn end, paler
+    this.run = null;
+    this.at = [0, 0];
   }
 
   /**
@@ -142,6 +160,14 @@ export class Kit {
    * (the others are hidden, or too far to see).
    */
   stone(rng: () => number, cx: number, cy: number, cz: number, w: number, h: number, d: number, color: THREE.Color, opts: { yaw?: number; faces?: 'all' | 'front'; out?: THREE.Vector3 } = {}) {
+    this.rough = 1;
+    this.at = elsewhere();
+    this.shape(rng, cx, cy, cz, w, h, d, color, opts);
+    this.rough = 0.45;
+    this.at = [0, 0];
+  }
+
+  private shape(rng: () => number, cx: number, cy: number, cz: number, w: number, h: number, d: number, color: THREE.Color, opts: { yaw?: number; faces?: 'all' | 'front'; out?: THREE.Vector3 }) {
     const yaw = (opts.yaw ?? 0) + (rng() - 0.5) * 0.14;
     const c = Math.cos(yaw);
     const s = Math.sin(yaw);
@@ -186,6 +212,7 @@ export class Kit {
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nor, 3));
     g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3));
+    g.setAttribute('aSkin', new THREE.Float32BufferAttribute(this.skin, 3));
     return g;
   }
 

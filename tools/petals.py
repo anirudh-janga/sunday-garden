@@ -180,9 +180,10 @@ print(len(out), 'cut;', os.path.getsize(os.path.join(HERE, 'petals.webp')) // 10
 pictures = json.load(open(os.path.join(HERE, '..', '..', 'references', 'pictures.json')))
 DEED = {'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/', 'public domain': ''}
 rows = []
-for name in sorted({c['from'] for c in spec['cuts'].values()}):
+surfaces = json.load(open(os.path.join(HERE, '..', 'surfaces', 'cuts.json')))
+for name in sorted({c['from'] for s in (spec, surfaces) for c in s['cuts'].values()}):
     p = pictures[name]
     if p['licence'] not in DEED: sys.exit(f"{name}: {p['licence']} can't be cut from")
     rows.append(f"{p['shows']}\n  by {p['by']}, {p['licence']} {DEED[p['licence']]}\n  https://www.inaturalist.org/observations/{p['page']}\n")
 open(os.path.join(HERE, '..', '..', 'public', 'photo-credits.txt'), 'w').write(
-    'Photographs in Sunday Garden\n\nThe plants wear petals and leaves cut from these photographs. Each was cut out, laid flat, evened in light and recoloured.\n\n' + '\n'.join(rows))
+    'Photographs in Sunday Garden\n\nThe plants wear petals and leaves cut from these photographs, and the stone, wood, bark, fur and feathers of the garden come from the last few. Each was cut out, laid flat, evened in light and recoloured.\n\n' + '\n'.join(rows))

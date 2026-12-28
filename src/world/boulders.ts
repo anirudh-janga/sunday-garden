@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { photoSurface } from '../render/surface';
 import { addWet } from '../render/wet';
 import { touch, tintable } from '../render/touch';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -134,6 +135,7 @@ export class Boulders {
         );
     };
     addWet(mat, 0.7);
+    photoSurface(mat, 'stone');
     for (let k = 0; k < SHAPES; k++) {
       const geo = boulderGeometry(4100 + k * 37);
       geo.setAttribute('aMossStart', new THREE.InstancedBufferAttribute(new Float32Array(CAPACITY).fill(1e9), 1));

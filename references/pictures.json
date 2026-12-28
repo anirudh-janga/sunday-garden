@@ -2478,5 +2478,45 @@
   "by": "NASA",
   "licence": "Public domain",
   "look": "Held along one side only; the cloth hangs in folds from the upper corner"
+ },
+ "surface-stone": {
+  "photo": "536154180.jpg",
+  "page": 297696071,
+  "shows": "Rhizocarpon geographicum",
+  "by": "zebedeugalinha",
+  "licence": "CC BY 4.0",
+  "look": "Granite: fine pale grain, patches of dark lichen"
+ },
+ "surface-wood": {
+  "photo": "195844687.jpeg",
+  "page": 116036042,
+  "shows": "Weathered boards (under a find from a bird, Aves)",
+  "by": "lukemcooo",
+  "licence": "CC BY 4.0",
+  "look": "Boards: close, even rings and a few long cracks that follow them"
+ },
+ "surface-bark": {
+  "photo": "597738805.jpg",
+  "page": 329722786,
+  "shows": "Quercus alba",
+  "by": "micah_lee",
+  "licence": "CC BY 4.0",
+  "look": "Oak bark: long upright ridges, broken across into plates"
+ },
+ "surface-fur": {
+  "photo": "547264500.jpg",
+  "page": 303620022,
+  "shows": "Sylvilagus floridanus",
+  "by": "aparrot1",
+  "licence": "CC0",
+  "look": "Fur: short hairs, dark and pale together, all lying back along the body"
+ },
+ "surface-feather": {
+  "photo": "252474995.jpg",
+  "page": 146800961,
+  "shows": "Anas diazi × platyrhynchos",
+  "by": "tristanmcknight",
+  "licence": "CC BY 4.0",
+  "look": "Feathers: each with a dark middle and a pale edge, overlapping toward the tail"
  }
 }
