@@ -1,0 +1,24 @@
+{
+  "reviewId": "two",
+  "contextId": "blind_two",
+  "model": "gpt",
+  "version": "6.2-sol",
+  "kind": "vision",
+  "inputDigest": "801bfae9a8d7df7b46abf8dc37da07f094cb007732159f60fccc386702b96b89",
+  "imagesReadable": true,
+  "scoresA": {"fidelity":2,"silhouetteScale":3,"materialsLight":2,"motionAttachment":3,"playReadability":"inapplicable"},
+  "scoresB": {"fidelity":2,"silhouetteScale":1,"materialsLight":2,"motionAttachment":0,"playReadability":"inapplicable"},
+  "observations": [
+    {"side":"A","panel":"gust","location":"Upper third, head and upper stem in Rest, Peak, and Settle","detail":"The yellow domed disk and white rays read as a daisy. The stem reaches the head in each displayed pose. The peak head sits modestly lower than at rest, and the settle pose is close to rest."},
+    {"side":"A","panel":"gust","location":"Lower half, stem and basal leaves across the strip","detail":"The rosette remains in the same place while the upper stem and attached head shift slightly. The leaf veins and stippled yellow disk stay easy to read in the studio lighting."},
+    {"side":"B","panel":"gust","location":"Upper third, directly below the white bloom in all five frames","detail":"A gray gap separates the bloom from the blunt green stem tip at Rest, Rise, Peak, Release, and Settle. Both parts remain visible and the discontinuity breaks the plant silhouette."},
+    {"side":"B","panel":"gust","location":"Yellow disk, white rays and basal leaves across the strip","detail":"The dome and light rays retain daisy identity, and the leaf veins retain their contrast with the background. The petals look more angular and pointed than the reference."}
+  ],
+  "defects": [
+    {"side":"B","critical":true,"detail":"The flower head floats visibly above the stem in every sampled pose."}
+  ],
+  "preferred":"A",
+  "confidence":"high",
+  "uncertain":false,
+  "improvement":{"axis":"fidelity","panel":"gust","location":"Rest and Peak, outer white ray tips around the disk","detail":"Round and broaden some of the narrow pointed tips and vary their overlap to reflect the reference's fuller, more irregular white rays."}
+}

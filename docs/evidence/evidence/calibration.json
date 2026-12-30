@@ -1,0 +1,31 @@
+{
+  "id": "evidence",
+  "subject": "daisy",
+  "base": {
+    "sha": "ad5653b5ee94357d97ea041a15137aaa4fd6695f",
+    "panels": {
+      "gust": "docs/evidence/gust/clear/contact-sheet.png"
+    }
+  },
+  "candidate": {
+    "sha": "ad5653b5ee94357d97ea041a15137aaa4fd6695f",
+    "panels": {
+      "gust": "docs/evidence/gust/negative/contact-sheet.png"
+    }
+  },
+  "reference": {
+    "daisy": "references/pictures/daisy.jpg"
+  },
+  "axes": {
+    "fidelity": "required",
+    "silhouetteScale": "required",
+    "materialsLight": "required",
+    "motionAttachment": "required",
+    "playReadability": "inapplicable"
+  },
+  "checks": {
+    "numeric": "fail",
+    "functional": "pass"
+  },
+  "savings": []
+}

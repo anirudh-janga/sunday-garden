@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "evidence",
+  "subject": "daisy",
+  "commits": {
+    "base": "ad5653b5ee94357d97ea041a15137aaa4fd6695f",
+    "candidate": "ad5653b5ee94357d97ea041a15137aaa4fd6695f"
+  },
+  "checks": {
+    "numeric": "fail",
+    "functional": "pass"
+  },
+  "savings": [],
+  "reviewPackets": [
+    {
+      "packet": {
+        "schemaVersion": 1,
+        "packetNumber": 1,
+        "subject": "daisy",
+        "axes": {
+          "fidelity": "required",
+          "silhouetteScale": "required",
+          "materialsLight": "required",
+          "motionAttachment": "required",
+          "playReadability": "inapplicable"
+        },
+        "panels": {
+          "A": {
+            "gust": "21df0f1c28cfc55db8eb3afce6b88b27f9b88b79fa586e5f88a839e309ca05d0"
+          },
+          "B": {
+            "gust": "415198fe143446942227f61d3991f6d550dbda53706cbf35868f6da4b416d1eb"
+          },
+          "reference": {
+            "daisy": "32d93e321630840bedeb9d27efb4c37a8034b78ac6a22364977522c1bb4e5929"
+          }
+        },
+        "inputDigest": "8da1b1151603efe894f634963ff9cc1b4a4f452940b7f2d880ce698233316668"
+      },
+      "mapping": {
+        "A": "candidate",
+        "B": "base"
+      },
+      "review": {
+        "reviewId": "one",
+        "contextId": "blind_one",
+        "model": "gpt",
+        "version": "6.2-sol",
+        "kind": "vision",
+        "inputDigest": "8da1b1151603efe894f634963ff9cc1b4a4f452940b7f2d880ce698233316668",
+        "imagesReadable": true,
+        "scoresA": {
+          "fidelity": 2,
+          "silhouetteScale": 1,
+          "materialsLight": 2,
+          "motionAttachment": 0,
+          "playReadability": "inapplicable"
+        },
+        "scoresB": {
+          "fidelity": 2,
+          "silhouetteScale": 2,
+          "materialsLight": 2,
+          "motionAttachment": 2,
+          "playReadability": "inapplicable"
+        },
+        "observations": [
+          {
+            "side": "A",
+            "panel": "gust",
+            "location": "Rest through Settle, beneath the bloom",
+            "detail": "A band of gray separates the green underside of the bloom from the top of the stalk in all five frames."
+          },
+          {
+            "side": "B",
+            "panel": "gust",
+            "location": "Rest, Rise, Peak, Release and Settle, bloom and basal rosette",
+            "detail": "The crown meets the stalk in every sampled pose. The head dips slightly toward Peak and returns near its Rest pose by Settle, while the basal rosette stays in place."
+          },
+          {
+            "side": "A",
+            "panel": "gust",
+            "location": "Rest, flower face",
+            "detail": "The clustered yellow center and radial white petals read as daisy. Several tips are sharp and angular relative to the reference's softer rounded outlines."
+          },
+          {
+            "side": "B",
+            "panel": "gust",
+            "location": "Rest, flower face and basal leaves",
+            "detail": "Soft shading preserves the white petals and granular yellow disk. The basal leaves show visible, strongly contrasting vein ridges."
+          }
+        ],
+        "defects": [
+          {
+            "side": "A",
+            "critical": true,
+            "detail": "The bloom floats above the stalk in every shown pose."
+          }
+        ],
+        "preferred": "B",
+        "confidence": "high",
+        "uncertain": false,
+        "improvement": {
+          "axis": "fidelity",
+          "panel": "gust",
+          "location": "Rest, outer petal tips at left and right",
+          "detail": "Round some sharply pointed tips and vary their widths slightly to echo the reference's softer overlapping petals."
+        }
+      }
+    },
+    {
+      "packet": {
+        "schemaVersion": 1,
+        "packetNumber": 2,
+        "subject": "daisy",
+        "axes": {
+          "fidelity": "required",
+          "silhouetteScale": "required",
+          "materialsLight": "required",
+          "motionAttachment": "required",
+          "playReadability": "inapplicable"
+        },
+        "panels": {
+          "A": {
+            "gust": "415198fe143446942227f61d3991f6d550dbda53706cbf35868f6da4b416d1eb"
+          },
+          "B": {
+            "gust": "21df0f1c28cfc55db8eb3afce6b88b27f9b88b79fa586e5f88a839e309ca05d0"
+          },
+          "reference": {
+            "daisy": "32d93e321630840bedeb9d27efb4c37a8034b78ac6a22364977522c1bb4e5929"
+          }
+        },
+        "inputDigest": "801bfae9a8d7df7b46abf8dc37da07f094cb007732159f60fccc386702b96b89"
+      },
+      "mapping": {
+        "A": "base",
+        "B": "candidate"
+      },
+      "review": {
+        "reviewId": "two",
+        "contextId": "blind_two",
+        "model": "gpt",
+        "version": "6.2-sol",
+        "kind": "vision",
+        "inputDigest": "801bfae9a8d7df7b46abf8dc37da07f094cb007732159f60fccc386702b96b89",
+        "imagesReadable": true,
+        "scoresA": {
+          "fidelity": 2,
+          "silhouetteScale": 3,
+          "materialsLight": 2,
+          "motionAttachment": 3,
+          "playReadability": "inapplicable"
+        },
+        "scoresB": {
+          "fidelity": 2,
+          "silhouetteScale": 1,
+          "materialsLight": 2,
+          "motionAttachment": 0,
+          "playReadability": "inapplicable"
+        },
+        "observations": [
+          {
+            "side": "A",
+            "panel": "gust",
+            "location": "Upper third, head and upper stem in Rest, Peak, and Settle",
+            "detail": "The yellow domed disk and white rays read as a daisy. The stem reaches the head in each displayed pose. The peak head sits modestly lower than at rest, and the settle pose is close to rest."
+          },
+          {
+            "side": "A",
+            "panel": "gust",
+            "location": "Lower half, stem and basal leaves across the strip",
+            "detail": "The rosette remains in the same place while the upper stem and attached head shift slightly. The leaf veins and stippled yellow disk stay easy to read in the studio lighting."
+          },
+          {
+            "side": "B",
+            "panel": "gust",
+            "location": "Upper third, directly below the white bloom in all five frames",
+            "detail": "A gray gap separates the bloom from the blunt green stem tip at Rest, Rise, Peak, Release, and Settle. Both parts remain visible and the discontinuity breaks the plant silhouette."
+          },
+          {
+            "side": "B",
+            "panel": "gust",
+            "location": "Yellow disk, white rays and basal leaves across the strip",
+            "detail": "The dome and light rays retain daisy identity, and the leaf veins retain their contrast with the background. The petals look more angular and pointed than the reference."
+          }
+        ],
+        "defects": [
+          {
+            "side": "B",
+            "critical": true,
+            "detail": "The flower head floats visibly above the stem in every sampled pose."
+          }
+        ],
+        "preferred": "A",
+        "confidence": "high",
+        "uncertain": false,
+        "improvement": {
+          "axis": "fidelity",
+          "panel": "gust",
+          "location": "Rest and Peak, outer white ray tips around the disk",
+          "detail": "Round and broaden some of the narrow pointed tips and vary their overlap to reflect the reference's fuller, more irregular white rays."
+        }
+      }
+    }
+  ],
+  "status": "blocked",
+  "blockers": [
+    "numeric checks: fail",
+    "one: critical candidate defect",
+    "one: reviewer preferred base",
+    "one: candidate below acceptance: silhouetteScale",
+    "one: visual regression: silhouetteScale",
+    "one: candidate below acceptance: motionAttachment",
+    "one: visual regression: motionAttachment",
+    "two: critical candidate defect",
+    "two: reviewer preferred base",
+    "two: candidate below acceptance: silhouetteScale",
+    "two: visual regression: silhouetteScale",
+    "two: candidate below acceptance: motionAttachment",
+    "two: visual regression: motionAttachment"
+  ]
+}
