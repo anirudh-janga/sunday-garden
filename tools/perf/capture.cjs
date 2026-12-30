@@ -9,6 +9,8 @@ const path = require('node:path');
 const { launch, openCatalogue, inspectEntry } = require('./catalogue.cjs');
 
 const env = process.env;
+const gust = env.GUST === '1';
+const { captureGust, limits, makeContactSheet, verifyGust } = require('./gust.cjs');
 const number = (key, fallback, min, max, integer = false) => {
   const value = Number(env[key] ?? fallback);
   assert(Number.isFinite(value) && value >= min && value <= max && (!integer || Number.isInteger(value)),
@@ -64,27 +66,43 @@ async function main() {
     blank: env.TEST_BLANK === '1',
   };
   assert(['spring', 'summer', 'autumn'].includes(settings.season), 'Unknown season');
-  const output = env.SHOTS ?? 'artifacts/capture';
+  if (gust) {
+    assert(id === 'daisy' && !settings.far && settings.bloom === 1, 'Gust capture requires a near, fully open daisy');
+    assert(env.STEPS === undefined && env.WIND === undefined, 'Gust capture supplies its own steps and wind envelope');
+    delete settings.steps;
+    delete settings.windEnvelope;
+    settings.detach = env.TEST_DETACHED === '1';
+  }
+  const output = env.SHOTS ?? (gust ? 'artifacts/gust' : 'artifacts/capture');
   const started = performance.now();
   const browser = await launch();
   try {
     const images = [];
     const renders = [];
+    const gustFrames = [];
     let comparison;
     for (let repeat = 1; repeat <= 2; repeat++) {
       const { page, errors, ids } = await openCatalogue(browser, {
-        viewport, clean: true, query: `still&captureSeed=${settings.seed}`,
+        viewport, clean: true, query: `still&captureSeed=${settings.seed}${gust ? '&gust' : ''}`,
       });
       assert.deepEqual([...ids].sort(), [...planIds].sort(), 'Catalogue and PLAN.md IDs differ');
       await page.evaluate(() => globalThis.prepareCatalogueCapture());
-      const result = await inspectEntry(page, { id, look: settings.look, zoom: settings.zoom, settings });
+      const series = gust ? await captureGust(page, settings, inspectEntry) : null;
+      const result = series?.initial ?? await inspectEntry(page, { id, look: settings.look, zoom: settings.zoom, settings });
       if (typeof result === 'string') throw Error(result);
       assert(result.visibleFraction >= 0.002, `Blank or near-blank frame for ${id} (${result.visibleFraction * 100}% visible)`);
       assert.match(result.renderer, /SwiftShader/i);
-      images.push(await page.screenshot({ caret: 'hide' }));
+      if (series) {
+        gustFrames.push(series.samples);
+        images.push(...series.images);
+      } else images.push(await page.screenshot({ caret: 'hide' }));
       assert.deepEqual(errors, [], 'Browser errors');
       renders.push(result);
-      if (repeat === 2) comparison = await comparePngs(page, images);
+      if (repeat === 2) {
+        comparison = gust
+          ? await Promise.all(gustFrames[0].map((_, i) => comparePngs(page, [images[i], images[i + series.samples.length]])))
+          : await comparePngs(page, images);
+      }
       await page.context().close();
     }
     await mkdir(output, { recursive: true });
@@ -92,7 +110,7 @@ async function main() {
       ...settings,
       viewport,
       deviceScaleFactor: 1,
-      seconds: settings.fixedStep * settings.steps,
+      ...(gust ? { samples: gustFrames, units: 'meters', limits } : { seconds: settings.fixedStep * settings.steps }),
       node: process.version,
       chromium: browser.version(),
       playwright: require('playwright/package.json').version,
@@ -101,11 +119,19 @@ async function main() {
       elapsedSeconds: (performance.now() - started) / 1000,
     };
     await Promise.all([
-      ...images.map((image, index) => writeFile(path.join(output, `${id}-${index + 1}.png`), image)),
+      ...images.map((image, index) => {
+        const suffix = gust ? `${gustFrames.flat()[index].phase}-${Math.floor(index / gustFrames[0].length) + 1}` : index + 1;
+        return writeFile(path.join(output, `${id}-${suffix}.png`), image);
+      }),
       writeFile(path.join(output, 'settings.json'), JSON.stringify(record, null, 2) + '\n'),
     ]);
     console.log(JSON.stringify(record, null, 2));
-    assert.equal(comparison.maxChannelDelta, 0, 'Repeated captures failed the pixel tolerance');
+    if (gust) {
+      makeContactSheet(output);
+      verifyGust(gustFrames[0]);
+      assert.deepEqual(gustFrames[1], gustFrames[0], 'Repeated gust samples differ');
+      assert(comparison.every(result => result.maxChannelDelta === 0), 'Repeated gust captures failed the pixel tolerance');
+    } else assert.equal(comparison.maxChannelDelta, 0, 'Repeated captures failed the pixel tolerance');
   } finally {
     await browser.close();
   }

@@ -290,6 +290,11 @@ const frame = (t: number) => {
 };
 Object.assign(globalThis, { catalogue: { stage, ENTRIES, LIGHTS, now, choose, wear, light, turnTo, bloom, plant, detail, backdrop } });
 if (capture) {
+  if (query.has('gust')) {
+    Object.assign(globalThis, {
+      prepareDaisyLandmarks: async (detach: boolean) => (await import('./gust')).daisyLandmarks(stage, detach),
+    });
+  }
   // Materials load their atlas asynchronously on the first draw. Wait for the real textures.
   Object.assign(globalThis, { prepareCatalogueCapture: () => Promise.all([petalSheet().ready, prepareSurfaces()]) });
 } else requestAnimationFrame(frame);
