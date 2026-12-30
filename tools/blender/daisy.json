@@ -1,0 +1,23 @@
+{
+  "source": {
+    "repoPath": "references/pictures/daisy.jpg",
+    "sha256": "32d93e321630840bedeb9d27efb4c37a8034b78ac6a22364977522c1bb4e5929",
+    "observation": "https://www.inaturalist.org/observations/147426559",
+    "photo": "https://www.inaturalist.org/photos/253681618",
+    "credit": "Gianni Del Bufalo bygdb",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Traced one visible ray, inferred the hidden base, and painted new color and relief."
+  },
+  "tracePixels": [
+    [369, 272, 281],
+    [400, 267, 284],
+    [431, 262, 286],
+    [464, 253, 291],
+    [499, 254, 297],
+    [537, 260, 299],
+    [573, 267, 302],
+    [602, 273, 295],
+    [619, 281, 281]
+  ],
+  "lengthMeters": 0.074
+}
