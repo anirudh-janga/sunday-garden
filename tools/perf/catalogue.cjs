@@ -9,7 +9,7 @@ function launch() {
   return chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 }
 
-async function openCatalogue(browser, { viewport, clean, query = 'still', observe }) {
+async function openCatalogue(browser, { viewport, clean, query = 'still', observe, port = PORT, host = 'localhost' }) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
   observe?.(page);
   const errors = [];
@@ -17,7 +17,7 @@ async function openCatalogue(browser, { viewport, clean, query = 'still', observ
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text().slice(0, 300));
   });
-  await page.goto(`http://localhost:${PORT}/catalogue.html?${query}`);
+  await page.goto(`http://${host}:${port}/catalogue.html?${query}`);
   await page.waitForFunction(() => globalThis.catalogue, null, { timeout: 60000 });
   if (clean) await page.addStyleTag({ content: '#title,#corner,#controls,#light{display:none!important}' });
   const ids = await page.evaluate(() => catalogue.ENTRIES.map((entry) => entry.id));

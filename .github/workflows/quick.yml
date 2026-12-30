@@ -1,0 +1,92 @@
+name: Focused garden checks
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quick-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  quick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out pull request merge
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Prepare comparable base
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git worktree add --detach .quick-base "$BASE_SHA"
+      - name: Set up Node and lockfile cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            .quick-base/package-lock.json
+      - name: Check plan and select fixtures
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          mkdir -p artifacts/quick
+          node tools/check-plan.mjs
+          node --test tools/perf/quick-plan.test.mjs tools/perf/cost.test.cjs tools/perf/evidence.test.mjs
+          node tools/perf/quick-plan.mjs --base "$BASE_SHA" --head "$GITHUB_SHA" --title="$PR_TITLE" |
+            tee artifacts/quick/selection.json
+      - name: Install and build both revisions
+        run: |
+          {
+            time npm ci
+            time npm run build
+            time npm --prefix .quick-base ci
+            time npm --prefix .quick-base run build
+          } 2>&1 | tee artifacts/quick/build.log
+      - name: Install pinned Chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Compare focused catalogue frames
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > artifacts/quick/head-preview.log 2>&1 &
+          head_preview=$!
+          npm --prefix .quick-base run preview -- --host 127.0.0.1 --port 4174 --strictPort > artifacts/quick/base-preview.log 2>&1 &
+          base_preview=$!
+          trap 'kill "$head_preview" "$base_preview" 2>/dev/null || true' EXIT
+
+          for port in 4173 4174; do
+            ready=false
+            for attempt in {1..30}; do
+              if curl --fail --silent --max-time 2 --output /dev/null "http://127.0.0.1:$port/catalogue.html"; then
+                ready=true
+                break
+              fi
+              sleep 1
+            done
+            if [[ $ready != true ]]; then
+              echo "Catalogue preview failed to start on port $port" >&2
+              exit 1
+            fi
+          done
+
+          node tools/perf/quick-capture.cjs artifacts/quick/selection.json artifacts/quick |
+            tee artifacts/quick/capture.log
+      - name: Upload focused evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quick-${{ github.sha }}
+          path: artifacts/quick/
+          if-no-files-found: warn
+          retention-days: 14
