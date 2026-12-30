@@ -39,11 +39,18 @@ def verify(folder):
     assert math.isclose(length, 0.074, abs_tol=1e-8)
     assert math.isclose(width, 0.014504, abs_tol=1e-8)
     for a, b, c in triangles:
+        assert all(type(index) is int and 0 <= index < len(positions) for index in (a, b, c)), 'Invalid triangle index'
         x, _, z = positions[a]
         bx, _, bz = positions[b]
         cx, _, cz = positions[c]
         assert (bz - z) * (cx - x) - (bx - x) * (cz - z) > 0
     assert all(8 / 128 <= u <= 120 / 128 and 8 / 64 <= v <= 56 / 64 for u, v in uv)
+    x_center = (min(p[0] for p in positions) + max(p[0] for p in positions)) / 2
+    z_center = (min(p[2] for p in positions) + max(p[2] for p in positions)) / 2
+    meters_per_pixel = max(length / (128 - 16), width / (64 - 16))
+    for (x, _, z), (u, v) in zip(positions, uv):
+        assert math.isclose(u, 0.5 + (x - x_center) / (128 * meters_per_pixel), abs_tol=1e-6), 'Invalid U mapping'
+        assert math.isclose(v, 0.5 - (z - z_center) / (64 * meters_per_pixel), abs_tol=1e-6), 'Invalid V mapping'
     color = read_png(folder / 'color.png', 2)
     normal = read_png(folder / 'normal.png', 2)
     alpha = read_png(folder / 'opacity.png', 0)

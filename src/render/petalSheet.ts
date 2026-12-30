@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import { makeCanvas } from '../engine/env';
 
-let sheet: { value: THREE.DataTexture } | null = null;
+type Atlas = { value: THREE.DataTexture; ready: Promise<void> };
+let sheet: Atlas | null = null;
 
 /**
  * The sheet of petals cut from photographs (`assets/petals/petals.webp`, made by
  * `tools/petals.py`). Plain grey (every petal its plain colour) until the picture has arrived.
  */
-export function petalSheet(): { value: THREE.DataTexture } {
+export function petalSheet(): Atlas {
   if (sheet) return sheet;
   const finish = (data: Uint8Array | Uint8ClampedArray, size: number) => {
     const t = new THREE.DataTexture(data as Uint8Array<ArrayBuffer>, size, size, THREE.RGBAFormat);
@@ -19,10 +20,10 @@ export function petalSheet(): { value: THREE.DataTexture } {
     t.needsUpdate = true;
     return t;
   };
-  const mine = (sheet = { value: finish(new Uint8Array([188, 188, 188, 0]), 1) });
-  void (async () => {
+  const mine = { value: finish(new Uint8Array([188, 188, 188, 0]), 1) };
+  const ready = (async () => {
     const res = await fetch(new URL('../../assets/petals/petals.webp', import.meta.url));
-    if (!res.ok) return;
+    if (!res.ok) throw new Error(`Texture could not load (${res.status}): ${res.url}`);
     const picture = await createImageBitmap(await res.blob());
     const n = picture.height;
     const ctx = makeCanvas(n * 2, n).getContext('2d', { willReadFrequently: true })!;
@@ -32,6 +33,7 @@ export function petalSheet(): { value: THREE.DataTexture } {
     for (let i = 0; i < colours.length; i += 4) colours[i + 3] = own[i];
     mine.value.dispose();
     mine.value = finish(new Uint8Array(colours.buffer), n);
-  })().catch(() => {});
-  return mine;
+  })();
+  void ready.catch(() => {});
+  return (sheet = Object.assign(mine, { ready }));
 }

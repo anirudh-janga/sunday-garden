@@ -17,9 +17,14 @@ const LOOK: Record<Surface, { sheet: 0 | 1; mask: string; size: [number, number]
   feather: { sheet: 1, mask: 'vec3(0.0, 1.0, 0.0)', size: [0.12, 0.09], strength: 0.34 },
 };
 
-const sheets: ({ value: THREE.DataTexture } | undefined)[] = [];
+type Atlas = { value: THREE.DataTexture; ready: Promise<void> };
+const sheets: (Atlas | undefined)[] = [];
+
+export async function prepareSurfaces() {
+  await Promise.all([sheet(0).ready, sheet(1).ready]);
+}
 /** Plain (mid grey) until the picture has arrived. */
-function sheet(k: 0 | 1): { value: THREE.DataTexture } {
+function sheet(k: 0 | 1): Atlas {
   const known = sheets[k];
   if (known) return known;
   const finish = (data: Uint8Array<ArrayBuffer>, size: number) => {
@@ -32,18 +37,19 @@ function sheet(k: 0 | 1): { value: THREE.DataTexture } {
     t.needsUpdate = true;
     return t;
   };
-  const mine = (sheets[k] = { value: finish(new Uint8Array([128, 128, 128, 255]), 1) });
-  void (async () => {
+  const mine = { value: finish(new Uint8Array([128, 128, 128, 255]), 1) };
+  const ready = (async () => {
     const res = await fetch(k ? new URL('../../assets/surfaces/surfaces-2.webp', import.meta.url) : new URL('../../assets/surfaces/surfaces-1.webp', import.meta.url));
-    if (!res.ok) return;
+    if (!res.ok) throw new Error(`Texture could not load (${res.status}): ${res.url}`);
     const picture = await createImageBitmap(await res.blob());
     const n = picture.height;
     const ctx = makeCanvas(n, n).getContext('2d', { willReadFrequently: true })!;
     ctx.drawImage(picture, 0, 0);
     mine.value.dispose();
     mine.value = finish(new Uint8Array(ctx.getImageData(0, 0, n, n).data.buffer as ArrayBuffer), n);
-  })().catch(() => {});
-  return mine;
+  })();
+  void ready.catch(() => {});
+  return (sheets[k] = Object.assign(mine, { ready }));
 }
 
 /**
