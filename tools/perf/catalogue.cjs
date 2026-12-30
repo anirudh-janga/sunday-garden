@@ -9,8 +9,9 @@ function launch() {
   return chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 }
 
-async function openCatalogue(browser, { viewport, clean, query = 'still' }) {
+async function openCatalogue(browser, { viewport, clean, query = 'still', observe }) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+  observe?.(page);
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
