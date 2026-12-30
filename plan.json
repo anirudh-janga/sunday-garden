@@ -9,7 +9,13 @@
     "Use .agents/skills/sunday-garden-pr/SKILL.md. Verify base, diff, acceptance, evidence, required checks and current head SHA before squash merge. Recheck affected tests after base changes. Respect protections. No waiting for routine player review. Retry transient failures once, document real blockers and continue eligible work. Split oversize stories by amending the plan first, preserving IDs and dependencies.",
     "Feedback here is asynchronous. Record dated intent and affected IDs in feedback via a plan PR. Add regression cases or successor IDs for merged work. Never overwrite unrelated edits. Re-read before merging. Keep generated PLAN.md separate. After each successful wave audit, release game changes via reviewed fast-forward master to main only if authorized and safe, never force. Verify Pages run and deployed asset hash. Planning-only changes do not deploy."
   ],
-  "feedback": [],
+  "feedback": [
+    {
+      "date": "2026-12-29",
+      "affected": ["capture", "gust", "evidence", "F-daisy", "light", "scene", "preview", "picker", "review-world", "review-touch"],
+      "intent": "Favor depth and care over throughput. Carry a warm, cozy, handmade feel through species work. Preserve identity, accessibility, saves and performance. For relevant changes inspect close details, the cottage doorway and portrait phone building. Look for soft light with readable shadows, varied natural colors and textures, gentle shared motion and quiet, forgiving interactions. Refine harsh, busy or mechanical details with focused evidence."
+    }
+  ],
   "checks": {
     "common": "Run node tools/check-plan.mjs. For code use Node 22, npm ci with lockfile cache, npm run build and focused regression checks. Serve npm run preview -- --port 4173 --strictPort. Use tools/perf/walktest.cjs via node for walking or building. For documentation validate links, examples and structure. Keep logs indexed by story, base and head. Use public-safe synthetic gardens.",
     "fast": "Use pinned Playwright Chromium with SwiftShader, one warm browser, deterministic clock and seeds 17/41. Use capture controls after lab. Start with 420x760, one seed, affected IDs and one unchanged sibling. Cache base images by commit, fixture, renderer and settings. Invalidate on shared dependencies. Add seed 41 and 390x844 for changed silhouettes or UI. Parallelize catalogue shards only within memory. Target under 5 minutes warm for focused checks. Record actual duration. Full affected wave at exit, full catalogue for shared rendering changes or final release.",
