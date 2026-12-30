@@ -1,0 +1,1162 @@
+{
+  "base": "42d5466dc78bb634e27ed59b0c33ab6c02678aaf",
+  "scope": "Local --path simulations on two builds of unchanged game source. Null selection refs distinguish simulated paths from real PR diffs.",
+  "seconds": {
+    "cold": {
+      "plan": 0.183,
+      "npmCi": 7.531,
+      "build": 22.737
+    },
+    "warm": {
+      "plan": 0.09,
+      "npmCi": 2.817,
+      "build": 30.899
+    }
+  },
+  "missingDependency": "Missing quick dependency \"gust\" in head: tools/perf/gust.cjs",
+  "captures": [
+    {
+      "base": null,
+      "head": null,
+      "paths": [
+        "src/world/flag.ts"
+      ],
+      "sharedPaths": [],
+      "affected": [
+        "A-flag"
+      ],
+      "sampledOut": [],
+      "fixtures": [
+        {
+          "story": "A-flag",
+          "id": "flag",
+          "role": "affected"
+        },
+        {
+          "story": "A-birdhouse",
+          "id": "birdhouse",
+          "role": "unchanged-sibling"
+        }
+      ],
+      "records": [
+        {
+          "id": "flag",
+          "side": "base",
+          "visibleFraction": 0.04433897243107769,
+          "sha256": "e2ed8dcff82a5d0a43c382f29de757d0bfa2a2bd3e19f559754e8672310fc68b",
+          "settings": {
+            "side": "base",
+            "commit": null,
+            "fixture": {
+              "story": "A-flag",
+              "id": "flag",
+              "role": "affected"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "flag",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.04433897243107769,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  2.8605241929765137,
+                  3.0735524506218486,
+                  4.973115719841593
+                ],
+                "quaternion": [
+                  -0.14479246283091116,
+                  0.24462587947773928,
+                  0.036971585637570324,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "birdhouse",
+          "side": "base",
+          "visibleFraction": 0.09744674185463659,
+          "sha256": "8eed06c0618d05a3853da3ea2894bb72a3ee9cbf5df137e170308b81d1686a74",
+          "settings": {
+            "side": "base",
+            "commit": null,
+            "fixture": {
+              "story": "A-birdhouse",
+              "id": "birdhouse",
+              "role": "unchanged-sibling"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "birdhouse",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.09744674185463659,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  1.9209044277580036,
+                  2.1477408831755476,
+                  3.4891751373292696
+                ],
+                "quaternion": [
+                  -0.14479246283091116,
+                  0.2446258794777393,
+                  0.03697158563757034,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "flag",
+          "side": "head",
+          "visibleFraction": 0.04433897243107769,
+          "sha256": "e2ed8dcff82a5d0a43c382f29de757d0bfa2a2bd3e19f559754e8672310fc68b",
+          "settings": {
+            "side": "head",
+            "commit": null,
+            "fixture": {
+              "story": "A-flag",
+              "id": "flag",
+              "role": "affected"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "flag",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.04433897243107769,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  2.8605241929765137,
+                  3.0735524506218486,
+                  4.973115719841593
+                ],
+                "quaternion": [
+                  -0.14479246283091116,
+                  0.24462587947773928,
+                  0.036971585637570324,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "birdhouse",
+          "side": "head",
+          "visibleFraction": 0.09744674185463659,
+          "sha256": "8eed06c0618d05a3853da3ea2894bb72a3ee9cbf5df137e170308b81d1686a74",
+          "settings": {
+            "side": "head",
+            "commit": null,
+            "fixture": {
+              "story": "A-birdhouse",
+              "id": "birdhouse",
+              "role": "unchanged-sibling"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "birdhouse",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.09744674185463659,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  1.9209044277580036,
+                  2.1477408831755476,
+                  3.4891751373292696
+                ],
+                "quaternion": [
+                  -0.14479246283091116,
+                  0.2446258794777393,
+                  0.03697158563757034,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        }
+      ],
+      "elapsedSeconds": 9.463128251
+    },
+    {
+      "base": null,
+      "head": null,
+      "paths": [
+        "src/world/flag.ts"
+      ],
+      "sharedPaths": [],
+      "affected": [
+        "A-flag"
+      ],
+      "sampledOut": [],
+      "fixtures": [
+        {
+          "story": "A-flag",
+          "id": "flag",
+          "role": "affected"
+        },
+        {
+          "story": "A-birdhouse",
+          "id": "birdhouse",
+          "role": "unchanged-sibling"
+        }
+      ],
+      "records": [
+        {
+          "id": "flag",
+          "side": "base",
+          "visibleFraction": 0.04433897243107769,
+          "sha256": "e2ed8dcff82a5d0a43c382f29de757d0bfa2a2bd3e19f559754e8672310fc68b",
+          "settings": {
+            "side": "base",
+            "commit": null,
+            "fixture": {
+              "story": "A-flag",
+              "id": "flag",
+              "role": "affected"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "flag",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.04433897243107769,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  2.8605241929765137,
+                  3.0735524506218486,
+                  4.973115719841593
+                ],
+                "quaternion": [
+                  -0.14479246283091116,
+                  0.24462587947773928,
+                  0.036971585637570324,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "birdhouse",
+          "side": "base",
+          "visibleFraction": 0.09744674185463659,
+          "sha256": "8eed06c0618d05a3853da3ea2894bb72a3ee9cbf5df137e170308b81d1686a74",
+          "settings": {
+            "side": "base",
+            "commit": null,
+            "fixture": {
+              "story": "A-birdhouse",
+              "id": "birdhouse",
+              "role": "unchanged-sibling"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "birdhouse",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.09744674185463659,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  1.9209044277580036,
+                  2.1477408831755476,
+                  3.4891751373292696
+                ],
+                "quaternion": [
+                  -0.14479246283091116,
+                  0.2446258794777393,
+                  0.03697158563757034,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "flag",
+          "side": "head",
+          "visibleFraction": 0.04433897243107769,
+          "sha256": "e2ed8dcff82a5d0a43c382f29de757d0bfa2a2bd3e19f559754e8672310fc68b",
+          "settings": {
+            "side": "head",
+            "commit": null,
+            "fixture": {
+              "story": "A-flag",
+              "id": "flag",
+              "role": "affected"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "flag",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.04433897243107769,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  2.8605241929765137,
+                  3.0735524506218486,
+                  4.973115719841593
+                ],
+                "quaternion": [
+                  -0.14479246283091116,
+                  0.24462587947773928,
+                  0.036971585637570324,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "birdhouse",
+          "side": "head",
+          "visibleFraction": 0.09744674185463659,
+          "sha256": "8eed06c0618d05a3853da3ea2894bb72a3ee9cbf5df137e170308b81d1686a74",
+          "settings": {
+            "side": "head",
+            "commit": null,
+            "fixture": {
+              "story": "A-birdhouse",
+              "id": "birdhouse",
+              "role": "unchanged-sibling"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "birdhouse",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.09744674185463659,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  1.9209044277580036,
+                  2.1477408831755476,
+                  3.4891751373292696
+                ],
+                "quaternion": [
+                  -0.14479246283091116,
+                  0.2446258794777393,
+                  0.03697158563757034,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        }
+      ],
+      "elapsedSeconds": 6.558611615
+    },
+    {
+      "base": null,
+      "head": null,
+      "paths": [
+        "src/world/chimes.ts"
+      ],
+      "sharedPaths": [
+        "src/world/chimes.ts"
+      ],
+      "affected": [
+        "A-chimes",
+        "A-cottage"
+      ],
+      "sampledOut": [],
+      "fixtures": [
+        {
+          "story": "F-daisy",
+          "id": "daisy",
+          "role": "smoke"
+        },
+        {
+          "story": "A-cottage",
+          "id": "cottage",
+          "role": "affected"
+        },
+        {
+          "story": "A-bird-robin",
+          "id": "bird-robin",
+          "role": "smoke"
+        },
+        {
+          "story": "A-chimes",
+          "id": "chimes",
+          "role": "affected"
+        },
+        {
+          "story": "F-pansy",
+          "id": "pansy",
+          "role": "sibling"
+        }
+      ],
+      "records": [
+        {
+          "id": "daisy",
+          "side": "base",
+          "visibleFraction": 0.04431704260651629,
+          "sha256": "a7b18f61c75cb73b6af764cc4693caf4b50cf3451ca19599b9ea1091b45e1ee5",
+          "settings": {
+            "side": "base",
+            "commit": null,
+            "fixture": {
+              "story": "F-daisy",
+              "id": "daisy",
+              "role": "smoke"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "daisy",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.04431704260651629,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  0.8772555693095571,
+                  0.7661782176150339,
+                  1.5711225458966083
+                ],
+                "quaternion": [
+                  -0.14479246283091118,
+                  0.2446258794777393,
+                  0.036971585637570345,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "cottage",
+          "side": "base",
+          "visibleFraction": 0.1374592731829574,
+          "sha256": "12417018dbcad0f37185a95fc2bd6f6bd99dbc22b319a08c116c0b9394d8be71",
+          "settings": {
+            "side": "base",
+            "commit": null,
+            "fixture": {
+              "story": "A-cottage",
+              "id": "cottage",
+              "role": "affected"
+            },
+            "light": "overcast",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": -20,
+            "pitch": null,
+            "zoom": 0.8,
+            "windEnvelope": 0.55,
+            "id": "cottage",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.1374592731829574,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  7.291343075536584,
+                  13.222597095703412,
+                  44.88430013620029
+                ],
+                "quaternion": [
+                  -0.10946584012882545,
+                  0.0749397780709725,
+                  0.008276785583043674,
+                  0.9911270122078079
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "bird-robin",
+          "side": "base",
+          "visibleFraction": 0.07697368421052632,
+          "sha256": "d651c959436329d8b61d85ee15b7f9e4c1fa1f52064646890986f9ab86ac98d9",
+          "settings": {
+            "side": "base",
+            "commit": null,
+            "fixture": {
+              "story": "A-bird-robin",
+              "id": "bird-robin",
+              "role": "smoke"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "bird-robin",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.07697368421052632,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  1.0966130847973503,
+                  0.8699441606007359,
+                  1.9752819322756345
+                ],
+                "quaternion": [
+                  -0.14479246283091118,
+                  0.24462587947773928,
+                  0.03697158563757034,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "chimes",
+          "side": "base",
+          "visibleFraction": 0.048950501253132835,
+          "sha256": "b75ccfc0d84951b54cf7d922e38defb80282dc026587f19b869ea838800e6b08",
+          "settings": {
+            "side": "base",
+            "commit": null,
+            "fixture": {
+              "story": "A-chimes",
+              "id": "chimes",
+              "role": "affected"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "chimes",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.048950501253132835,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  2.4590823822810544,
+                  2.4916646423414703,
+                  4.061946220235271
+                ],
+                "quaternion": [
+                  -0.14479246283091116,
+                  0.2446258794777393,
+                  0.03697158563757034,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "pansy",
+          "side": "base",
+          "visibleFraction": 0.020028195488721805,
+          "sha256": "ac0d3d2d3404d0882936e62581657874806bc6af6d2407a8664eaa92fda86e52",
+          "settings": {
+            "side": "base",
+            "commit": null,
+            "fixture": {
+              "story": "F-pansy",
+              "id": "pansy",
+              "role": "sibling"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "pansy",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.020028195488721805,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  1.208211449780659,
+                  0.9359469023971934,
+                  2.2313786598988417
+                ],
+                "quaternion": [
+                  -0.14479246283091116,
+                  0.2446258794777393,
+                  0.03697158563757034,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "daisy",
+          "side": "head",
+          "visibleFraction": 0.04431704260651629,
+          "sha256": "a7b18f61c75cb73b6af764cc4693caf4b50cf3451ca19599b9ea1091b45e1ee5",
+          "settings": {
+            "side": "head",
+            "commit": null,
+            "fixture": {
+              "story": "F-daisy",
+              "id": "daisy",
+              "role": "smoke"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "daisy",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.04431704260651629,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  0.8772555693095571,
+                  0.7661782176150339,
+                  1.5711225458966083
+                ],
+                "quaternion": [
+                  -0.14479246283091118,
+                  0.2446258794777393,
+                  0.036971585637570345,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "cottage",
+          "side": "head",
+          "visibleFraction": 0.1374592731829574,
+          "sha256": "12417018dbcad0f37185a95fc2bd6f6bd99dbc22b319a08c116c0b9394d8be71",
+          "settings": {
+            "side": "head",
+            "commit": null,
+            "fixture": {
+              "story": "A-cottage",
+              "id": "cottage",
+              "role": "affected"
+            },
+            "light": "overcast",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": -20,
+            "pitch": null,
+            "zoom": 0.8,
+            "windEnvelope": 0.55,
+            "id": "cottage",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.1374592731829574,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  7.291343075536584,
+                  13.222597095703412,
+                  44.88430013620029
+                ],
+                "quaternion": [
+                  -0.10946584012882545,
+                  0.0749397780709725,
+                  0.008276785583043674,
+                  0.9911270122078079
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "bird-robin",
+          "side": "head",
+          "visibleFraction": 0.07697368421052632,
+          "sha256": "d651c959436329d8b61d85ee15b7f9e4c1fa1f52064646890986f9ab86ac98d9",
+          "settings": {
+            "side": "head",
+            "commit": null,
+            "fixture": {
+              "story": "A-bird-robin",
+              "id": "bird-robin",
+              "role": "smoke"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "bird-robin",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.07697368421052632,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  1.0966130847973503,
+                  0.8699441606007359,
+                  1.9752819322756345
+                ],
+                "quaternion": [
+                  -0.14479246283091118,
+                  0.24462587947773928,
+                  0.03697158563757034,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "chimes",
+          "side": "head",
+          "visibleFraction": 0.048950501253132835,
+          "sha256": "b75ccfc0d84951b54cf7d922e38defb80282dc026587f19b869ea838800e6b08",
+          "settings": {
+            "side": "head",
+            "commit": null,
+            "fixture": {
+              "story": "A-chimes",
+              "id": "chimes",
+              "role": "affected"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "chimes",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.048950501253132835,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  2.4590823822810544,
+                  2.4916646423414703,
+                  4.061946220235271
+                ],
+                "quaternion": [
+                  -0.14479246283091116,
+                  0.2446258794777393,
+                  0.03697158563757034,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        },
+        {
+          "id": "pansy",
+          "side": "head",
+          "visibleFraction": 0.020028195488721805,
+          "sha256": "ac0d3d2d3404d0882936e62581657874806bc6af6d2407a8664eaa92fda86e52",
+          "settings": {
+            "side": "head",
+            "commit": null,
+            "fixture": {
+              "story": "F-pansy",
+              "id": "pansy",
+              "role": "sibling"
+            },
+            "light": "studio",
+            "season": "summer",
+            "look": 0,
+            "plant": 0,
+            "bloom": 1,
+            "far": false,
+            "seed": 17,
+            "fixedStep": 0.016666666666666666,
+            "steps": 48,
+            "turn": 0,
+            "pitch": null,
+            "zoom": 1,
+            "windEnvelope": 0.55,
+            "id": "pansy",
+            "viewport": {
+              "width": 420,
+              "height": 760
+            },
+            "deviceScaleFactor": 1,
+            "seconds": 0.8,
+            "node": "v22.24.0",
+            "playwright": "1.62.1",
+            "chromium": "151.0.7922.34",
+            "render": {
+              "visibleFraction": 0.020028195488721805,
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "camera": {
+                "position": [
+                  1.208211449780659,
+                  0.9359469023971934,
+                  2.2313786598988417
+                ],
+                "quaternion": [
+                  -0.14479246283091116,
+                  0.2446258794777393,
+                  0.03697158563757034,
+                  0.9580325796404554
+                ],
+                "fov": 30
+              },
+              "lightTime": 0.55
+            },
+            "errors": []
+          }
+        }
+      ],
+      "elapsedSeconds": 20.470283467
+    }
+  ]
+}
