@@ -1,0 +1,5525 @@
+{
+  "schema": 1,
+  "assets": {
+    "aster": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 645,
+          "far": 223
+        },
+        {
+          "variant": 1,
+          "near": 645,
+          "far": 223
+        },
+        {
+          "variant": 2,
+          "near": 645,
+          "far": 223
+        }
+      ]
+    },
+    "chrysanthemum": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 813,
+          "far": 161
+        },
+        {
+          "variant": 1,
+          "near": 813,
+          "far": 161
+        },
+        {
+          "variant": 2,
+          "near": 813,
+          "far": 161
+        }
+      ]
+    },
+    "dahlia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 828,
+          "far": 126
+        },
+        {
+          "variant": 1,
+          "near": 828,
+          "far": 126
+        },
+        {
+          "variant": 2,
+          "near": 828,
+          "far": 126
+        }
+      ]
+    },
+    "cosmos": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 773,
+          "far": 191
+        },
+        {
+          "variant": 1,
+          "near": 773,
+          "far": 191
+        },
+        {
+          "variant": 2,
+          "near": 773,
+          "far": 191
+        }
+      ]
+    },
+    "rudbeckia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 798,
+          "far": 174
+        },
+        {
+          "variant": 1,
+          "near": 798,
+          "far": 174
+        },
+        {
+          "variant": 2,
+          "near": 798,
+          "far": 174
+        }
+      ]
+    },
+    "anemone": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 771,
+          "far": 191
+        },
+        {
+          "variant": 1,
+          "near": 771,
+          "far": 191
+        },
+        {
+          "variant": 2,
+          "near": 771,
+          "far": 191
+        }
+      ]
+    },
+    "sedum": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 895,
+          "far": 220
+        },
+        {
+          "variant": 1,
+          "near": 895,
+          "far": 220
+        },
+        {
+          "variant": 2,
+          "near": 895,
+          "far": 220
+        }
+      ]
+    },
+    "salvia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 820,
+          "far": 198
+        },
+        {
+          "variant": 1,
+          "near": 820,
+          "far": 198
+        },
+        {
+          "variant": 2,
+          "near": 820,
+          "far": 198
+        }
+      ]
+    },
+    "pansy": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 798,
+          "far": 101
+        },
+        {
+          "variant": 1,
+          "near": 798,
+          "far": 101
+        },
+        {
+          "variant": 2,
+          "near": 798,
+          "far": 101
+        }
+      ]
+    },
+    "tulip": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 188,
+          "far": 42
+        },
+        {
+          "variant": 1,
+          "near": 188,
+          "far": 42
+        },
+        {
+          "variant": 2,
+          "near": 188,
+          "far": 42
+        }
+      ]
+    },
+    "daisy": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 594,
+          "far": 79
+        },
+        {
+          "variant": 1,
+          "near": 594,
+          "far": 79
+        },
+        {
+          "variant": 2,
+          "near": 594,
+          "far": 79
+        }
+      ]
+    },
+    "poppy": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 509,
+          "far": 130
+        },
+        {
+          "variant": 1,
+          "near": 509,
+          "far": 130
+        },
+        {
+          "variant": 2,
+          "near": 509,
+          "far": 130
+        }
+      ]
+    },
+    "lavender": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 819,
+          "far": 165
+        },
+        {
+          "variant": 1,
+          "near": 819,
+          "far": 165
+        },
+        {
+          "variant": 2,
+          "near": 819,
+          "far": 165
+        }
+      ]
+    },
+    "foxglove": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 739,
+          "far": 213
+        },
+        {
+          "variant": 1,
+          "near": 739,
+          "far": 213
+        },
+        {
+          "variant": 2,
+          "near": 739,
+          "far": 213
+        }
+      ]
+    },
+    "daffodil": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 427,
+          "far": 122
+        },
+        {
+          "variant": 1,
+          "near": 427,
+          "far": 122
+        },
+        {
+          "variant": 2,
+          "near": 427,
+          "far": 122
+        }
+      ]
+    },
+    "crocus": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 426,
+          "far": 132
+        },
+        {
+          "variant": 1,
+          "near": 426,
+          "far": 132
+        },
+        {
+          "variant": 2,
+          "near": 426,
+          "far": 132
+        }
+      ]
+    },
+    "hyacinth": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 825,
+          "far": 93
+        },
+        {
+          "variant": 1,
+          "near": 825,
+          "far": 93
+        },
+        {
+          "variant": 2,
+          "near": 825,
+          "far": 93
+        }
+      ]
+    },
+    "bluebell": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 726,
+          "far": 179
+        },
+        {
+          "variant": 1,
+          "near": 726,
+          "far": 179
+        },
+        {
+          "variant": 2,
+          "near": 726,
+          "far": 179
+        }
+      ]
+    },
+    "snowdrop": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 669,
+          "far": 181
+        },
+        {
+          "variant": 1,
+          "near": 669,
+          "far": 181
+        },
+        {
+          "variant": 2,
+          "near": 669,
+          "far": 181
+        }
+      ]
+    },
+    "primrose": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 658,
+          "far": 102
+        },
+        {
+          "variant": 1,
+          "near": 658,
+          "far": 102
+        },
+        {
+          "variant": 2,
+          "near": 658,
+          "far": 102
+        }
+      ]
+    },
+    "forgetmenot": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 724,
+          "far": 169
+        },
+        {
+          "variant": 1,
+          "near": 682,
+          "far": 172
+        },
+        {
+          "variant": 2,
+          "near": 710,
+          "far": 169
+        }
+      ]
+    },
+    "lilyofthevalley": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 756,
+          "far": 174
+        },
+        {
+          "variant": 1,
+          "near": 756,
+          "far": 174
+        },
+        {
+          "variant": 2,
+          "near": 756,
+          "far": 174
+        }
+      ]
+    },
+    "iris": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 175,
+          "far": 55
+        },
+        {
+          "variant": 1,
+          "near": 175,
+          "far": 55
+        },
+        {
+          "variant": 2,
+          "near": 175,
+          "far": 55
+        }
+      ]
+    },
+    "peony": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 746,
+          "far": 210
+        },
+        {
+          "variant": 1,
+          "near": 746,
+          "far": 210
+        },
+        {
+          "variant": 2,
+          "near": 746,
+          "far": 210
+        }
+      ]
+    },
+    "muscari": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 812,
+          "far": 225
+        },
+        {
+          "variant": 1,
+          "near": 812,
+          "far": 225
+        },
+        {
+          "variant": 2,
+          "near": 812,
+          "far": 225
+        }
+      ]
+    },
+    "ranunculus": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 819,
+          "far": 209
+        },
+        {
+          "variant": 1,
+          "near": 819,
+          "far": 209
+        },
+        {
+          "variant": 2,
+          "near": 819,
+          "far": 209
+        }
+      ]
+    },
+    "hellebore": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 700,
+          "far": 169
+        },
+        {
+          "variant": 1,
+          "near": 700,
+          "far": 169
+        },
+        {
+          "variant": 2,
+          "near": 700,
+          "far": 169
+        }
+      ]
+    },
+    "sweetpea": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 680,
+          "far": 148
+        },
+        {
+          "variant": 1,
+          "near": 638,
+          "far": 148
+        },
+        {
+          "variant": 2,
+          "near": 652,
+          "far": 148
+        }
+      ]
+    },
+    "sunflower": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 788,
+          "far": 89
+        },
+        {
+          "variant": 1,
+          "near": 788,
+          "far": 89
+        },
+        {
+          "variant": 2,
+          "near": 788,
+          "far": 89
+        }
+      ]
+    },
+    "zinnia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 962,
+          "far": 200
+        },
+        {
+          "variant": 1,
+          "near": 962,
+          "far": 200
+        },
+        {
+          "variant": 2,
+          "near": 962,
+          "far": 200
+        }
+      ]
+    },
+    "marigold": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 790,
+          "far": 225
+        },
+        {
+          "variant": 1,
+          "near": 790,
+          "far": 225
+        },
+        {
+          "variant": 2,
+          "near": 790,
+          "far": 225
+        }
+      ]
+    },
+    "petunia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 723,
+          "far": 125
+        },
+        {
+          "variant": 1,
+          "near": 737,
+          "far": 125
+        },
+        {
+          "variant": 2,
+          "near": 737,
+          "far": 125
+        }
+      ]
+    },
+    "snapdragon": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 814,
+          "far": 209
+        },
+        {
+          "variant": 1,
+          "near": 814,
+          "far": 209
+        },
+        {
+          "variant": 2,
+          "near": 814,
+          "far": 202
+        }
+      ]
+    },
+    "delphinium": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 803,
+          "far": 147
+        },
+        {
+          "variant": 1,
+          "near": 803,
+          "far": 147
+        },
+        {
+          "variant": 2,
+          "near": 805,
+          "far": 147
+        }
+      ]
+    },
+    "hollyhock": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 763,
+          "far": 217
+        },
+        {
+          "variant": 1,
+          "near": 763,
+          "far": 217
+        },
+        {
+          "variant": 2,
+          "near": 723,
+          "far": 217
+        }
+      ]
+    },
+    "lupin": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 466,
+          "far": 147
+        },
+        {
+          "variant": 1,
+          "near": 466,
+          "far": 147
+        },
+        {
+          "variant": 2,
+          "near": 466,
+          "far": 147
+        }
+      ]
+    },
+    "echinacea": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 782,
+          "far": 204
+        },
+        {
+          "variant": 1,
+          "near": 782,
+          "far": 204
+        },
+        {
+          "variant": 2,
+          "near": 782,
+          "far": 204
+        }
+      ]
+    },
+    "shasta": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 812,
+          "far": 156
+        },
+        {
+          "variant": 1,
+          "near": 812,
+          "far": 156
+        },
+        {
+          "variant": 2,
+          "near": 812,
+          "far": 156
+        }
+      ]
+    },
+    "cornflower": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 821,
+          "far": 171
+        },
+        {
+          "variant": 1,
+          "near": 821,
+          "far": 171
+        },
+        {
+          "variant": 2,
+          "near": 821,
+          "far": 171
+        }
+      ]
+    },
+    "geranium": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 828,
+          "far": 160
+        },
+        {
+          "variant": 1,
+          "near": 826,
+          "far": 157
+        },
+        {
+          "variant": 2,
+          "near": 828,
+          "far": 148
+        }
+      ]
+    },
+    "hydrangea": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 804,
+          "far": 228
+        },
+        {
+          "variant": 1,
+          "near": 804,
+          "far": 228
+        },
+        {
+          "variant": 2,
+          "near": 804,
+          "far": 228
+        }
+      ]
+    },
+    "allium": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 822,
+          "far": 63
+        },
+        {
+          "variant": 1,
+          "near": 822,
+          "far": 63
+        },
+        {
+          "variant": 2,
+          "near": 822,
+          "far": 63
+        }
+      ]
+    },
+    "yarrow": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 807,
+          "far": 216
+        },
+        {
+          "variant": 1,
+          "near": 807,
+          "far": 216
+        },
+        {
+          "variant": 2,
+          "near": 807,
+          "far": 216
+        }
+      ]
+    },
+    "phlox": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 601,
+          "far": 223
+        },
+        {
+          "variant": 1,
+          "near": 580,
+          "far": 223
+        },
+        {
+          "variant": 2,
+          "near": 580,
+          "far": 223
+        }
+      ]
+    },
+    "verbena": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 776,
+          "far": 228
+        },
+        {
+          "variant": 1,
+          "near": 776,
+          "far": 228
+        },
+        {
+          "variant": 2,
+          "near": 776,
+          "far": 228
+        }
+      ]
+    },
+    "lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 821,
+          "far": 130
+        },
+        {
+          "variant": 1,
+          "near": 821,
+          "far": 130
+        },
+        {
+          "variant": 2,
+          "near": 821,
+          "far": 130
+        }
+      ]
+    },
+    "daylily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 426,
+          "far": 125
+        },
+        {
+          "variant": 1,
+          "near": 426,
+          "far": 125
+        },
+        {
+          "variant": 2,
+          "near": 426,
+          "far": 125
+        }
+      ]
+    },
+    "gladiolus": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 556,
+          "far": 210
+        },
+        {
+          "variant": 1,
+          "near": 556,
+          "far": 199
+        },
+        {
+          "variant": 2,
+          "near": 556,
+          "far": 210
+        }
+      ]
+    },
+    "calendula": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 872,
+          "far": 196
+        },
+        {
+          "variant": 1,
+          "near": 872,
+          "far": 196
+        },
+        {
+          "variant": 2,
+          "near": 872,
+          "far": 196
+        }
+      ]
+    },
+    "nasturtium": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 579,
+          "far": 129
+        },
+        {
+          "variant": 1,
+          "near": 579,
+          "far": 129
+        },
+        {
+          "variant": 2,
+          "near": 579,
+          "far": 129
+        }
+      ]
+    },
+    "sweetwilliam": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 738,
+          "far": 222
+        },
+        {
+          "variant": 1,
+          "near": 738,
+          "far": 222
+        },
+        {
+          "variant": 2,
+          "near": 738,
+          "far": 222
+        }
+      ]
+    },
+    "gaillardia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 733,
+          "far": 169
+        },
+        {
+          "variant": 1,
+          "near": 733,
+          "far": 169
+        },
+        {
+          "variant": 2,
+          "near": 733,
+          "far": 169
+        }
+      ]
+    },
+    "helenium": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 772,
+          "far": 169
+        },
+        {
+          "variant": 1,
+          "near": 772,
+          "far": 169
+        },
+        {
+          "variant": 2,
+          "near": 772,
+          "far": 169
+        }
+      ]
+    },
+    "goldenrod": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 821,
+          "far": 112
+        },
+        {
+          "variant": 1,
+          "near": 821,
+          "far": 112
+        },
+        {
+          "variant": 2,
+          "near": 821,
+          "far": 112
+        }
+      ]
+    },
+    "cyclamen": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 650,
+          "far": 174
+        },
+        {
+          "variant": 1,
+          "near": 650,
+          "far": 174
+        },
+        {
+          "variant": 2,
+          "near": 650,
+          "far": 174
+        }
+      ]
+    },
+    "heather": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 814,
+          "far": 153
+        },
+        {
+          "variant": 1,
+          "near": 813,
+          "far": 153
+        },
+        {
+          "variant": 2,
+          "near": 811,
+          "far": 153
+        }
+      ]
+    },
+    "aconite": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 675,
+          "far": 189
+        },
+        {
+          "variant": 1,
+          "near": 675,
+          "far": 189
+        },
+        {
+          "variant": 2,
+          "near": 675,
+          "far": 189
+        }
+      ]
+    },
+    "rose-tea": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1615,
+          "far": 240
+        },
+        {
+          "variant": 1,
+          "near": 1615,
+          "far": 240
+        },
+        {
+          "variant": 2,
+          "near": 1615,
+          "far": 240
+        }
+      ]
+    },
+    "rose-floribunda": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 3317,
+          "far": 281
+        },
+        {
+          "variant": 1,
+          "near": 3206,
+          "far": 436
+        },
+        {
+          "variant": 2,
+          "near": 3191,
+          "far": 343
+        }
+      ]
+    },
+    "rose-cabbage": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1782,
+          "far": 288
+        },
+        {
+          "variant": 1,
+          "near": 1782,
+          "far": 288
+        },
+        {
+          "variant": 2,
+          "near": 1782,
+          "far": 288
+        }
+      ]
+    },
+    "rose-climber": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1751,
+          "far": 294
+        },
+        {
+          "variant": 1,
+          "near": 1751,
+          "far": 294
+        },
+        {
+          "variant": 2,
+          "near": 1751,
+          "far": 294
+        }
+      ]
+    },
+    "rose-wild": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1522,
+          "far": 228
+        },
+        {
+          "variant": 1,
+          "near": 1522,
+          "far": 228
+        },
+        {
+          "variant": 2,
+          "near": 1582,
+          "far": 228
+        }
+      ]
+    },
+    "rose-mini": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1470,
+          "far": 192
+        },
+        {
+          "variant": 1,
+          "near": 1470,
+          "far": 192
+        },
+        {
+          "variant": 2,
+          "near": 1470,
+          "far": 192
+        }
+      ]
+    },
+    "lotus": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 573,
+          "far": 121
+        },
+        {
+          "variant": 1,
+          "near": 573,
+          "far": 121
+        },
+        {
+          "variant": 2,
+          "near": 573,
+          "far": 121
+        }
+      ]
+    },
+    "waterlily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 524,
+          "far": 125
+        },
+        {
+          "variant": 1,
+          "near": 524,
+          "far": 125
+        },
+        {
+          "variant": 2,
+          "near": 524,
+          "far": 125
+        }
+      ]
+    },
+    "waterhyacinth": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 825,
+          "far": 201
+        },
+        {
+          "variant": 1,
+          "near": 825,
+          "far": 201
+        },
+        {
+          "variant": 2,
+          "near": 825,
+          "far": 201
+        }
+      ]
+    },
+    "waterflag": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 252,
+          "far": 61
+        },
+        {
+          "variant": 1,
+          "near": 252,
+          "far": 61
+        },
+        {
+          "variant": 2,
+          "near": 252,
+          "far": 61
+        }
+      ]
+    },
+    "marshmarigold": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 651,
+          "far": 148
+        },
+        {
+          "variant": 1,
+          "near": 651,
+          "far": 148
+        },
+        {
+          "variant": 2,
+          "near": 651,
+          "far": 148
+        }
+      ]
+    },
+    "pickerelweed": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 820,
+          "far": 204
+        },
+        {
+          "variant": 1,
+          "near": 820,
+          "far": 204
+        },
+        {
+          "variant": 2,
+          "near": 820,
+          "far": 204
+        }
+      ]
+    },
+    "arrowhead": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 597,
+          "far": 228
+        },
+        {
+          "variant": 1,
+          "near": 597,
+          "far": 228
+        },
+        {
+          "variant": 2,
+          "near": 597,
+          "far": 228
+        }
+      ]
+    },
+    "waterforgetmenot": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 780,
+          "far": 144
+        },
+        {
+          "variant": 1,
+          "near": 774,
+          "far": 150
+        },
+        {
+          "variant": 2,
+          "near": 770,
+          "far": 138
+        }
+      ]
+    },
+    "bleeding-heart": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 804,
+          "far": 223
+        },
+        {
+          "variant": 1,
+          "near": 804,
+          "far": 223
+        },
+        {
+          "variant": 2,
+          "near": 804,
+          "far": 223
+        }
+      ]
+    },
+    "solomons-seal": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 524,
+          "far": 170
+        },
+        {
+          "variant": 1,
+          "near": 524,
+          "far": 170
+        },
+        {
+          "variant": 2,
+          "near": 524,
+          "far": 170
+        }
+      ]
+    },
+    "fuchsia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 780,
+          "far": 210
+        },
+        {
+          "variant": 1,
+          "near": 780,
+          "far": 210
+        },
+        {
+          "variant": 2,
+          "near": 780,
+          "far": 210
+        }
+      ]
+    },
+    "babys-breath": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 707,
+          "far": 199
+        },
+        {
+          "variant": 1,
+          "near": 667,
+          "far": 208
+        },
+        {
+          "variant": 2,
+          "near": 667,
+          "far": 202
+        }
+      ]
+    },
+    "ladys-mantle": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 784,
+          "far": 204
+        },
+        {
+          "variant": 1,
+          "near": 784,
+          "far": 204
+        },
+        {
+          "variant": 2,
+          "near": 784,
+          "far": 204
+        }
+      ]
+    },
+    "scabious": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 729,
+          "far": 226
+        },
+        {
+          "variant": 1,
+          "near": 729,
+          "far": 226
+        },
+        {
+          "variant": 2,
+          "near": 729,
+          "far": 226
+        }
+      ]
+    },
+    "globe-thistle": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 828,
+          "far": 225
+        },
+        {
+          "variant": 1,
+          "near": 828,
+          "far": 225
+        },
+        {
+          "variant": 2,
+          "near": 828,
+          "far": 225
+        }
+      ]
+    },
+    "red-hot-poker": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 824,
+          "far": 133
+        },
+        {
+          "variant": 1,
+          "near": 824,
+          "far": 133
+        },
+        {
+          "variant": 2,
+          "near": 824,
+          "far": 133
+        }
+      ]
+    },
+    "grass": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 390,
+          "far": 93
+        },
+        {
+          "variant": 1,
+          "near": 390,
+          "far": 93
+        },
+        {
+          "variant": 2,
+          "near": 390,
+          "far": 93
+        }
+      ]
+    },
+    "fern": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 657,
+          "far": 114
+        },
+        {
+          "variant": 1,
+          "near": 657,
+          "far": 114
+        },
+        {
+          "variant": 2,
+          "near": 657,
+          "far": 114
+        }
+      ]
+    },
+    "hosta": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 588,
+          "far": 90
+        },
+        {
+          "variant": 1,
+          "near": 588,
+          "far": 90
+        },
+        {
+          "variant": 2,
+          "near": 588,
+          "far": 90
+        }
+      ]
+    },
+    "heuchera": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 520,
+          "far": 97
+        },
+        {
+          "variant": 1,
+          "near": 520,
+          "far": 97
+        },
+        {
+          "variant": 2,
+          "near": 520,
+          "far": 97
+        }
+      ]
+    },
+    "lambs-ear": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 308,
+          "far": 30
+        },
+        {
+          "variant": 1,
+          "near": 308,
+          "far": 30
+        },
+        {
+          "variant": 2,
+          "near": 308,
+          "far": 30
+        }
+      ]
+    },
+    "box-ball": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 816,
+          "far": 116
+        },
+        {
+          "variant": 1,
+          "near": 816,
+          "far": 116
+        },
+        {
+          "variant": 2,
+          "near": 816,
+          "far": 116
+        }
+      ]
+    },
+    "king-protea": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 827,
+          "far": 148
+        },
+        {
+          "variant": 1,
+          "near": 827,
+          "far": 148
+        },
+        {
+          "variant": 2,
+          "near": 827,
+          "far": 148
+        }
+      ]
+    },
+    "pincushion-protea": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 820,
+          "far": 203
+        },
+        {
+          "variant": 1,
+          "near": 820,
+          "far": 203
+        },
+        {
+          "variant": 2,
+          "near": 820,
+          "far": 203
+        }
+      ]
+    },
+    "bird-of-paradise": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 284,
+          "far": 82
+        },
+        {
+          "variant": 1,
+          "near": 284,
+          "far": 82
+        },
+        {
+          "variant": 2,
+          "near": 284,
+          "far": 82
+        }
+      ]
+    },
+    "calla": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 822,
+          "far": 204
+        },
+        {
+          "variant": 1,
+          "near": 822,
+          "far": 204
+        },
+        {
+          "variant": 2,
+          "near": 822,
+          "far": 204
+        }
+      ]
+    },
+    "agapanthus": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 843,
+          "far": 159
+        },
+        {
+          "variant": 1,
+          "near": 822,
+          "far": 165
+        },
+        {
+          "variant": 2,
+          "near": 864,
+          "far": 159
+        }
+      ]
+    },
+    "clivia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 563,
+          "far": 117
+        },
+        {
+          "variant": 1,
+          "near": 584,
+          "far": 117
+        },
+        {
+          "variant": 2,
+          "near": 563,
+          "far": 117
+        }
+      ]
+    },
+    "aloe": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 800,
+          "far": 159
+        },
+        {
+          "variant": 1,
+          "near": 800,
+          "far": 159
+        },
+        {
+          "variant": 2,
+          "near": 800,
+          "far": 159
+        }
+      ]
+    },
+    "plumbago": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1698,
+          "far": 240
+        },
+        {
+          "variant": 1,
+          "near": 1745,
+          "far": 240
+        },
+        {
+          "variant": 2,
+          "near": 1733,
+          "far": 228
+        }
+      ]
+    },
+    "gerbera": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 632,
+          "far": 98
+        },
+        {
+          "variant": 1,
+          "near": 632,
+          "far": 98
+        },
+        {
+          "variant": 2,
+          "near": 632,
+          "far": 98
+        }
+      ]
+    },
+    "gazania": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 638,
+          "far": 132
+        },
+        {
+          "variant": 1,
+          "near": 638,
+          "far": 132
+        },
+        {
+          "variant": 2,
+          "near": 638,
+          "far": 132
+        }
+      ]
+    },
+    "african-daisy": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 809,
+          "far": 178
+        },
+        {
+          "variant": 1,
+          "near": 809,
+          "far": 178
+        },
+        {
+          "variant": 2,
+          "near": 809,
+          "far": 178
+        }
+      ]
+    },
+    "freesia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 572,
+          "far": 159
+        },
+        {
+          "variant": 1,
+          "near": 572,
+          "far": 159
+        },
+        {
+          "variant": 2,
+          "near": 572,
+          "far": 159
+        }
+      ]
+    },
+    "crocosmia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 759,
+          "far": 224
+        },
+        {
+          "variant": 1,
+          "near": 759,
+          "far": 224
+        },
+        {
+          "variant": 2,
+          "near": 759,
+          "far": 224
+        }
+      ]
+    },
+    "nerine": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 405,
+          "far": 95
+        },
+        {
+          "variant": 1,
+          "near": 405,
+          "far": 95
+        },
+        {
+          "variant": 2,
+          "near": 405,
+          "far": 95
+        }
+      ]
+    },
+    "flame-lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 621,
+          "far": 136
+        },
+        {
+          "variant": 1,
+          "near": 621,
+          "far": 136
+        },
+        {
+          "variant": 2,
+          "near": 621,
+          "far": 136
+        }
+      ]
+    },
+    "african-violet": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 644,
+          "far": 111
+        },
+        {
+          "variant": 1,
+          "near": 644,
+          "far": 111
+        },
+        {
+          "variant": 2,
+          "near": 644,
+          "far": 111
+        }
+      ]
+    },
+    "impatiens": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1378,
+          "far": 352
+        },
+        {
+          "variant": 1,
+          "near": 1378,
+          "far": 352
+        },
+        {
+          "variant": 2,
+          "near": 1378,
+          "far": 352
+        }
+      ]
+    },
+    "periwinkle": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1310,
+          "far": 268
+        },
+        {
+          "variant": 1,
+          "near": 1310,
+          "far": 268
+        },
+        {
+          "variant": 2,
+          "near": 1310,
+          "far": 268
+        }
+      ]
+    },
+    "blue-lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 403,
+          "far": 88
+        },
+        {
+          "variant": 1,
+          "near": 403,
+          "far": 88
+        },
+        {
+          "variant": 2,
+          "near": 403,
+          "far": 88
+        }
+      ]
+    },
+    "kangaroo-paw": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 653,
+          "far": 217
+        },
+        {
+          "variant": 1,
+          "near": 647,
+          "far": 217
+        },
+        {
+          "variant": 2,
+          "near": 650,
+          "far": 217
+        }
+      ]
+    },
+    "waratah": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 826,
+          "far": 134
+        },
+        {
+          "variant": 1,
+          "near": 826,
+          "far": 134
+        },
+        {
+          "variant": 2,
+          "near": 826,
+          "far": 134
+        }
+      ]
+    },
+    "banksia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 637,
+          "far": 180
+        },
+        {
+          "variant": 1,
+          "near": 637,
+          "far": 180
+        },
+        {
+          "variant": 2,
+          "near": 637,
+          "far": 180
+        }
+      ]
+    },
+    "bottlebrush": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 824,
+          "far": 229
+        },
+        {
+          "variant": 1,
+          "near": 824,
+          "far": 229
+        },
+        {
+          "variant": 2,
+          "near": 824,
+          "far": 229
+        }
+      ]
+    },
+    "wattle": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1572,
+          "far": 358
+        },
+        {
+          "variant": 1,
+          "near": 1572,
+          "far": 358
+        },
+        {
+          "variant": 2,
+          "near": 1572,
+          "far": 358
+        }
+      ]
+    },
+    "desert-pea": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 779,
+          "far": 189
+        },
+        {
+          "variant": 1,
+          "near": 779,
+          "far": 189
+        },
+        {
+          "variant": 2,
+          "near": 779,
+          "far": 189
+        }
+      ]
+    },
+    "everlasting": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 827,
+          "far": 228
+        },
+        {
+          "variant": 1,
+          "near": 827,
+          "far": 228
+        },
+        {
+          "variant": 2,
+          "near": 827,
+          "far": 228
+        }
+      ]
+    },
+    "billy-buttons": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 732,
+          "far": 229
+        },
+        {
+          "variant": 1,
+          "near": 732,
+          "far": 229
+        },
+        {
+          "variant": 2,
+          "near": 732,
+          "far": 229
+        }
+      ]
+    },
+    "flannel-flower": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 663,
+          "far": 223
+        },
+        {
+          "variant": 1,
+          "near": 663,
+          "far": 223
+        },
+        {
+          "variant": 2,
+          "near": 663,
+          "far": 223
+        }
+      ]
+    },
+    "grevillea": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 714,
+          "far": 218
+        },
+        {
+          "variant": 1,
+          "near": 714,
+          "far": 218
+        },
+        {
+          "variant": 2,
+          "near": 714,
+          "far": 218
+        }
+      ]
+    },
+    "geraldton-wax": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1813,
+          "far": 308
+        },
+        {
+          "variant": 1,
+          "near": 1813,
+          "far": 308
+        },
+        {
+          "variant": 2,
+          "near": 1813,
+          "far": 308
+        }
+      ]
+    },
+    "cooktown-orchid": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 766,
+          "far": 231
+        },
+        {
+          "variant": 1,
+          "near": 766,
+          "far": 231
+        },
+        {
+          "variant": 2,
+          "near": 766,
+          "far": 231
+        }
+      ]
+    },
+    "swan-river-daisy": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 789,
+          "far": 209
+        },
+        {
+          "variant": 1,
+          "near": 789,
+          "far": 209
+        },
+        {
+          "variant": 2,
+          "near": 789,
+          "far": 209
+        }
+      ]
+    },
+    "kowhai": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 803,
+          "far": 177
+        },
+        {
+          "variant": 1,
+          "near": 803,
+          "far": 177
+        },
+        {
+          "variant": 2,
+          "near": 803,
+          "far": 177
+        }
+      ]
+    },
+    "mount-cook-lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 828,
+          "far": 199
+        },
+        {
+          "variant": 1,
+          "near": 828,
+          "far": 199
+        },
+        {
+          "variant": 2,
+          "near": 828,
+          "far": 199
+        }
+      ]
+    },
+    "hebe": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1647,
+          "far": 315
+        },
+        {
+          "variant": 1,
+          "near": 1614,
+          "far": 315
+        },
+        {
+          "variant": 2,
+          "near": 1614,
+          "far": 315
+        }
+      ]
+    },
+    "pohutukawa": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1796,
+          "far": 324
+        },
+        {
+          "variant": 1,
+          "near": 1796,
+          "far": 324
+        },
+        {
+          "variant": 2,
+          "near": 1796,
+          "far": 324
+        }
+      ]
+    },
+    "tiare": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1157,
+          "far": 198
+        },
+        {
+          "variant": 1,
+          "near": 1157,
+          "far": 198
+        },
+        {
+          "variant": 2,
+          "near": 1157,
+          "far": 198
+        }
+      ]
+    },
+    "camellia": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1707,
+          "far": 307
+        },
+        {
+          "variant": 1,
+          "near": 1707,
+          "far": 307
+        },
+        {
+          "variant": 2,
+          "near": 1707,
+          "far": 307
+        }
+      ]
+    },
+    "azalea": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1804,
+          "far": 295
+        },
+        {
+          "variant": 1,
+          "near": 1780,
+          "far": 295
+        },
+        {
+          "variant": 2,
+          "near": 1804,
+          "far": 295
+        }
+      ]
+    },
+    "japanese-iris": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 216,
+          "far": 61
+        },
+        {
+          "variant": 1,
+          "near": 216,
+          "far": 61
+        },
+        {
+          "variant": 2,
+          "near": 216,
+          "far": 61
+        }
+      ]
+    },
+    "spider-lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 412,
+          "far": 94
+        },
+        {
+          "variant": 1,
+          "near": 412,
+          "far": 94
+        },
+        {
+          "variant": 2,
+          "near": 412,
+          "far": 94
+        }
+      ]
+    },
+    "balloon-flower": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 549,
+          "far": 141
+        },
+        {
+          "variant": 1,
+          "near": 549,
+          "far": 141
+        },
+        {
+          "variant": 2,
+          "near": 549,
+          "far": 141
+        }
+      ]
+    },
+    "astilbe": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 787,
+          "far": 220
+        },
+        {
+          "variant": 1,
+          "near": 787,
+          "far": 220
+        },
+        {
+          "variant": 2,
+          "near": 787,
+          "far": 220
+        }
+      ]
+    },
+    "toad-lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 676,
+          "far": 160
+        },
+        {
+          "variant": 1,
+          "near": 676,
+          "far": 160
+        },
+        {
+          "variant": 2,
+          "near": 676,
+          "far": 160
+        }
+      ]
+    },
+    "cymbidium": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 674,
+          "far": 134
+        },
+        {
+          "variant": 1,
+          "near": 674,
+          "far": 134
+        },
+        {
+          "variant": 2,
+          "near": 674,
+          "far": 134
+        }
+      ]
+    },
+    "chinese-lantern": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 582,
+          "far": 154
+        },
+        {
+          "variant": 1,
+          "near": 582,
+          "far": 154
+        },
+        {
+          "variant": 2,
+          "near": 582,
+          "far": 154
+        }
+      ]
+    },
+    "quince": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1861,
+          "far": 312
+        },
+        {
+          "variant": 1,
+          "near": 1828,
+          "far": 332
+        },
+        {
+          "variant": 2,
+          "near": 1795,
+          "far": 327
+        }
+      ]
+    },
+    "tiger-lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 740,
+          "far": 171
+        },
+        {
+          "variant": 1,
+          "near": 740,
+          "far": 171
+        },
+        {
+          "variant": 2,
+          "near": 740,
+          "far": 171
+        }
+      ]
+    },
+    "candelabra-primrose": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 691,
+          "far": 121
+        },
+        {
+          "variant": 1,
+          "near": 691,
+          "far": 121
+        },
+        {
+          "variant": 2,
+          "near": 691,
+          "far": 121
+        }
+      ]
+    },
+    "fuji-cherry": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1699,
+          "far": 275
+        },
+        {
+          "variant": 1,
+          "near": 1911,
+          "far": 281
+        },
+        {
+          "variant": 2,
+          "near": 1685,
+          "far": 263
+        }
+      ]
+    },
+    "spider-mum": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 496,
+          "far": 100
+        },
+        {
+          "variant": 1,
+          "near": 496,
+          "far": 100
+        },
+        {
+          "variant": 2,
+          "near": 496,
+          "far": 100
+        }
+      ]
+    },
+    "gardenia": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1575,
+          "far": 342
+        },
+        {
+          "variant": 1,
+          "near": 1575,
+          "far": 342
+        },
+        {
+          "variant": 2,
+          "near": 1596,
+          "far": 342
+        }
+      ]
+    },
+    "hakone-grass": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 700,
+          "far": 140
+        },
+        {
+          "variant": 1,
+          "near": 700,
+          "far": 140
+        },
+        {
+          "variant": 2,
+          "near": 700,
+          "far": 140
+        }
+      ]
+    },
+    "painted-fern": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 456,
+          "far": 95
+        },
+        {
+          "variant": 1,
+          "near": 456,
+          "far": 95
+        },
+        {
+          "variant": 2,
+          "near": 456,
+          "far": 95
+        }
+      ]
+    },
+    "blue-poppy": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 746,
+          "far": 136
+        },
+        {
+          "variant": 1,
+          "near": 746,
+          "far": 136
+        },
+        {
+          "variant": 2,
+          "near": 746,
+          "far": 136
+        }
+      ]
+    },
+    "rhododendron": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1420,
+          "far": 341
+        },
+        {
+          "variant": 1,
+          "near": 1420,
+          "far": 341
+        },
+        {
+          "variant": 2,
+          "near": 1420,
+          "far": 341
+        }
+      ]
+    },
+    "moth-orchid": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 717,
+          "far": 96
+        },
+        {
+          "variant": 1,
+          "near": 717,
+          "far": 96
+        },
+        {
+          "variant": 2,
+          "near": 717,
+          "far": 96
+        }
+      ]
+    },
+    "vanda": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 732,
+          "far": 111
+        },
+        {
+          "variant": 1,
+          "near": 732,
+          "far": 111
+        },
+        {
+          "variant": 2,
+          "near": 732,
+          "far": 111
+        }
+      ]
+    },
+    "hibiscus": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1734,
+          "far": 174
+        },
+        {
+          "variant": 1,
+          "near": 1734,
+          "far": 174
+        },
+        {
+          "variant": 2,
+          "near": 1734,
+          "far": 174
+        }
+      ]
+    },
+    "jasmine": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1722,
+          "far": 225
+        },
+        {
+          "variant": 1,
+          "near": 1764,
+          "far": 228
+        },
+        {
+          "variant": 2,
+          "near": 1764,
+          "far": 234
+        }
+      ]
+    },
+    "torch-ginger": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 792,
+          "far": 166
+        },
+        {
+          "variant": 1,
+          "near": 792,
+          "far": 166
+        },
+        {
+          "variant": 2,
+          "near": 792,
+          "far": 166
+        }
+      ]
+    },
+    "ixora": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1576,
+          "far": 327
+        },
+        {
+          "variant": 1,
+          "near": 1552,
+          "far": 333
+        },
+        {
+          "variant": 2,
+          "near": 1576,
+          "far": 339
+        }
+      ]
+    },
+    "cockscomb": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 765,
+          "far": 228
+        },
+        {
+          "variant": 1,
+          "near": 765,
+          "far": 228
+        },
+        {
+          "variant": 2,
+          "near": 765,
+          "far": 228
+        }
+      ]
+    },
+    "ginger-lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 534,
+          "far": 216
+        },
+        {
+          "variant": 1,
+          "near": 551,
+          "far": 224
+        },
+        {
+          "variant": 2,
+          "near": 551,
+          "far": 224
+        }
+      ]
+    },
+    "drumstick-primula": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 654,
+          "far": 121
+        },
+        {
+          "variant": 1,
+          "near": 654,
+          "far": 121
+        },
+        {
+          "variant": 2,
+          "near": 654,
+          "far": 121
+        }
+      ]
+    },
+    "cobra-lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 393,
+          "far": 94
+        },
+        {
+          "variant": 1,
+          "near": 393,
+          "far": 94
+        },
+        {
+          "variant": 2,
+          "near": 393,
+          "far": 94
+        }
+      ]
+    },
+    "siam-tulip": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 688,
+          "far": 168
+        },
+        {
+          "variant": 1,
+          "near": 688,
+          "far": 168
+        },
+        {
+          "variant": 2,
+          "near": 688,
+          "far": 168
+        }
+      ]
+    },
+    "balsam": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 629,
+          "far": 215
+        },
+        {
+          "variant": 1,
+          "near": 632,
+          "far": 215
+        },
+        {
+          "variant": 2,
+          "near": 629,
+          "far": 215
+        }
+      ]
+    },
+    "pagoda-flower": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 778,
+          "far": 217
+        },
+        {
+          "variant": 1,
+          "near": 778,
+          "far": 217
+        },
+        {
+          "variant": 2,
+          "near": 766,
+          "far": 217
+        }
+      ]
+    },
+    "poinsettia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 852,
+          "far": 183
+        },
+        {
+          "variant": 1,
+          "near": 852,
+          "far": 183
+        },
+        {
+          "variant": 2,
+          "near": 852,
+          "far": 183
+        }
+      ]
+    },
+    "frangipani": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1332,
+          "far": 201
+        },
+        {
+          "variant": 1,
+          "near": 1332,
+          "far": 201
+        },
+        {
+          "variant": 2,
+          "near": 1332,
+          "far": 201
+        }
+      ]
+    },
+    "tithonia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 745,
+          "far": 155
+        },
+        {
+          "variant": 1,
+          "near": 745,
+          "far": 155
+        },
+        {
+          "variant": 2,
+          "near": 745,
+          "far": 155
+        }
+      ]
+    },
+    "chocolate-cosmos": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 783,
+          "far": 180
+        },
+        {
+          "variant": 1,
+          "near": 783,
+          "far": 180
+        },
+        {
+          "variant": 2,
+          "near": 783,
+          "far": 180
+        }
+      ]
+    },
+    "tuberose": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 800,
+          "far": 173
+        },
+        {
+          "variant": 1,
+          "near": 800,
+          "far": 195
+        },
+        {
+          "variant": 2,
+          "near": 800,
+          "far": 173
+        }
+      ]
+    },
+    "tiger-flower": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 355,
+          "far": 89
+        },
+        {
+          "variant": 1,
+          "near": 355,
+          "far": 89
+        },
+        {
+          "variant": 2,
+          "near": 355,
+          "far": 89
+        }
+      ]
+    },
+    "globe-amaranth": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 824,
+          "far": 218
+        },
+        {
+          "variant": 1,
+          "near": 824,
+          "far": 218
+        },
+        {
+          "variant": 2,
+          "near": 824,
+          "far": 218
+        }
+      ]
+    },
+    "lantana": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1691,
+          "far": 292
+        },
+        {
+          "variant": 1,
+          "near": 1691,
+          "far": 292
+        },
+        {
+          "variant": 2,
+          "near": 1724,
+          "far": 292
+        }
+      ]
+    },
+    "bush-sage": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 746,
+          "far": 220
+        },
+        {
+          "variant": 1,
+          "near": 746,
+          "far": 220
+        },
+        {
+          "variant": 2,
+          "near": 746,
+          "far": 220
+        }
+      ]
+    },
+    "heliconia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 244,
+          "far": 62
+        },
+        {
+          "variant": 1,
+          "near": 244,
+          "far": 62
+        },
+        {
+          "variant": 2,
+          "near": 244,
+          "far": 62
+        }
+      ]
+    },
+    "peacock-flower": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1795,
+          "far": 201
+        },
+        {
+          "variant": 1,
+          "near": 1795,
+          "far": 201
+        },
+        {
+          "variant": 2,
+          "near": 1795,
+          "far": 201
+        }
+      ]
+    },
+    "guaria-morada": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 738,
+          "far": 180
+        },
+        {
+          "variant": 1,
+          "near": 738,
+          "far": 180
+        },
+        {
+          "variant": 2,
+          "near": 738,
+          "far": 180
+        }
+      ]
+    },
+    "ageratum": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 822,
+          "far": 151
+        },
+        {
+          "variant": 1,
+          "near": 822,
+          "far": 151
+        },
+        {
+          "variant": 2,
+          "near": 822,
+          "far": 151
+        }
+      ]
+    },
+    "canna": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 610,
+          "far": 206
+        },
+        {
+          "variant": 1,
+          "near": 610,
+          "far": 206
+        },
+        {
+          "variant": 2,
+          "near": 658,
+          "far": 220
+        }
+      ]
+    },
+    "passion-flower": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 650,
+          "far": 225
+        },
+        {
+          "variant": 1,
+          "near": 650,
+          "far": 225
+        },
+        {
+          "variant": 2,
+          "near": 650,
+          "far": 225
+        }
+      ]
+    },
+    "alstroemeria": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 740,
+          "far": 136
+        },
+        {
+          "variant": 1,
+          "near": 774,
+          "far": 136
+        },
+        {
+          "variant": 2,
+          "near": 706,
+          "far": 127
+        }
+      ]
+    },
+    "amaryllis": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 261,
+          "far": 69
+        },
+        {
+          "variant": 1,
+          "near": 261,
+          "far": 69
+        },
+        {
+          "variant": 2,
+          "near": 261,
+          "far": 69
+        }
+      ]
+    },
+    "bougainvillea": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1589,
+          "far": 355
+        },
+        {
+          "variant": 1,
+          "near": 1589,
+          "far": 355
+        },
+        {
+          "variant": 2,
+          "near": 1589,
+          "far": 355
+        }
+      ]
+    },
+    "angels-trumpet": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1244,
+          "far": 186
+        },
+        {
+          "variant": 1,
+          "near": 1244,
+          "far": 186
+        },
+        {
+          "variant": 2,
+          "near": 1244,
+          "far": 186
+        }
+      ]
+    },
+    "begonia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 820,
+          "far": 200
+        },
+        {
+          "variant": 1,
+          "near": 820,
+          "far": 200
+        },
+        {
+          "variant": 2,
+          "near": 820,
+          "far": 200
+        }
+      ]
+    },
+    "anthurium": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 755,
+          "far": 198
+        },
+        {
+          "variant": 1,
+          "near": 755,
+          "far": 198
+        },
+        {
+          "variant": 2,
+          "near": 755,
+          "far": 198
+        }
+      ]
+    },
+    "bromeliad": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 359,
+          "far": 111
+        },
+        {
+          "variant": 1,
+          "near": 359,
+          "far": 111
+        },
+        {
+          "variant": 2,
+          "near": 359,
+          "far": 111
+        }
+      ]
+    },
+    "slipper-flower": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 812,
+          "far": 138
+        },
+        {
+          "variant": 1,
+          "near": 812,
+          "far": 138
+        },
+        {
+          "variant": 2,
+          "near": 812,
+          "far": 138
+        }
+      ]
+    },
+    "cantua": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 876,
+          "far": 228
+        },
+        {
+          "variant": 1,
+          "near": 876,
+          "far": 228
+        },
+        {
+          "variant": 2,
+          "near": 876,
+          "far": 228
+        }
+      ]
+    },
+    "copihue": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 558,
+          "far": 188
+        },
+        {
+          "variant": 1,
+          "near": 558,
+          "far": 188
+        },
+        {
+          "variant": 2,
+          "near": 558,
+          "far": 188
+        }
+      ]
+    },
+    "four-oclock": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1313,
+          "far": 304
+        },
+        {
+          "variant": 1,
+          "near": 1313,
+          "far": 304
+        },
+        {
+          "variant": 2,
+          "near": 1268,
+          "far": 304
+        }
+      ]
+    },
+    "scarlet-sage": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 742,
+          "far": 192
+        },
+        {
+          "variant": 1,
+          "near": 742,
+          "far": 192
+        },
+        {
+          "variant": 2,
+          "near": 742,
+          "far": 192
+        }
+      ]
+    },
+    "cleome": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 814,
+          "far": 217
+        },
+        {
+          "variant": 1,
+          "near": 814,
+          "far": 217
+        },
+        {
+          "variant": 2,
+          "near": 814,
+          "far": 217
+        }
+      ]
+    },
+    "moss-rose": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 807,
+          "far": 177
+        },
+        {
+          "variant": 1,
+          "near": 810,
+          "far": 177
+        },
+        {
+          "variant": 2,
+          "near": 806,
+          "far": 177
+        }
+      ]
+    },
+    "victoria": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 655,
+          "far": 148
+        },
+        {
+          "variant": 1,
+          "near": 655,
+          "far": 148
+        },
+        {
+          "variant": 2,
+          "near": 655,
+          "far": 148
+        }
+      ]
+    },
+    "california-poppy": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 680,
+          "far": 156
+        },
+        {
+          "variant": 1,
+          "near": 680,
+          "far": 156
+        },
+        {
+          "variant": 2,
+          "near": 680,
+          "far": 156
+        }
+      ]
+    },
+    "bluebonnet": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 680,
+          "far": 213
+        },
+        {
+          "variant": 1,
+          "near": 680,
+          "far": 213
+        },
+        {
+          "variant": 2,
+          "near": 680,
+          "far": 213
+        }
+      ]
+    },
+    "columbine": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 592,
+          "far": 184
+        },
+        {
+          "variant": 1,
+          "near": 592,
+          "far": 184
+        },
+        {
+          "variant": 2,
+          "near": 592,
+          "far": 184
+        }
+      ]
+    },
+    "trillium": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 149,
+          "far": 42
+        },
+        {
+          "variant": 1,
+          "near": 149,
+          "far": 42
+        },
+        {
+          "variant": 2,
+          "near": 149,
+          "far": 42
+        }
+      ]
+    },
+    "bee-balm": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 641,
+          "far": 223
+        },
+        {
+          "variant": 1,
+          "near": 641,
+          "far": 223
+        },
+        {
+          "variant": 2,
+          "near": 641,
+          "far": 223
+        }
+      ]
+    },
+    "blazing-star": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 780,
+          "far": 225
+        },
+        {
+          "variant": 1,
+          "near": 780,
+          "far": 225
+        },
+        {
+          "variant": 2,
+          "near": 780,
+          "far": 225
+        }
+      ]
+    },
+    "butterfly-weed": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 764,
+          "far": 194
+        },
+        {
+          "variant": 1,
+          "near": 779,
+          "far": 212
+        },
+        {
+          "variant": 2,
+          "near": 744,
+          "far": 176
+        }
+      ]
+    },
+    "cardinal-flower": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 826,
+          "far": 179
+        },
+        {
+          "variant": 1,
+          "near": 826,
+          "far": 179
+        },
+        {
+          "variant": 2,
+          "near": 826,
+          "far": 179
+        }
+      ]
+    },
+    "coreopsis": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 800,
+          "far": 169
+        },
+        {
+          "variant": 1,
+          "near": 800,
+          "far": 169
+        },
+        {
+          "variant": 2,
+          "near": 800,
+          "far": 169
+        }
+      ]
+    },
+    "penstemon": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 753,
+          "far": 218
+        },
+        {
+          "variant": 1,
+          "near": 753,
+          "far": 218
+        },
+        {
+          "variant": 2,
+          "near": 753,
+          "far": 218
+        }
+      ]
+    },
+    "virginia-bluebells": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 632,
+          "far": 136
+        },
+        {
+          "variant": 1,
+          "near": 632,
+          "far": 136
+        },
+        {
+          "variant": 2,
+          "near": 632,
+          "far": 136
+        }
+      ]
+    },
+    "ladys-slipper": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 416,
+          "far": 107
+        },
+        {
+          "variant": 1,
+          "near": 416,
+          "far": 107
+        },
+        {
+          "variant": 2,
+          "near": 416,
+          "far": 107
+        }
+      ]
+    },
+    "paintbrush": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 827,
+          "far": 216
+        },
+        {
+          "variant": 1,
+          "near": 828,
+          "far": 216
+        },
+        {
+          "variant": 2,
+          "near": 828,
+          "far": 216
+        }
+      ]
+    },
+    "mexican-hat": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 782,
+          "far": 225
+        },
+        {
+          "variant": 1,
+          "near": 782,
+          "far": 225
+        },
+        {
+          "variant": 2,
+          "near": 782,
+          "far": 225
+        }
+      ]
+    },
+    "yucca": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 828,
+          "far": 117
+        },
+        {
+          "variant": 1,
+          "near": 828,
+          "far": 117
+        },
+        {
+          "variant": 2,
+          "near": 828,
+          "far": 117
+        }
+      ]
+    },
+    "mountain-laurel": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1698,
+          "far": 366
+        },
+        {
+          "variant": 1,
+          "near": 1537,
+          "far": 382
+        },
+        {
+          "variant": 2,
+          "near": 1629,
+          "far": 390
+        }
+      ]
+    },
+    "american-lotus": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 573,
+          "far": 121
+        },
+        {
+          "variant": 1,
+          "near": 573,
+          "far": 121
+        },
+        {
+          "variant": 2,
+          "near": 573,
+          "far": 121
+        }
+      ]
+    },
+    "crown-imperial": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 809,
+          "far": 191
+        },
+        {
+          "variant": 1,
+          "near": 809,
+          "far": 191
+        },
+        {
+          "variant": 2,
+          "near": 809,
+          "far": 191
+        }
+      ]
+    },
+    "oleander": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1869,
+          "far": 231
+        },
+        {
+          "variant": 1,
+          "near": 1935,
+          "far": 225
+        },
+        {
+          "variant": 2,
+          "near": 1836,
+          "far": 219
+        }
+      ]
+    },
+    "nigella": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 741,
+          "far": 222
+        },
+        {
+          "variant": 1,
+          "near": 741,
+          "far": 222
+        },
+        {
+          "variant": 2,
+          "near": 741,
+          "far": 222
+        }
+      ]
+    },
+    "rock-rose": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1804,
+          "far": 247
+        },
+        {
+          "variant": 1,
+          "near": 1762,
+          "far": 247
+        },
+        {
+          "variant": 2,
+          "near": 1804,
+          "far": 247
+        }
+      ]
+    },
+    "foxtail-lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 780,
+          "far": 218
+        },
+        {
+          "variant": 1,
+          "near": 777,
+          "far": 218
+        },
+        {
+          "variant": 2,
+          "near": 775,
+          "far": 218
+        }
+      ]
+    },
+    "damask-rose": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1816,
+          "far": 236
+        },
+        {
+          "variant": 1,
+          "near": 1816,
+          "far": 236
+        },
+        {
+          "variant": 2,
+          "near": 1816,
+          "far": 236
+        }
+      ]
+    },
+    "oriental-poppy": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 636,
+          "far": 125
+        },
+        {
+          "variant": 1,
+          "near": 636,
+          "far": 125
+        },
+        {
+          "variant": 2,
+          "near": 636,
+          "far": 125
+        }
+      ]
+    },
+    "windflower": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 729,
+          "far": 150
+        },
+        {
+          "variant": 1,
+          "near": 729,
+          "far": 150
+        },
+        {
+          "variant": 2,
+          "near": 729,
+          "far": 150
+        }
+      ]
+    },
+    "madonna-lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 679,
+          "far": 150
+        },
+        {
+          "variant": 1,
+          "near": 679,
+          "far": 150
+        },
+        {
+          "variant": 2,
+          "near": 679,
+          "far": 150
+        }
+      ]
+    },
+    "acanthus": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 576,
+          "far": 104
+        },
+        {
+          "variant": 1,
+          "near": 576,
+          "far": 104
+        },
+        {
+          "variant": 2,
+          "near": 576,
+          "far": 104
+        }
+      ]
+    },
+    "persian-lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 714,
+          "far": 194
+        },
+        {
+          "variant": 1,
+          "near": 714,
+          "far": 194
+        },
+        {
+          "variant": 2,
+          "near": 711,
+          "far": 194
+        }
+      ]
+    },
+    "squill": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 556,
+          "far": 204
+        },
+        {
+          "variant": 1,
+          "near": 556,
+          "far": 204
+        },
+        {
+          "variant": 2,
+          "near": 556,
+          "far": 204
+        }
+      ]
+    },
+    "candytuft": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 788,
+          "far": 228
+        },
+        {
+          "variant": 1,
+          "near": 788,
+          "far": 228
+        },
+        {
+          "variant": 2,
+          "near": 786,
+          "far": 228
+        }
+      ]
+    },
+    "stock": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 681,
+          "far": 124
+        },
+        {
+          "variant": 1,
+          "near": 681,
+          "far": 124
+        },
+        {
+          "variant": 2,
+          "near": 681,
+          "far": 121
+        }
+      ]
+    },
+    "statice": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 658,
+          "far": 208
+        },
+        {
+          "variant": 1,
+          "near": 658,
+          "far": 208
+        },
+        {
+          "variant": 2,
+          "near": 658,
+          "far": 208
+        }
+      ]
+    },
+    "edelweiss": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 718,
+          "far": 142
+        },
+        {
+          "variant": 1,
+          "near": 720,
+          "far": 142
+        },
+        {
+          "variant": 2,
+          "near": 718,
+          "far": 142
+        }
+      ]
+    },
+    "gentian": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 586,
+          "far": 136
+        },
+        {
+          "variant": 1,
+          "near": 600,
+          "far": 136
+        },
+        {
+          "variant": 2,
+          "near": 642,
+          "far": 136
+        }
+      ]
+    },
+    "pasque-flower": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 774,
+          "far": 221
+        },
+        {
+          "variant": 1,
+          "near": 774,
+          "far": 221
+        },
+        {
+          "variant": 2,
+          "near": 774,
+          "far": 221
+        }
+      ]
+    },
+    "harebell": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 650,
+          "far": 152
+        },
+        {
+          "variant": 1,
+          "near": 650,
+          "far": 152
+        },
+        {
+          "variant": 2,
+          "near": 650,
+          "far": 152
+        }
+      ]
+    },
+    "cowslip": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 788,
+          "far": 188
+        },
+        {
+          "variant": 1,
+          "near": 788,
+          "far": 188
+        },
+        {
+          "variant": 2,
+          "near": 806,
+          "far": 188
+        }
+      ]
+    },
+    "snakes-head": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 511,
+          "far": 141
+        },
+        {
+          "variant": 1,
+          "near": 511,
+          "far": 141
+        },
+        {
+          "variant": 2,
+          "near": 511,
+          "far": 141
+        }
+      ]
+    },
+    "thrift": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 789,
+          "far": 210
+        },
+        {
+          "variant": 1,
+          "near": 789,
+          "far": 210
+        },
+        {
+          "variant": 2,
+          "near": 789,
+          "far": 210
+        }
+      ]
+    },
+    "sea-holly": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 787,
+          "far": 227
+        },
+        {
+          "variant": 1,
+          "near": 787,
+          "far": 227
+        },
+        {
+          "variant": 2,
+          "near": 787,
+          "far": 227
+        }
+      ]
+    },
+    "autumn-crocus": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 504,
+          "far": 114
+        },
+        {
+          "variant": 1,
+          "near": 504,
+          "far": 114
+        },
+        {
+          "variant": 2,
+          "near": 504,
+          "far": 114
+        }
+      ]
+    },
+    "wood-anemone": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 796,
+          "far": 184
+        },
+        {
+          "variant": 1,
+          "near": 796,
+          "far": 184
+        },
+        {
+          "variant": 2,
+          "near": 796,
+          "far": 184
+        }
+      ]
+    },
+    "pinks": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 742,
+          "far": 138
+        },
+        {
+          "variant": 1,
+          "near": 742,
+          "far": 138
+        },
+        {
+          "variant": 2,
+          "near": 742,
+          "far": 138
+        }
+      ]
+    },
+    "astrantia": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 694,
+          "far": 215
+        },
+        {
+          "variant": 1,
+          "near": 694,
+          "far": 215
+        },
+        {
+          "variant": 2,
+          "near": 694,
+          "far": 215
+        }
+      ]
+    },
+    "lilac": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1750,
+          "far": 316
+        },
+        {
+          "variant": 1,
+          "near": 1750,
+          "far": 316
+        },
+        {
+          "variant": 2,
+          "near": 1750,
+          "far": 316
+        }
+      ]
+    },
+    "sweet-violet": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 667,
+          "far": 121
+        },
+        {
+          "variant": 1,
+          "near": 667,
+          "far": 121
+        },
+        {
+          "variant": 2,
+          "near": 667,
+          "far": 121
+        }
+      ]
+    }
+  }
+}

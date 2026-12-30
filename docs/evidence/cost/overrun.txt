@@ -1,0 +1,13 @@
+Negative control. Only the comparison baseline was changed.
+Zinnia variant 0 near was reduced from 962 to 961.
+Floribunda variant 1 far was reduced from 436 to 435.
+Expected exit 1. Observed exit 1.
+
+FAIL zinnia v0 near 962 (cap 900, before 961)
+note zinnia v1 near 962 (cap 900, before 962)
+note zinnia v2 near 962 (cap 900, before 962)
+note rose-floribunda v0 near 3317 (cap 2000, before 3317)
+note rose-floribunda v1 near 3206 (cap 2000, before 3206)
+FAIL rose-floribunda v1 far 436 (cap 400, before 435)
+note rose-floribunda v2 near 3191 (cap 2000, before 3191)
+2 species, 6 shapes built in 1112 ms
