@@ -1,0 +1,24 @@
+{
+  "reviewId": "one",
+  "contextId": "blind_one",
+  "model": "gpt",
+  "version": "6.2-sol",
+  "kind": "vision",
+  "inputDigest": "8da1b1151603efe894f634963ff9cc1b4a4f452940b7f2d880ce698233316668",
+  "imagesReadable": true,
+  "scoresA": {"fidelity": 2, "silhouetteScale": 1, "materialsLight": 2, "motionAttachment": 0, "playReadability": "inapplicable"},
+  "scoresB": {"fidelity": 2, "silhouetteScale": 2, "materialsLight": 2, "motionAttachment": 2, "playReadability": "inapplicable"},
+  "observations": [
+    {"side": "A", "panel": "gust", "location": "Rest through Settle, beneath the bloom", "detail": "A band of gray separates the green underside of the bloom from the top of the stalk in all five frames."},
+    {"side": "B", "panel": "gust", "location": "Rest, Rise, Peak, Release and Settle, bloom and basal rosette", "detail": "The crown meets the stalk in every sampled pose. The head dips slightly toward Peak and returns near its Rest pose by Settle, while the basal rosette stays in place."},
+    {"side": "A", "panel": "gust", "location": "Rest, flower face", "detail": "The clustered yellow center and radial white petals read as daisy. Several tips are sharp and angular relative to the reference's softer rounded outlines."},
+    {"side": "B", "panel": "gust", "location": "Rest, flower face and basal leaves", "detail": "Soft shading preserves the white petals and granular yellow disk. The basal leaves show visible, strongly contrasting vein ridges."}
+  ],
+  "defects": [
+    {"side": "A", "critical": true, "detail": "The bloom floats above the stalk in every shown pose."}
+  ],
+  "preferred": "B",
+  "confidence": "high",
+  "uncertain": false,
+  "improvement": {"axis": "fidelity", "panel": "gust", "location": "Rest, outer petal tips at left and right", "detail": "Round some sharply pointed tips and vary their widths slightly to echo the reference's softer overlapping petals."}
+}

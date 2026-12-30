@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blind image evidence result, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "subject", "commits", "checks", "savings", "reviewPackets", "status", "blockers"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"},
+    "subject": {"$ref": "#/$defs/text"},
+    "commits": {
+      "type": "object", "required": ["base", "candidate"], "additionalProperties": false,
+      "properties": {"base": {"$ref": "#/$defs/commit"}, "candidate": {"$ref": "#/$defs/commit"}}
+    },
+    "checks": {
+      "type": "object", "required": ["numeric", "functional"], "additionalProperties": false,
+      "properties": {"numeric": {"$ref": "#/$defs/check"}, "functional": {"$ref": "#/$defs/check"}}
+    },
+    "savings": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["metric", "unit", "base", "candidate", "evidence"],
+        "properties": {
+          "metric": {"$ref": "#/$defs/text"}, "unit": {"$ref": "#/$defs/text"}, "evidence": {"$ref": "#/$defs/text"},
+          "base": {"type": "number", "minimum": 0}, "candidate": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "reviewPackets": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "object", "required": ["packet", "mapping", "review"], "additionalProperties": false,
+        "properties": {
+          "packet": {"$ref": "#/$defs/packet"},
+          "mapping": {
+            "enum": [{"A": "base", "B": "candidate"}, {"A": "candidate", "B": "base"}]
+          },
+          "review": {"$ref": "#/$defs/review"}
+        }
+      }
+    },
+    "status": {"enum": ["pass", "blocked"]},
+    "blockers": {"type": "array", "items": {"$ref": "#/$defs/text"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "check": {"enum": ["pass", "fail", "pending"]},
+    "score": {"enum": [0, 1, 2, 3, "unknown", "inapplicable"]},
+    "panels": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/digest"}},
+    "packet": {
+      "type": "object", "required": ["schemaVersion", "packetNumber", "subject", "axes", "panels", "inputDigest"],
+      "properties": {
+        "schemaVersion": {"const": 1}, "packetNumber": {"enum": [1, 2]},
+        "subject": {"$ref": "#/$defs/text"},
+        "axes": {
+          "type": "object", "minProperties": 1, "additionalProperties": {"enum": ["required", "inapplicable"]}
+        },
+        "panels": {
+          "type": "object", "required": ["A", "B", "reference"], "additionalProperties": false,
+          "properties": {
+            "A": {"$ref": "#/$defs/panels"}, "B": {"$ref": "#/$defs/panels"}, "reference": {"$ref": "#/$defs/panels"}
+          }
+        },
+        "inputDigest": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["reviewId", "contextId", "model", "version", "kind", "inputDigest", "imagesReadable",
+        "scoresA", "scoresB", "observations", "defects", "preferred", "confidence", "uncertain"],
+      "properties": {
+        "reviewId": {"$ref": "#/$defs/text"}, "contextId": {"$ref": "#/$defs/text"},
+        "model": {"$ref": "#/$defs/text"}, "version": {"$ref": "#/$defs/text"},
+        "kind": {"enum": ["vision", "mock"]},
+        "inputDigest": {"$ref": "#/$defs/digest"},
+        "imagesReadable": {"type": "boolean"},
+        "scoresA": {"type": "object", "additionalProperties": {"$ref": "#/$defs/score"}},
+        "scoresB": {"type": "object", "additionalProperties": {"$ref": "#/$defs/score"}},
+        "observations": {
+          "type": "array", "items": {
+            "type": "object", "required": ["side", "panel", "location", "detail"],
+            "properties": {
+              "side": {"enum": ["A", "B"]}, "panel": {"$ref": "#/$defs/text"},
+              "location": {"$ref": "#/$defs/text"}, "detail": {"$ref": "#/$defs/text"}
+            }
+          }
+        },
+        "defects": {
+          "type": "array", "items": {
+            "type": "object", "required": ["side", "critical", "detail"],
+            "properties": {
+              "side": {"enum": ["A", "B"]}, "critical": {"type": "boolean"}, "detail": {"$ref": "#/$defs/text"}
+            }
+          }
+        },
+        "preferred": {"enum": ["A", "B", "tie"]},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "uncertain": {"type": "boolean"},
+        "improvement": {
+          "type": "object", "required": ["axis", "panel", "location", "detail"],
+          "properties": {
+            "axis": {"$ref": "#/$defs/text"}, "panel": {"$ref": "#/$defs/text"},
+            "location": {"$ref": "#/$defs/text"}, "detail": {"$ref": "#/$defs/text"}
+          }
+        }
+      }
+    }
+  }
+}
