@@ -1,0 +1,39 @@
+Baked 4584 CPU relief triangles into 30 export triangles and 128x64 maps
+Blender 4.3.2
+
+Blender quit
+
+real	0m2.020s
+user	0m1.553s
+sys	0m0.478s
+Baked 4584 CPU relief triangles into 30 export triangles and 128x64 maps
+Blender 4.3.2
+
+Blender quit
+
+real	0m1.842s
+user	0m1.583s
+sys	0m0.321s
+{
+  "lengthMeters": 0.074,
+  "widthMeters": 0.014504,
+  "vertices": 25,
+  "triangles": 30,
+  "partialAlphaPixels": 202,
+  "normalBlueVisibleRange": [
+    181,
+    255
+  ],
+  "bytes": {
+    "ray.json": 1769,
+    "color.png": 2964,
+    "normal.png": 3814,
+    "opacity.png": 310
+  },
+  "totalBytes": 8857
+}
+a48b94e5a0a841f789d1067fb979706dbf2343f267debe0e42eaf127d88fffbe  ray.json
+4420442fb70cb799d2cd663249281b446d03d1360825e3e00d016f86ad2062fe  color.png
+d425bd230d87408ce671fcefd65918f6d5f37646cdd139ccb241298c1d79dc4b  normal.png
+22e82f28c6ab9d0cdb2dc69a24434ddddb58ad98bb48d570dcce5663caab5445  opacity.png
+All four files matched byte for byte.
