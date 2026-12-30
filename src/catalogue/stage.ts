@@ -33,7 +33,7 @@ export class Stage {
   cover = { top: 0, bottom: 0 };
   private season: Season = 'summer';
   private readonly post: PostFX;
-  private readonly wind = new WindField(20261045);
+  private readonly wind: WindField;
   private readonly weather = new Weather();
   private readonly hemi = new THREE.HemisphereLight('#ffffff', '#777777', 1);
   private readonly sun = new THREE.DirectionalLight('#ffffff', 1);
@@ -46,7 +46,8 @@ export class Stage {
   private distance = 1;
   private size = 1;
 
-  constructor(readonly canvas: HTMLCanvasElement) {
+  constructor(readonly canvas: HTMLCanvasElement, windSeed = 20261045) {
+    this.wind = new WindField(windSeed);
     useSoftLight();
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
     this.renderer.toneMapping = THREE.NeutralToneMapping;
@@ -174,6 +175,12 @@ export class Stage {
     this.target.copy(this.first.target);
   }
 
+  /** Capture angles in degrees: turn relative to the fitted view, pitch above the horizon. */
+  setCaptureCamera(turn: number, pitch: number | null) {
+    this.azimuth = this.first.azimuth + THREE.MathUtils.degToRad(turn);
+    this.pitch = pitch === null ? this.first.pitch : THREE.MathUtils.degToRad(pitch);
+  }
+
   orbit(dx: number, dy: number) {
     this.azimuth -= dx * 0.008;
     this.pitch = Math.min(1.55, Math.max(-0.5, this.pitch + dy * 0.008));
@@ -201,7 +208,7 @@ export class Stage {
     this.fit();
   }
 
-  step(dt: number) {
+  step(dt: number, windEnvelope?: number) {
     const c = Math.cos(this.pitch) * this.distance;
     this.camera.position.set(this.target.x + Math.sin(this.azimuth) * c, this.target.y + Math.sin(this.pitch) * this.distance, this.target.z + Math.cos(this.azimuth) * c);
     const { clientWidth: w, clientHeight: h } = this.canvas.parentElement!;
@@ -210,7 +217,7 @@ export class Stage {
     this.camera.lookAt(this.target);
     this.camera.updateProjectionMatrix();
     if (!this.playing) dt = 0;
-    this.wind.update(dt);
+    this.wind.update(dt, windEnvelope);
     this.weather.update(dt, this.camera, this.target, this.wind.direction);
     this.made?.update?.(dt, this.camera.position);
   }

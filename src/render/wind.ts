@@ -38,7 +38,7 @@ export class WindField {
     this.texture.needsUpdate = true;
   }
 
-  update(dt: number) {
+  update(dt: number, envelope?: number) {
     this.time += dt;
     const t = this.time;
     // The wind slowly swings back and forth over many minutes.
@@ -49,7 +49,7 @@ export class WindField {
     const mood = 0.88 + 0.16 * Math.sin(t * 0.0151 + 0.4) + 0.08 * Math.sin(t * 0.037 + 2.1);
     // Layered slow waves: long calm spells, then a gust builds, peaks and fades.
     const breath = 0.5 + 0.28 * Math.sin(t * 0.13) + 0.17 * Math.sin(t * 0.31 + 1.7) + 0.08 * Math.sin(t * 0.71 + 4.1);
-    this.envelope = Math.min(1, Math.max(0.12, breath * mood));
+    this.envelope = envelope ?? Math.min(1, Math.max(0.12, breath * mood));
     uniforms.uWindTime.value = t;
     uniforms.uWindEnvelope.value = this.envelope;
     uniforms.uWindOffset.value.copy(this.offset);

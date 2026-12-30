@@ -1,3 +1,4 @@
+import { createRng } from '../core/random';
 import type { Season } from '../world/season';
 import { SEASONS } from '../world/season';
 import { ENTRIES, GROUPS } from './entries';
@@ -5,6 +6,8 @@ import type { Entry } from './entry';
 import { DIALS, LIGHTS, type Dial } from './lights';
 import { photoOf } from './photos';
 import { Stage } from './stage';
+import { petalSheet } from '../render/petalSheet';
+import { prepareSurfaces } from '../render/surface';
 
 // The catalogue: a list to choose from, and the buttons and sliders that turn and light whatever is
 // chosen. The address keeps the choice: #foxglove/2/spring/dusk
@@ -13,7 +16,12 @@ const BLOOMS: [string, number][] = [['Bud', 0.12], ['Opening', 0.5], ['Open', 1]
 const BACKDROPS: [string, string | null][] = [['As lit', null], ['White', '#ffffff'], ['Grey', '#8f8f8c'], ['Black', '#0b0b0b']];
 const SHOWN: Record<Dial, () => number> = { time: () => 0.55, turn: () => 0, height: () => 38, sun: () => 1, sky: () => 1, warmth: () => 6500 };
 
-const stage = new Stage($<HTMLCanvasElement>('view'));
+const query = new URLSearchParams(location.search);
+const seed = Number(query.get('captureSeed'));
+const capture = query.has('still') && query.has('captureSeed') && Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff;
+// The flag and hummingbirds also draw from Math.random when they are built.
+if (capture) Math.random = createRng(seed);
+const stage = new Stage($<HTMLCanvasElement>('view'), capture ? seed : undefined);
 const now = { entry: ENTRIES[0] as Entry, look: 0, plant: 0, bloom: 1, season: 'summer' as Season, far: false, chosenLight: null as string | null };
 const rows = new Map<string, { row: HTMLButtonElement; box: HTMLDetailsElement; words: string }>();
 
@@ -273,7 +281,7 @@ if (matchMedia('(min-width: 1000px)').matches) {
 recall();
 
 let last = performance.now();
-const hold = location.search.includes('still');
+const hold = query.has('still');
 const frame = (t: number) => {
   stage.step(Math.min(0.05, Math.max(0, (t - last) / 1000)));
   last = t;
@@ -281,4 +289,7 @@ const frame = (t: number) => {
   if (!hold) requestAnimationFrame(frame);
 };
 Object.assign(globalThis, { catalogue: { stage, ENTRIES, LIGHTS, now, choose, wear, light, turnTo, bloom, plant, detail, backdrop } });
-requestAnimationFrame(frame);
+if (capture) {
+  // Materials load their atlas asynchronously on the first draw. Wait for the real textures.
+  Object.assign(globalThis, { prepareCatalogueCapture: () => Promise.all([petalSheet().ready, prepareSurfaces()]) });
+} else requestAnimationFrame(frame);
