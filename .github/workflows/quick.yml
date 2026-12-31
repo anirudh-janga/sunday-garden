@@ -154,6 +154,8 @@ jobs:
           JS
           node frames.cjs
           out=artifacts/quick/study
+          # Use identical framing for both gust strips even when the head outline changes.
+          sed -i '/const series = gust/i\      await page.evaluate(() => { const stage = catalogue.stage; const home = stage.home.bind(stage); stage.home = () => { home(); stage.distance = 1.8; stage.target.set(.004,.22,0); }; });' tools/perf/capture.cjs
           for side in base candidate; do
             port=4173
             src=.
