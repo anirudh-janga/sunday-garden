@@ -1,0 +1,43 @@
+{
+  "reviewId": "vision_two",
+  "contextId": "vision_two",
+  "model": "gpt",
+  "version": "6.2-sol",
+  "kind": "vision",
+  "inputDigest": "ccf47814cd6a32ac028851372661958fbcb7e6d9bbd70d2f8aee78195ba32af9",
+  "imagesReadable": true,
+  "scoresA": {"fidelity":2,"silhouetteScale":2,"materialsLight":2,"motionAttachment":2,"playReadability":3},
+  "scoresB": {"fidelity":3,"silhouetteScale":3,"materialsLight":2,"motionAttachment":2,"playReadability":3},
+  "observations": [
+    {"side":"A","panel":"front","location":"upper-center blossom","detail":"The granular yellow disk and white rays identify a summer common daisy against Gianni Del Bufalo's reference (bygdb, CC BY 4.0). The long, angular white tips leave deeper gaps than the reference's overlapping rays."},
+    {"side":"B","panel":"front","location":"upper-center blossom","detail":"Broader, rounder, overlapping white rays surrounding the raised yellow disk are closer to the photographed flower. The slightly irregular perimeter retains an individual handmade shape."},
+    {"side":"A","panel":"back","location":"outer head, especially left and lower right","detail":"The rays taper into repeated thin points under directional shading. The yellow disk and stem still read as distinct shapes."},
+    {"side":"B","panel":"back","location":"outer head, especially left and lower right","detail":"Wider ray profiles show highlights and shadowed folds under directional shading, and the disk remains distinct."},
+    {"side":"A","panel":"side","location":"blossom rim and stalk","detail":"The white rays collapse into several fine lines edge-on, with a raised yellow center on a slender curved stalk above a low rosette."},
+    {"side":"B","panel":"side","location":"blossom rim and stalk","detail":"Several rays turn up enough to keep some white shape edge-on, above a similarly slender curved stalk and low rosette."},
+    {"side":"A","panel":"under","location":"underside at stalk junction","detail":"Long green points spread between white rays and small yellow areas show through the underside. The visible stem runs into the head."},
+    {"side":"B","panel":"under","location":"underside at stalk junction","detail":"A compact dark green cup reads as a single junction between the head and stalk."},
+    {"side":"A","panel":"bud","location":"base of upright white ray cluster","detail":"A green star projects sideways past the compact yellow and white bud, and yellow patches are visible between the raised rays."},
+    {"side":"B","panel":"bud","location":"base of upright white ray cluster","detail":"The bud has a tighter outline with small green tips and a visible yellow band beneath the upright white rays."},
+    {"side":"A","panel":"half","location":"partially opened head","detail":"The erect white rays form a shallow fan above a readable yellow disk."},
+    {"side":"B","panel":"half","location":"partially opened head","detail":"The erect white rays form a similar fan with softly rounded tips and a visible yellow disk."},
+    {"side":"A","panel":"far","location":"single centered plant","detail":"At distance, the white fringe, yellow center and upright stem still identify the flower."},
+    {"side":"B","panel":"far","location":"single centered plant","detail":"The far image matches A in the visible shape and scale."},
+    {"side":"A","panel":"bed","location":"center and right among purple flowers","detail":"White and yellow heads distinguish the taller daisies from the purple neighbors."},
+    {"side":"B","panel":"bed","location":"center and right among purple flowers","detail":"The same color and height cues distinguish the taller daisies from the purple neighbors."},
+    {"side":"A","panel":"door","location":"foreground plant group above the touch prompt","detail":"The tall white and yellow silhouettes stand out against the grass at the shown play scale."},
+    {"side":"B","panel":"door","location":"foreground plant group above the touch prompt","detail":"The tall white and yellow silhouettes remain similarly readable against the grass."},
+    {"side":"A","panel":"build","location":"foreground plant group above the build controls","detail":"Distinct pale heads are visible even where purple plants overlap the lower growth."},
+    {"side":"B","panel":"build","location":"foreground plant group above the build controls","detail":"Distinct pale heads remain visible across the planted group."},
+    {"side":"A","panel":"gust","location":"blossom, stem and rosette in all five frames","detail":"The head moves subtly through the labeled rise and peak and returns near rest at settle, with a stationary visible base and continuous head-to-stem contact. Motion between sampled frames is unknown."},
+    {"side":"B","panel":"gust","location":"blossom, stem and rosette in all five frames","detail":"The head likewise shifts slightly at peak and returns near rest at settle. The visible base stays fixed and the head stays on the stalk. Motion between sampled frames and hidden attachment geometry are unknown."}
+  ],
+  "defects": [
+    {"side":"A","critical":false,"detail":"Pointed rays in the front and back frames give the open head a spikier profile than the reference, and the splayed calyx in under and bud makes the junction busier."},
+    {"side":"B","critical":false,"detail":"The bud shows a conspicuous yellow band around the base of the closed-looking white rays. In the side view several rays still narrow to fine slivers."}
+  ],
+  "preferred":"B",
+  "confidence":"high",
+  "uncertain":false,
+  "improvement":{"axis":"fidelity","panel":"front","location":"white rays around the yellow disk, especially upper and right edges","detail":"Broader rays with rounded ends overlap to form a continuous white fringe while preserving irregular spacing, closer to the reference photograph."}
+}

@@ -1,0 +1,51 @@
+{
+  "id": "F-daisy",
+  "subject": "Common daisy in summer. The synthetic doorway and build views show play scale only. Use the timed gust strip for motion.",
+  "reference": {
+    "daisy": "references/pictures/daisy.jpg"
+  },
+  "axes": {
+    "fidelity": "required",
+    "silhouetteScale": "required",
+    "materialsLight": "required",
+    "motionAttachment": "required",
+    "playReadability": "required"
+  },
+  "checks": {
+    "numeric": "pass",
+    "functional": "pass"
+  },
+  "savings": [],
+  "base": {
+    "sha": "3ba52ee8d42acea3e860169200fac06c63cf1b98",
+    "panels": {
+      "front": "docs/evidence/F-daisy/base/front.png",
+      "side": "docs/evidence/F-daisy/base/side.png",
+      "under": "docs/evidence/F-daisy/base/under.png",
+      "back": "docs/evidence/F-daisy/base/back.png",
+      "bud": "docs/evidence/F-daisy/base/bud.png",
+      "half": "docs/evidence/F-daisy/base/half.png",
+      "far": "docs/evidence/F-daisy/base/far.png",
+      "bed": "docs/evidence/F-daisy/base/bed.png",
+      "gust": "docs/evidence/F-daisy/base/gust.png",
+      "door": "docs/evidence/F-daisy/base/door.png",
+      "build": "docs/evidence/F-daisy/base/build.png"
+    }
+  },
+  "candidate": {
+    "sha": "53c8f40412ff520c0abab161bb675fd52a1ee43c",
+    "panels": {
+      "front": "docs/evidence/F-daisy/candidate/front.png",
+      "side": "docs/evidence/F-daisy/candidate/side.png",
+      "under": "docs/evidence/F-daisy/candidate/under.png",
+      "back": "docs/evidence/F-daisy/candidate/back.png",
+      "bud": "docs/evidence/F-daisy/candidate/bud.png",
+      "half": "docs/evidence/F-daisy/candidate/half.png",
+      "far": "docs/evidence/F-daisy/candidate/far.png",
+      "bed": "docs/evidence/F-daisy/candidate/bed.png",
+      "gust": "docs/evidence/F-daisy/candidate/gust.png",
+      "door": "docs/evidence/F-daisy/candidate/door.png",
+      "build": "docs/evidence/F-daisy/candidate/build.png"
+    }
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "front": {
+    "settings": {
+      "id": "daisy",
+      "light": "studio",
+      "plant": 0,
+      "bloom": 1,
+      "turn": 0,
+      "pitch": 58,
+      "season": "summer",
+      "far": false,
+      "seed": 17,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 420,
+      "height": 760
+    },
+    "render": {
+      "visibleFraction": 0.20585839598997493,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          0.283462511538922,
+          1.2728529057720686,
+          0.5115526960509211
+        ],
+        "quaternion": [
+          -0.46973806322149636,
+          0.2163843783883178,
+          0.11994381953362547,
+          0.8474298985202868
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "side": {
+    "settings": {
+      "id": "daisy",
+      "light": "side",
+      "plant": 1,
+      "bloom": 1,
+      "turn": 80,
+      "pitch": 9,
+      "season": "summer",
+      "far": false,
+      "seed": 17,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 420,
+      "height": 760
+    },
+    "render": {
+      "visibleFraction": 0.03864661654135338,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          1.454546057969637,
+          0.46247342081235787,
+          -0.48951279238473444
+        ],
+        "quaternion": [
+          -0.04575748404434433,
+          0.8098231936886618,
+          0.06373446756946126,
+          0.5814039604796866
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "under": {
+    "settings": {
+      "id": "daisy",
+      "light": "overcast",
+      "plant": 2,
+      "bloom": 1,
+      "turn": -85,
+      "pitch": -22,
+      "season": "summer",
+      "far": false,
+      "seed": 17,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 420,
+      "height": 760
+    },
+    "render": {
+      "visibleFraction": 0.05322681704260652,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          -1.192355090695936,
+          -0.36064021979466365,
+          0.7962985822684374
+        ],
+        "quaternion": [
+          0.16819829391680857,
+          -0.4635070911154451,
+          0.09009665165854486,
+          0.8653052084490721
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "back": {
+    "settings": {
+      "id": "daisy",
+      "light": "back",
+      "plant": 0,
+      "bloom": 1,
+      "turn": 0,
+      "pitch": 24,
+      "season": "summer",
+      "far": false,
+      "seed": 17,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 420,
+      "height": 760
+    },
+    "render": {
+      "visibleFraction": 0.1444548872180451,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          0.47701518491530526,
+          0.7792755745218642,
+          0.8658484881710113
+        ],
+        "quaternion": [
+          -0.20144821985219,
+          0.24199758915685574,
+          0.05143817548361588,
+          0.9477393606174486
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "bud": {
+    "settings": {
+      "id": "daisy",
+      "light": "studio",
+      "plant": 0,
+      "bloom": 0.12,
+      "turn": 0,
+      "pitch": 18,
+      "season": "summer",
+      "far": false,
+      "seed": 17,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 420,
+      "height": 760
+    },
+    "render": {
+      "visibleFraction": 0.05021929824561404,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          0.7107392129801535,
+          0.6989763412811685,
+          1.2936774518128926
+        ],
+        "quaternion": [
+          -0.15157129636113925,
+          0.24435800597276677,
+          0.03870250601481636,
+          0.9569835019814031
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "half": {
+    "settings": {
+      "id": "daisy",
+      "light": "studio",
+      "plant": 1,
+      "bloom": 0.5,
+      "turn": 0,
+      "pitch": 24,
+      "season": "summer",
+      "far": false,
+      "seed": 17,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 420,
+      "height": 760
+    },
+    "render": {
+      "visibleFraction": 0.06131578947368421,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          0.682864385758077,
+          0.8504417967674903,
+          1.2426529228380254
+        ],
+        "quaternion": [
+          -0.20144821985219005,
+          0.24199758915685585,
+          0.051438175483615914,
+          0.9477393606174483
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "far": {
+    "settings": {
+      "id": "daisy",
+      "light": "afternoon",
+      "plant": 0,
+      "bloom": 1,
+      "turn": 0,
+      "pitch": 18,
+      "season": "summer",
+      "far": true,
+      "seed": 41,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "render": {
+      "visibleFraction": 0.01157795600923563,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          1.6454588172442275,
+          1.3324611797498107,
+          3.004670210662202
+        ],
+        "quaternion": [
+          -0.15157129636113928,
+          0.2443580059727668,
+          0.03870250601481637,
+          0.9569835019814031
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "bed": {
+    "settings": {
+      "id": "daisy",
+      "light": "afternoon",
+      "plant": 2,
+      "bloom": 1,
+      "turn": 0,
+      "pitch": 14,
+      "season": "summer",
+      "far": false,
+      "seed": 41,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "render": {
+      "visibleFraction": 0.07465973994410013,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          1.5158497913194844,
+          1.0062461606989201,
+          2.767422480083849
+        ],
+        "quaternion": [
+          -0.11808072065096764,
+          0.24555984765890318,
+          0.030150958070182567,
+          0.9616902954463742
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  }
+}
