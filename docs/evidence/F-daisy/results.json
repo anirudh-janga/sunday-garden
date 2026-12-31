@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "id": "F-daisy",
+  "subject": "Common daisy in summer. The synthetic doorway and build views show play scale only. Use the timed gust strip for motion.",
+  "commits": {
+    "base": "3ba52ee8d42acea3e860169200fac06c63cf1b98",
+    "candidate": "53c8f40412ff520c0abab161bb675fd52a1ee43c"
+  },
+  "checks": {
+    "numeric": "pass",
+    "functional": "pass"
+  },
+  "savings": [],
+  "reviewPackets": [
+    {
+      "packet": {
+        "schemaVersion": 1,
+        "packetNumber": 1,
+        "subject": "Common daisy in summer. The synthetic doorway and build views show play scale only. Use the timed gust strip for motion.",
+        "axes": {
+          "fidelity": "required",
+          "silhouetteScale": "required",
+          "materialsLight": "required",
+          "motionAttachment": "required",
+          "playReadability": "required"
+        },
+        "panels": {
+          "A": {
+            "back": "1b964aa51efab5bdd41a74dd0c2830f84a19e3bc3491f27c6f238de1d80bf2d5",
+            "bed": "81cb012f4356a62daab29bd64c38660d5fde13d664eb1f3c799ab9bfb77afab1",
+            "bud": "32ee14f6d754f6622ebcb597fa2d58f7aa0ae9464ef36c35c7a6e599685510f3",
+            "build": "9b5ae95474d49942d49265cfe29f7cc313ef52d45fd5b09c68fb130eaa897e69",
+            "door": "9f83c3a7bf0aaa61eb193805501b14554da5e4bcb8af13c0942bd47a6dca87d4",
+            "far": "e1c6f48a3139bd33c27cfbc9059151ef1e37d44576ab5b9dd86b2ac9c247376a",
+            "front": "2e3ab5cd2f9f7b182e6f69b38490605086e396c37756afd56fe849c3b5bdb02c",
+            "gust": "0d20915581d29d3dc0d795eb98c221614df8a51b6e2dc21a055b835b6b5c7e02",
+            "half": "bea97c895a6247bb2f2641792b7bd317586baedf8ab34013b44dab842987dbe9",
+            "side": "a05d1287221f7d5ff1b7db7b03f3d40a963a93a7c3ceb5541fc87800bc6e9146",
+            "under": "617ca74221b1deecc848e8f383e2bdd565d190e145acd4494f89caa6e058b2f3"
+          },
+          "B": {
+            "back": "868efe9ff57835a2ce7b551e121568bc2458afbcc90611414191e937fc5296be",
+            "bed": "d63360487ce70ffdb024aadcc48e45c0142ab094450c548b97f949bff9f103fb",
+            "bud": "59d242254d7b6867e9eb99c20eae9c6bb1d6eb39e2b3f2a20c2683ed6977ee86",
+            "build": "68d9658dc3a0b546d1ffe3f95b9130e946a69cb52597ac9e1cd4ccaba8e3b97e",
+            "door": "ae1d9ecb459e5032722dd3ddff8f6e3de6ff419d19f5cbf3c2bc5a2f2c59e8f2",
+            "far": "e1c6f48a3139bd33c27cfbc9059151ef1e37d44576ab5b9dd86b2ac9c247376a",
+            "front": "c8f9f08bfbb52a491631389d63992bb4ec838f0565335fd53cee1968ab7b456c",
+            "gust": "284518ff450b5f5adbbb173f3fc22611c9356c4364f3adc69ce6874ca6c440bc",
+            "half": "cefc126a66c61966577c8be5e0aac274d01dadae4f70a1e390fefc7b00b6edca",
+            "side": "732b523adb432c5325695c0120dc147416a58562b5be1270a24ef48b64fbda68",
+            "under": "d91466e526c22abc829423888b79f3882e9b5012f639e5b54e93a892ae1aa982"
+          },
+          "reference": {
+            "daisy": "32d93e321630840bedeb9d27efb4c37a8034b78ac6a22364977522c1bb4e5929"
+          }
+        },
+        "inputDigest": "0dadd13689b79e6b1966478de664086b53252d0ed71909a0b362152d3a5776c1"
+      },
+      "mapping": {
+        "A": "candidate",
+        "B": "base"
+      },
+      "review": {
+        "reviewId": "vision_one",
+        "contextId": "vision_one",
+        "model": "gpt",
+        "version": "6.2-sol",
+        "kind": "vision",
+        "inputDigest": "0dadd13689b79e6b1966478de664086b53252d0ed71909a0b362152d3a5776c1",
+        "imagesReadable": true,
+        "scoresA": {
+          "fidelity": 3,
+          "silhouetteScale": 3,
+          "materialsLight": 3,
+          "motionAttachment": 3,
+          "playReadability": 3
+        },
+        "scoresB": {
+          "fidelity": 2,
+          "silhouetteScale": 2,
+          "materialsLight": 2,
+          "motionAttachment": 3,
+          "playReadability": 3
+        },
+        "observations": [
+          {
+            "side": "A",
+            "panel": "front",
+            "location": "White ray florets surrounding the central yellow disc",
+            "detail": "The common daisy has a raised disc of small yellow florets and overlapping ivory rays with a mix of rounded and irregular tips. Those features align closely with the Gianni Del Bufalo (bygdb), CC BY 4.0 reference. Veined basal leaves form a rosette below the single stem."
+          },
+          {
+            "side": "B",
+            "panel": "front",
+            "location": "Outer edge of bloom, especially upper right and lower right",
+            "detail": "The white-and-yellow daisy reads immediately. Multiple rays taper to hard points and several have sharply angled tips, leaving a more star-shaped outline than the photographed flower."
+          },
+          {
+            "side": "A",
+            "panel": "side",
+            "location": "Under the yellow disc at top of stem",
+            "detail": "A dark green cup joins the bent stem to the bloom. Several petals show a broad lit face as they tilt away from the head."
+          },
+          {
+            "side": "B",
+            "panel": "side",
+            "location": "Petal edges extending left and right of yellow disc",
+            "detail": "Several rays collapse into fine pale lines in profile. The green support reads as a flatter line below the yellow disc."
+          },
+          {
+            "side": "A",
+            "panel": "back",
+            "location": "Upper flower and leaves at bottom",
+            "detail": "The warm disc and softly varied petal faces are distinct over the dark background. Lower rosette leaves show pronounced veins and are cropped by the frame."
+          },
+          {
+            "side": "B",
+            "panel": "back",
+            "location": "Upper right and lower left ray tips",
+            "detail": "The yellow disc stays distinct against the dark background, while pointed white rays give the bloom a spikier profile."
+          },
+          {
+            "side": "A",
+            "panel": "under",
+            "location": "Junction of stem and central bloom",
+            "detail": "A dark rounded green calyx makes a continuous-looking transition from the stem to the ray bases, with small pointed bracts around the edge."
+          },
+          {
+            "side": "B",
+            "panel": "under",
+            "location": "Junction of stem and central bloom",
+            "detail": "Long pointed green shapes project radially across the underside. Small yellow areas can be seen among the green and white shapes."
+          },
+          {
+            "side": "A",
+            "panel": "bud",
+            "location": "Closed head above vertical stem",
+            "detail": "Ivory ray tips gather into an upright tuft over a ring of visible yellow florets, with a narrow green edge under the head."
+          },
+          {
+            "side": "B",
+            "panel": "bud",
+            "location": "Base of the upright white tuft",
+            "detail": "Long triangular green bracts jut out prominently beyond the ring of visible yellow florets."
+          },
+          {
+            "side": "A",
+            "panel": "half",
+            "location": "Upper head and front lip",
+            "detail": "White rays flare upward like a shallow bowl around a partially exposed yellow center."
+          },
+          {
+            "side": "B",
+            "panel": "half",
+            "location": "Outer petal tips and green lip",
+            "detail": "The opening stage reads clearly, with upright pointed rays at the top and long green teeth visible below."
+          },
+          {
+            "side": "A",
+            "panel": "gust",
+            "location": "Head and basal rosette across the five samples",
+            "detail": "The head shifts subtly through rise and peak and appears close to the rest pose at settle. The root annotation stays at 0.000 mm and the visible rosette stays anchored. Continuous motion between samples is unknown."
+          },
+          {
+            "side": "B",
+            "panel": "gust",
+            "location": "Head and basal rosette across the five samples",
+            "detail": "The head shifts subtly through rise and peak and appears close to the rest pose at settle. The root annotation stays at 0.000 mm and the visible rosette stays anchored. Continuous motion between samples is unknown."
+          },
+          {
+            "side": "A",
+            "panel": "bed",
+            "location": "Three pale flowers in middle and right",
+            "detail": "Warm pale petals and yellow centers distinguish the daisies from the lower purple flowers. The rightmost stem and basal foliage have a clear silhouette."
+          },
+          {
+            "side": "B",
+            "panel": "bed",
+            "location": "Three pale flowers in middle and right",
+            "detail": "Yellow centers remain easy to pick out, and pointed pale rays are visible around the bloom at right."
+          },
+          {
+            "side": "A",
+            "panel": "build",
+            "location": "Garden cluster across lower middle above tool controls",
+            "detail": "White-yellow blooms stand out against the grass and purple neighbors at the shown play scale."
+          },
+          {
+            "side": "B",
+            "panel": "build",
+            "location": "Garden cluster across lower middle above tool controls",
+            "detail": "Even the small tilted left blossom stays recognizable by its pale rays and yellow disc."
+          },
+          {
+            "side": "A",
+            "panel": "door",
+            "location": "Foreground flower cluster above prompt",
+            "detail": "The daisy heads occupy the foreground at a consistent scale and remain distinct from purple flowers and grass."
+          },
+          {
+            "side": "B",
+            "panel": "door",
+            "location": "Foreground flower cluster above prompt",
+            "detail": "The yellow-centered flowers are readily recognizable in the foreground and keep their distinction from purple neighbors."
+          },
+          {
+            "side": "A",
+            "panel": "far",
+            "location": "Single centered flower",
+            "detail": "The pale rays, yellow disc, thin dark stem, and basal leaves remain distinguishable. Individual floret texture is unknown at this scale."
+          },
+          {
+            "side": "B",
+            "panel": "far",
+            "location": "Single centered flower",
+            "detail": "This view matches A visually. The pale rays, yellow disc, thin dark stem, and basal leaves remain distinguishable. Individual floret texture is unknown at this scale."
+          }
+        ],
+        "defects": [
+          {
+            "side": "A",
+            "critical": false,
+            "detail": "Several ray tips show visibly hard facets, and both opening-stage panels have exposed yellow florets at the petal base."
+          },
+          {
+            "side": "B",
+            "critical": false,
+            "detail": "The many hard pointed petal tips and edge-on pale lines give the head a stiffer outline. The projecting green triangles make the calyx especially angular in bud, half, and underside views."
+          }
+        ],
+        "preferred": "A",
+        "confidence": "high",
+        "uncertain": false,
+        "improvement": {
+          "axis": "fidelity",
+          "panel": "front",
+          "location": "White rays around the raised central yellow disc",
+          "detail": "A has fuller, more softly rounded overlapping rays, particularly at the upper center and lower right, closer to the reference's petal shapes. B's pointed rays produce a sharper star outline."
+        }
+      }
+    },
+    {
+      "packet": {
+        "schemaVersion": 1,
+        "packetNumber": 2,
+        "subject": "Common daisy in summer. The synthetic doorway and build views show play scale only. Use the timed gust strip for motion.",
+        "axes": {
+          "fidelity": "required",
+          "silhouetteScale": "required",
+          "materialsLight": "required",
+          "motionAttachment": "required",
+          "playReadability": "required"
+        },
+        "panels": {
+          "A": {
+            "back": "868efe9ff57835a2ce7b551e121568bc2458afbcc90611414191e937fc5296be",
+            "bed": "d63360487ce70ffdb024aadcc48e45c0142ab094450c548b97f949bff9f103fb",
+            "bud": "59d242254d7b6867e9eb99c20eae9c6bb1d6eb39e2b3f2a20c2683ed6977ee86",
+            "build": "68d9658dc3a0b546d1ffe3f95b9130e946a69cb52597ac9e1cd4ccaba8e3b97e",
+            "door": "ae1d9ecb459e5032722dd3ddff8f6e3de6ff419d19f5cbf3c2bc5a2f2c59e8f2",
+            "far": "e1c6f48a3139bd33c27cfbc9059151ef1e37d44576ab5b9dd86b2ac9c247376a",
+            "front": "c8f9f08bfbb52a491631389d63992bb4ec838f0565335fd53cee1968ab7b456c",
+            "gust": "284518ff450b5f5adbbb173f3fc22611c9356c4364f3adc69ce6874ca6c440bc",
+            "half": "cefc126a66c61966577c8be5e0aac274d01dadae4f70a1e390fefc7b00b6edca",
+            "side": "732b523adb432c5325695c0120dc147416a58562b5be1270a24ef48b64fbda68",
+            "under": "d91466e526c22abc829423888b79f3882e9b5012f639e5b54e93a892ae1aa982"
+          },
+          "B": {
+            "back": "1b964aa51efab5bdd41a74dd0c2830f84a19e3bc3491f27c6f238de1d80bf2d5",
+            "bed": "81cb012f4356a62daab29bd64c38660d5fde13d664eb1f3c799ab9bfb77afab1",
+            "bud": "32ee14f6d754f6622ebcb597fa2d58f7aa0ae9464ef36c35c7a6e599685510f3",
+            "build": "9b5ae95474d49942d49265cfe29f7cc313ef52d45fd5b09c68fb130eaa897e69",
+            "door": "9f83c3a7bf0aaa61eb193805501b14554da5e4bcb8af13c0942bd47a6dca87d4",
+            "far": "e1c6f48a3139bd33c27cfbc9059151ef1e37d44576ab5b9dd86b2ac9c247376a",
+            "front": "2e3ab5cd2f9f7b182e6f69b38490605086e396c37756afd56fe849c3b5bdb02c",
+            "gust": "0d20915581d29d3dc0d795eb98c221614df8a51b6e2dc21a055b835b6b5c7e02",
+            "half": "bea97c895a6247bb2f2641792b7bd317586baedf8ab34013b44dab842987dbe9",
+            "side": "a05d1287221f7d5ff1b7db7b03f3d40a963a93a7c3ceb5541fc87800bc6e9146",
+            "under": "617ca74221b1deecc848e8f383e2bdd565d190e145acd4494f89caa6e058b2f3"
+          },
+          "reference": {
+            "daisy": "32d93e321630840bedeb9d27efb4c37a8034b78ac6a22364977522c1bb4e5929"
+          }
+        },
+        "inputDigest": "ccf47814cd6a32ac028851372661958fbcb7e6d9bbd70d2f8aee78195ba32af9"
+      },
+      "mapping": {
+        "A": "base",
+        "B": "candidate"
+      },
+      "review": {
+        "reviewId": "vision_two",
+        "contextId": "vision_two",
+        "model": "gpt",
+        "version": "6.2-sol",
+        "kind": "vision",
+        "inputDigest": "ccf47814cd6a32ac028851372661958fbcb7e6d9bbd70d2f8aee78195ba32af9",
+        "imagesReadable": true,
+        "scoresA": {
+          "fidelity": 2,
+          "silhouetteScale": 2,
+          "materialsLight": 2,
+          "motionAttachment": 2,
+          "playReadability": 3
+        },
+        "scoresB": {
+          "fidelity": 3,
+          "silhouetteScale": 3,
+          "materialsLight": 2,
+          "motionAttachment": 2,
+          "playReadability": 3
+        },
+        "observations": [
+          {
+            "side": "A",
+            "panel": "front",
+            "location": "upper-center blossom",
+            "detail": "The granular yellow disk and white rays identify a summer common daisy against Gianni Del Bufalo's reference (bygdb, CC BY 4.0). The long, angular white tips leave deeper gaps than the reference's overlapping rays."
+          },
+          {
+            "side": "B",
+            "panel": "front",
+            "location": "upper-center blossom",
+            "detail": "Broader, rounder, overlapping white rays surrounding the raised yellow disk are closer to the photographed flower. The slightly irregular perimeter retains an individual handmade shape."
+          },
+          {
+            "side": "A",
+            "panel": "back",
+            "location": "outer head, especially left and lower right",
+            "detail": "The rays taper into repeated thin points under directional shading. The yellow disk and stem still read as distinct shapes."
+          },
+          {
+            "side": "B",
+            "panel": "back",
+            "location": "outer head, especially left and lower right",
+            "detail": "Wider ray profiles show highlights and shadowed folds under directional shading, and the disk remains distinct."
+          },
+          {
+            "side": "A",
+            "panel": "side",
+            "location": "blossom rim and stalk",
+            "detail": "The white rays collapse into several fine lines edge-on, with a raised yellow center on a slender curved stalk above a low rosette."
+          },
+          {
+            "side": "B",
+            "panel": "side",
+            "location": "blossom rim and stalk",
+            "detail": "Several rays turn up enough to keep some white shape edge-on, above a similarly slender curved stalk and low rosette."
+          },
+          {
+            "side": "A",
+            "panel": "under",
+            "location": "underside at stalk junction",
+            "detail": "Long green points spread between white rays and small yellow areas show through the underside. The visible stem runs into the head."
+          },
+          {
+            "side": "B",
+            "panel": "under",
+            "location": "underside at stalk junction",
+            "detail": "A compact dark green cup reads as a single junction between the head and stalk."
+          },
+          {
+            "side": "A",
+            "panel": "bud",
+            "location": "base of upright white ray cluster",
+            "detail": "A green star projects sideways past the compact yellow and white bud, and yellow patches are visible between the raised rays."
+          },
+          {
+            "side": "B",
+            "panel": "bud",
+            "location": "base of upright white ray cluster",
+            "detail": "The bud has a tighter outline with small green tips and a visible yellow band beneath the upright white rays."
+          },
+          {
+            "side": "A",
+            "panel": "half",
+            "location": "partially opened head",
+            "detail": "The erect white rays form a shallow fan above a readable yellow disk."
+          },
+          {
+            "side": "B",
+            "panel": "half",
+            "location": "partially opened head",
+            "detail": "The erect white rays form a similar fan with softly rounded tips and a visible yellow disk."
+          },
+          {
+            "side": "A",
+            "panel": "far",
+            "location": "single centered plant",
+            "detail": "At distance, the white fringe, yellow center and upright stem still identify the flower."
+          },
+          {
+            "side": "B",
+            "panel": "far",
+            "location": "single centered plant",
+            "detail": "The far image matches A in the visible shape and scale."
+          },
+          {
+            "side": "A",
+            "panel": "bed",
+            "location": "center and right among purple flowers",
+            "detail": "White and yellow heads distinguish the taller daisies from the purple neighbors."
+          },
+          {
+            "side": "B",
+            "panel": "bed",
+            "location": "center and right among purple flowers",
+            "detail": "The same color and height cues distinguish the taller daisies from the purple neighbors."
+          },
+          {
+            "side": "A",
+            "panel": "door",
+            "location": "foreground plant group above the touch prompt",
+            "detail": "The tall white and yellow silhouettes stand out against the grass at the shown play scale."
+          },
+          {
+            "side": "B",
+            "panel": "door",
+            "location": "foreground plant group above the touch prompt",
+            "detail": "The tall white and yellow silhouettes remain similarly readable against the grass."
+          },
+          {
+            "side": "A",
+            "panel": "build",
+            "location": "foreground plant group above the build controls",
+            "detail": "Distinct pale heads are visible even where purple plants overlap the lower growth."
+          },
+          {
+            "side": "B",
+            "panel": "build",
+            "location": "foreground plant group above the build controls",
+            "detail": "Distinct pale heads remain visible across the planted group."
+          },
+          {
+            "side": "A",
+            "panel": "gust",
+            "location": "blossom, stem and rosette in all five frames",
+            "detail": "The head moves subtly through the labeled rise and peak and returns near rest at settle, with a stationary visible base and continuous head-to-stem contact. Motion between sampled frames is unknown."
+          },
+          {
+            "side": "B",
+            "panel": "gust",
+            "location": "blossom, stem and rosette in all five frames",
+            "detail": "The head likewise shifts slightly at peak and returns near rest at settle. The visible base stays fixed and the head stays on the stalk. Motion between sampled frames and hidden attachment geometry are unknown."
+          }
+        ],
+        "defects": [
+          {
+            "side": "A",
+            "critical": false,
+            "detail": "Pointed rays in the front and back frames give the open head a spikier profile than the reference, and the splayed calyx in under and bud makes the junction busier."
+          },
+          {
+            "side": "B",
+            "critical": false,
+            "detail": "The bud shows a conspicuous yellow band around the base of the closed-looking white rays. In the side view several rays still narrow to fine slivers."
+          }
+        ],
+        "preferred": "B",
+        "confidence": "high",
+        "uncertain": false,
+        "improvement": {
+          "axis": "fidelity",
+          "panel": "front",
+          "location": "white rays around the yellow disk, especially upper and right edges",
+          "detail": "Broader rays with rounded ends overlap to form a continuous white fringe while preserving irregular spacing, closer to the reference photograph."
+        }
+      }
+    }
+  ],
+  "status": "pass",
+  "blockers": []
+}

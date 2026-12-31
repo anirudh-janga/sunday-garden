@@ -1,0 +1,178 @@
+{
+  "reviewId": "vision_one",
+  "contextId": "vision_one",
+  "model": "gpt",
+  "version": "6.2-sol",
+  "kind": "vision",
+  "inputDigest": "0dadd13689b79e6b1966478de664086b53252d0ed71909a0b362152d3a5776c1",
+  "imagesReadable": true,
+  "scoresA": {
+    "fidelity": 3,
+    "silhouetteScale": 3,
+    "materialsLight": 3,
+    "motionAttachment": 3,
+    "playReadability": 3
+  },
+  "scoresB": {
+    "fidelity": 2,
+    "silhouetteScale": 2,
+    "materialsLight": 2,
+    "motionAttachment": 3,
+    "playReadability": 3
+  },
+  "observations": [
+    {
+      "side": "A",
+      "panel": "front",
+      "location": "White ray florets surrounding the central yellow disc",
+      "detail": "The common daisy has a raised disc of small yellow florets and overlapping ivory rays with a mix of rounded and irregular tips. Those features align closely with the Gianni Del Bufalo (bygdb), CC BY 4.0 reference. Veined basal leaves form a rosette below the single stem."
+    },
+    {
+      "side": "B",
+      "panel": "front",
+      "location": "Outer edge of bloom, especially upper right and lower right",
+      "detail": "The white-and-yellow daisy reads immediately. Multiple rays taper to hard points and several have sharply angled tips, leaving a more star-shaped outline than the photographed flower."
+    },
+    {
+      "side": "A",
+      "panel": "side",
+      "location": "Under the yellow disc at top of stem",
+      "detail": "A dark green cup joins the bent stem to the bloom. Several petals show a broad lit face as they tilt away from the head."
+    },
+    {
+      "side": "B",
+      "panel": "side",
+      "location": "Petal edges extending left and right of yellow disc",
+      "detail": "Several rays collapse into fine pale lines in profile. The green support reads as a flatter line below the yellow disc."
+    },
+    {
+      "side": "A",
+      "panel": "back",
+      "location": "Upper flower and leaves at bottom",
+      "detail": "The warm disc and softly varied petal faces are distinct over the dark background. Lower rosette leaves show pronounced veins and are cropped by the frame."
+    },
+    {
+      "side": "B",
+      "panel": "back",
+      "location": "Upper right and lower left ray tips",
+      "detail": "The yellow disc stays distinct against the dark background, while pointed white rays give the bloom a spikier profile."
+    },
+    {
+      "side": "A",
+      "panel": "under",
+      "location": "Junction of stem and central bloom",
+      "detail": "A dark rounded green calyx makes a continuous-looking transition from the stem to the ray bases, with small pointed bracts around the edge."
+    },
+    {
+      "side": "B",
+      "panel": "under",
+      "location": "Junction of stem and central bloom",
+      "detail": "Long pointed green shapes project radially across the underside. Small yellow areas can be seen among the green and white shapes."
+    },
+    {
+      "side": "A",
+      "panel": "bud",
+      "location": "Closed head above vertical stem",
+      "detail": "Ivory ray tips gather into an upright tuft over a ring of visible yellow florets, with a narrow green edge under the head."
+    },
+    {
+      "side": "B",
+      "panel": "bud",
+      "location": "Base of the upright white tuft",
+      "detail": "Long triangular green bracts jut out prominently beyond the ring of visible yellow florets."
+    },
+    {
+      "side": "A",
+      "panel": "half",
+      "location": "Upper head and front lip",
+      "detail": "White rays flare upward like a shallow bowl around a partially exposed yellow center."
+    },
+    {
+      "side": "B",
+      "panel": "half",
+      "location": "Outer petal tips and green lip",
+      "detail": "The opening stage reads clearly, with upright pointed rays at the top and long green teeth visible below."
+    },
+    {
+      "side": "A",
+      "panel": "gust",
+      "location": "Head and basal rosette across the five samples",
+      "detail": "The head shifts subtly through rise and peak and appears close to the rest pose at settle. The root annotation stays at 0.000 mm and the visible rosette stays anchored. Continuous motion between samples is unknown."
+    },
+    {
+      "side": "B",
+      "panel": "gust",
+      "location": "Head and basal rosette across the five samples",
+      "detail": "The head shifts subtly through rise and peak and appears close to the rest pose at settle. The root annotation stays at 0.000 mm and the visible rosette stays anchored. Continuous motion between samples is unknown."
+    },
+    {
+      "side": "A",
+      "panel": "bed",
+      "location": "Three pale flowers in middle and right",
+      "detail": "Warm pale petals and yellow centers distinguish the daisies from the lower purple flowers. The rightmost stem and basal foliage have a clear silhouette."
+    },
+    {
+      "side": "B",
+      "panel": "bed",
+      "location": "Three pale flowers in middle and right",
+      "detail": "Yellow centers remain easy to pick out, and pointed pale rays are visible around the bloom at right."
+    },
+    {
+      "side": "A",
+      "panel": "build",
+      "location": "Garden cluster across lower middle above tool controls",
+      "detail": "White-yellow blooms stand out against the grass and purple neighbors at the shown play scale."
+    },
+    {
+      "side": "B",
+      "panel": "build",
+      "location": "Garden cluster across lower middle above tool controls",
+      "detail": "Even the small tilted left blossom stays recognizable by its pale rays and yellow disc."
+    },
+    {
+      "side": "A",
+      "panel": "door",
+      "location": "Foreground flower cluster above prompt",
+      "detail": "The daisy heads occupy the foreground at a consistent scale and remain distinct from purple flowers and grass."
+    },
+    {
+      "side": "B",
+      "panel": "door",
+      "location": "Foreground flower cluster above prompt",
+      "detail": "The yellow-centered flowers are readily recognizable in the foreground and keep their distinction from purple neighbors."
+    },
+    {
+      "side": "A",
+      "panel": "far",
+      "location": "Single centered flower",
+      "detail": "The pale rays, yellow disc, thin dark stem, and basal leaves remain distinguishable. Individual floret texture is unknown at this scale."
+    },
+    {
+      "side": "B",
+      "panel": "far",
+      "location": "Single centered flower",
+      "detail": "This view matches A visually. The pale rays, yellow disc, thin dark stem, and basal leaves remain distinguishable. Individual floret texture is unknown at this scale."
+    }
+  ],
+  "defects": [
+    {
+      "side": "A",
+      "critical": false,
+      "detail": "Several ray tips show visibly hard facets, and both opening-stage panels have exposed yellow florets at the petal base."
+    },
+    {
+      "side": "B",
+      "critical": false,
+      "detail": "The many hard pointed petal tips and edge-on pale lines give the head a stiffer outline. The projecting green triangles make the calyx especially angular in bud, half, and underside views."
+    }
+  ],
+  "preferred": "A",
+  "confidence": "high",
+  "uncertain": false,
+  "improvement": {
+    "axis": "fidelity",
+    "panel": "front",
+    "location": "White rays around the raised central yellow disc",
+    "detail": "A has fuller, more softly rounded overlapping rays, particularly at the upper center and lower right, closer to the reference's petal shapes. B's pointed rays produce a sharper star outline."
+  }
+}
