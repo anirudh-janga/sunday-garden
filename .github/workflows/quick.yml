@@ -26,9 +26,12 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
       - name: Prepare comparable base
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: git worktree add --detach .quick-base "$BASE_SHA"
+        run: |
+          # The event can name an older base after another PR lands.
+          # Use the actual master parent of the checked-out PR merge for both steps.
+          BASE_SHA=$(git rev-parse --verify 'HEAD^1')
+          git worktree add --detach .quick-base "$BASE_SHA"
+          echo "BASE_SHA=$BASE_SHA" >> "$GITHUB_ENV"
       - name: Set up Node and lockfile cache
         uses: actions/setup-node@v4
         with:
@@ -39,7 +42,6 @@ jobs:
             .quick-base/package-lock.json
       - name: Check plan and select fixtures
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           mkdir -p artifacts/quick
