@@ -15,7 +15,7 @@ concurrency:
 jobs:
   quick:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     defaults:
       run:
         shell: bash
@@ -82,6 +82,21 @@ jobs:
 
           node tools/perf/quick-capture.cjs artifacts/quick/selection.json artifacts/quick |
             tee artifacts/quick/capture.log
+      - name: Independent lab replay on the audit branch
+        run: |
+          npm run preview -- --port 4173 --strictPort >/tmp/lab-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          node --test tools/perf/*.test.*
+          python3 -m pip install pillow
+          export SHOTS=artifacts/quick/repeat
+          node tools/perf/capture.cjs > artifacts/quick/capture.json
+          SHOTS=artifacts/quick/wind node tools/perf/gust.cjs > artifacts/quick/wind.json
+          unset SHOTS
+          node tools/perf/capture-atlases.cjs
+          IDS=daisy,shasta JSON=artifacts/quick/cost.json node tools/perf/cost.cjs
+          node tools/perf/catalogue.cjs
+          node tools/perf/walktest.cjs
       - name: Upload focused evidence
         if: always()
         uses: actions/upload-artifact@v4
