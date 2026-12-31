@@ -18,8 +18,10 @@ for (const variant of [0, 1, 2]) {
     whorlFlowers++;
     for (let j = i; j < position.count && aInfo.getX(j) > 0; j += 6) {
       for (const attr of [position, aHinge]) {
-        assert.ok(throat.distanceTo(new Vector3().fromBufferAttribute(attr, j)) < 1e-6,
-          'The petal base and hinge should meet the bract');
+        for (const offset of [0, 3]) {
+          assert.ok(throat.distanceTo(new Vector3().fromBufferAttribute(attr, j + offset)) < 1e-6,
+            'Both petal triangle bases and all hinge vertices should meet the bract');
+        }
       }
       lips++;
     }
