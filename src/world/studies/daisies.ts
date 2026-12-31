@@ -33,11 +33,10 @@ const packed = (r: number, high: number, polar: number, n: number, draw: (k: Par
 };
 
 const GOLDEN = '#efb11c';
-// Blender ray.json sections 0, 3, 4, 6, 7, 8. Divide X and Z by the 74 mm ray
+// Blender ray.json sections 0, 4, 6, 7, 8. Divide X and Z by the 74 mm ray
 // length, keeping the asymmetric trace. V follows the original photo strips.
 const BELLIS_RAY: readonly RaySection[] = [
   [0, 0.018, 0, -0.018, 0],
-  [0.38, 0.058, -0.018, -0.094, 0.375],
   [0.52, 0.082, -0.004, -0.09, 0.5],
   [0.816, 0.102, 0.032, -0.038, 0.8],
   [0.932, 0.074, 0.03, -0.014, 0.93],
@@ -59,7 +58,7 @@ export const DAISIES: Record<string, Study> = {
         a1: Math.max(0.05, 1.64 - i * 0.12 - y * 1.1),
         r: (k.far ? 0.02 : 0.017) * s,
         y: k.far ? i * 0.004 : i * 0.004 * s,
-        wide: k.far ? 0.88 : 1.04,
+        wide: k.far ? 0.88 : 1.22,
         rows: [0, 3, 6, 8],
         contour: k.far ? undefined : BELLIS_RAY,
         cup: k.far ? undefined : 0.27,
