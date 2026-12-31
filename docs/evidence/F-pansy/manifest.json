@@ -1,0 +1,53 @@
+{
+  "id": "F-pansy",
+  "subject": "pansy in summer. Reference by Peter de Lange, CC0. The gust strip shows five sampled poses, with a shared camera and timed wind. Judge visible attachment across those samples. Doorway and planting-tool views show a synthetic bed in live ambient light for scale.",
+  "reference": {
+    "pansy": "references/pictures/pansy.jpg"
+  },
+  "axes": {
+    "fidelity": "required",
+    "silhouetteScale": "required",
+    "materialsLight": "required",
+    "motionAttachment": "required",
+    "playReadability": "required"
+  },
+  "checks": {
+    "numeric": "pass",
+    "functional": "pass"
+  },
+  "savings": [],
+  "base": {
+    "sha": "2e8370141785c740f02eee5032e731e492dc43c0",
+    "panels": {
+      "front": "docs/evidence/F-pansy/base/front.png",
+      "side": "docs/evidence/F-pansy/base/side.png",
+      "under": "docs/evidence/F-pansy/base/under.png",
+      "back": "docs/evidence/F-pansy/base/back.png",
+      "bud": "docs/evidence/F-pansy/base/bud.png",
+      "half": "docs/evidence/F-pansy/base/half.png",
+      "far": "docs/evidence/F-pansy/base/far.png",
+      "bed": "docs/evidence/F-pansy/base/bed.png",
+      "door": "docs/evidence/F-pansy/base/door.png",
+      "build": "docs/evidence/F-pansy/base/build.png",
+      "gust": "docs/evidence/F-pansy/base/gust.png",
+      "detail": "docs/evidence/F-pansy/base/detail.png"
+    }
+  },
+  "candidate": {
+    "sha": "e40454b9746323e424e4606a8fe170b0d864676d",
+    "panels": {
+      "front": "docs/evidence/F-pansy/candidate/front.png",
+      "side": "docs/evidence/F-pansy/candidate/side.png",
+      "under": "docs/evidence/F-pansy/candidate/under.png",
+      "back": "docs/evidence/F-pansy/candidate/back.png",
+      "bud": "docs/evidence/F-pansy/candidate/bud.png",
+      "half": "docs/evidence/F-pansy/candidate/half.png",
+      "far": "docs/evidence/F-pansy/candidate/far.png",
+      "bed": "docs/evidence/F-pansy/candidate/bed.png",
+      "door": "docs/evidence/F-pansy/candidate/door.png",
+      "build": "docs/evidence/F-pansy/candidate/build.png",
+      "gust": "docs/evidence/F-pansy/candidate/gust.png",
+      "detail": "docs/evidence/F-pansy/candidate/detail.png"
+    }
+  }
+}

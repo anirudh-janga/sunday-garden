@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "id": "F-pansy",
+  "subject": "pansy in summer. Reference by Peter de Lange, CC0. The gust strip shows five sampled poses, with a shared camera and timed wind. Judge visible attachment across those samples. Doorway and planting-tool views show a synthetic bed in live ambient light for scale.",
+  "commits": {
+    "base": "2e8370141785c740f02eee5032e731e492dc43c0",
+    "candidate": "e40454b9746323e424e4606a8fe170b0d864676d"
+  },
+  "checks": {
+    "numeric": "pass",
+    "functional": "pass"
+  },
+  "savings": [],
+  "reviewPackets": [
+    {
+      "packet": {
+        "schemaVersion": 1,
+        "packetNumber": 1,
+        "subject": "pansy in summer. Reference by Peter de Lange, CC0. The gust strip shows five sampled poses, with a shared camera and timed wind. Judge visible attachment across those samples. Doorway and planting-tool views show a synthetic bed in live ambient light for scale.",
+        "axes": {
+          "fidelity": "required",
+          "silhouetteScale": "required",
+          "materialsLight": "required",
+          "motionAttachment": "required",
+          "playReadability": "required"
+        },
+        "panels": {
+          "A": {
+            "back": "27d8ec21b5704b2b67291bed5f71cf0e65cef92ef4b03a7021e9b43aaed50c1a",
+            "bed": "c0b75c3176c71f6d0265a89125c38c0031b656def1ee0605eff0b65b1d80c367",
+            "bud": "9ac809036edbb56fc715b594546b4ead1083ff241203facc6d1772264875c019",
+            "build": "c4d1b65f3468e2e068c5cc29562e342a92a4b06c1887d29bcc13801d794b2748",
+            "detail": "5452abb69001e0059bd12f897ca77942737348be1c59abb963b8c3c89f160ec9",
+            "door": "cb4cf8591b422659fe3f58ce7974671371a7de787b42fe8ba63c3154386ab784",
+            "far": "66421ce22b252e63660df7b3563e591816de2040438d7c11ca62680327028d21",
+            "front": "b671ca7e2c8d2ccfdb0de8289a1ea1247091b2bca04f59b62e1e8a4f7c287041",
+            "gust": "7cbe97e2d1e577d6807dcd174614bc534c83b80e41e21031b71721de654976b2",
+            "half": "69d3b4dd1d023ed39f238fa778e55ac849f00789d19c83c058fd095412f586c0",
+            "side": "0051487a142bda80707885aea025a6d68e6b6e5a8e3a843131e44edc15bc7ebc",
+            "under": "3131afb0ab2e326e88e99d83ac7c6ca40602054559fb83f9670a0eb62f5a501d"
+          },
+          "B": {
+            "back": "747ab72b441902d8dc441ac7786511d4fe35b6705d4d2df7a45e5ebbb4e65e4d",
+            "bed": "4fdf645744859e2926f7843a7ccbfac44c504ebf1286494bec47d6ebfce1f994",
+            "bud": "345e5f1ffef8b7c7da9f61e157dd817196adef1ef8619d979a4d9f8806fdd9bc",
+            "build": "1571337839f610ec71f66b5796d4bbfa629f883a4e10f851efc855cce888c77f",
+            "detail": "c4732cb90e40995e35f35ed68388ba103822c89d6d19c47cad9cff1cb9d98259",
+            "door": "12650773eeec8bb8603172abc1d1d7cccb016fd652e46c17280169e1f020c8c2",
+            "far": "66421ce22b252e63660df7b3563e591816de2040438d7c11ca62680327028d21",
+            "front": "fe456ba27551324b45f51a8d4277202d7bde43b1bfc65467d1401f1c055dbe63",
+            "gust": "c16617485d50dcdd02188bc28bb686b60efb689fa4c7b71969cc5a4ae57515ee",
+            "half": "2a6b98e96d481431b4963460c8392b976885b7013bf88efaaf95c5d345b4ba13",
+            "side": "0d87345fbc47c5fbc8bc57fe38c9e9cb19141cc3ebcef7c8fdf3341d2eab0d7d",
+            "under": "3bc8b4d5f7b9f55b2afc73e896412707a976f6f15edd1aa230f0f76731b385cc"
+          },
+          "reference": {
+            "pansy": "a392017a699bfdab8625226793fb9881238c4215033d2b91bc730f834015f04e"
+          }
+        },
+        "inputDigest": "2fb0d4ea686cb9904dbb7d5572de778945a1dbf39b6dc5e73874e338016784ee"
+      },
+      "mapping": {
+        "A": "candidate",
+        "B": "base"
+      },
+      "review": {
+        "reviewId": "velvet_one",
+        "contextId": "velvet_one",
+        "model": "GPT-6.3-astra",
+        "version": "GPT-6.3-astra",
+        "kind": "vision",
+        "inputDigest": "2fb0d4ea686cb9904dbb7d5572de778945a1dbf39b6dc5e73874e338016784ee",
+        "imagesReadable": true,
+        "scoresA": {
+          "fidelity": 3,
+          "silhouetteScale": 2,
+          "materialsLight": 2,
+          "motionAttachment": 3,
+          "playReadability": 2
+        },
+        "scoresB": {
+          "fidelity": 2,
+          "silhouetteScale": 2,
+          "materialsLight": 2,
+          "motionAttachment": 3,
+          "playReadability": 2
+        },
+        "observations": [
+          {
+            "side": "A",
+            "panel": "detail",
+            "location": "upper petals and throat",
+            "detail": "A purple pansy with a nearly black upper pair, a golden eye and violet rays across a white lower fan. The dark cap closely matches the reference."
+          },
+          {
+            "side": "B",
+            "panel": "detail",
+            "location": "above the yellow eye",
+            "detail": "The purple pansy has a continuous pale star extending into the upper petals. Their violet tone is much closer to the side petals than in the photo."
+          },
+          {
+            "side": "A",
+            "panel": "door",
+            "location": "left of middle daisy",
+            "detail": "Dark tops stand out against grass but several tilted blooms look like black slivers."
+          },
+          {
+            "side": "B",
+            "panel": "door",
+            "location": "left of middle daisy",
+            "detail": "More violet is visible on tilted heads and the pale face still registers."
+          },
+          {
+            "side": "A",
+            "panel": "build",
+            "location": "lower right above orange flowers",
+            "detail": "Two small white-eyed purple faces are distinct among the larger daisies."
+          },
+          {
+            "side": "B",
+            "panel": "build",
+            "location": "lower right above orange flowers",
+            "detail": "Rounded purple heads remain distinct against the grass above the tool choices."
+          },
+          {
+            "side": "A",
+            "panel": "gust",
+            "location": "left bend and central stalk, all five poses",
+            "detail": "Visible stems meet their blooms throughout the samples and the basal leaves stay in place. Between-frame motion is unknown."
+          },
+          {
+            "side": "A",
+            "panel": "far",
+            "location": "middle flower",
+            "detail": "Background shows through diagonal cuts between the top and bottom of the flower."
+          },
+          {
+            "side": "A",
+            "panel": "under",
+            "location": "second flower from right",
+            "detail": "The head looks paper thin in profile above a sharp stem bend."
+          },
+          {
+            "side": "B",
+            "panel": "gust",
+            "location": "left bend and central stalk, all five poses",
+            "detail": "Visible stems meet their blooms throughout the samples and the basal leaves stay in place. Between-frame motion is unknown."
+          },
+          {
+            "side": "B",
+            "panel": "far",
+            "location": "middle flower",
+            "detail": "Background shows through diagonal cuts between the top and bottom of the flower."
+          },
+          {
+            "side": "B",
+            "panel": "under",
+            "location": "second flower from right",
+            "detail": "The head looks paper thin in profile above a sharp stem bend."
+          }
+        ],
+        "defects": [
+          {
+            "side": "A",
+            "critical": false,
+            "detail": "At distance the central face breaks into angular pieces and the left bloom nearly vanishes edge-on."
+          },
+          {
+            "side": "B",
+            "critical": false,
+            "detail": "At distance the central face breaks into angular pieces and the left bloom nearly vanishes edge-on."
+          }
+        ],
+        "preferred": "A",
+        "confidence": "medium",
+        "uncertain": false,
+        "improvement": {
+          "axis": "playReadability",
+          "panel": "far",
+          "location": "central flower around the throat",
+          "detail": "Overlap the lower and side petals enough to close the background wedges and preserve the white fan around the eye at this scale."
+        }
+      }
+    },
+    {
+      "packet": {
+        "schemaVersion": 1,
+        "packetNumber": 2,
+        "subject": "pansy in summer. Reference by Peter de Lange, CC0. The gust strip shows five sampled poses, with a shared camera and timed wind. Judge visible attachment across those samples. Doorway and planting-tool views show a synthetic bed in live ambient light for scale.",
+        "axes": {
+          "fidelity": "required",
+          "silhouetteScale": "required",
+          "materialsLight": "required",
+          "motionAttachment": "required",
+          "playReadability": "required"
+        },
+        "panels": {
+          "A": {
+            "back": "747ab72b441902d8dc441ac7786511d4fe35b6705d4d2df7a45e5ebbb4e65e4d",
+            "bed": "4fdf645744859e2926f7843a7ccbfac44c504ebf1286494bec47d6ebfce1f994",
+            "bud": "345e5f1ffef8b7c7da9f61e157dd817196adef1ef8619d979a4d9f8806fdd9bc",
+            "build": "1571337839f610ec71f66b5796d4bbfa629f883a4e10f851efc855cce888c77f",
+            "detail": "c4732cb90e40995e35f35ed68388ba103822c89d6d19c47cad9cff1cb9d98259",
+            "door": "12650773eeec8bb8603172abc1d1d7cccb016fd652e46c17280169e1f020c8c2",
+            "far": "66421ce22b252e63660df7b3563e591816de2040438d7c11ca62680327028d21",
+            "front": "fe456ba27551324b45f51a8d4277202d7bde43b1bfc65467d1401f1c055dbe63",
+            "gust": "c16617485d50dcdd02188bc28bb686b60efb689fa4c7b71969cc5a4ae57515ee",
+            "half": "2a6b98e96d481431b4963460c8392b976885b7013bf88efaaf95c5d345b4ba13",
+            "side": "0d87345fbc47c5fbc8bc57fe38c9e9cb19141cc3ebcef7c8fdf3341d2eab0d7d",
+            "under": "3bc8b4d5f7b9f55b2afc73e896412707a976f6f15edd1aa230f0f76731b385cc"
+          },
+          "B": {
+            "back": "27d8ec21b5704b2b67291bed5f71cf0e65cef92ef4b03a7021e9b43aaed50c1a",
+            "bed": "c0b75c3176c71f6d0265a89125c38c0031b656def1ee0605eff0b65b1d80c367",
+            "bud": "9ac809036edbb56fc715b594546b4ead1083ff241203facc6d1772264875c019",
+            "build": "c4d1b65f3468e2e068c5cc29562e342a92a4b06c1887d29bcc13801d794b2748",
+            "detail": "5452abb69001e0059bd12f897ca77942737348be1c59abb963b8c3c89f160ec9",
+            "door": "cb4cf8591b422659fe3f58ce7974671371a7de787b42fe8ba63c3154386ab784",
+            "far": "66421ce22b252e63660df7b3563e591816de2040438d7c11ca62680327028d21",
+            "front": "b671ca7e2c8d2ccfdb0de8289a1ea1247091b2bca04f59b62e1e8a4f7c287041",
+            "gust": "7cbe97e2d1e577d6807dcd174614bc534c83b80e41e21031b71721de654976b2",
+            "half": "69d3b4dd1d023ed39f238fa778e55ac849f00789d19c83c058fd095412f586c0",
+            "side": "0051487a142bda80707885aea025a6d68e6b6e5a8e3a843131e44edc15bc7ebc",
+            "under": "3131afb0ab2e326e88e99d83ac7c6ca40602054559fb83f9670a0eb62f5a501d"
+          },
+          "reference": {
+            "pansy": "a392017a699bfdab8625226793fb9881238c4215033d2b91bc730f834015f04e"
+          }
+        },
+        "inputDigest": "d87eadcfee6b885b9f75f1b6735f7b65baf757f2aa043971b42e988f459166c3"
+      },
+      "mapping": {
+        "A": "base",
+        "B": "candidate"
+      },
+      "review": {
+        "reviewId": "velvet_two",
+        "contextId": "velvet_two",
+        "model": "GPT-6.3-astra",
+        "version": "GPT-6.3-astra",
+        "kind": "vision",
+        "inputDigest": "d87eadcfee6b885b9f75f1b6735f7b65baf757f2aa043971b42e988f459166c3",
+        "imagesReadable": true,
+        "scoresA": {
+          "fidelity": 2,
+          "silhouetteScale": 2,
+          "materialsLight": 2,
+          "motionAttachment": 3,
+          "playReadability": 2
+        },
+        "scoresB": {
+          "fidelity": 3,
+          "silhouetteScale": 2,
+          "materialsLight": 2,
+          "motionAttachment": 3,
+          "playReadability": 2
+        },
+        "observations": [
+          {
+            "side": "A",
+            "panel": "detail",
+            "location": "center and upper third",
+            "detail": "A pansy with a yellow eye, white rays and a notched purple lip. The white rays continue upward into a violet crown where the reference is almost black."
+          },
+          {
+            "side": "B",
+            "panel": "detail",
+            "location": "above the eye",
+            "detail": "The pansy has a broad dark plum crown rising behind two brighter side lobes, a white fan streaked with violet below the yellow eye and a divided lower rim. The dark upper tier matches the photograph closely."
+          },
+          {
+            "side": "A",
+            "panel": "gust",
+            "location": "center stalk and left elbow, all five poses",
+            "detail": "The stem meets the underside of the central lip and the bent tip meets the edge-on flower throughout. Between-sample motion is unknown."
+          },
+          {
+            "side": "B",
+            "panel": "gust",
+            "location": "left tip and center stalk across all five samples",
+            "detail": "The dark blade-like upper petal stays with the left bloom and the middle stalk meets the lower petal in each pose. Hidden joins and timing between samples are unknown."
+          },
+          {
+            "side": "A",
+            "panel": "door",
+            "location": "lower right pair above orange flowers",
+            "detail": "Two violet faces with pale markings stand out against grass, smaller than the adjacent white daisy."
+          },
+          {
+            "side": "B",
+            "panel": "door",
+            "location": "lower right pair above orange flowers",
+            "detail": "Two dark caps remain distinct against green with small pale centers beneath them."
+          },
+          {
+            "side": "A",
+            "panel": "build",
+            "location": "left of center below tallest daisy",
+            "detail": "Several tilted violet heads still show pale markings, with very thin visible stems."
+          },
+          {
+            "side": "B",
+            "panel": "build",
+            "location": "left of center below tallest daisy",
+            "detail": "Tilted blooms read as dark slivers among clearer front-facing purple flowers."
+          },
+          {
+            "side": "A",
+            "panel": "far",
+            "location": "central bloom",
+            "detail": "Background-colored wedges separate the upper fan from a triangular lip."
+          },
+          {
+            "side": "B",
+            "panel": "far",
+            "location": "central bloom",
+            "detail": "The same triangular lower fragment and broad gaps are visible here."
+          }
+        ],
+        "defects": [
+          {
+            "side": "A",
+            "critical": false,
+            "detail": "The light upper petals dilute the reference's distinctive two-tone face. The distant center flower appears split."
+          },
+          {
+            "side": "B",
+            "critical": false,
+            "detail": "The dark crown tapers to a sharp point over the eye and loses surface detail in the bed. The distant center flower appears split."
+          }
+        ],
+        "preferred": "B",
+        "confidence": "high",
+        "uncertain": false,
+        "improvement": {
+          "axis": "fidelity",
+          "panel": "detail",
+          "location": "upper center immediately above the yellow eye",
+          "detail": "Round and raise the dark V tip so the violet side petals meet above the eye as in the reference, keeping the dark crown visible behind them."
+        }
+      }
+    }
+  ],
+  "status": "pass",
+  "blockers": []
+}
