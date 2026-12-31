@@ -190,6 +190,10 @@ jobs:
             PORT=$port ID=salvia PITCH=18 SHOTS=$out/$side/wind node tools/perf/gust.cjs > "$out/$side/wind.json"
           done
           node tools/perf/cost-compare.cjs $out/{base,candidate}/shapes.json $out/{base,candidate}/cost.json $out/comparison.json
+      - name: Run salvia regression fixture
+        run: |
+          node_modules/.bin/esbuild tools/perf/salvia.test.ts --bundle --platform=node --outfile=/tmp/salvia-test.cjs
+          node /tmp/salvia-test.cjs
       - name: Upload focused evidence
         if: always()
         uses: actions/upload-artifact@v4
