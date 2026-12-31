@@ -36,8 +36,8 @@ const salvia: Bloom = (k, F, s, young) => {
     if (young > 0.6) return kite(k, F.o, F.y, 0.022 * s, 0.022 * 0.8 * s, { up: F.u, fold: 0.8 });
     return kite(k, F.at(0, 0, 0.022 * 0.35 * s), hood, 0.022 * s, 0.022 * 0.75 * s, { up: F.u, fold: -0.7 });
   }
-  kite(k, F.o, F.y, 0.019 * s, 0.017 * s, { up: F.u, c: '#944366', at: 0.42, fold: 0.8, bend: 0.24 });
-  if (young > 0.6) return kite(k, F.o, hood, 0.021 * s, 0.014 * s, { up: F.u, fold: 0.65, own: '#bf5983' });
+  kite(k, F.o, F.y, 0.019 * s, 0.017 * s, { up: F.u, c: '#74445c', at: 0.42, fold: 0.8, bend: 0.24 });
+  if (young > 0.6) return kite(k, F.o, hood, 0.021 * s, 0.014 * s, { up: F.u, fold: 0.65, own: '#9d6276' });
   // Two triangles from tools/blender/salvia.py. The tip bends back over the opening.
   kite(k, F.o, hood, 0.027 * s, 0.0111 * s, { up: F.u, at: 0.7059, fold: 0.7143, bend: -0.1176 });
   const lip = F.y.clone().addScaledVector(F.u, -0.19).normalize();
