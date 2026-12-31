@@ -1,0 +1,20 @@
+{
+"reviewId":"velvet_two","contextId":"velvet_two","model":"GPT-6.3-astra","version":"GPT-6.3-astra","kind":"vision","inputDigest":"d87eadcfee6b885b9f75f1b6735f7b65baf757f2aa043971b42e988f459166c3","imagesReadable":true,
+"scoresA":{"fidelity":2,"silhouetteScale":2,"materialsLight":2,"motionAttachment":3,"playReadability":2},
+"scoresB":{"fidelity":3,"silhouetteScale":2,"materialsLight":2,"motionAttachment":3,"playReadability":2},
+"observations":[
+{"side":"A","panel":"detail","location":"center and upper third","detail":"A pansy with a yellow eye, white rays and a notched purple lip. The white rays continue upward into a violet crown where the reference is almost black."},
+{"side":"B","panel":"detail","location":"above the eye","detail":"The pansy has a broad dark plum crown rising behind two brighter side lobes, a white fan streaked with violet below the yellow eye and a divided lower rim. The dark upper tier matches the photograph closely."},
+{"side":"A","panel":"gust","location":"center stalk and left elbow, all five poses","detail":"The stem meets the underside of the central lip and the bent tip meets the edge-on flower throughout. Between-sample motion is unknown."},
+{"side":"B","panel":"gust","location":"left tip and center stalk across all five samples","detail":"The dark blade-like upper petal stays with the left bloom and the middle stalk meets the lower petal in each pose. Hidden joins and timing between samples are unknown."},
+{"side":"A","panel":"door","location":"lower right pair above orange flowers","detail":"Two violet faces with pale markings stand out against grass, smaller than the adjacent white daisy."},
+{"side":"B","panel":"door","location":"lower right pair above orange flowers","detail":"Two dark caps remain distinct against green with small pale centers beneath them."},
+{"side":"A","panel":"build","location":"left of center below tallest daisy","detail":"Several tilted violet heads still show pale markings, with very thin visible stems."},
+{"side":"B","panel":"build","location":"left of center below tallest daisy","detail":"Tilted blooms read as dark slivers among clearer front-facing purple flowers."},
+{"side":"A","panel":"far","location":"central bloom","detail":"Background-colored wedges separate the upper fan from a triangular lip."},
+{"side":"B","panel":"far","location":"central bloom","detail":"The same triangular lower fragment and broad gaps are visible here."}
+],
+"defects":[{"side":"A","critical":false,"detail":"The light upper petals dilute the reference's distinctive two-tone face. The distant center flower appears split."},{"side":"B","critical":false,"detail":"The dark crown tapers to a sharp point over the eye and loses surface detail in the bed. The distant center flower appears split."}],
+"preferred":"B","confidence":"high","uncertain":false,
+"improvement":{"axis":"fidelity","panel":"detail","location":"upper center immediately above the yellow eye","detail":"Round and raise the dark V tip so the violet side petals meet above the eye as in the reference, keeping the dark crown visible behind them."}
+}

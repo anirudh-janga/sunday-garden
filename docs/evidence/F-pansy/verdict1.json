@@ -1,0 +1,118 @@
+{
+  "reviewId": "velvet_one",
+  "contextId": "velvet_one",
+  "model": "GPT-6.3-astra",
+  "version": "GPT-6.3-astra",
+  "kind": "vision",
+  "inputDigest": "2fb0d4ea686cb9904dbb7d5572de778945a1dbf39b6dc5e73874e338016784ee",
+  "imagesReadable": true,
+  "scoresA": {
+    "fidelity": 3,
+    "silhouetteScale": 2,
+    "materialsLight": 2,
+    "motionAttachment": 3,
+    "playReadability": 2
+  },
+  "scoresB": {
+    "fidelity": 2,
+    "silhouetteScale": 2,
+    "materialsLight": 2,
+    "motionAttachment": 3,
+    "playReadability": 2
+  },
+  "observations": [
+    {
+      "side": "A",
+      "panel": "detail",
+      "location": "upper petals and throat",
+      "detail": "A purple pansy with a nearly black upper pair, a golden eye and violet rays across a white lower fan. The dark cap closely matches the reference."
+    },
+    {
+      "side": "B",
+      "panel": "detail",
+      "location": "above the yellow eye",
+      "detail": "The purple pansy has a continuous pale star extending into the upper petals. Their violet tone is much closer to the side petals than in the photo."
+    },
+    {
+      "side": "A",
+      "panel": "door",
+      "location": "left of middle daisy",
+      "detail": "Dark tops stand out against grass but several tilted blooms look like black slivers."
+    },
+    {
+      "side": "B",
+      "panel": "door",
+      "location": "left of middle daisy",
+      "detail": "More violet is visible on tilted heads and the pale face still registers."
+    },
+    {
+      "side": "A",
+      "panel": "build",
+      "location": "lower right above orange flowers",
+      "detail": "Two small white-eyed purple faces are distinct among the larger daisies."
+    },
+    {
+      "side": "B",
+      "panel": "build",
+      "location": "lower right above orange flowers",
+      "detail": "Rounded purple heads remain distinct against the grass above the tool choices."
+    },
+    {
+      "side": "A",
+      "panel": "gust",
+      "location": "left bend and central stalk, all five poses",
+      "detail": "Visible stems meet their blooms throughout the samples and the basal leaves stay in place. Between-frame motion is unknown."
+    },
+    {
+      "side": "A",
+      "panel": "far",
+      "location": "middle flower",
+      "detail": "Background shows through diagonal cuts between the top and bottom of the flower."
+    },
+    {
+      "side": "A",
+      "panel": "under",
+      "location": "second flower from right",
+      "detail": "The head looks paper thin in profile above a sharp stem bend."
+    },
+    {
+      "side": "B",
+      "panel": "gust",
+      "location": "left bend and central stalk, all five poses",
+      "detail": "Visible stems meet their blooms throughout the samples and the basal leaves stay in place. Between-frame motion is unknown."
+    },
+    {
+      "side": "B",
+      "panel": "far",
+      "location": "middle flower",
+      "detail": "Background shows through diagonal cuts between the top and bottom of the flower."
+    },
+    {
+      "side": "B",
+      "panel": "under",
+      "location": "second flower from right",
+      "detail": "The head looks paper thin in profile above a sharp stem bend."
+    }
+  ],
+  "defects": [
+    {
+      "side": "A",
+      "critical": false,
+      "detail": "At distance the central face breaks into angular pieces and the left bloom nearly vanishes edge-on."
+    },
+    {
+      "side": "B",
+      "critical": false,
+      "detail": "At distance the central face breaks into angular pieces and the left bloom nearly vanishes edge-on."
+    }
+  ],
+  "preferred": "A",
+  "confidence": "medium",
+  "uncertain": false,
+  "improvement": {
+    "axis": "playReadability",
+    "panel": "far",
+    "location": "central flower around the throat",
+    "detail": "Overlap the lower and side petals enough to close the background wedges and preserve the white fan around the eye at this scale."
+  }
+}

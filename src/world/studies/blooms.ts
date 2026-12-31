@@ -1,7 +1,20 @@
-import { Frame, GOLD, V, bud, calyx, colour, disc, kite, oval, petal, ring, speck, stalk, stamens, thread, turned, whorls } from '../parts';
+import { Frame, GOLD, tri, type Point, V, bud, calyx, colour, disc, kite, oval, petal, ring, speck, stalk, stamens, thread, turned, whorls } from '../parts';
 import { blade, cut, dir, palms, shields, spire, stalked, swords, tuft, upStem, arching, type Bloom, type Leaves, type Study } from './habits';
 import { photoPetal, photoRing } from './photographed';
 import { funnel } from './spires';
+
+// Reduced rear outline from tools/blender/pansy.py, fitted to the existing wing tile.
+// Sample the violet ends of the tile, leaving the pale throat markings on the cheeks.
+const pansyBack = [
+  [0.000, -0.032, 0, 0.032, 0.560],
+  [0.376, -0.207, 0, 0.207, 0.670],
+  [0.500, -0.245, 0, 0.245, 0.725],
+  [0.624, -0.258, 0, 0.258, 0.780],
+  [0.753, -0.245, 0, 0.245, 0.835],
+  [0.876, -0.204, 0, 0.204, 0.890],
+  [0.957, -0.129, 0, 0.129, 0.945],
+  [1.000, -0.000, 0, 0.000, 1.000],
+] as const;
 
 /** A bowl of broad petals round a boss of stamens and a middle. */
 interface Bowl {
@@ -191,11 +204,35 @@ export const BLOOMS: Record<string, Study> = {
   pansy: stalked((k, F, s, y) => {
     // Two broad petals behind, one at either side over them, and the lip in front.
     const one = (cut: string, az: number, len: number, wide: number, a0: number, a1: number, z: number, flip = false) => photoPetal(k, F, cut, az, { len: len * s, wide, a0: a0 - y * 0.8, a1: a1 - y, y: z * s, cup: 0.14, wavy: 0.1, flip, rows: [0, 2, 3, 4, 5, 6, 7, 8] });
-    one('pansy-wing', T + 0.42, 0.047, 1.05, 1.44, 1.52, -0.0016);
-    one('pansy-wing', T - 0.42, 0.047, 1.05, 1.44, 1.52, -0.0012, true);
+    if (k.far) {
+      one('pansy-wing', T + 0.42, 0.047, 1.05, 1.44, 1.52, -0.0016);
+      one('pansy-wing', T - 0.42, 0.047, 1.05, 1.44, 1.52, -0.0012, true);
+    } else {
+      // Keep the original hinges and axes so the shader preserves seeded petal variation.
+      for (const flip of [false, true]) {
+        photoPetal(k, F, 'pansy-wing', T + (flip ? -0.42 : 0.42), {
+          len: (flip ? 0.044 : 0.052) * s, wide: 2.16, contour: pansyBack, shade: 0.29,
+          a0: 1.52 - y * 0.8, a1: 1.62 - y, y: (flip ? -0.0012 : -0.0016) * s,
+          cup: 0.17, wavy: 0.14, flip,
+        });
+      }
+    }
     one('pansy-wing', Math.PI - 0.24, 0.042, 1, 1.36, 1.46, 0.0004);
     one('pansy-wing', 0.24, 0.042, 1, 1.36, 1.46, 0.0008, true);
     one('pansy-lip', -T, 0.042, 1, 1.32, 1.5, 0.0016);
+    if (!k.far) {
+      // A low golden eye covers the five joins without consuming another seed.
+      const eye: Point = { p: F.at(0.006 * s, -T, 0.004 * s), n: F.y, c: [1.08, 0] };
+      const rim = (a: number): Point => ({
+        p: F.at(0.0049 * s, a, 0.002 * s).addScaledVector(F.out(-T), 0.006 * s),
+        n: F.y.clone().addScaledVector(F.out(a), 0.85).normalize(),
+        c: [0.66 + 0.12 * Math.sin(a), 0],
+      });
+      const color = colour('#efae24');
+      for (let i = 0; i < 6; i++) tri(k, rim(i * Math.PI / 3), rim((i + 1) * Math.PI / 3), eye, { petal: false, color });
+      // Keep the underside joined to the stem even when the lip folds away.
+      tri(k, rim(5 * Math.PI / 3), rim(4 * Math.PI / 3), { p: F.at(0, 0, -0.003), n: F.u.clone().negate(), c: [0.72, 0] }, { petal: false, color });
+    }
   }, { heads: 4, clump: true, spread: 0.46, nod: [1.05, 1.35], r: 0.0036, leaves: [tuft(14, 0.08, 0.015, { shape: 'spoon', rise: [20, 65] })] }),
   'sweet-violet': stalked(face([[T - 0.42, 0.0245, 0.0175, 1.35, 1.75], [T + 0.42, 0.0245, 0.0175, 1.35, 1.75], [-0.12, 0.0235, 0.0165, 1.2, 1.35], [Math.PI + 0.12, 0.0235, 0.0165, 1.2, 1.35], [-T, 0.0275, 0.0245, 1.1, 1.3]], { eye: ['#ece6f6', 0.24], whiskOn: [2, 3, 4], whisk: '#2a1450', mid: '#f0a03a', midR: 0.0024, spur: [0.0145, 0.0062] }), { heads: 4, clump: true, spread: 0.62, nod: [1.35, 1.7], r: 0.0021, leaves: [tuft(3, 0.02, 0.004), (k) => { const n = k.far ? 4 : 9; for (let i = 0; i < n; i++) { const d = dir(i * GOLD); const p = d.clone().multiplyScalar(0.03 + 0.024 * k.rng()).setY(k.h * (0.25 + 0.35 * k.rng())); stalk(k, V(), p, 0.0015); blade(k, p, d.clone().setY(-0.12).normalize(), 0.048, 0.022, { shape: 'heart', droop: 0.2, c: '#3f7a36' }); } }] }),
   primrose: stalked((k, F, s) => {
