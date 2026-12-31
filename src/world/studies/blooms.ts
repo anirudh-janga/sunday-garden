@@ -209,8 +209,8 @@ export const BLOOMS: Record<string, Study> = {
     } else {
       // Let the taller petal overlap its partner, behind the two marked cheeks.
       for (const flip of [false, true]) {
-        photoPetal(k, F, 'pansy-wing', T + (flip ? -0.44 : 0.34), {
-          len: (flip ? 0.05 : 0.055) * s, wide: 1.94, contour: pansyBack,
+        photoPetal(k, F, 'pansy-wing', T + (flip ? -0.56 : 0.50), {
+          len: (flip ? 0.050 : 0.053) * s, wide: 2.06, contour: pansyBack,
           a0: 1.52 - y * 0.8, a1: 1.62 - y, y: (flip ? -0.0016 : -0.0012) * s,
           cup: 0.14, wavy: 0.06, flip,
         });
@@ -221,9 +221,9 @@ export const BLOOMS: Record<string, Study> = {
     one('pansy-lip', -T, 0.042, 1, 1.32, 1.5, 0.0016);
     if (!k.far) {
       // A low golden eye covers the five joins without consuming another seed.
-      const eye: Point = { p: F.at(0.001, -T, 0.004 * s), n: F.y, c: [1.08, 0] };
+      const eye: Point = { p: F.at(0.0035 * s, -T, 0.004 * s), n: F.y, c: [1.08, 0] };
       const rim = (a: number): Point => ({
-        p: F.at(0.0049 * s, a, 0.002 * s),
+        p: F.at(0.0049 * s, a, 0.002 * s).addScaledVector(F.out(-T), 0.0035 * s),
         n: F.y.clone().addScaledVector(F.out(a), 0.85).normalize(),
         c: [0.66 + 0.12 * Math.sin(a), 0],
       });
