@@ -12,6 +12,8 @@ import { V, clamp, tri, type Frame, type Hinge, type Kit, type Point } from '../
 type Cut = { from: string; tile: number[]; rows?: number[][] };
 const cuts = CUTS as Record<string, Cut>;
 
+export type RaySection = readonly [along: number, left: number, middle: number, right: number, tileRow: number];
+
 export interface PhotoPetal {
   len: number;
   /** Wider or narrower than in the picture. */
@@ -31,6 +33,8 @@ export interface PhotoPetal {
   edge?: [number, number];
   /** Which of the nine measured rows to draw (base 0 … tip 8). */
   rows?: number[];
+  /** A reduced contour in petal lengths, with each section matched to an existing texture row. */
+  contour?: readonly RaySection[];
   /** The other way round. */
   flip?: boolean;
 }
@@ -43,7 +47,7 @@ export function photoPetal(k: Kit, F: Frame, name: string, az: number, o: PhotoP
   const { len, a0 } = o;
   const da = (o.a1 ?? a0) - a0;
   const wide = o.wide ?? 1;
-  const half = Math.max(...all.map((r) => Math.abs(r[1] - r[5]))) * 0.5 * wide;
+  const half = Math.max(...(o.contour?.map((r) => Math.abs(r[1] - r[3])) ?? all.map((r) => Math.abs(r[1] - r[5])))) * 0.5 * wide;
   const cupped = o.cup ?? 0.12;
   const out = F.out(az);
   const side = F.out(az + Math.PI / 2);
@@ -68,7 +72,9 @@ export function photoPetal(k: Kit, F: Frame, name: string, az: number, o: PhotoP
     };
   };
   const h: Hinge = { hinge, axis: V().crossVectors(out, F.y).normalize(), close: Math.max(0, a0 * 0.6 + (a0 + da) * 0.4 - 0.1) };
-  const line = pick.map((i) => {
+  const line = o.contour ? o.contour.map(([t, l, m, r, v]) => [
+    at(t, l, 0, v), at(t, m, 0.5, v), at(t, r, 1, v),
+  ] as const) : pick.map((i) => {
     const [la, lc, ma, mc, ra, rc] = all[i];
     const v = i / 8;
     return [at(la, lc, 0, v), at(ma, mc, 0.5, v), at(ra, rc, 1, v)] as const;
