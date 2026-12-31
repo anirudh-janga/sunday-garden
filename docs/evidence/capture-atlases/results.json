@@ -1,0 +1,373 @@
+{
+  "story": "capture-atlases",
+  "preLab": "cbe9861ef28c8fd251ee3bcd2d19a387fd4935d2",
+  "base": "acadc24164cb479f843c1b5ba729402c302a2ae9",
+  "candidate": "source alongside this report",
+  "legacyWaitMs": 1000,
+  "quickSeconds": 14.753,
+  "renderer": "SwiftShader",
+  "surfaceChecks": [
+    "Cottage selection held its first draw until the required sheet decoded.",
+    "Missing cottage sheet rejected capture with its URL and status. Daisy then drew with its petal sheet."
+  ],
+  "settings": {
+    "width": 420,
+    "height": 760,
+    "seed": 17,
+    "light": "studio",
+    "season": "summer",
+    "chromiumVersion": "151.0.7922.34",
+    "playwrightVersion": "1.62.1"
+  },
+  "pre": {
+    "daisy": {
+      "load": {
+        "encodedBodySize": 602765,
+        "transferSize": 604265,
+        "compressedBytes": 601543
+      },
+      "routes": [
+        "/assets/catalogue-Dut061QL.js",
+        "/assets/petals-CPsiqtBN.webp",
+        "/assets/regions-BL0OLJTn.js",
+        "/assets/weather-BSQGS2Vf.js",
+        "/catalogue.html"
+      ],
+      "calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "triangles": [
+        594,
+        79,
+        594,
+        79,
+        594,
+        79
+      ],
+      "textures": [
+        {
+          "name": "dfgLUT",
+          "width": 16,
+          "height": 16,
+          "decodedBytes": 1024,
+          "mipmaps": false
+        },
+        {
+          "name": "uPetals",
+          "width": 1024,
+          "height": 1024,
+          "decodedBytes": 4194304,
+          "mipmaps": true
+        },
+        {
+          "name": "uWindTex",
+          "width": 128,
+          "height": 128,
+          "decodedBytes": 65536,
+          "mipmaps": false
+        }
+      ],
+      "reloads": 10,
+      "errors": []
+    },
+    "shasta": {
+      "load": {
+        "encodedBodySize": 602765,
+        "transferSize": 604265,
+        "compressedBytes": 601543
+      },
+      "routes": [
+        "/assets/catalogue-Dut061QL.js",
+        "/assets/petals-CPsiqtBN.webp",
+        "/assets/regions-BL0OLJTn.js",
+        "/assets/weather-BSQGS2Vf.js",
+        "/catalogue.html"
+      ],
+      "calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "triangles": [
+        812,
+        156,
+        812,
+        156,
+        812,
+        156
+      ],
+      "textures": [
+        {
+          "name": "dfgLUT",
+          "width": 16,
+          "height": 16,
+          "decodedBytes": 1024,
+          "mipmaps": false
+        },
+        {
+          "name": "uPetals",
+          "width": 1024,
+          "height": 1024,
+          "decodedBytes": 4194304,
+          "mipmaps": true
+        },
+        {
+          "name": "uWindTex",
+          "width": 128,
+          "height": 128,
+          "decodedBytes": 65536,
+          "mipmaps": false
+        }
+      ],
+      "reloads": 10,
+      "errors": []
+    }
+  },
+  "old": {
+    "daisy": {
+      "load": {
+        "encodedBodySize": 699509,
+        "transferSize": 701609,
+        "compressedBytes": 698277
+      },
+      "routes": [
+        "/assets/catalogue-CoQKDZ3I.js",
+        "/assets/petals-CPsiqtBN.webp",
+        "/assets/regions-CqnRmqUd.js",
+        "/assets/surfaces-1-cJZhqD3_.webp",
+        "/assets/surfaces-2-DbZMinTg.webp",
+        "/assets/weather-DBOcMRlB.js",
+        "/catalogue.html"
+      ],
+      "calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "triangles": [
+        594,
+        79,
+        594,
+        79,
+        594,
+        79
+      ],
+      "textures": [
+        {
+          "name": "dfgLUT",
+          "width": 16,
+          "height": 16,
+          "decodedBytes": 1024,
+          "mipmaps": false
+        },
+        {
+          "name": "uPetals",
+          "width": 1024,
+          "height": 1024,
+          "decodedBytes": 4194304,
+          "mipmaps": true
+        },
+        {
+          "name": "uWindTex",
+          "width": 128,
+          "height": 128,
+          "decodedBytes": 65536,
+          "mipmaps": false
+        }
+      ],
+      "reloads": 10,
+      "errors": []
+    },
+    "shasta": {
+      "load": {
+        "encodedBodySize": 699509,
+        "transferSize": 701609,
+        "compressedBytes": 698277
+      },
+      "routes": [
+        "/assets/catalogue-CoQKDZ3I.js",
+        "/assets/petals-CPsiqtBN.webp",
+        "/assets/regions-CqnRmqUd.js",
+        "/assets/surfaces-1-cJZhqD3_.webp",
+        "/assets/surfaces-2-DbZMinTg.webp",
+        "/assets/weather-DBOcMRlB.js",
+        "/catalogue.html"
+      ],
+      "calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "triangles": [
+        812,
+        156,
+        812,
+        156,
+        812,
+        156
+      ],
+      "textures": [
+        {
+          "name": "dfgLUT",
+          "width": 16,
+          "height": 16,
+          "decodedBytes": 1024,
+          "mipmaps": false
+        },
+        {
+          "name": "uPetals",
+          "width": 1024,
+          "height": 1024,
+          "decodedBytes": 4194304,
+          "mipmaps": true
+        },
+        {
+          "name": "uWindTex",
+          "width": 128,
+          "height": 128,
+          "decodedBytes": 65536,
+          "mipmaps": false
+        }
+      ],
+      "reloads": 10,
+      "errors": []
+    }
+  },
+  "new": {
+    "daisy": {
+      "load": {
+        "encodedBodySize": 604050,
+        "transferSize": 605550,
+        "compressedBytes": 602840
+      },
+      "routes": [
+        "/assets/catalogue-Bgm3jYC9.js",
+        "/assets/petals-CPsiqtBN.webp",
+        "/assets/regions-CqnRmqUd.js",
+        "/assets/weather-tJtpHtnU.js",
+        "/catalogue.html"
+      ],
+      "calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "triangles": [
+        594,
+        79,
+        594,
+        79,
+        594,
+        79
+      ],
+      "textures": [
+        {
+          "name": "dfgLUT",
+          "width": 16,
+          "height": 16,
+          "decodedBytes": 1024,
+          "mipmaps": false
+        },
+        {
+          "name": "uPetals",
+          "width": 1024,
+          "height": 1024,
+          "decodedBytes": 4194304,
+          "mipmaps": true
+        },
+        {
+          "name": "uWindTex",
+          "width": 128,
+          "height": 128,
+          "decodedBytes": 65536,
+          "mipmaps": false
+        }
+      ],
+      "reloads": 10,
+      "errors": []
+    },
+    "shasta": {
+      "load": {
+        "encodedBodySize": 604050,
+        "transferSize": 605550,
+        "compressedBytes": 602840
+      },
+      "routes": [
+        "/assets/catalogue-Bgm3jYC9.js",
+        "/assets/petals-CPsiqtBN.webp",
+        "/assets/regions-CqnRmqUd.js",
+        "/assets/weather-tJtpHtnU.js",
+        "/catalogue.html"
+      ],
+      "calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "triangles": [
+        812,
+        156,
+        812,
+        156,
+        812,
+        156
+      ],
+      "textures": [
+        {
+          "name": "dfgLUT",
+          "width": 16,
+          "height": 16,
+          "decodedBytes": 1024,
+          "mipmaps": false
+        },
+        {
+          "name": "uPetals",
+          "width": 1024,
+          "height": 1024,
+          "decodedBytes": 4194304,
+          "mipmaps": true
+        },
+        {
+          "name": "uWindTex",
+          "width": 128,
+          "height": 128,
+          "decodedBytes": 65536,
+          "mipmaps": false
+        }
+      ],
+      "reloads": 10,
+      "errors": []
+    }
+  },
+  "matchingPngSha256": {
+    "quick/pansy/base/frame.png": "ac0d3d2d3404d0882936e62581657874806bc6af6d2407a8664eaa92fda86e52",
+    "quick/bird-robin/base/frame.png": "d651c959436329d8b61d85ee15b7f9e4c1fa1f52064646890986f9ab86ac98d9",
+    "quick/cottage/base/frame.png": "12417018dbcad0f37185a95fc2bd6f6bd99dbc22b319a08c116c0b9394d8be71",
+    "quick/daisy/base/frame.png": "a7b18f61c75cb73b6af764cc4693caf4b50cf3451ca19599b9ea1091b45e1ee5",
+    "negative/contact-sheet.png": "21df0f1c28cfc55db8eb3afce6b88b27f9b88b79fa586e5f88a839e309ca05d0",
+    "warm/contact-sheet.png": "bdb18aab2cdac7fb07ce53e06b612c44c0779d5af4b3fb31a7c875578edfcb75",
+    "clear/contact-sheet.png": "415198fe143446942227f61d3991f6d550dbda53706cbf35868f6da4b416d1eb",
+    "afternoon/daisy-1.png": "5371551c3da4e501f0631145ac3dc9d79dcb12a7a619403616851e2f54b3c533",
+    "studio/daisy-1.png": "a7b18f61c75cb73b6af764cc4693caf4b50cf3451ca19599b9ea1091b45e1ee5"
+  }
+}

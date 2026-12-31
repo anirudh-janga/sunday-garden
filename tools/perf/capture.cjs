@@ -86,7 +86,6 @@ async function main() {
         viewport, clean: true, query: `still&captureSeed=${settings.seed}${gust ? '&gust' : ''}`,
       });
       assert.deepEqual([...ids].sort(), [...planIds].sort(), 'Catalogue and PLAN.md IDs differ');
-      await page.evaluate(() => globalThis.prepareCatalogueCapture());
       const series = gust ? await captureGust(page, settings, inspectEntry) : null;
       const result = series?.initial ?? await inspectEntry(page, { id, look: settings.look, zoom: settings.zoom, settings });
       if (typeof result === 'string') throw Error(result);

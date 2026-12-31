@@ -42,7 +42,6 @@ async function main() {
         });
         try {
           assert(available.includes(id), `Missing ${side} catalogue dependency for ${fixture.story}: ${id}`);
-          await page.evaluate(() => globalThis.prepareCatalogueCapture());
           const render = await inspectEntry(page, { id, look: settings.look, zoom: settings.zoom, settings });
           assert(typeof render !== 'string', render);
           await mkdir(directory, { recursive: true });
