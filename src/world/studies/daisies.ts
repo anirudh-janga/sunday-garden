@@ -1,5 +1,5 @@
 import { Frame, GOLD, ballDir, studded, calyx, disc, floret, petal, ring, stamens, thread, turned, whorls, V, type PetalShape } from '../parts';
-import { photoDisc, photoRing } from './photographed';
+import { photoDisc, photoRing, type RaySection } from './photographed';
 import { cut, shields, stalked, tuft, upStem, type Bloom, type Study } from './habits';
 
 /** A daisy: rays in one or two rows, laid out round a domed disc of tiny buds. */
@@ -33,12 +33,49 @@ const packed = (r: number, high: number, polar: number, n: number, draw: (k: Par
 };
 
 const GOLDEN = '#efb11c';
+// Blender ray.json sections 0, 3, 4, 6, 7, 8. Divide X and Z by the 74 mm ray
+// length, keeping the asymmetric trace. V follows the original photo strips.
+const BELLIS_RAY: readonly RaySection[] = [
+  [0, 0.018, 0, -0.018, 0],
+  [0.38, 0.058, -0.018, -0.094, 0.375],
+  [0.52, 0.082, -0.004, -0.09, 0.5],
+  [0.816, 0.102, 0.032, -0.038, 0.8],
+  [0.932, 0.074, 0.03, -0.014, 0.93],
+  [1, 0.018, 0.018, 0.018, 1],
+];
+
 export const DAISIES: Record<string, Study> = {
   aster: stalked(daisy({ n: 26, len: 0.075, wid: 0.011, a0: 1.5, a1: 1.64, tip: 'round', edge: [0, 0.3], disc: { r: 0.021, high: 0.011, c: '#e8a020', top: '#f2c540', dots: 14, dot: '#c9742a' } }), { heads: 4, spread: 0.3, leaves: [upStem(9, 0.11, 0.013, { rise: 35 })] }),
   daisy: stalked((k, F, s, y) => {
-    for (const i of [0, 1]) photoRing(k, F, ['daisy-1', 'daisy-2'], { n: 17, len: (0.074 - i * 0.008) * s, a0: Math.max(0.15, 1.5 - i * 0.14 - y * 1.1), a1: Math.max(0.05, 1.64 - i * 0.12 - y * 1.1), r: 0.02 * s, y: i * 0.004, wide: 0.88, rows: [0, 3, 6, 8] });
+    let outerPhase = 0;
+    for (const i of [0, 1]) {
+      const phase = k.rng() * Math.PI * 2;
+      if (i === 0) outerPhase = phase;
+      photoRing(k, F, ['daisy-1', 'daisy-2'], {
+        n: 17,
+        from: k.far || i === 0 ? phase : outerPhase + (Math.PI / 17) * (0.75 + 0.5 * phase / (2 * Math.PI)),
+        len: (0.074 - i * 0.008) * s,
+        a0: Math.max(0.15, 1.5 - i * 0.14 - y * 1.1),
+        a1: Math.max(0.05, 1.64 - i * 0.12 - y * 1.1),
+        r: (k.far ? 0.02 : 0.017) * s,
+        y: k.far ? i * 0.004 : i * 0.004 * s,
+        wide: k.far ? 0.88 : 1.04,
+        rows: [0, 3, 6, 8],
+        contour: k.far ? undefined : BELLIS_RAY,
+        cup: k.far ? undefined : 0.27,
+        wavy: k.far ? undefined : 0.13,
+        uneven: k.far ? undefined : 1.45,
+      });
+    }
     if (y < 0.5) photoDisc(k, F.move(0.004 * s), 'daisy-disc', 0.03 * s, 0.02 * s);
-    calyx(k, F, { n: 6, len: 0.05 * s, wid: 0.02 * s, a: 1.45, a1: 1.6 });
+    if (!k.far) {
+      calyx(k, F.move(-0.003 * s), { n: 6, len: 0.036 * s, wid: 0.015 * s, a: 1.3, a1: 1.51 });
+      // The green receptacle joins the stalk to the ray bases and the disc margin.
+      turned(k, F, {
+        profile: [[0.004 * s, -0.012 * s], [0.018 * s, -0.004 * s], [0.03 * s, 0.0054 * s]],
+        outside: true, solid: k.leaf, sides: 7, shade: [0.72, 0.94],
+      });
+    }
   }, { nod: [0.2, 0.5], r: 0.005, leaves: [tuft(10, 0.1, 0.02, { shape: 'spoon', rise: [12, 35], droop: 0.2 })] }),
   shasta: stalked(daisy({ n: 24, len: 0.115, wid: 0.026, a0: 1.54, a1: 1.68, tip: 'round', rows: 2, disc: { r: 0.042, high: 0.022, c: '#eeb01c', top: '#e0c03a', dots: 20 } }), { heads: 2, spread: 0.24, leaves: [tuft(7, 0.15, 0.016, { rise: [25, 55] }), upStem(4, 0.1, 0.012)] }),
   rudbeckia: stalked(daisy({ n: 14, len: 0.1, wid: 0.028, a0: 1.5, a1: 1.86, tip: 'round', disc: { r: 0.032, high: 0.036, c: '#3a2018', top: '#4c2c1e', dots: 22, dot: '#6a3a22' } }), { heads: 3, spread: 0.26, leaves: [tuft(5, 0.14, 0.028, { shape: 'ovate' }), upStem(5, 0.11, 0.02, { shape: 'ovate' })] }),
