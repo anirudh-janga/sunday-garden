@@ -4,15 +4,16 @@ import { photoPetal, photoRing } from './photographed';
 import { funnel } from './spires';
 
 // Reduced rear outline from tools/blender/pansy.py, fitted to the existing wing tile.
+// Sample the violet ends of the tile, leaving the pale throat markings on the cheeks.
 const pansyBack = [
-  [0.000, -0.032, 0, 0.032, 0],
-  [0.376, -0.207, 0, 0.207, 0.25],
-  [0.500, -0.245, 0, 0.245, 0.375],
-  [0.624, -0.258, 0, 0.258, 0.5],
-  [0.753, -0.245, 0, 0.245, 0.625],
-  [0.876, -0.204, 0, 0.204, 0.75],
-  [0.957, -0.129, 0, 0.129, 0.875],
-  [1.000, -0.000, 0, 0.000, 1],
+  [0.000, -0.032, 0, 0.032, 0.560],
+  [0.376, -0.207, 0, 0.207, 0.670],
+  [0.500, -0.245, 0, 0.245, 0.725],
+  [0.624, -0.258, 0, 0.258, 0.780],
+  [0.753, -0.245, 0, 0.245, 0.835],
+  [0.876, -0.204, 0, 0.204, 0.890],
+  [0.957, -0.129, 0, 0.129, 0.945],
+  [1.000, -0.000, 0, 0.000, 1.000],
 ] as const;
 
 /** A bowl of broad petals round a boss of stamens and a middle. */
@@ -210,9 +211,9 @@ export const BLOOMS: Record<string, Study> = {
       // Keep the original hinges and axes so the shader preserves seeded petal variation.
       for (const flip of [false, true]) {
         photoPetal(k, F, 'pansy-wing', T + (flip ? -0.42 : 0.42), {
-          len: (flip ? 0.050 : 0.053) * s, wide: 2.06, contour: pansyBack,
+          len: (flip ? 0.044 : 0.052) * s, wide: 2.16, contour: pansyBack, shade: 0.29,
           a0: 1.52 - y * 0.8, a1: 1.62 - y, y: (flip ? -0.0012 : -0.0016) * s,
-          cup: 0.14, wavy: 0.06, flip,
+          cup: 0.17, wavy: 0.14, flip,
         });
       }
     }

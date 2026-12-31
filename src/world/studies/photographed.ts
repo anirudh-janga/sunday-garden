@@ -18,6 +18,8 @@ export interface PhotoPetal {
   len: number;
   /** Wider or narrower than in the picture. */
   wide?: number;
+  /** Relative brightness of the photographed petal. */
+  shade?: number;
   /** The angle from the flower's axis at its base, and at its tip. */
   a0: number;
   a1?: number;
@@ -67,7 +69,7 @@ export function photoPetal(k: Kit, F: Frame, name: string, az: number, o: PhotoP
     return {
       p: hinge.clone().addScaledVector(out, r * len).addScaledVector(F.y, y * len).addScaledVector(s, c * len).addScaledVector(nrm, lift),
       n: nrm.clone().addScaledVector(side, -w * (0.2 + cupped)).normalize(),
-      c: [lerp(0.8, 1, Math.pow(clamp(t), 0.6)), lerp(e0, e1, clamp(t) ** 1.5)],
+      c: [(o.shade ?? 1) * lerp(0.8, 1, Math.pow(clamp(t), 0.6)), lerp(e0, e1, clamp(t) ** 1.5)],
       uv: [tx + tw * lerp(0.02, 0.98, u), ty + th * v],
     };
   };

@@ -1,6 +1,6 @@
 // Bundle with esbuild --platform=node before running, as for shapebudget.ts.
 import assert from 'node:assert/strict';
-import { Ray, Triangle, Vector3 } from 'three';
+import { type BufferGeometry, Ray, Triangle, Vector3 } from 'three';
 import { buildShape, setPlantSeason } from '../../src/world/flowers';
 import { SPECIES } from '../../src/world/flowerSpecies';
 
@@ -14,12 +14,30 @@ function crosses(a: Triangle, b: Triangle) {
   });
 }
 
+// The shader hashes these coordinates to vary or drop individual petals.
+function petalSeeds(geometry: BufferGeometry) {
+  const { aHinge, aAxis, aInfo } = geometry.attributes;
+  const seeds = new Set<string>();
+  for (let i = 0; i < aInfo.count; i++) {
+    if (aInfo.getX(i) > 0) {
+      seeds.add([aHinge.getX(i), aHinge.getZ(i), aAxis.getX(i), aAxis.getZ(i)].join(','));
+    }
+  }
+  return [...seeds];
+}
+
 setPlantSeason('summer');
 for (const variant of [0, 1, 2]) {
   const [near, far] = buildShape({ kind: 'flower', species: 'pansy', variant }, SPECIES);
   const { position, aInfo } = near.attributes;
   assert.equal(far.attributes.position.count / 3, 101);
   assert.ok(position.count / 3 <= 900);
+  const closeSeeds = petalSeeds(near);
+  const distantSeeds = petalSeeds(far);
+  assert.equal(closeSeeds.length, 4 * 5);
+  assert.equal(distantSeeds.length, 3 * 5);
+  assert.deepEqual(closeSeeds.slice(0, distantSeeds.length), distantSeeds,
+    'Shared heads must keep the same seeded petals at both distances');
   const vertex = (i: number) => new Vector3().fromBufferAttribute(position, i);
   const triangles = Array.from({ length: position.count / 3 }, (_, i) =>
     new Triangle(vertex(i * 3), vertex(i * 3 + 1), vertex(i * 3 + 2)));
