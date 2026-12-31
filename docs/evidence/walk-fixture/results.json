@@ -1,0 +1,789 @@
+{
+  "story": "walk-fixture",
+  "runnerSha256": "dea57dea1a7003d462a3433d12ce49abca6412cfb90963a7b749d0938ab12982",
+  "pre": {
+    "ok   starts on foot at the house": {
+      "sim": 0.016800000000001092,
+      "x": -0.43787202246498547,
+      "z": -13.799246738943026,
+      "yaw": 2.961592653589793,
+      "y": 1.460441027020783,
+      "fov": 66,
+      "walking": true,
+      "transition": 1,
+      "house": false,
+      "speed": 0,
+      "push": 0,
+      "spin": 0,
+      "taps": 0,
+      "tapTarget": null,
+      "collision": null
+    },
+    "ok   the pad walks ahead": {
+      "metres": 0.4244231487938582,
+      "outcome": "complete",
+      "wallMs": 4419,
+      "simSeconds": 0.35,
+      "state": {
+        "sim": 0.3668000000000011,
+        "x": -0.513856317745595,
+        "z": -13.381680700928914,
+        "yaw": 2.961592653589793,
+        "y": 1.4579854383799575,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 1.6673327863193343,
+        "push": 1,
+        "spin": 0,
+        "taps": 0,
+        "tapTarget": null,
+        "collision": null
+      }
+    },
+    "ok   dragging right turns the view left": {
+      "radians": 0.7036418811487573,
+      "outcome": "complete",
+      "wallMs": 27912,
+      "simSeconds": 1.233,
+      "state": {
+        "sim": 1.5998,
+        "x": -0.5794522909203069,
+        "z": -13.021202913682345,
+        "yaw": 3.66523453473855,
+        "y": 1.4323868858919884,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 0.0015928468762421957,
+        "push": 0,
+        "spin": 0.0008974322353287507,
+        "taps": 0,
+        "tapTarget": null,
+        "collision": null
+      }
+    },
+    "ok   a tap strolls there": {
+      "metres": 0.4230261124207671,
+      "outcome": "complete",
+      "wallMs": 10283,
+      "simSeconds": 0.367,
+      "state": {
+        "sim": 1.966599999999996,
+        "x": -0.368021278360706,
+        "z": -12.654804198185348,
+        "yaw": 3.66523453473855,
+        "y": 1.424892631369286,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 1.667606812511163,
+        "push": 0,
+        "spin": 0,
+        "taps": 1,
+        "tapTarget": {
+          "x": 1.614179566542028,
+          "z": -9.222099286054023
+        },
+        "collision": null
+      }
+    },
+    "ok   a path is laid from where you stand": {
+      "strokes": 1,
+      "yawChange": 0
+    },
+    "ok   the sky takes no stroke": {
+      "strokes": 1
+    },
+    "ok   the house stops you": {
+      "metres": 1.2263224099316545,
+      "outcome": "complete",
+      "wallMs": 19443,
+      "simSeconds": 0.883,
+      "state": {
+        "sim": 2.899899999999988,
+        "x": 0.24128054822521,
+        "z": -13.826322409931654,
+        "yaw": 0,
+        "y": 1.4605243736430837,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 1.8905140745814926,
+        "push": 1,
+        "spin": 0,
+        "taps": 1,
+        "tapTarget": {
+          "x": 1.614179566542028,
+          "z": -9.222099286054023
+        },
+        "collision": {
+          "blocked": 3,
+          "entered": false
+        }
+      }
+    },
+    "ok   the button goes above": {
+      "outcome": "complete",
+      "wallMs": 40851,
+      "simSeconds": 1.617,
+      "state": {
+        "sim": 4.5165999999999515,
+        "x": 0.22086248955689455,
+        "z": -13.829844049838606,
+        "yaw": 0,
+        "y": 113.33489252935806,
+        "fov": 30,
+        "walking": false,
+        "transition": 1,
+        "house": false,
+        "speed": 0,
+        "push": 0,
+        "spin": 0,
+        "taps": 1,
+        "tapTarget": {
+          "x": 1.614179566542028,
+          "z": -9.222099286054023
+        },
+        "collision": {
+          "blocked": 5,
+          "entered": false
+        }
+      }
+    },
+    "ok   and back down to where you stood": {
+      "metres": 0,
+      "outcome": "complete",
+      "wallMs": 26465,
+      "simSeconds": 1.583,
+      "state": {
+        "sim": 7.01669999999988,
+        "x": 0.22086248955689455,
+        "z": -13.829844049838606,
+        "yaw": 0,
+        "y": 1.4550150049540491,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 0,
+        "push": 0,
+        "spin": 0,
+        "taps": 1,
+        "tapTarget": {
+          "x": 1.614179566542028,
+          "z": -9.222099286054023
+        },
+        "collision": {
+          "blocked": 5,
+          "entered": false
+        }
+      }
+    },
+    "ok   admiring drifts above and comes back": {
+      "above": {
+        "outcome": "complete",
+        "wallMs": 34464,
+        "simSeconds": 1.567,
+        "state": {
+          "sim": 8.583599999999759,
+          "x": 0.22086248955689455,
+          "z": -13.829844049838606,
+          "yaw": 0,
+          "y": 105.1509803350023,
+          "fov": 30,
+          "walking": false,
+          "transition": 1,
+          "house": false,
+          "speed": 0,
+          "push": 0,
+          "spin": 0,
+          "taps": 1,
+          "tapTarget": {
+            "x": 1.614179566542028,
+            "z": -9.222099286054023
+          },
+          "collision": {
+            "blocked": 5,
+            "entered": false
+          }
+        }
+      },
+      "returned": {
+        "outcome": "complete",
+        "wallMs": 45417,
+        "simSeconds": 1.533,
+        "state": {
+          "sim": 10.133699999999777,
+          "x": 0.22086248955689455,
+          "z": -13.829844049838606,
+          "yaw": 0,
+          "y": 1.4550150072786323,
+          "fov": 65.99952013879275,
+          "walking": true,
+          "transition": 1,
+          "house": false,
+          "speed": 0,
+          "push": 0,
+          "spin": 0,
+          "taps": 1,
+          "tapTarget": {
+            "x": 1.614179566542028,
+            "z": -9.222099286054023
+          },
+          "collision": {
+            "blocked": 5,
+            "entered": false
+          }
+        }
+      }
+    }
+  },
+  "master": "aac7fa68ab12396b7eb9f92dd911c61a06b0b475",
+  "environment": "Chromium headless shell 151.0.7922.34 SwiftShader, iPhone 14 emulation DPR 1, summer q=0",
+  "phaseLimitMs": 120000,
+  "legacyThroughTap": {
+    "orig": [
+      "ok   starts on foot at the house {\"x\":-0.43787202246498547,\"z\":-13.799246738943026,\"yaw\":2.961592653589793,\"pitch\":-0.12,\"y\":1.460441027020783,\"fov\":66,\"walking\":true,\"house\":false}",
+      "ok   the pad walks ahead 0.51 m",
+      "ok   dragging right turns the view left 0.41",
+      "ok   a tap strolls there 0.44 m"
+    ],
+    "orighead": [
+      "ok   starts on foot at the house {\"x\":-0.43787202246498547,\"z\":-13.799246738943026,\"yaw\":2.961592653589793,\"pitch\":-0.12,\"y\":1.460441027020783,\"fov\":66,\"walking\":true,\"house\":false}",
+      "ok   the pad walks ahead 0.51 m",
+      "ok   dragging right turns the view left 0.23",
+      "BAD  a tap strolls there 0.00 m"
+    ]
+  },
+  "one": {
+    "ok   starts on foot at the house": {
+      "sim": 0.03330000000000109,
+      "x": -0.43787202246498547,
+      "z": -13.799246738943026,
+      "yaw": 2.961592653589793,
+      "y": 1.460441027020783,
+      "fov": 66,
+      "walking": true,
+      "transition": 1,
+      "house": false,
+      "speed": 0,
+      "push": 0,
+      "spin": 0,
+      "taps": 0,
+      "tapTarget": null,
+      "collision": null
+    },
+    "ok   the pad walks ahead": {
+      "metres": 0.4234418832962513,
+      "outcome": "complete",
+      "wallMs": 4501,
+      "simSeconds": 0.35,
+      "state": {
+        "sim": 0.3833000000000011,
+        "x": -0.5136806422021414,
+        "z": -13.382646112799685,
+        "yaw": 2.961592653589793,
+        "y": 1.457974009991758,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 1.6673327863193341,
+        "push": 1,
+        "spin": 0,
+        "taps": 0,
+        "tapTarget": null,
+        "collision": null
+      }
+    },
+    "ok   dragging right turns the view left": {
+      "radians": 0.7092157537277433,
+      "outcome": "complete",
+      "wallMs": 38342,
+      "simSeconds": 1.25,
+      "state": {
+        "sim": 1.6328000000000127,
+        "x": -0.5731378520985668,
+        "z": -13.055903442144698,
+        "yaw": 3.670808407317536,
+        "y": 1.4337019059529483,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 0.0012937037319292822,
+        "push": 0,
+        "spin": 0.0007123273832726206,
+        "taps": 0,
+        "tapTarget": null,
+        "collision": null
+      }
+    },
+    "ok   a tap strolls there": {
+      "metres": 0.42173860334787094,
+      "outcome": "complete",
+      "wallMs": 6110,
+      "simSeconds": 0.35,
+      "state": {
+        "sim": 1.9829000000000114,
+        "x": -0.36030902064146947,
+        "z": -12.691805463498264,
+        "yaw": 3.670808407317536,
+        "y": 1.4243508127314615,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 1.6675924962320476,
+        "push": 0,
+        "spin": 0,
+        "taps": 1,
+        "tapTarget": {
+          "x": 1.6399083094384714,
+          "z": -9.27203900720464
+        },
+        "collision": null
+      }
+    },
+    "ok   a path is laid from where you stand": {
+      "strokes": 1,
+      "yawChange": 0
+    },
+    "ok   the sky takes no stroke": {
+      "strokes": 1
+    },
+    "ok   the house stops you": {
+      "metres": 1.2313933030624806,
+      "outcome": "complete",
+      "wallMs": 28672,
+      "simSeconds": 0.867,
+      "state": {
+        "sim": 2.9163000000000316,
+        "x": 0.21857251662370383,
+        "z": -13.83139330306248,
+        "yaw": 0,
+        "y": 1.4611173062946698,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 1.8895206236854203,
+        "push": 1,
+        "spin": 0,
+        "taps": 1,
+        "tapTarget": {
+          "x": 1.6399083094384714,
+          "z": -9.27203900720464
+        },
+        "collision": {
+          "blocked": 3,
+          "entered": false
+        }
+      }
+    },
+    "ok   the button goes above": {
+      "outcome": "complete",
+      "wallMs": 44162,
+      "simSeconds": 1.566,
+      "state": {
+        "sim": 4.482700000000079,
+        "x": 0.20684967911548963,
+        "z": -13.833415219693356,
+        "yaw": 0,
+        "y": 113.33489252935806,
+        "fov": 30.00000000287912,
+        "walking": false,
+        "transition": 1,
+        "house": false,
+        "speed": 0,
+        "push": 0,
+        "spin": 0,
+        "taps": 1,
+        "tapTarget": {
+          "x": 1.6399083094384714,
+          "z": -9.27203900720464
+        },
+        "collision": {
+          "blocked": 4,
+          "entered": false
+        }
+      }
+    },
+    "ok   and back down to where you stood": {
+      "metres": 0,
+      "outcome": "complete",
+      "wallMs": 30860,
+      "simSeconds": 1.617,
+      "state": {
+        "sim": 6.816200000000218,
+        "x": 0.20684967911548963,
+        "z": -13.833415219693356,
+        "yaw": 0,
+        "y": 1.4553403472869966,
+        "fov": 65.99952013879285,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 0,
+        "push": 0,
+        "spin": 0,
+        "taps": 1,
+        "tapTarget": {
+          "x": 1.6399083094384714,
+          "z": -9.27203900720464
+        },
+        "collision": {
+          "blocked": 4,
+          "entered": false
+        }
+      }
+    },
+    "ok   admiring drifts above and comes back": {
+      "above": {
+        "outcome": "complete",
+        "wallMs": 52952,
+        "simSeconds": 1.567,
+        "state": {
+          "sim": 8.382900000000255,
+          "x": 0.20684967911548963,
+          "z": -13.833415219693356,
+          "yaw": 0,
+          "y": 105.14683662742688,
+          "fov": 30,
+          "walking": false,
+          "transition": 1,
+          "house": false,
+          "speed": 0,
+          "push": 0,
+          "spin": 0,
+          "taps": 1,
+          "tapTarget": {
+            "x": 1.6399083094384714,
+            "z": -9.27203900720464
+          },
+          "collision": {
+            "blocked": 4,
+            "entered": false
+          }
+        }
+      },
+      "returned": {
+        "outcome": "complete",
+        "wallMs": 8566,
+        "simSeconds": 1.551,
+        "state": {
+          "sim": 9.933700000000194,
+          "x": 0.20684967911548963,
+          "z": -13.833415219693356,
+          "yaw": 0,
+          "y": 1.455340350325572,
+          "fov": 65.99957005401384,
+          "walking": true,
+          "transition": 1,
+          "house": false,
+          "speed": 0,
+          "push": 0,
+          "spin": 0,
+          "taps": 1,
+          "tapTarget": {
+            "x": 1.6399083094384714,
+            "z": -9.27203900720464
+          },
+          "collision": {
+            "blocked": 4,
+            "entered": false
+          }
+        }
+      }
+    }
+  },
+  "two": {
+    "ok   starts on foot at the house": {
+      "sim": 0.03339999999999964,
+      "x": -0.43787202246498547,
+      "z": -13.799246738943026,
+      "yaw": 2.961592653589793,
+      "y": 1.460441027020783,
+      "fov": 66,
+      "walking": true,
+      "transition": 1,
+      "house": false,
+      "speed": 0,
+      "push": 0,
+      "spin": 0,
+      "taps": 0,
+      "tapTarget": null,
+      "collision": null
+    },
+    "ok   the pad walks ahead": {
+      "metres": 0.4247485495864688,
+      "outcome": "complete",
+      "wallMs": 8143,
+      "simSeconds": 0.4,
+      "state": {
+        "sim": 0.433300000000001,
+        "x": -0.5139145741106884,
+        "z": -13.381360557411476,
+        "yaw": 2.961592653589793,
+        "y": 1.4579919070103904,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 1.667193144102652,
+        "push": 1,
+        "spin": 0,
+        "taps": 0,
+        "tapTarget": null,
+        "collision": null
+      }
+    },
+    "ok   dragging right turns the view left": {
+      "radians": 0.694817781345634,
+      "outcome": "complete",
+      "wallMs": 28397,
+      "simSeconds": 1.217,
+      "state": {
+        "sim": 1.65000000000001,
+        "x": -0.580297180951713,
+        "z": -13.016559883413137,
+        "yaw": 3.656410434935427,
+        "y": 1.4322098313368115,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 0.0017575537077688954,
+        "push": 0,
+        "spin": 0.0008968042525835415,
+        "taps": 0,
+        "tapTarget": null,
+        "collision": null
+      }
+    },
+    "ok   a tap strolls there": {
+      "metres": 0.4206825828029799,
+      "outcome": "complete",
+      "wallMs": 5178,
+      "simSeconds": 0.35,
+      "state": {
+        "sim": 2.000200000000007,
+        "x": -0.37328308070769406,
+        "z": -12.650337276555033,
+        "yaw": 3.656410434935427,
+        "y": 1.4251966913695375,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 1.6677769517966377,
+        "push": 0,
+        "spin": 0,
+        "taps": 1,
+        "tapTarget": {
+          "x": 1.581651777951679,
+          "z": -9.194843424407344
+        },
+        "collision": null
+      }
+    },
+    "ok   a path is laid from where you stand": {
+      "strokes": 1,
+      "yawChange": 0
+    },
+    "ok   the sky takes no stroke": {
+      "strokes": 1
+    },
+    "ok   the house stops you": {
+      "metres": 1.2268619535774246,
+      "outcome": "complete",
+      "wallMs": 33077,
+      "simSeconds": 0.9,
+      "state": {
+        "sim": 2.950299999999995,
+        "x": 0.24660282608837583,
+        "z": -13.826861953577424,
+        "yaw": 0,
+        "y": 1.4606612279253877,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 1.891423643566948,
+        "push": 1,
+        "spin": 0,
+        "taps": 1,
+        "tapTarget": {
+          "x": 1.581651777951679,
+          "z": -9.194843424407344
+        },
+        "collision": {
+          "blocked": 4,
+          "entered": false
+        }
+      }
+    },
+    "ok   the button goes above": {
+      "outcome": "complete",
+      "wallMs": 48933,
+      "simSeconds": 1.567,
+      "state": {
+        "sim": 4.516999999999987,
+        "x": 0.2313607544451898,
+        "z": -13.829490856189334,
+        "yaw": 0,
+        "y": 113.33489252935806,
+        "fov": 30.00047128864704,
+        "walking": false,
+        "transition": 1,
+        "house": false,
+        "speed": 0,
+        "push": 0,
+        "spin": 0,
+        "taps": 1,
+        "tapTarget": {
+          "x": 1.581651777951679,
+          "z": -9.194843424407344
+        },
+        "collision": {
+          "blocked": 6,
+          "entered": false
+        }
+      }
+    },
+    "ok   and back down to where you stood": {
+      "metres": 0,
+      "outcome": "complete",
+      "wallMs": 39638,
+      "simSeconds": 1.616,
+      "state": {
+        "sim": 6.916599999999925,
+        "x": 0.2313607544451898,
+        "z": -13.829490856189334,
+        "yaw": 0,
+        "y": 1.4549158929903427,
+        "fov": 65.9994938089147,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 0,
+        "push": 0,
+        "spin": 0,
+        "taps": 1,
+        "tapTarget": {
+          "x": 1.581651777951679,
+          "z": -9.194843424407344
+        },
+        "collision": {
+          "blocked": 6,
+          "entered": false
+        }
+      }
+    },
+    "ok   admiring drifts above and comes back": {
+      "above": {
+        "outcome": "complete",
+        "wallMs": 40634,
+        "simSeconds": 1.583,
+        "state": {
+          "sim": 8.499699999999901,
+          "x": 0.2313607544451898,
+          "z": -13.829490856189334,
+          "yaw": 0,
+          "y": 104.97816486666967,
+          "fov": 30.000506190594507,
+          "walking": false,
+          "transition": 1,
+          "house": false,
+          "speed": 0,
+          "push": 0,
+          "spin": 0,
+          "taps": 1,
+          "tapTarget": {
+            "x": 1.581651777951679,
+            "z": -9.194843424407344
+          },
+          "collision": {
+            "blocked": 6,
+            "entered": false
+          }
+        }
+      },
+      "returned": {
+        "outcome": "complete",
+        "wallMs": 13621,
+        "simSeconds": 1.5,
+        "state": {
+          "sim": 10.000099999999879,
+          "x": 0.2313607544451898,
+          "z": -13.829490856189334,
+          "yaw": 0,
+          "y": 1.4549158949875505,
+          "fov": 65.99954555703951,
+          "walking": true,
+          "transition": 1,
+          "house": false,
+          "speed": 0,
+          "push": 0,
+          "spin": 0,
+          "taps": 1,
+          "tapTarget": {
+            "x": 1.581651777951679,
+            "z": -9.194843424407344
+          },
+          "collision": {
+            "blocked": 6,
+            "entered": false
+          }
+        }
+      }
+    }
+  },
+  "negative": {
+    "ok   starts on foot at the house": {
+      "sim": 0,
+      "x": -0.43787202246498547,
+      "z": -13.799246738943026,
+      "yaw": 2.961592653589793,
+      "y": 1.460441027020783,
+      "fov": 66,
+      "walking": true,
+      "transition": 1,
+      "house": false,
+      "speed": 0,
+      "push": 0,
+      "spin": 0,
+      "taps": 0,
+      "tapTarget": null,
+      "collision": null
+    },
+    "BAD  the pad walks ahead": {
+      "metres": 0,
+      "outcome": "simulation budget",
+      "wallMs": 46146,
+      "simSeconds": 2.516,
+      "state": {
+        "sim": 2.5164999999999944,
+        "x": -0.43787202246498547,
+        "z": -13.799246738943026,
+        "yaw": 2.961592653589793,
+        "y": 1.460441027020783,
+        "fov": 66,
+        "walking": true,
+        "transition": 1,
+        "house": false,
+        "speed": 0,
+        "push": 0,
+        "spin": 0,
+        "taps": 0,
+        "tapTarget": null,
+        "collision": null
+      }
+    }
+  }
+}
