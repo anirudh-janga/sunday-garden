@@ -1,0 +1,31 @@
+// Bundle with esbuild --platform=node, as for shapebudget.ts.
+import assert from 'node:assert/strict';
+import { Vector3 } from 'three';
+import { buildShape, setPlantSeason } from '../../src/world/flowers';
+import { SPECIES } from '../../src/world/flowerSpecies';
+
+setPlantSeason('summer');
+for (const variant of [0, 1, 2]) {
+  const [near, far] = buildShape({ kind: 'flower', species: 'salvia', variant }, SPECIES);
+  assert.equal(near.attributes.position.count / 3, 820);
+  assert.equal(far.attributes.position.count / 3, 198);
+  const { position, aInfo, aHinge } = near.attributes;
+  let whorlFlowers = 0;
+  let lips = 0;
+  for (let i = 6; i < position.count; i += 6) {
+    if (aInfo.getX(i) <= 0 || aInfo.getX(i - 6) > 0) continue;
+    const throat = new Vector3().fromBufferAttribute(position, i - 6);
+    whorlFlowers++;
+    for (let j = i; j < position.count && aInfo.getX(j) > 0; j += 6) {
+      for (const attr of [position, aHinge]) {
+        assert.ok(throat.distanceTo(new Vector3().fromBufferAttribute(attr, j)) < 1e-6,
+          'The petal base and hinge should meet the bract');
+      }
+      lips++;
+    }
+  }
+  assert.equal(whorlFlowers, 100);
+  assert.equal(lips, 190);
+  near.dispose();
+  far.dispose();
+}
