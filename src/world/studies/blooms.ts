@@ -210,9 +210,9 @@ export const BLOOMS: Record<string, Study> = {
       // Let the taller petal overlap its partner, behind the two marked cheeks.
       for (const flip of [false, true]) {
         photoPetal(k, F, 'pansy-wing', T + (flip ? -0.37 : 0.16), {
-          len: (flip ? 0.05 : 0.055) * s, wide: 1.36, contour: pansyBack,
-          a0: 1.52 - y * 0.8, a1: 1.68 - y, y: (flip ? -0.0016 : -0.0012) * s,
-          cup: 0.19, wavy: 0.08, flip,
+          len: (flip ? 0.05 : 0.055) * s, wide: 1.52, contour: pansyBack,
+          a0: 1.52 - y * 0.8, a1: 1.62 - y, y: (flip ? -0.0016 : -0.0012) * s,
+          cup: 0.14, wavy: 0.06, flip,
         });
       }
     }
