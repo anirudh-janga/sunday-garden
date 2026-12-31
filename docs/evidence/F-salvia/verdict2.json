@@ -1,0 +1,82 @@
+{
+  "reviewId": "whorl_b",
+  "contextId": "whorl_b",
+  "model": "GPT-6.3-astra",
+  "version": "GPT-6.3-astra",
+  "kind": "vision",
+  "inputDigest": "ad2186dfbf83ed55e7143af3b8154c207f351606e7b5dad93e56b20cab42bd10",
+  "imagesReadable": true,
+  "scoresA": {
+    "fidelity": 1,
+    "silhouetteScale": 2,
+    "materialsLight": 2,
+    "motionAttachment": 3,
+    "playReadability": 3
+  },
+  "scoresB": {
+    "fidelity": 2,
+    "silhouetteScale": 2,
+    "materialsLight": 2,
+    "motionAttachment": 3,
+    "playReadability": 3
+  },
+  "observations": [
+    {
+      "side": "A",
+      "panel": "front",
+      "location": "upper third",
+      "detail": "Blue tip and tall blue facets obscure the wine-colored cups seen in the reference."
+    },
+    {
+      "side": "B",
+      "panel": "half",
+      "location": "both spike tips",
+      "detail": "Wine-colored buds cap both stems and the same hue repeats beneath the blue flowers."
+    },
+    {
+      "side": "A",
+      "panel": "gust",
+      "location": "tip and lower leaves",
+      "detail": "The tip dips slightly at peak and returns near rest. Leaves and flower tiers meet the stems in all five poses."
+    },
+    {
+      "side": "B",
+      "panel": "gust",
+      "location": "terminal bud and upper whorls",
+      "detail": "The red bud shifts down with the upper tiers at peak and remains seated on the stem through release and settle. The base stays in place."
+    },
+    {
+      "side": "A",
+      "panel": "door",
+      "location": "central bed",
+      "detail": "Blue spires stand out against grass and white daisies."
+    },
+    {
+      "side": "B",
+      "panel": "build",
+      "location": "left foreground clump",
+      "detail": "Distinct upright purple spikes remain easy to pick out above the planting controls."
+    }
+  ],
+  "defects": [
+    {
+      "side": "A",
+      "critical": false,
+      "detail": "The nearly all-blue spike loses the distinctive contrast between buds and open flowers."
+    },
+    {
+      "side": "B",
+      "critical": false,
+      "detail": "Regular flat triangular tiers and exposed green gaps remain more pronounced than in the reference."
+    }
+  ],
+  "preferred": "B",
+  "confidence": "medium",
+  "uncertain": false,
+  "improvement": {
+    "axis": "fidelity",
+    "panel": "front",
+    "location": "tip and centers of upper tiers",
+    "detail": "The burgundy terminal bud and exposed dark red cups better match the reference and separate the blue blooms visually."
+  }
+}

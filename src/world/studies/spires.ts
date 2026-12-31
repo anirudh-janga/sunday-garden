@@ -27,15 +27,21 @@ const lipped = (len: number, r: number, o: { hood?: number; lip?: number; wide?:
   }
   if (o.palate && !k.far) speck(k, mouth.clone().addScaledVector(F.u, -r * 0.35 * s), F.y, r * 0.62 * s, o.palate);
 };
-/** A flower as small as a fingernail, all lips: three flaps. */
-const lips = (r: number, o: { c?: string; calyx?: string; edge?: number } = {}): Bloom => (k, F, s, young) => {
-  if (o.calyx) kite(k, F.o, F.y, r * 0.8 * s, r * 0.75 * s, { up: F.u, c: o.calyx, fold: 1 });
-  if (young > 0.6) return kite(k, F.o, F.y, r * s, r * 0.8 * s, { up: F.u, fold: 0.8 });
-  const e = o.edge ?? 0;
-  const b = F.at(0, 0, r * 0.35 * s);
-  kite(k, b, F.y.clone().multiplyScalar(0.8).addScaledVector(F.u, 0.55).normalize(), r * s, r * 0.75 * s, { up: F.u, fold: -0.7, edge: [0, e] });
-  if (k.far) return;
-  kite(k, b, F.y.clone().multiplyScalar(0.8).addScaledVector(F.u, -0.6).normalize(), r * 1.05 * s, r * 1.05 * s, { up: F.u, fold: 0.4, shade: [0.95, 1.15], edge: [0, e] });
+/** One salvia floret. Both lips open from the same point as the wine-coloured bract. */
+const salvia: Bloom = (k, F, s, young) => {
+  const hood = F.y.clone().multiplyScalar(0.8).addScaledVector(F.u, 0.55).normalize();
+  if (k.far) {
+    // Retain the distant silhouette and colour grouping.
+    kite(k, F.o, F.y, 0.022 * 0.8 * s, 0.022 * 0.75 * s, { up: F.u, c: '#5a3a72', fold: 1 });
+    if (young > 0.6) return kite(k, F.o, F.y, 0.022 * s, 0.022 * 0.8 * s, { up: F.u, fold: 0.8 });
+    return kite(k, F.at(0, 0, 0.022 * 0.35 * s), hood, 0.022 * s, 0.022 * 0.75 * s, { up: F.u, fold: -0.7 });
+  }
+  kite(k, F.o, F.y, 0.019 * s, 0.017 * s, { up: F.u, c: '#74445c', at: 0.42, fold: 0.8, bend: 0.24 });
+  if (young > 0.6) return kite(k, F.o, hood, 0.021 * s, 0.014 * s, { up: F.u, fold: 0.65, own: '#9d6276' });
+  // Two triangles from tools/blender/salvia.py. The tip bends back over the opening.
+  kite(k, F.o, hood, 0.027 * s, 0.0111 * s, { up: F.u, at: 0.7059, fold: 0.7143, bend: -0.1176 });
+  const lip = F.y.clone().addScaledVector(F.u, -0.19).normalize();
+  kite(k, F.o, lip, 0.029 * s, 0.022 * s, { up: F.u, at: 0.78, bend: -0.25, fold: 0.22, shade: [0.88, 1.15] });
 };
 /** A pea flower: a banner standing up behind, wings folded over the keel. */
 export const pea = (r: number, o: { spot?: string; edge?: number } = {}): Bloom => (k, F, s, young) => {
@@ -91,7 +97,7 @@ const lav: Bloom = (k, F, s) => {
 };
 
 export const SPIRES: Record<string, Study> = {
-  salvia: spire(lips(0.022, { calyx: '#5a3a72' }), { n: 66, per: 6, from: 0.42, size: [1, 0.55], rise: [22, 60], stalk: [0.002, 0.001], buds: 0.75, stems: 2, r: 0.004, leaves: [upStem(10, 0.085, 0.018, { per: 2, shape: 'ovate', to: 0.36, rise: 25 })] }),
+  salvia: spire(salvia, { n: 66, per: 6, from: 0.42, size: [1, 0.55], rise: [22, 60], stalk: [0.002, 0.001], buds: 0.75, stems: 2, r: 0.004, leaves: [upStem(10, 0.085, 0.018, { per: 2, shape: 'ovate', to: 0.36, rise: 25 })] }),
   lavender: spire(lav, { n: 36, per: 6, from: 0.8, size: [1.35, 1], rise: [30, 72], stalk: [0.001, 0.001], stems: 6, spread: 0.42, r: 0.0026, c: '#8fa080', leaves: [tuft(14, 0.13, 0.0048, { shape: 'thin', rise: [35, 80], droop: 0.12, c: '#8fa58c' })] }),
   foxglove: spire((k, F, s, y) => {
     if (y > 0.35) return bud(k, F, 0.013 * s, 0.032 * s * (1.4 - y), undefined, { shade: [0.95, 1.05] });

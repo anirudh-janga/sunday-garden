@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "id": "F-salvia",
+  "subject": "salvia in summer. Reference by Denis Ibaev, CC BY 4.0. The gust strip shows five sampled poses, with a shared camera and timed wind. Judge visible attachment across those samples. Doorway and planting-tool views show a synthetic bed in live ambient light for scale.",
+  "commits": {
+    "base": "d3c6b00d596bd94e0218324a59674f6c5178de7f",
+    "candidate": "7a20ecdb95694db5f3a309a7de2af90657f28e8c"
+  },
+  "checks": {
+    "numeric": "pass",
+    "functional": "pass"
+  },
+  "savings": [],
+  "reviewPackets": [
+    {
+      "packet": {
+        "schemaVersion": 1,
+        "packetNumber": 1,
+        "subject": "salvia in summer. Reference by Denis Ibaev, CC BY 4.0. The gust strip shows five sampled poses, with a shared camera and timed wind. Judge visible attachment across those samples. Doorway and planting-tool views show a synthetic bed in live ambient light for scale.",
+        "axes": {
+          "fidelity": "required",
+          "silhouetteScale": "required",
+          "materialsLight": "required",
+          "motionAttachment": "required",
+          "playReadability": "required"
+        },
+        "panels": {
+          "A": {
+            "back": "99646ed5f5232d477b27b5090d0cdcf692964a297a74f7508779baaf8176d7d0",
+            "bed": "81d0afeaaf5951ce378f9c08cf93cabde8f7ffea12edf3a83c24f704d8f0960e",
+            "bud": "7b3c98f047ce2f8a9a7e89318bdf99c7df3daac1e59c3e313e4b5f5165b52550",
+            "build": "e97f6df8c4034ec6682fdd98a72bf1ab592be1aa90f11ba1702955e83a459aba",
+            "door": "25a15a028226dc6bbee87284d7c521cb7a2be12ced24f2e32ff2da3e629c3b46",
+            "far": "6be69916857edc19f1b73f0f0ff15aca3f7dc211475319c771d7d7da40deec7a",
+            "front": "41efc5890cc55b60f2c17df4c79b5764ebd514b3188084b1b13126d1713cb67b",
+            "gust": "926db0bc79779ba58222d61f821b7f48c702b21530a3fc72b0d4b4baf907f077",
+            "half": "22ecd85855eedd690d94d318939282fd2dee3d21c18b3fc963255909f4aa166b",
+            "side": "0015159a76ca28eb4d6aff8e14d30886b4c20bd556dbf9033f850add6f0b38d1",
+            "under": "002f70d0571d675c74b63bd6cb943c3b58b73306aa5ec3a4a50d0dc45dc4db02"
+          },
+          "B": {
+            "back": "b08d16c832df848716a49e43f6b97ad4e7c9b7b2891e10af89d744213f402f34",
+            "bed": "71599a6a319b61759e5e72effa1a777a9c28159e25a7e3e47ad6f66da495149d",
+            "bud": "f54bf73ef250993ffc7f7389dacd06eb7a2284a880e3de6cfd1f5c459741492b",
+            "build": "194c3003824af0c27d066e5b0d09502b24542ad9329a724512ab123027686b18",
+            "door": "78cb22bce164f0bebe758b1dfc82f7ab03b80bebbac292f9e293f73b276d1e74",
+            "far": "6be69916857edc19f1b73f0f0ff15aca3f7dc211475319c771d7d7da40deec7a",
+            "front": "eba709b77783d0ff51b2abc16fb4aab3f9c0a68c774aaa5a8030be118055eadf",
+            "gust": "708a8cfa71592b3548dca91688abb8bc31c639601ee566f7b95da59991b85c42",
+            "half": "b645c40f26ef25059eca457ac30ec131dcbc0cb2d642d78e7e2d1684e880801f",
+            "side": "14fe4b72c69060fb2dc48a0389fcee9da53524b84f1deae4f65a6d3fc3433c43",
+            "under": "1ae583d6661cf9b340f06b4c1aa4685e91cdc49efff0ddd5e4ac4c34b824baa1"
+          },
+          "reference": {
+            "salvia": "7fd6aa6691c6324f2ef077974939a961ca257f884631c7f157542014baff5fdf"
+          }
+        },
+        "inputDigest": "8cbdfb8ef6fdea2558cb1a546928a11dfd9fe2c94bb3697b2d02675cfcb3393b"
+      },
+      "mapping": {
+        "A": "candidate",
+        "B": "base"
+      },
+      "review": {
+        "reviewId": "whorl_a",
+        "contextId": "whorl_a",
+        "model": "GPT-6.3-astra",
+        "version": "GPT-6.3-astra",
+        "kind": "vision",
+        "inputDigest": "8cbdfb8ef6fdea2558cb1a546928a11dfd9fe2c94bb3697b2d02675cfcb3393b",
+        "imagesReadable": true,
+        "scoresA": {
+          "fidelity": 2,
+          "silhouetteScale": 2,
+          "materialsLight": 2,
+          "motionAttachment": 3,
+          "playReadability": 3
+        },
+        "scoresB": {
+          "fidelity": 1,
+          "silhouetteScale": 2,
+          "materialsLight": 2,
+          "motionAttachment": 3,
+          "playReadability": 3
+        },
+        "observations": [
+          {
+            "side": "A",
+            "panel": "front",
+            "location": "upper spike",
+            "detail": "Burgundy bud and repeated wine-colored cups stand out within the violet flowers, echoing the reference."
+          },
+          {
+            "side": "B",
+            "panel": "front",
+            "location": "upper spike",
+            "detail": "Upright blue triangular petals hide most of the wine-colored cups and the terminal bud appears blue."
+          },
+          {
+            "side": "A",
+            "panel": "build",
+            "location": "central pair below daisy",
+            "detail": "Two tapering spikes remain distinct against the grass."
+          },
+          {
+            "side": "B",
+            "panel": "door",
+            "location": "right group",
+            "detail": "Tall dense blue spikes stand clear of the neighboring white flower."
+          },
+          {
+            "side": "A",
+            "panel": "gust",
+            "location": "tip and lower leaves",
+            "detail": "The red tip and paired leaves remain connected in all five poses and the base holds position."
+          },
+          {
+            "side": "B",
+            "panel": "gust",
+            "location": "central spike",
+            "detail": "The blue whorls follow the stem through peak and release with no detached tier visible across the five samples."
+          }
+        ],
+        "defects": [
+          {
+            "side": "A",
+            "critical": false,
+            "detail": "Evenly spaced flat tiers leave much more bare stem near the tip than in the reference."
+          },
+          {
+            "side": "B",
+            "critical": false,
+            "detail": "Blue pointed forms dominate even at the tip, losing the reference's distinct reddish bud region."
+          }
+        ],
+        "preferred": "A",
+        "confidence": "medium",
+        "uncertain": false,
+        "improvement": {
+          "axis": "fidelity",
+          "panel": "half",
+          "location": "tips and upper third of both stems",
+          "detail": "A separates dark red terminal buds and bracts from blue flower lips on both stems, preserving the reference's two-tone spike."
+        }
+      }
+    },
+    {
+      "packet": {
+        "schemaVersion": 1,
+        "packetNumber": 2,
+        "subject": "salvia in summer. Reference by Denis Ibaev, CC BY 4.0. The gust strip shows five sampled poses, with a shared camera and timed wind. Judge visible attachment across those samples. Doorway and planting-tool views show a synthetic bed in live ambient light for scale.",
+        "axes": {
+          "fidelity": "required",
+          "silhouetteScale": "required",
+          "materialsLight": "required",
+          "motionAttachment": "required",
+          "playReadability": "required"
+        },
+        "panels": {
+          "A": {
+            "back": "b08d16c832df848716a49e43f6b97ad4e7c9b7b2891e10af89d744213f402f34",
+            "bed": "71599a6a319b61759e5e72effa1a777a9c28159e25a7e3e47ad6f66da495149d",
+            "bud": "f54bf73ef250993ffc7f7389dacd06eb7a2284a880e3de6cfd1f5c459741492b",
+            "build": "194c3003824af0c27d066e5b0d09502b24542ad9329a724512ab123027686b18",
+            "door": "78cb22bce164f0bebe758b1dfc82f7ab03b80bebbac292f9e293f73b276d1e74",
+            "far": "6be69916857edc19f1b73f0f0ff15aca3f7dc211475319c771d7d7da40deec7a",
+            "front": "eba709b77783d0ff51b2abc16fb4aab3f9c0a68c774aaa5a8030be118055eadf",
+            "gust": "708a8cfa71592b3548dca91688abb8bc31c639601ee566f7b95da59991b85c42",
+            "half": "b645c40f26ef25059eca457ac30ec131dcbc0cb2d642d78e7e2d1684e880801f",
+            "side": "14fe4b72c69060fb2dc48a0389fcee9da53524b84f1deae4f65a6d3fc3433c43",
+            "under": "1ae583d6661cf9b340f06b4c1aa4685e91cdc49efff0ddd5e4ac4c34b824baa1"
+          },
+          "B": {
+            "back": "99646ed5f5232d477b27b5090d0cdcf692964a297a74f7508779baaf8176d7d0",
+            "bed": "81d0afeaaf5951ce378f9c08cf93cabde8f7ffea12edf3a83c24f704d8f0960e",
+            "bud": "7b3c98f047ce2f8a9a7e89318bdf99c7df3daac1e59c3e313e4b5f5165b52550",
+            "build": "e97f6df8c4034ec6682fdd98a72bf1ab592be1aa90f11ba1702955e83a459aba",
+            "door": "25a15a028226dc6bbee87284d7c521cb7a2be12ced24f2e32ff2da3e629c3b46",
+            "far": "6be69916857edc19f1b73f0f0ff15aca3f7dc211475319c771d7d7da40deec7a",
+            "front": "41efc5890cc55b60f2c17df4c79b5764ebd514b3188084b1b13126d1713cb67b",
+            "gust": "926db0bc79779ba58222d61f821b7f48c702b21530a3fc72b0d4b4baf907f077",
+            "half": "22ecd85855eedd690d94d318939282fd2dee3d21c18b3fc963255909f4aa166b",
+            "side": "0015159a76ca28eb4d6aff8e14d30886b4c20bd556dbf9033f850add6f0b38d1",
+            "under": "002f70d0571d675c74b63bd6cb943c3b58b73306aa5ec3a4a50d0dc45dc4db02"
+          },
+          "reference": {
+            "salvia": "7fd6aa6691c6324f2ef077974939a961ca257f884631c7f157542014baff5fdf"
+          }
+        },
+        "inputDigest": "ad2186dfbf83ed55e7143af3b8154c207f351606e7b5dad93e56b20cab42bd10"
+      },
+      "mapping": {
+        "A": "base",
+        "B": "candidate"
+      },
+      "review": {
+        "reviewId": "whorl_b",
+        "contextId": "whorl_b",
+        "model": "GPT-6.3-astra",
+        "version": "GPT-6.3-astra",
+        "kind": "vision",
+        "inputDigest": "ad2186dfbf83ed55e7143af3b8154c207f351606e7b5dad93e56b20cab42bd10",
+        "imagesReadable": true,
+        "scoresA": {
+          "fidelity": 1,
+          "silhouetteScale": 2,
+          "materialsLight": 2,
+          "motionAttachment": 3,
+          "playReadability": 3
+        },
+        "scoresB": {
+          "fidelity": 2,
+          "silhouetteScale": 2,
+          "materialsLight": 2,
+          "motionAttachment": 3,
+          "playReadability": 3
+        },
+        "observations": [
+          {
+            "side": "A",
+            "panel": "front",
+            "location": "upper third",
+            "detail": "Blue tip and tall blue facets obscure the wine-colored cups seen in the reference."
+          },
+          {
+            "side": "B",
+            "panel": "half",
+            "location": "both spike tips",
+            "detail": "Wine-colored buds cap both stems and the same hue repeats beneath the blue flowers."
+          },
+          {
+            "side": "A",
+            "panel": "gust",
+            "location": "tip and lower leaves",
+            "detail": "The tip dips slightly at peak and returns near rest. Leaves and flower tiers meet the stems in all five poses."
+          },
+          {
+            "side": "B",
+            "panel": "gust",
+            "location": "terminal bud and upper whorls",
+            "detail": "The red bud shifts down with the upper tiers at peak and remains seated on the stem through release and settle. The base stays in place."
+          },
+          {
+            "side": "A",
+            "panel": "door",
+            "location": "central bed",
+            "detail": "Blue spires stand out against grass and white daisies."
+          },
+          {
+            "side": "B",
+            "panel": "build",
+            "location": "left foreground clump",
+            "detail": "Distinct upright purple spikes remain easy to pick out above the planting controls."
+          }
+        ],
+        "defects": [
+          {
+            "side": "A",
+            "critical": false,
+            "detail": "The nearly all-blue spike loses the distinctive contrast between buds and open flowers."
+          },
+          {
+            "side": "B",
+            "critical": false,
+            "detail": "Regular flat triangular tiers and exposed green gaps remain more pronounced than in the reference."
+          }
+        ],
+        "preferred": "B",
+        "confidence": "medium",
+        "uncertain": false,
+        "improvement": {
+          "axis": "fidelity",
+          "panel": "front",
+          "location": "tip and centers of upper tiers",
+          "detail": "The burgundy terminal bud and exposed dark red cups better match the reference and separate the blue blooms visually."
+        }
+      }
+    }
+  ],
+  "status": "pass",
+  "blockers": []
+}

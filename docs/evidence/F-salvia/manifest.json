@@ -1,0 +1,51 @@
+{
+  "id": "F-salvia",
+  "subject": "salvia in summer. Reference by Denis Ibaev, CC BY 4.0. The gust strip shows five sampled poses, with a shared camera and timed wind. Judge visible attachment across those samples. Doorway and planting-tool views show a synthetic bed in live ambient light for scale.",
+  "reference": {
+    "salvia": "references/pictures/salvia.jpg"
+  },
+  "axes": {
+    "fidelity": "required",
+    "silhouetteScale": "required",
+    "materialsLight": "required",
+    "motionAttachment": "required",
+    "playReadability": "required"
+  },
+  "checks": {
+    "numeric": "pass",
+    "functional": "pass"
+  },
+  "savings": [],
+  "base": {
+    "sha": "d3c6b00d596bd94e0218324a59674f6c5178de7f",
+    "panels": {
+      "front": "docs/evidence/F-salvia/base/front.png",
+      "side": "docs/evidence/F-salvia/base/side.png",
+      "under": "docs/evidence/F-salvia/base/under.png",
+      "back": "docs/evidence/F-salvia/base/back.png",
+      "bud": "docs/evidence/F-salvia/base/bud.png",
+      "half": "docs/evidence/F-salvia/base/half.png",
+      "far": "docs/evidence/F-salvia/base/far.png",
+      "bed": "docs/evidence/F-salvia/base/bed.png",
+      "door": "docs/evidence/F-salvia/base/door.png",
+      "build": "docs/evidence/F-salvia/base/build.png",
+      "gust": "docs/evidence/F-salvia/base/gust.png"
+    }
+  },
+  "candidate": {
+    "sha": "7a20ecdb95694db5f3a309a7de2af90657f28e8c",
+    "panels": {
+      "front": "docs/evidence/F-salvia/candidate/front.png",
+      "side": "docs/evidence/F-salvia/candidate/side.png",
+      "under": "docs/evidence/F-salvia/candidate/under.png",
+      "back": "docs/evidence/F-salvia/candidate/back.png",
+      "bud": "docs/evidence/F-salvia/candidate/bud.png",
+      "half": "docs/evidence/F-salvia/candidate/half.png",
+      "far": "docs/evidence/F-salvia/candidate/far.png",
+      "bed": "docs/evidence/F-salvia/candidate/bed.png",
+      "door": "docs/evidence/F-salvia/candidate/door.png",
+      "build": "docs/evidence/F-salvia/candidate/build.png",
+      "gust": "docs/evidence/F-salvia/candidate/gust.png"
+    }
+  }
+}
