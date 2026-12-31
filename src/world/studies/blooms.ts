@@ -225,6 +225,8 @@ export const BLOOMS: Record<string, Study> = {
       const rim = (a: number): Point => ({ p: F.at(0.006 * s, a, 0.002 * s), n: F.y, c: [0.88, 0] });
       const color = colour('#ffc323');
       for (let i = 0; i < 6; i++) tri(k, rim(i * Math.PI / 3), rim((i + 1) * Math.PI / 3), eye, { petal: false, color });
+      // Keep the underside joined to the stem even when the lip folds away.
+      tri(k, rim(5 * Math.PI / 3), rim(4 * Math.PI / 3), { p: F.at(0, 0, -0.003), n: F.u.clone().negate(), c: [0.72, 0] }, { petal: false, color });
     }
   }, { heads: 4, clump: true, spread: 0.46, nod: [1.05, 1.35], r: 0.0036, leaves: [tuft(14, 0.08, 0.015, { shape: 'spoon', rise: [20, 65] })] }),
   'sweet-violet': stalked(face([[T - 0.42, 0.0245, 0.0175, 1.35, 1.75], [T + 0.42, 0.0245, 0.0175, 1.35, 1.75], [-0.12, 0.0235, 0.0165, 1.2, 1.35], [Math.PI + 0.12, 0.0235, 0.0165, 1.2, 1.35], [-T, 0.0275, 0.0245, 1.1, 1.3]], { eye: ['#ece6f6', 0.24], whiskOn: [2, 3, 4], whisk: '#2a1450', mid: '#f0a03a', midR: 0.0024, spur: [0.0145, 0.0062] }), { heads: 4, clump: true, spread: 0.62, nod: [1.35, 1.7], r: 0.0021, leaves: [tuft(3, 0.02, 0.004), (k) => { const n = k.far ? 4 : 9; for (let i = 0; i < n; i++) { const d = dir(i * GOLD); const p = d.clone().multiplyScalar(0.03 + 0.024 * k.rng()).setY(k.h * (0.25 + 0.35 * k.rng())); stalk(k, V(), p, 0.0015); blade(k, p, d.clone().setY(-0.12).normalize(), 0.048, 0.022, { shape: 'heart', droop: 0.2, c: '#3f7a36' }); } }] }),
