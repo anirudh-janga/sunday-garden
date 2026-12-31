@@ -6,8 +6,7 @@ import type { Entry } from './entry';
 import { DIALS, LIGHTS, type Dial } from './lights';
 import { photoOf } from './photos';
 import { Stage } from './stage';
-import { petalSheet } from '../render/petalSheet';
-import { prepareSurfaces } from '../render/surface';
+import { prepareMaterialAtlases } from '../render/materialAtlases';
 
 // The catalogue: a list to choose from, and the buttons and sliders that turn and light whatever is
 // chosen. The address keeps the choice: #foxglove/2/spring/dusk
@@ -295,6 +294,9 @@ if (capture) {
       prepareDaisyLandmarks: async (detach: boolean) => (await import('./gust')).daisyLandmarks(stage, detach),
     });
   }
-  // Materials load their atlas asynchronously on the first draw. Wait for the real textures.
-  Object.assign(globalThis, { prepareCatalogueCapture: () => Promise.all([petalSheet().ready, prepareSurfaces()]) });
+  Object.assign(globalThis, {
+    prepareCatalogueCapture: async () => {
+      if (stage.made) await prepareMaterialAtlases(stage.made.object);
+    },
+  });
 } else requestAnimationFrame(frame);

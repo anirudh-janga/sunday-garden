@@ -5,6 +5,7 @@ import { addWind } from '../render/wind';
 import type { FlowerSpecies } from './flowerSpecies';
 import { parallelVeined } from '../render/leafSkin';
 import { petalSheet } from '../render/petalSheet';
+import { useMaterialAtlas } from '../render/materialAtlases';
 import { FlowerMesh } from './flowerMesh';
 import { type Helpers } from './exotic';
 import { FILLERS } from './studies/foliage';
@@ -481,6 +482,7 @@ export class Flowers {
 
   private makeMaterial(aquatic: boolean, tall = 0.6): THREE.MeshLambertMaterial {
     const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+    const loadPetals = useMaterialAtlas(material, petalSheet);
     addWind(
       material,
       'clamp(position.y / 0.55, 0.0, 1.0)',
@@ -573,7 +575,7 @@ export class Flowers {
             #endif`,
           );
         {
-          shader.uniforms.uPetals = petalSheet();
+          shader.uniforms.uPetals = loadPetals();
           shader.vertexShader = shader.vertexShader
             .replace('#include <common>', '#include <common>\nvarying vec2 vPetal;\nvarying float vShade;')
             .replace('#include <color_vertex>', '#include <color_vertex>\nvPetal = uv;\nvShade = color.r;');

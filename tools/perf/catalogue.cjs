@@ -25,7 +25,7 @@ async function openCatalogue(browser, { viewport, clean, query = 'still', observ
 }
 
 function inspectEntry(page, { id, look, zoom, settings }) {
-  return page.evaluate(({ id, look, zoom, settings }) => {
+  return page.evaluate(async ({ id, look, zoom, settings }) => {
     const { stage, choose, now } = catalogue;
     const entry = catalogue.ENTRIES.find((candidate) => candidate.id === id);
     if (!entry) return 'no such entry';
@@ -46,6 +46,7 @@ function inspectEntry(page, { id, look, zoom, settings }) {
     } else {
       for (let i = 0; i < 4; i++) stage.step(0.2);
     }
+    await globalThis.prepareCatalogueCapture?.();
     const gl = stage.renderer.getContext();
     const read = () => {
       stage.draw();

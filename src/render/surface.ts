@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { makeCanvas } from '../engine/env';
+import { useMaterialAtlas } from './materialAtlases';
 
 /**
  * Stone, wood, bark, fur and feathers, cut from photographs (`assets/surfaces/`, made by
@@ -20,9 +21,8 @@ const LOOK: Record<Surface, { sheet: 0 | 1; mask: string; size: [number, number]
 type Atlas = { value: THREE.DataTexture; ready: Promise<void> };
 const sheets: (Atlas | undefined)[] = [];
 
-export async function prepareSurfaces() {
-  await Promise.all([sheet(0).ready, sheet(1).ready]);
-}
+const loadSheets = [() => sheet(0), () => sheet(1)];
+
 /** Plain (mid grey) until the picture has arrived. */
 function sheet(k: 0 | 1): Atlas {
   const known = sheets[k];
@@ -100,12 +100,13 @@ export function photoPieces(mat: THREE.MeshLambertMaterial) {
 }
 
 function patch(mat: THREE.MeshLambertMaterial, k: 0 | 1, key: string, o: { vertex: string; varyings: string; attributes?: string; fragment: string }) {
+  const load = useMaterialAtlas(mat, loadSheets[k]);
   const prev = mat.onBeforeCompile;
   const prevKey = mat.customProgramCacheKey.bind(mat);
   mat.customProgramCacheKey = () => `${prevKey()}|surface-${key}`;
   mat.onBeforeCompile = (shader, renderer) => {
     prev.call(mat, shader, renderer);
-    shader.uniforms.uSurface = sheet(k);
+    shader.uniforms.uSurface = load();
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\n${o.attributes ?? ''}\n${o.varyings}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n{ ${o.vertex}\n}`);
