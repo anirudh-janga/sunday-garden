@@ -17,11 +17,13 @@ for (const variant of [0, 1, 2]) {
     const throat = new Vector3().fromBufferAttribute(position, i - 6);
     whorlFlowers++;
     for (let j = i; j < position.count && aInfo.getX(j) > 0; j += 6) {
-      for (const attr of [position, aHinge]) {
-        for (const offset of [0, 3]) {
-          assert.ok(throat.distanceTo(new Vector3().fromBufferAttribute(attr, j + offset)) < 1e-6,
-            'Both petal triangle bases and all hinge vertices should meet the bract');
-        }
+      for (const offset of [0, 3]) {
+        assert.ok(throat.distanceTo(new Vector3().fromBufferAttribute(position, j + offset)) < 1e-6,
+          `Variant ${variant}, vertex ${j + offset}: petal triangle base should meet the bract`);
+      }
+      for (let offset = 0; offset < 6; offset++) {
+        assert.ok(throat.distanceTo(new Vector3().fromBufferAttribute(aHinge, j + offset)) < 1e-6,
+          `Variant ${variant}, vertex ${j + offset}: petal hinge should meet the bract`);
       }
       lips++;
     }

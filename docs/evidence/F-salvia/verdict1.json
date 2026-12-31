@@ -1,0 +1,82 @@
+{
+  "reviewId": "whorl_a",
+  "contextId": "whorl_a",
+  "model": "GPT-6.3-astra",
+  "version": "GPT-6.3-astra",
+  "kind": "vision",
+  "inputDigest": "8cbdfb8ef6fdea2558cb1a546928a11dfd9fe2c94bb3697b2d02675cfcb3393b",
+  "imagesReadable": true,
+  "scoresA": {
+    "fidelity": 2,
+    "silhouetteScale": 2,
+    "materialsLight": 2,
+    "motionAttachment": 3,
+    "playReadability": 3
+  },
+  "scoresB": {
+    "fidelity": 1,
+    "silhouetteScale": 2,
+    "materialsLight": 2,
+    "motionAttachment": 3,
+    "playReadability": 3
+  },
+  "observations": [
+    {
+      "side": "A",
+      "panel": "front",
+      "location": "upper spike",
+      "detail": "Burgundy bud and repeated wine-colored cups stand out within the violet flowers, echoing the reference."
+    },
+    {
+      "side": "B",
+      "panel": "front",
+      "location": "upper spike",
+      "detail": "Upright blue triangular petals hide most of the wine-colored cups and the terminal bud appears blue."
+    },
+    {
+      "side": "A",
+      "panel": "build",
+      "location": "central pair below daisy",
+      "detail": "Two tapering spikes remain distinct against the grass."
+    },
+    {
+      "side": "B",
+      "panel": "door",
+      "location": "right group",
+      "detail": "Tall dense blue spikes stand clear of the neighboring white flower."
+    },
+    {
+      "side": "A",
+      "panel": "gust",
+      "location": "tip and lower leaves",
+      "detail": "The red tip and paired leaves remain connected in all five poses and the base holds position."
+    },
+    {
+      "side": "B",
+      "panel": "gust",
+      "location": "central spike",
+      "detail": "The blue whorls follow the stem through peak and release with no detached tier visible across the five samples."
+    }
+  ],
+  "defects": [
+    {
+      "side": "A",
+      "critical": false,
+      "detail": "Evenly spaced flat tiers leave much more bare stem near the tip than in the reference."
+    },
+    {
+      "side": "B",
+      "critical": false,
+      "detail": "Blue pointed forms dominate even at the tip, losing the reference's distinct reddish bud region."
+    }
+  ],
+  "preferred": "A",
+  "confidence": "medium",
+  "uncertain": false,
+  "improvement": {
+    "axis": "fidelity",
+    "panel": "half",
+    "location": "tips and upper third of both stems",
+    "detail": "A separates dark red terminal buds and bracts from blue flower lips on both stems, preserving the reference's two-tone spike."
+  }
+}

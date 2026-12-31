@@ -1,0 +1,314 @@
+{
+  "front": {
+    "settings": {
+      "id": "salvia",
+      "light": "studio",
+      "plant": 0,
+      "bloom": 1,
+      "turn": 0,
+      "pitch": 21,
+      "season": "summer",
+      "far": false,
+      "seed": 17,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 420,
+      "height": 760
+    },
+    "render": {
+      "visibleFraction": 0.1344204260651629,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          0.469485590755913,
+          0.7127026675271123,
+          0.8520656585127659
+        ],
+        "quaternion": [
+          -0.17657026432630854,
+          0.24326115708776236,
+          0.04508579052358583,
+          0.9526878936466674
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "side": {
+    "settings": {
+      "id": "salvia",
+      "light": "side",
+      "plant": 1,
+      "bloom": 1,
+      "turn": 80,
+      "pitch": 9,
+      "season": "summer",
+      "far": false,
+      "seed": 17,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 420,
+      "height": 760
+    },
+    "render": {
+      "visibleFraction": 0.04730263157894737,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          1.7352969078992442,
+          0.5444037603244272,
+          -0.5842572038140379
+        ],
+        "quaternion": [
+          -0.045757484044344335,
+          0.8098231936886618,
+          0.06373446756946127,
+          0.5814039604796866
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "under": {
+    "settings": {
+      "id": "salvia",
+      "light": "overcast",
+      "plant": 2,
+      "bloom": 1,
+      "turn": -85,
+      "pitch": -22,
+      "season": "summer",
+      "far": false,
+      "seed": 17,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 420,
+      "height": 760
+    },
+    "render": {
+      "visibleFraction": 0.050147243107769426,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          -1.4239076888951496,
+          -0.4380221978194373,
+          0.9504208885139415
+        ],
+        "quaternion": [
+          0.16819829391680854,
+          -0.46350709111544514,
+          0.09009665165854487,
+          0.8653052084490721
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "back": {
+    "settings": {
+      "id": "salvia",
+      "light": "back",
+      "plant": 0,
+      "bloom": 1,
+      "turn": 0,
+      "pitch": 24,
+      "season": "summer",
+      "far": false,
+      "seed": 17,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 420,
+      "height": 760
+    },
+    "render": {
+      "visibleFraction": 0.13641290726817043,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          0.4594961039925161,
+          0.7630061087988322,
+          0.8337800256461589
+        ],
+        "quaternion": [
+          -0.20144821985219002,
+          0.2419975891568558,
+          0.05143817548361589,
+          0.9477393606174483
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "bud": {
+    "settings": {
+      "id": "salvia",
+      "light": "studio",
+      "plant": 0,
+      "bloom": 0.12,
+      "turn": 0,
+      "pitch": 18,
+      "season": "summer",
+      "far": false,
+      "seed": 17,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 420,
+      "height": 760
+    },
+    "render": {
+      "visibleFraction": 0.03265977443609023,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          0.8475274477505058,
+          0.8266814395936527,
+          1.5440666360347428
+        ],
+        "quaternion": [
+          -0.15157129636113925,
+          0.24435800597276683,
+          0.03870250601481636,
+          0.956983501981403
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "half": {
+    "settings": {
+      "id": "salvia",
+      "light": "studio",
+      "plant": 1,
+      "bloom": 0.5,
+      "turn": 0,
+      "pitch": 24,
+      "season": "summer",
+      "far": false,
+      "seed": 17,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 420,
+      "height": 760
+    },
+    "render": {
+      "visibleFraction": 0.04836779448621554,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          0.814257492678995,
+          1.0074627896902304,
+          1.4831663917744173
+        ],
+        "quaternion": [
+          -0.20144821985219,
+          0.2419975891568558,
+          0.05143817548361589,
+          0.9477393606174483
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "far": {
+    "settings": {
+      "id": "salvia",
+      "light": "afternoon",
+      "plant": 0,
+      "bloom": 1,
+      "turn": 0,
+      "pitch": 18,
+      "season": "summer",
+      "far": true,
+      "seed": 41,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "render": {
+      "visibleFraction": 0.010967310730343906,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          1.6454588172442275,
+          1.3674611797498106,
+          3.004670210662202
+        ],
+        "quaternion": [
+          -0.15157129636113928,
+          0.2443580059727668,
+          0.03870250601481637,
+          0.9569835019814031
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  },
+  "bed": {
+    "settings": {
+      "id": "salvia",
+      "light": "afternoon",
+      "plant": 2,
+      "bloom": 1,
+      "turn": 0,
+      "pitch": 14,
+      "season": "summer",
+      "far": false,
+      "seed": 41,
+      "fixedStep": 0.016666666666666666,
+      "steps": 48,
+      "windEnvelope": 0.55
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "render": {
+      "visibleFraction": 0.06393851014704095,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "camera": {
+        "position": [
+          1.655405156672052,
+          1.0988227293788204,
+          3.0228768628608194
+        ],
+        "quaternion": [
+          -0.11808072065096763,
+          0.24555984765890312,
+          0.030150958070182563,
+          0.9616902954463742
+        ],
+        "fov": 30
+      },
+      "lightTime": 0.55
+    }
+  }
+}
