@@ -28,7 +28,9 @@ jobs:
       - name: Prepare comparable base
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: git worktree add --detach .quick-base "$BASE_SHA"
+        run: |
+          BASE_SHA=$(git rev-parse HEAD^1)
+          git worktree add --detach .quick-base "$BASE_SHA"
       - name: Set up Node and lockfile cache
         uses: actions/setup-node@v4
         with:
@@ -42,6 +44,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
+          BASE_SHA=$(git rev-parse HEAD^1)
           mkdir -p artifacts/quick
           node tools/check-plan.mjs
           node --test tools/perf/quick-plan.test.mjs tools/perf/cost.test.cjs tools/perf/evidence.test.mjs
