@@ -207,11 +207,11 @@ export const BLOOMS: Record<string, Study> = {
       one('pansy-wing', T + 0.42, 0.047, 1.05, 1.44, 1.52, -0.0016);
       one('pansy-wing', T - 0.42, 0.047, 1.05, 1.44, 1.52, -0.0012, true);
     } else {
-      // Let the taller petal overlap its partner, behind the two marked cheeks.
+      // Keep the original hinges and axes so the shader preserves seeded petal variation.
       for (const flip of [false, true]) {
-        photoPetal(k, F, 'pansy-wing', T + (flip ? -0.56 : 0.50), {
+        photoPetal(k, F, 'pansy-wing', T + (flip ? -0.42 : 0.42), {
           len: (flip ? 0.050 : 0.053) * s, wide: 2.06, contour: pansyBack,
-          a0: 1.52 - y * 0.8, a1: 1.62 - y, y: (flip ? -0.0016 : -0.0012) * s,
+          a0: 1.52 - y * 0.8, a1: 1.62 - y, y: (flip ? -0.0012 : -0.0016) * s,
           cup: 0.14, wavy: 0.06, flip,
         });
       }
@@ -221,9 +221,9 @@ export const BLOOMS: Record<string, Study> = {
     one('pansy-lip', -T, 0.042, 1, 1.32, 1.5, 0.0016);
     if (!k.far) {
       // A low golden eye covers the five joins without consuming another seed.
-      const eye: Point = { p: F.at(0.0035 * s, -T, 0.004 * s), n: F.y, c: [1.08, 0] };
+      const eye: Point = { p: F.at(0.006 * s, -T, 0.004 * s), n: F.y, c: [1.08, 0] };
       const rim = (a: number): Point => ({
-        p: F.at(0.0049 * s, a, 0.002 * s).addScaledVector(F.out(-T), 0.0035 * s),
+        p: F.at(0.0049 * s, a, 0.002 * s).addScaledVector(F.out(-T), 0.006 * s),
         n: F.y.clone().addScaledVector(F.out(a), 0.85).normalize(),
         c: [0.66 + 0.12 * Math.sin(a), 0],
       });
