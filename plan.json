@@ -165,7 +165,7 @@
           "file": "src/world/studies/shrubs.ts"
         },
         {
-          "id": "F-sunflower-motion",
+          "id": "sunflower-motion",
           "size": "M",
           "task": "Add an opt-in sunflower head and neck response to the existing wind field so the mature head follows the upper stem with readable lag and recovery. Keep the root fixed, preserve attachment, leave other species unchanged, and keep the change within the existing renderer and movement budget.",
           "accept": "A deterministic gust fixture shows fixed root, attached neck and head, measurable relative phase and recovery through rise, peak, release and settle for sunflower at near and far settings. An unchanged sibling keeps its existing motion, geometry, calls and texture cost. The fixture exercises the wind input being delayed rather than changing capture timing. Run focused plan, build, movement, visual and cost checks, with two independent image-capable reviews. Physical iPhone Safari results remain pending."
