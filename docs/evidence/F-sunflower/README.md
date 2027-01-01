@@ -50,6 +50,6 @@ The [full portrait walk/build log](reports/portrait-walk.txt) records all 10 ass
 
 ## Blind review status
 
-The two swapped packets can be regenerated from [blind-manifest.json](blind-manifest.json) using `node tools/perf/evidence.mjs prepare`. [Input inventory](reports/blind-inputs.json) binds the packet digests and original image hashes. Both January 1, 2027 attempts failed before model invocation with `failed to initialize in-process app-server client: Read-only file system (os error 30)`. No verdict, score or mapping reveal is recorded. Keep PR #106 draft until two independent image-capable verdicts are available.
+The two swapped packets can be regenerated from [blind-manifest.json](blind-manifest.json) using `node tools/perf/evidence.mjs prepare`. The [input inventory](reports/blind-inputs.json) records the digest of each packet and the original image hashes and URLs. On January 1, 2027, the [fresh retry](reports/blind-retry.json) verified all 33 archived images and both regenerated packet digests. Each isolated launch passed one packet's actual images to the CLI as attachments. Both launches stopped before model invocation with `failed to initialize in-process app-server client: Read-only file system (os error 30)`. Both verdicts, scores, served model versions and the mapping reveal remain pending. PR #106 stays in draft.
 
 Physical iPhone Safari frame pacing, thermals and memory are pending. These browser results use SwiftShader software rendering.
