@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "story": "F-rose-tea",
+  "packetNumber": 2,
+  "inputDigest": "1e8e07e30d6795bb0e7520fd128677f5e66bd461b0ae421c41b0c14868455d73",
+  "evidenceHead": "b997a1a44f5b221c4a6b9bbe5d5ee1b12879c02b",
+  "reviewId": "F-rose-tea-visual-review-2-fresh",
+  "contextId": "codex-F-rose-tea-packet-2-20270101101247",
+  "model": "OpenAI Codex",
+  "version": "GPT-6 (declared model family; serving build ID unavailable)",
+  "kind": "vision",
+  "imagesReadable": true,
+  "scoredAt": "2027-01-01 10:12:47 UTC",
+  "preferred": "A",
+  "confidence": "medium",
+  "uncertain": false,
+  "scoresA": {
+    "fidelity": 2,
+    "silhouetteScale": 2,
+    "materialsLight": 2,
+    "motionAttachment": 2,
+    "playReadability": 2
+  },
+  "scoresB": {
+    "fidelity": 2,
+    "silhouetteScale": 2,
+    "materialsLight": 2,
+    "motionAttachment": 2,
+    "playReadability": 2
+  },
+  "observations": [
+    {
+      "side": "A",
+      "panel": "side",
+      "location": "Lower foreground bloom, inner cup and lower-right guard petal",
+      "detail": "Overlapping inner edges wrap inward around the raised center. The broad lower-right petal slopes down from the cup, closer to the layered wrap and turned outer edges of the photograph."
+    },
+    {
+      "side": "B",
+      "panel": "side",
+      "location": "Lower foreground bloom, inner cup",
+      "detail": "The red cup and higher heart still read as a rose. The dark near-vertical central face and broad angular outer lip make the center and rim look more like separate pieces."
+    },
+    {
+      "side": "A",
+      "panel": "front",
+      "location": "Tall central flower, just above the calyx",
+      "detail": "The lower outer lobes carry the silhouette below the inner ring. The largest right lobe drops toward its tip."
+    },
+    {
+      "side": "B",
+      "panel": "front",
+      "location": "Tall central flower, top edge and right outer rim",
+      "detail": "A tall pointed center breaks the profile, with the right rim reading as a wide, flatter shelf at this angle."
+    },
+    {
+      "side": "A",
+      "panel": "quarter",
+      "location": "High central-right bloom, lower rim",
+      "detail": "Layered red lobes extend below the lip next to the green sepals, giving the bloom more visible volume from the angled camera."
+    },
+    {
+      "side": "B",
+      "panel": "under",
+      "location": "Upper-right bloom, green calyx",
+      "detail": "The calyx meets the lower petal mass and the tall stem with no visible gap at this angle."
+    },
+    {
+      "side": "A",
+      "panel": "bud",
+      "location": "Upper-right flower and smaller mid-left flower",
+      "detail": "Both heads read as narrow, closed cups. The half-open panel shows wider lips on the same upright habit."
+    },
+    {
+      "side": "B",
+      "panel": "half",
+      "location": "Central flower",
+      "detail": "The lower cup stays upright and the lip has opened into a shelf. It reads as an intermediate stage between the tight bud and open plant."
+    },
+    {
+      "side": "A",
+      "panel": "back",
+      "location": "Large upper-left bloom, outer petal below the center",
+      "detail": "Red shading and fine streaks show across the bent petal face; the edge still has sharp changes in direction."
+    },
+    {
+      "side": "B",
+      "panel": "back",
+      "location": "Large upper-left bloom, outer band",
+      "detail": "The shaded red outer band reads distinctly from the brighter folded center, but long straight edges and abrupt changes of angle remain visible."
+    },
+    {
+      "side": "A",
+      "panel": "peak",
+      "location": "Tall central flower and lower stem junction",
+      "detail": "Across rest, rise, peak, release and settle the top head shifts with its stem and the lower junction holds visually. No detachment is visible at the sampled poses."
+    },
+    {
+      "side": "B",
+      "panel": "peak",
+      "location": "Tall central flower and lower stem junction",
+      "detail": "Across the five poses the head and calyx remain aligned through the small shift and return. No detachment is visible at the sampled poses."
+    },
+    {
+      "side": "A",
+      "panel": "bed",
+      "location": "Upper red flowers relative to white lily at left",
+      "detail": "The rose heads occupy a lower tier under the lily. Its narrow cluster of stems gives the group a distinct scale and habit."
+    },
+    {
+      "side": "B",
+      "panel": "far",
+      "location": "Entire rose against grey",
+      "detail": "The two panels are pixel-identical. Red heads remain distinct within the shared branched silhouette."
+    },
+    {
+      "side": "A",
+      "panel": "door",
+      "location": "Red cluster below and left of the white lily",
+      "detail": "Red blooms remain visible among green foliage and distinguishable from the pale lily. The doorway banner crosses part of the lower bed."
+    },
+    {
+      "side": "B",
+      "panel": "build",
+      "location": "Red blooms above the flower choices",
+      "detail": "The red heads remain easy to pick out above the tool row. Detail at the petal center is too small here to distinguish reliably by shape."
+    }
+  ],
+  "defects": [
+    {
+      "side": "A",
+      "panel": "side",
+      "location": "Lower foreground bloom, outer-right rim",
+      "detail": "Long straight segments and pointed corners break the continuity of the rolled edge.",
+      "critical": false
+    },
+    {
+      "side": "B",
+      "panel": "side",
+      "location": "Lower foreground bloom, center and outer lip",
+      "detail": "The upright central face and sharp shelf-like edges flatten the reading of the spiral.",
+      "critical": false
+    },
+    {
+      "side": "A",
+      "panel": "back",
+      "location": "Large upper-left bloom",
+      "detail": "Some folds read as hard-edged red planes. The reference shows rounder rim transitions and more varied edges.",
+      "critical": false
+    },
+    {
+      "side": "B",
+      "panel": "back",
+      "location": "Large upper-left bloom",
+      "detail": "Angular faces and bright-to-dark breaks give the outer rim a paper-like appearance.",
+      "critical": false
+    }
+  ],
+  "improvement": {
+    "axis": "fidelity",
+    "panel": "side",
+    "location": "Lower foreground bloom, inner cup and lower-right guard petal",
+    "detail": "A wraps overlapping petal edges inward toward the raised center and carries the outer petal farther down. That layered profile is closer to the reference than B's upright central face and flatter outer lip."
+  },
+  "uncertainty": [
+    "The CC0 photograph shows one open bloom from one angle. Exact petal count, calibrated dimensions, rear and underside anatomy, and the reference plant's bud and half-open shapes are unverified.",
+    "Motion score covers visible attachment and consistency at the five sampled poses. Continuous interpolation, gust timing, frequency, lag, and real plant motion are unverified.",
+    "Doorway and Flowers screenshots have a live clock. The close-up preference is more reliable than any small garden-frame difference.",
+    "Physical iPhone Safari frame pacing, heat and memory remain pending."
+  ],
+  "physicalIPhone": "pending",
+  "reviewMethod": "Image-capable GPT-6 review of neutral A/B comparisons made from all 32 archived PNGs and the credited reference JPEG. The five wind poses were also inspected in order. A/B-to-revision mapping was withheld until this verdict was recorded.",
+  "inputs": [
+    {
+      "label": "A",
+      "panel": "back",
+      "sha256": "7b7257d2c7c3e77e0c5441051b41b7f5067960bc44b3f3abacbe701ec7a88d59",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/back.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/back.png",
+      "gitBlob": "5096e989a64b1e6b384c657f99b436fb886deee5"
+    },
+    {
+      "label": "A",
+      "panel": "bed",
+      "sha256": "e826fb19fb6936ceba078ff17a4f4ee3a2013e9c5a41019cc92f885a64d9e9c7",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/bed.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/bed.png",
+      "gitBlob": "dfd9c5c22b6a62acf9ee309a93ba0cd8967008d1"
+    },
+    {
+      "label": "A",
+      "panel": "bud",
+      "sha256": "258b23905ad90fa2c8a5853164ab14bbe3a7434190466e4a7062b18f2c03cf11",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/bud.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/bud.png",
+      "gitBlob": "f14ef3a9a6eef5d9d434eedb69f28b7471b4541c"
+    },
+    {
+      "label": "A",
+      "panel": "build",
+      "sha256": "cc86abe4190e73d6da9f6f6ddc72f81a7e46614890a27174146ac46dd1271e6b",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/build.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/build.png",
+      "gitBlob": "fa05db000da109d2b00d0aa7914e5e75410f59ce"
+    },
+    {
+      "label": "A",
+      "panel": "door",
+      "sha256": "8b2832c511f692313366dbf57be61b0e06f95c848f8649fe32447457b7bac080",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/door.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/door.png",
+      "gitBlob": "8931b83298b71bd2129dd5eb371c703e693546ca"
+    },
+    {
+      "label": "A",
+      "panel": "far",
+      "sha256": "d602109d4fab38f697ffa7aa3bf7ae8dabd164288c2b661c9d44d6efc4cd2718",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/far.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/far.png",
+      "gitBlob": "2cb330e566a5362045f739eed1763e204b52517f"
+    },
+    {
+      "label": "A",
+      "panel": "front",
+      "sha256": "ec8e5447bb087ce75bc500ec85266ac8bc34058d4acf9802d62696bbe2e4282a",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/front.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/front.png",
+      "gitBlob": "42ce1c62dad3027309a8e7248f0c3ebd041e2ee9"
+    },
+    {
+      "label": "A",
+      "panel": "half",
+      "sha256": "0c79e8901358ed395c9312c8623efd3bd4f4c0aff9e5e3f19ad16182b8470c75",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/half.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/half.png",
+      "gitBlob": "99e217f0059a8619e69c3211cd407251d6ba1154"
+    },
+    {
+      "label": "A",
+      "panel": "peak",
+      "sha256": "802f3d648672203a1d1d927cab0ed68acd7996f4e4750ba74937c9cf3802ca6b",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/peak.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/peak.png",
+      "gitBlob": "bb7e2712615d90f516bf62bb13f67360ac32ed8c"
+    },
+    {
+      "label": "A",
+      "panel": "quarter",
+      "sha256": "df4e31a89db64a3c2e4a861d71383f389ca9876ce6776eae87f27f4d0dac1570",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/quarter.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/quarter.png",
+      "gitBlob": "a716a135e5299f12c8b4cbe34e87aa1cbb3fccd5"
+    },
+    {
+      "label": "A",
+      "panel": "release",
+      "sha256": "97f90b250e27a7463fb165cee23b1f21c8e8ccc35e528cc95baa3fc40a231ac7",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/release.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/release.png",
+      "gitBlob": "9ce0b61ffbfc8741af3356914e1e3b9aee6448de"
+    },
+    {
+      "label": "A",
+      "panel": "rest",
+      "sha256": "8e479ff77ae8ad52026185774cbd311aa607281562f3ed918fe8e55e95ec5e87",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/rest.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/rest.png",
+      "gitBlob": "8955cdffe7702c667ad88d44fb93b63f21230283"
+    },
+    {
+      "label": "A",
+      "panel": "rise",
+      "sha256": "5f7a104f9ff3e906782d2ab1236832ccf66d089e49516e71ca0a7421d2ac5124",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/rise.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/rise.png",
+      "gitBlob": "d5385c8ef6b2523daf1dd2fe71eb5fcffb6e7af3"
+    },
+    {
+      "label": "A",
+      "panel": "settle",
+      "sha256": "e1b8e9ae788554ebec64d85091adda9cde001240b32c7f9465605e266a3c3531",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/settle.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/settle.png",
+      "gitBlob": "038bb5b6a0cdc009180325c3116b339aee53b16f"
+    },
+    {
+      "label": "A",
+      "panel": "side",
+      "sha256": "3891cc34403da1952e19c88eb220279e7e8c290c6b46db1508ac604c1a883186",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/side.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/side.png",
+      "gitBlob": "1a7223610d1de73d23438443657fb87a4a2f7221"
+    },
+    {
+      "label": "A",
+      "panel": "under",
+      "sha256": "1ce57d44be867a80fb98b6f74d343cb7a6dd7ac342b660b7857e5ba8fc1889c5",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/under.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/under.png",
+      "gitBlob": "f0303a5dff22f0c74ae6c9ca191aa58637ff91bc"
+    },
+    {
+      "label": "B",
+      "panel": "back",
+      "sha256": "204963a6a5c255ac11ed129bce25262fb9873dc679934c93226307cbe06b7ef9",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/back.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/back.png",
+      "gitBlob": "c7819736b835a4294b1a98a06f096549a30fa0a2"
+    },
+    {
+      "label": "B",
+      "panel": "bed",
+      "sha256": "9d215faba52cfb679df700c1628143c51370547f0e635a1bc65472204b8e698f",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/bed.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/bed.png",
+      "gitBlob": "ae01a50a89fa7f52e1806eb2cccab1667fcf29b3"
+    },
+    {
+      "label": "B",
+      "panel": "bud",
+      "sha256": "8b1b1dab8bc20d1a6781735dfc83cdb31a6741da7e47034508aaae9a810ceadf",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/bud.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/bud.png",
+      "gitBlob": "d1007d9554e3526fc1f987adb9fd6ed4aa584041"
+    },
+    {
+      "label": "B",
+      "panel": "build",
+      "sha256": "ebce0a28dd0b3d742c8f61352fdcaed084638d465f6f7c50310441bf83130dfe",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/build.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/build.png",
+      "gitBlob": "e168b420aa9b83fa23da7c417d72946647e3725c"
+    },
+    {
+      "label": "B",
+      "panel": "door",
+      "sha256": "f00986ac69ccac6c712c991e8f934057bd7ae9be34d1b17c38fec21c2dbb782c",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/door.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/door.png",
+      "gitBlob": "2de2d67ad5de889d20ab143b4ea774a9dc7bcbe3"
+    },
+    {
+      "label": "B",
+      "panel": "far",
+      "sha256": "d602109d4fab38f697ffa7aa3bf7ae8dabd164288c2b661c9d44d6efc4cd2718",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/far.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/far.png",
+      "gitBlob": "2cb330e566a5362045f739eed1763e204b52517f"
+    },
+    {
+      "label": "B",
+      "panel": "front",
+      "sha256": "7dc41ea733777708f1e9c23fdd8f0b4adc1e8aea5ae22ba532d8c615abc3dcc7",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/front.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/front.png",
+      "gitBlob": "a8f4cdf33de8fda1b37122678fe813d012cfaed0"
+    },
+    {
+      "label": "B",
+      "panel": "half",
+      "sha256": "b39be404600df841962185d0a4962bd30c1463cd0da5959d1cb3574f3aba9f2c",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/half.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/half.png",
+      "gitBlob": "524b7046137e7029694da3fb0a84d7f3e90927a0"
+    },
+    {
+      "label": "B",
+      "panel": "peak",
+      "sha256": "4c98ecd2bc7db9a5961c929714a7538c94ae1259482e7d0ee2eb2cbd9024bc72",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/peak.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/peak.png",
+      "gitBlob": "7510edee0a49f0e8018ce012b043fe87e51c28ae"
+    },
+    {
+      "label": "B",
+      "panel": "quarter",
+      "sha256": "c2e3e1d163e5ed5a1e158a652de5b0c7f6e1824c1813a24b0cee7eca323f0b11",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/quarter.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/quarter.png",
+      "gitBlob": "14d1b958b4140eac1c9704d5102604b0cddf5ebb"
+    },
+    {
+      "label": "B",
+      "panel": "release",
+      "sha256": "2e97d199d3881b66f033fd1c09ef83b5441e4f997111d096531d381dd49b8de5",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/release.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/release.png",
+      "gitBlob": "80f159391b2390348e650fad37aa3a98747a5415"
+    },
+    {
+      "label": "B",
+      "panel": "rest",
+      "sha256": "2513420a3b91ce40792ea5bb480a7c99abf2488b6b067c8ccf4901429430e4c2",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/rest.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/rest.png",
+      "gitBlob": "4a9b172e73b85e3733e27174750dcb94f4a769f3"
+    },
+    {
+      "label": "B",
+      "panel": "rise",
+      "sha256": "b366e27aa2514f825bbb84681c3c7fa2348c5bfadb260d7a5996d77dbaf6b15f",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/rise.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/rise.png",
+      "gitBlob": "7be1b380f1b77585c8a2ffecb300c59eaecf258c"
+    },
+    {
+      "label": "B",
+      "panel": "settle",
+      "sha256": "10fe30ce2cd7c35e45462fb3d07cc63bcc48e5d5f7639935d4dcb1870767d2c2",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/settle.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/settle.png",
+      "gitBlob": "21b8f0f03ffc0049f82e9f2ec98bfff730f6a7a8"
+    },
+    {
+      "label": "B",
+      "panel": "side",
+      "sha256": "1d2b7ab10e5503bd41942ca61dd16e4bfb525a04164302a6624e2beb94e3860c",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/side.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/side.png",
+      "gitBlob": "04bccd4bb1a87e29d45120622932977d35e0e23e"
+    },
+    {
+      "label": "B",
+      "panel": "under",
+      "sha256": "266a72be772b24b20c069ef20152080d45af2eaa26b14b8d41370cb83129fcf2",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/under.png",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/under.png",
+      "gitBlob": "4d1d8300aa4d4e84c5f3e7c02af8d75dee1ed4b3"
+    },
+    {
+      "label": "reference",
+      "panel": "photo",
+      "author": "余世文",
+      "license": "CC0",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/8059318dd9a97b72248f29c545447e79203bde60/references/pictures/rose-tea.jpg",
+      "sha256": "82c9e8f59996fc2088bbf3cc91654bd5046431aa263e63e8fb4025fa4709587f",
+      "rawUrl": "https://raw.githubusercontent.com/anirudh-janga/sunday-garden/8059318dd9a97b72248f29c545447e79203bde60/references/pictures/rose-tea.jpg"
+    }
+  ],
+  "mappingReveal": {
+    "A": "base",
+    "B": "candidate",
+    "baseSha": "8059318dd9a97b72248f29c545447e79203bde60",
+    "candidateSha": "faf3ecf4a89980638277ad7c8b8da66727dcc393",
+    "captureCommit": "12bbfb74a985f2e12a613ac9441265cc9897f6ea",
+    "revealedAfterVerdict": true,
+    "preferredRevision": "base"
+  },
+  "packetResult": "blocked",
+  "packetBlocker": "The blind reviewer preferred the baseline. The two-review gate was not evaluated."
+}
