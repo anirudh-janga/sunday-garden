@@ -1,0 +1,18 @@
+F-rose-tea portrait walk/build checkpoint, 2026-12-31 18:21 PST
+Command: PORT=4175 node tools/perf/walktest.cjs
+Tested implementation: faf3ecf4a89980638277ad7c8b8da66727dcc393
+Node 22.24.0, Playwright 1.62.1, Chromium 151.0.7922.34, ANGLE SwiftShader.
+Emulated Playwright iPhone 14 profile, viewport 390 x 664, DPR 1.
+
+Observed passes before the workspace disconnected:
+- Started on foot outside the cottage.
+- Walk pad moved 0.454 m ahead.
+- Rightward drag turned the view 0.706 radians and settled.
+- Tap moved 0.510 m.
+- Path gesture saved one stroke without turning the view.
+- Sky gesture added no stroke.
+- Cottage blocked the approach without entering.
+- Overhead view completed.
+- Returned to foot with 0 m position drift.
+
+The admire-mode case and the final process exit were not recovered. This is a checkpoint summary. Rerun the complete fixture for the raw log and final result.

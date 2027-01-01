@@ -1,0 +1,3267 @@
+{
+  "schema": 1,
+  "settings": {
+    "width": 420,
+    "height": 760,
+    "seed": 17,
+    "light": "studio",
+    "season": "summer",
+    "chromiumVersion": "151.0.7922.34",
+    "playwrightVersion": "1.62.1"
+  },
+  "assets": {
+    "rose-tea": {
+      "before": {
+        "shape": {
+          "caps": {
+            "near": 2000,
+            "far": 400
+          },
+          "legacy": true,
+          "variants": [
+            {
+              "variant": 0,
+              "near": 1615,
+              "far": 240
+            },
+            {
+              "variant": 1,
+              "near": 1615,
+              "far": 240
+            },
+            {
+              "variant": 2,
+              "near": 1615,
+              "far": 240
+            }
+          ]
+        },
+        "browser": {
+          "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "samples": [
+            {
+              "variant": 0,
+              "lod": "near",
+              "frame": {
+                "calls": 8,
+                "triangles": 1691,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.02418233082706767
+            },
+            {
+              "variant": 0,
+              "lod": "far",
+              "frame": {
+                "calls": 8,
+                "triangles": 316,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.019285714285714285
+            },
+            {
+              "variant": 1,
+              "lod": "near",
+              "frame": {
+                "calls": 8,
+                "triangles": 1691,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.02906954887218045
+            },
+            {
+              "variant": 1,
+              "lod": "far",
+              "frame": {
+                "calls": 8,
+                "triangles": 316,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.019467418546365915
+            },
+            {
+              "variant": 2,
+              "lod": "near",
+              "frame": {
+                "calls": 8,
+                "triangles": 1691,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.02931390977443609
+            },
+            {
+              "variant": 2,
+              "lod": "far",
+              "frame": {
+                "calls": 8,
+                "triangles": 316,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.020150375939849623
+            }
+          ],
+          "disposal": {
+            "warmed": {
+              "loaded": [
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                }
+              ],
+              "cleared": {
+                "geometries": 2,
+                "textures": 10,
+                "programs": 6
+              }
+            },
+            "reloads": [
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              }
+            ]
+          },
+          "errors": [],
+          "routes": [
+            {
+              "path": "/assets/catalogue-Cl-8eNEa.js",
+              "encodedBodySize": 38367,
+              "transferSize": 38667,
+              "compressedBytes": 38251
+            },
+            {
+              "path": "/assets/petals-CPsiqtBN.webp",
+              "encodedBodySize": 166836,
+              "transferSize": 167136,
+              "compressedBytes": 166836
+            },
+            {
+              "path": "/assets/regions-CqnRmqUd.js",
+              "encodedBodySize": 21237,
+              "transferSize": 21537,
+              "compressedBytes": 21153
+            },
+            {
+              "path": "/assets/weather-BBKkpZdY.js",
+              "encodedBodySize": 376156,
+              "transferSize": 376456,
+              "compressedBytes": 375128
+            },
+            {
+              "path": "/catalogue.html",
+              "encodedBodySize": 2873,
+              "transferSize": 3173,
+              "compressedBytes": 2872
+            }
+          ],
+          "load": {
+            "encodedBodySize": 605469,
+            "transferSize": 606969,
+            "compressedBytes": 604240
+          }
+        }
+      },
+      "after": {
+        "shape": {
+          "caps": {
+            "near": 2000,
+            "far": 400
+          },
+          "legacy": true,
+          "variants": [
+            {
+              "variant": 0,
+              "near": 1815,
+              "far": 240
+            },
+            {
+              "variant": 1,
+              "near": 1815,
+              "far": 240
+            },
+            {
+              "variant": 2,
+              "near": 1815,
+              "far": 240
+            }
+          ]
+        },
+        "browser": {
+          "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "samples": [
+            {
+              "variant": 0,
+              "lod": "near",
+              "frame": {
+                "calls": 8,
+                "triangles": 1891,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.023919172932330826
+            },
+            {
+              "variant": 0,
+              "lod": "far",
+              "frame": {
+                "calls": 8,
+                "triangles": 316,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.019285714285714285
+            },
+            {
+              "variant": 1,
+              "lod": "near",
+              "frame": {
+                "calls": 8,
+                "triangles": 1891,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.028847117794486215
+            },
+            {
+              "variant": 1,
+              "lod": "far",
+              "frame": {
+                "calls": 8,
+                "triangles": 316,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.019467418546365915
+            },
+            {
+              "variant": 2,
+              "lod": "near",
+              "frame": {
+                "calls": 8,
+                "triangles": 1891,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.029019423558897244
+            },
+            {
+              "variant": 2,
+              "lod": "far",
+              "frame": {
+                "calls": 8,
+                "triangles": 316,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.020150375939849623
+            }
+          ],
+          "disposal": {
+            "warmed": {
+              "loaded": [
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                }
+              ],
+              "cleared": {
+                "geometries": 2,
+                "textures": 10,
+                "programs": 6
+              }
+            },
+            "reloads": [
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              }
+            ]
+          },
+          "errors": [],
+          "routes": [
+            {
+              "path": "/assets/catalogue-BgqBM4Ru.js",
+              "encodedBodySize": 38367,
+              "transferSize": 38667,
+              "compressedBytes": 38247
+            },
+            {
+              "path": "/assets/petals-CPsiqtBN.webp",
+              "encodedBodySize": 166836,
+              "transferSize": 167136,
+              "compressedBytes": 166836
+            },
+            {
+              "path": "/assets/regions-CqnRmqUd.js",
+              "encodedBodySize": 21237,
+              "transferSize": 21537,
+              "compressedBytes": 21153
+            },
+            {
+              "path": "/assets/weather-uI5W-ub7.js",
+              "encodedBodySize": 376890,
+              "transferSize": 377190,
+              "compressedBytes": 375855
+            },
+            {
+              "path": "/catalogue.html",
+              "encodedBodySize": 2874,
+              "transferSize": 3174,
+              "compressedBytes": 2872
+            }
+          ],
+          "load": {
+            "encodedBodySize": 606204,
+            "transferSize": 607704,
+            "compressedBytes": 604963
+          }
+        }
+      },
+      "delta": {
+        "triangles": [
+          {
+            "variant": 0,
+            "near": 200,
+            "far": 0
+          },
+          {
+            "variant": 1,
+            "near": 200,
+            "far": 0
+          },
+          {
+            "variant": 2,
+            "near": 200,
+            "far": 0
+          }
+        ],
+        "render": [
+          {
+            "variant": 0,
+            "lod": "near",
+            "fixtureCalls": 0,
+            "frameCalls": 0,
+            "frameTriangles": 200
+          },
+          {
+            "variant": 0,
+            "lod": "far",
+            "fixtureCalls": 0,
+            "frameCalls": 0,
+            "frameTriangles": 0
+          },
+          {
+            "variant": 1,
+            "lod": "near",
+            "fixtureCalls": 0,
+            "frameCalls": 0,
+            "frameTriangles": 200
+          },
+          {
+            "variant": 1,
+            "lod": "far",
+            "fixtureCalls": 0,
+            "frameCalls": 0,
+            "frameTriangles": 0
+          },
+          {
+            "variant": 2,
+            "lod": "near",
+            "fixtureCalls": 0,
+            "frameCalls": 0,
+            "frameTriangles": 200
+          },
+          {
+            "variant": 2,
+            "lod": "far",
+            "fixtureCalls": 0,
+            "frameCalls": 0,
+            "frameTriangles": 0
+          }
+        ],
+        "load": {
+          "encodedBodySize": 735,
+          "transferSize": 735,
+          "compressedBytes": 723
+        }
+      }
+    },
+    "madonna-lily": {
+      "before": {
+        "shape": {
+          "caps": {
+            "near": 900,
+            "far": 250
+          },
+          "legacy": false,
+          "variants": [
+            {
+              "variant": 0,
+              "near": 679,
+              "far": 150
+            },
+            {
+              "variant": 1,
+              "near": 679,
+              "far": 150
+            },
+            {
+              "variant": 2,
+              "near": 679,
+              "far": 150
+            }
+          ]
+        },
+        "browser": {
+          "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "samples": [
+            {
+              "variant": 0,
+              "lod": "near",
+              "frame": {
+                "calls": 8,
+                "triangles": 755,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.01901942355889724
+            },
+            {
+              "variant": 0,
+              "lod": "far",
+              "frame": {
+                "calls": 8,
+                "triangles": 226,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.029505012531328322
+            },
+            {
+              "variant": 1,
+              "lod": "near",
+              "frame": {
+                "calls": 8,
+                "triangles": 755,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.021456766917293233
+            },
+            {
+              "variant": 1,
+              "lod": "far",
+              "frame": {
+                "calls": 8,
+                "triangles": 226,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.03099310776942356
+            },
+            {
+              "variant": 2,
+              "lod": "near",
+              "frame": {
+                "calls": 8,
+                "triangles": 755,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.019721177944862157
+            },
+            {
+              "variant": 2,
+              "lod": "far",
+              "frame": {
+                "calls": 8,
+                "triangles": 226,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.02912280701754386
+            }
+          ],
+          "disposal": {
+            "warmed": {
+              "loaded": [
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                }
+              ],
+              "cleared": {
+                "geometries": 2,
+                "textures": 10,
+                "programs": 6
+              }
+            },
+            "reloads": [
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              }
+            ]
+          },
+          "errors": [],
+          "routes": [
+            {
+              "path": "/assets/catalogue-Cl-8eNEa.js",
+              "encodedBodySize": 38367,
+              "transferSize": 38667,
+              "compressedBytes": 38251
+            },
+            {
+              "path": "/assets/petals-CPsiqtBN.webp",
+              "encodedBodySize": 166836,
+              "transferSize": 167136,
+              "compressedBytes": 166836
+            },
+            {
+              "path": "/assets/regions-CqnRmqUd.js",
+              "encodedBodySize": 21237,
+              "transferSize": 21537,
+              "compressedBytes": 21153
+            },
+            {
+              "path": "/assets/weather-BBKkpZdY.js",
+              "encodedBodySize": 376156,
+              "transferSize": 376456,
+              "compressedBytes": 375128
+            },
+            {
+              "path": "/catalogue.html",
+              "encodedBodySize": 2873,
+              "transferSize": 3173,
+              "compressedBytes": 2872
+            }
+          ],
+          "load": {
+            "encodedBodySize": 605469,
+            "transferSize": 606969,
+            "compressedBytes": 604240
+          }
+        }
+      },
+      "after": {
+        "shape": {
+          "caps": {
+            "near": 900,
+            "far": 250
+          },
+          "legacy": false,
+          "variants": [
+            {
+              "variant": 0,
+              "near": 679,
+              "far": 150
+            },
+            {
+              "variant": 1,
+              "near": 679,
+              "far": 150
+            },
+            {
+              "variant": 2,
+              "near": 679,
+              "far": 150
+            }
+          ]
+        },
+        "browser": {
+          "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "samples": [
+            {
+              "variant": 0,
+              "lod": "near",
+              "frame": {
+                "calls": 8,
+                "triangles": 755,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.01901942355889724
+            },
+            {
+              "variant": 0,
+              "lod": "far",
+              "frame": {
+                "calls": 8,
+                "triangles": 226,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.029505012531328322
+            },
+            {
+              "variant": 1,
+              "lod": "near",
+              "frame": {
+                "calls": 8,
+                "triangles": 755,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.021456766917293233
+            },
+            {
+              "variant": 1,
+              "lod": "far",
+              "frame": {
+                "calls": 8,
+                "triangles": 226,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.03099310776942356
+            },
+            {
+              "variant": 2,
+              "lod": "near",
+              "frame": {
+                "calls": 8,
+                "triangles": 755,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.019721177944862157
+            },
+            {
+              "variant": 2,
+              "lod": "far",
+              "frame": {
+                "calls": 8,
+                "triangles": 226,
+                "lines": 0,
+                "points": 0
+              },
+              "background": {
+                "calls": 7,
+                "triangles": 76,
+                "lines": 0,
+                "points": 0
+              },
+              "fixtureCalls": 1,
+              "resourceCounts": {
+                "geometries": 3,
+                "textures": 10,
+                "programs": 6
+              },
+              "decodedTextures": [
+                {
+                  "name": "dfgLUT",
+                  "width": 16,
+                  "height": 16,
+                  "decodedBytes": 1024,
+                  "mipmaps": false
+                },
+                {
+                  "name": "uPetals",
+                  "width": 1024,
+                  "height": 1024,
+                  "decodedBytes": 4194304,
+                  "mipmaps": true
+                },
+                {
+                  "name": "uWindTex",
+                  "width": 128,
+                  "height": 128,
+                  "decodedBytes": 65536,
+                  "mipmaps": false
+                }
+              ],
+              "visibleFraction": 0.02912280701754386
+            }
+          ],
+          "disposal": {
+            "warmed": {
+              "loaded": [
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                },
+                {
+                  "geometries": 3,
+                  "textures": 10,
+                  "programs": 6
+                }
+              ],
+              "cleared": {
+                "geometries": 2,
+                "textures": 10,
+                "programs": 6
+              }
+            },
+            "reloads": [
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              },
+              {
+                "loaded": [
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  },
+                  {
+                    "geometries": 3,
+                    "textures": 10,
+                    "programs": 6
+                  }
+                ],
+                "cleared": {
+                  "geometries": 2,
+                  "textures": 10,
+                  "programs": 6
+                }
+              }
+            ]
+          },
+          "errors": [],
+          "routes": [
+            {
+              "path": "/assets/catalogue-BgqBM4Ru.js",
+              "encodedBodySize": 38367,
+              "transferSize": 38667,
+              "compressedBytes": 38247
+            },
+            {
+              "path": "/assets/petals-CPsiqtBN.webp",
+              "encodedBodySize": 166836,
+              "transferSize": 167136,
+              "compressedBytes": 166836
+            },
+            {
+              "path": "/assets/regions-CqnRmqUd.js",
+              "encodedBodySize": 21237,
+              "transferSize": 21537,
+              "compressedBytes": 21153
+            },
+            {
+              "path": "/assets/weather-uI5W-ub7.js",
+              "encodedBodySize": 376890,
+              "transferSize": 377190,
+              "compressedBytes": 375855
+            },
+            {
+              "path": "/catalogue.html",
+              "encodedBodySize": 2874,
+              "transferSize": 3174,
+              "compressedBytes": 2872
+            }
+          ],
+          "load": {
+            "encodedBodySize": 606204,
+            "transferSize": 607704,
+            "compressedBytes": 604963
+          }
+        }
+      },
+      "delta": {
+        "triangles": [
+          {
+            "variant": 0,
+            "near": 0,
+            "far": 0
+          },
+          {
+            "variant": 1,
+            "near": 0,
+            "far": 0
+          },
+          {
+            "variant": 2,
+            "near": 0,
+            "far": 0
+          }
+        ],
+        "render": [
+          {
+            "variant": 0,
+            "lod": "near",
+            "fixtureCalls": 0,
+            "frameCalls": 0,
+            "frameTriangles": 0
+          },
+          {
+            "variant": 0,
+            "lod": "far",
+            "fixtureCalls": 0,
+            "frameCalls": 0,
+            "frameTriangles": 0
+          },
+          {
+            "variant": 1,
+            "lod": "near",
+            "fixtureCalls": 0,
+            "frameCalls": 0,
+            "frameTriangles": 0
+          },
+          {
+            "variant": 1,
+            "lod": "far",
+            "fixtureCalls": 0,
+            "frameCalls": 0,
+            "frameTriangles": 0
+          },
+          {
+            "variant": 2,
+            "lod": "near",
+            "fixtureCalls": 0,
+            "frameCalls": 0,
+            "frameTriangles": 0
+          },
+          {
+            "variant": 2,
+            "lod": "far",
+            "fixtureCalls": 0,
+            "frameCalls": 0,
+            "frameTriangles": 0
+          }
+        ],
+        "load": {
+          "encodedBodySize": 735,
+          "transferSize": 735,
+          "compressedBytes": 723
+        }
+      }
+    }
+  },
+  "errors": []
+}
