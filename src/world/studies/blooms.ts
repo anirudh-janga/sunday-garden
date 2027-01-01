@@ -1,4 +1,5 @@
-import { Frame, GOLD, tri, type Point, V, bud, calyx, colour, disc, kite, oval, petal, ring, speck, stalk, stamens, thread, turned, whorls } from '../parts';
+import { Frame, GOLD, tri, type Kit, type Point, V, bud, calyx, colour, disc, kite, oval, petal, ring, speck, stalk, stamens, thread, turned, whorls } from '../parts';
+import { petalUV } from '../../render/leafSkin';
 import { blade, cut, dir, palms, shields, spire, stalked, swords, tuft, upStem, arching, type Bloom, type Leaves, type Study } from './habits';
 import { photoPetal, photoRing } from './photographed';
 import { funnel } from './spires';
@@ -66,6 +67,77 @@ const face = (petals: Look, o: { eye?: [string, number]; tip?: 'round' | 'notch'
   if (o.spur) kite(k, F.o, F.y.clone().negate().addScaledVector(F.u, 0.25).normalize(), o.spur[0] * s, o.spur[1] * s, { up: F.u, fold: 1, c: o.spur[2], shade: [0.95, 0.8] });
 };
 const T = Math.PI / 2;
+
+// Metre-scale cross-sections from tools/blender/iris.py: reach, height, half width, cup.
+const irisStandard = [
+  [0, 0, .005, 0], [.012, .022, .012, .002], [.025, .043, .023, .005],
+  [.034, .064, .032, .008], [.030, .081, .034, .009],
+  [.019, .093, .027, .007], [.005, .097, .016, .004], [-.006, .095, 0, 0],
+] as const;
+const irisFall = [
+  [0, 0, .005, 0], [.013, .013, .008, .001], [.026, .023, .013, .002],
+  [.043, .026, .020, .003], [.060, .020, .028, .005],
+  [.071, .006, .030, .006], [.076, -.014, .026, .005],
+  [.079, -.032, .014, .003], [.080, -.038, 0, 0],
+] as const;
+
+/** One standard or fall, with a folded, softly ruffled surface and an attached beard. */
+function irisPetal(k: Kit, F: Frame, az: number, scale: number, falls: boolean) {
+  const profile = falls ? irisFall : irisStandard;
+  const out = F.out(az);
+  const side = F.out(az + T);
+  const axis = V().crossVectors(out, F.y).normalize();
+  // Match the original hinges and closing angles so the existing bloom and seed rules apply.
+  const h = { hinge: F.o, axis, close: falls ? 1.41 : .044 };
+  const phase = k.rng() * 6;
+  const across = [-1, -.42, 0, .42, 1];
+  const rows = profile.map(([reach, height, width, cup], row) => {
+    const t = row / (profile.length - 1);
+    const [r0, y0] = profile[Math.max(0, row - 1)];
+    const [r1, y1] = profile[Math.min(profile.length - 1, row + 1)];
+    const normal = F.y.clone().multiplyScalar(r1 - r0).addScaledVector(out, y0 - y1).normalize();
+    return across.map((w): Point => {
+      const ruffle = Math.sin(row * 2.3 + w * 5 + phase) * Math.min(.0022, width * .12) * t * Math.abs(w) ** 2;
+      const fold = cup * w * w + ruffle;
+      const p = F.o.clone().addScaledVector(out, (reach + .004 * Math.sin(phase) * t) * scale)
+        .addScaledVector(F.y, (height + .003 * Math.cos(phase) * t) * scale)
+        .addScaledVector(side, w * width * scale)
+        .addScaledVector(normal, fold * scale);
+      const n = normal.clone().addScaledVector(side, -w * .28).normalize();
+      const shade = (falls ? .80 : 1.05) + .11 * Math.sin(t * 2.7 + .35) - .08 * Math.abs(w);
+      const throat = falls && row >= 1 && row <= 3 && Math.abs(w) < .5;
+      return { p, n, c: [shade, t * .45, throat ? colour(w === 0 ? '#c9aeb2' : '#94748a') : undefined],
+        uv: petalUV(false, t, w) };
+    });
+  });
+  for (let row = 0; row < rows.length - 1; row++) {
+    const a = rows[row];
+    const b = rows[row + 1];
+    for (let col = 0; col < across.length - 1; col++) {
+      tri(k, a[col], b[col], a[col + 1], h);
+      if (row < rows.length - 2) tri(k, a[col + 1], b[col], b[col + 1], h);
+    }
+  }
+  if (!falls) return;
+  // Short tapered hairs rooted just inside the central faces. Every vertex shares the
+  // fall's hinge and axis, including when the shader folds, varies, or drops the fall.
+  for (let i = 0; i < 30; i++) {
+    const station = 1.45 + i * .081;
+    const row = Math.floor(station);
+    const a = rows[row][2];
+    const b = rows[row + 1][2];
+    const n = a.n.clone().lerp(b.n, station - row).normalize();
+    const sway = Math.sin(i * GOLD + phase);
+    const root = a.p.clone().lerp(b.p, station - row)
+      .addScaledVector(side, sway * .003 * scale).addScaledVector(n, -.00085 * scale);
+    const tip = root.clone().addScaledVector(n, (.0035 + .0012 * Math.cos(i * GOLD)) * scale)
+      .addScaledVector(out, .0025 * scale).addScaledVector(side, sway * .0016 * scale);
+    const point = (p: Point['p'], tint: string): Point => ({ p, n, c: [1, 0, colour(tint)] });
+    tri(k, point(root.clone().addScaledVector(side, -.0009 * scale), '#b49051'),
+      point(tip, i % 4 === 0 ? '#e4bb68' : '#fff1c7'),
+      point(root.clone().addScaledVector(side, .0009 * scale), '#d2ac65'), h);
+  }
+}
 /** One ring of leaves beneath the flower. */
 const ruff = (n: number, len: number, half: number, at: number, o: { rise?: number; c?: string; cutTo?: number } = {}): Leaves => (k) => {
   const p = k.up(at);
@@ -146,10 +218,15 @@ export const BLOOMS: Record<string, Study> = {
     if (y > 0.4) return bud(k, F, 0.011 * s, 0.068 * s);
     for (let i = 0; i < 3; i++) {
       const az = T + 1.047 + i * 2.094;
-      petal(k, F, az, { len: 0.096 * s, wid: 0.062 * s, a0: 0.65, a1: 2.8, tip: 'round', base: 0.32, wavy: 0.22, edge: [0, 0.35], shade: [0.85, 1] });
-      petal(k, F, az + 1.047, { len: 0.09 * s, wid: 0.064 * s, a0: 0.72, a1: -0.72, tip: 'round', base: 0.3, wavy: 0.22, cup: 0.5, edge: [0.3, 0.8], shade: [0.8, 1.1] });
-      // The beard, and the pale vein-streaked throat beneath it.
-      for (let j = 0; j < (k.far ? 0 : 4); j++) speck(k, F.at((0.011 + j * 0.0075) * s, az, (0.0175 + j * 0.0075 - j * j * 0.0011) * s), F.y, 0.0046 * s, '#f0b428');
+      if (k.far) {
+        petal(k, F, az, { len: 0.096 * s, wid: 0.062 * s, a0: 0.65, a1: 2.8, tip: 'round', base: 0.32, wavy: 0.22, edge: [0, 0.35], shade: [0.85, 1] });
+        petal(k, F, az + 1.047, { len: 0.09 * s, wid: 0.064 * s, a0: 0.72, a1: -0.72, tip: 'round', base: 0.3, wavy: 0.22, cup: 0.5, edge: [0.3, 0.8], shade: [0.8, 1.1] });
+        continue;
+      }
+      irisPetal(k, F, az, s, true);
+      irisPetal(k, F, az + 1.047, s, false);
+      // Preserve the four random draws the old beard grains used before the next pair and leaves.
+      for (let j = 0; j < 4; j++) k.rng();
     }
   }, { nod: [0, 0.08], r: 0.0075, sway: 0.03, leaves: [swords(7, 0.42, 0.018, { c: '#6f9a72' })] }),
   lily: stalked((k, F, s, y) => {

@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "story": "F-iris",
+  "reviewer": {
+    "model": "gpt-6.2-sol",
+    "version": "gpt-6.2-sol (runtime model identifier; finer snapshot unavailable)",
+    "method": "Inspected packet 2 images with view_image; inspected the ordered gust strips for motion. Verdict recorded before verifying the source mapping.",
+    "context": "Separate review invocation. First-packet imagery and result file were not opened. Prior reviewer summary was visible in conversation, so a context blind to that summary cannot be certified."
+  },
+  "packet": {
+    "packetNumber": 2,
+    "inputDigest": "c15986819701862002a55e3d00cc5878326f77893ef1ad32d625051b3a70c7cf",
+    "manifestUrl": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/reports/blind-inputs.json",
+    "manifestGitBlob": "3a2bfdda264627f8da33ed821a0af33881db9a0d",
+    "verifiedHead": "d4aa231306e8e2159a690e9b9dd0e340b86ac1e6"
+  },
+  "verdict": {
+    "scoresA": {
+      "fidelity": 1,
+      "silhouetteScale": 1,
+      "materialsLight": 1,
+      "motionAttachment": 1,
+      "playReadability": 2
+    },
+    "scoresB": {
+      "fidelity": 2,
+      "silhouetteScale": 3,
+      "materialsLight": 2,
+      "motionAttachment": 2,
+      "playReadability": 2
+    },
+    "observations": [
+      "The credited reference depicts a purple bearded iris. A broad lilac crown sits above darker falls drooping to either side of the central green stem. Pale hairs with yellow tips lie on patterned upper ridges of the falls.",
+      "In B-front the outer falls hang down on both sides and a darker petal sits behind the stem. In B-quarter the pale beard crosses the shoulder of the broad near fall, with a second fringe farther back on the right. A-front and A-quarter show a narrower, polygonal crown and shallower falls, with isolated yellow marks around the throat.",
+      "B-back shows a readable violet highlight across the central upright petal and a shaded fall on the lower right. B-under shows pale ridges where the falls meet the stem. A-back shows a hard bright plane inside the crown, and A-under shows angular folds and sparse yellow accents.",
+      "Across the ordered gust samples from rest through settle, both heads remain seated on their stems as their angle shifts slightly. In B the pale ridge on the viewer-right fall stays aligned with that fall through rise, peak and release. In A the yellow accents read as separate specks around the throat across the strip, so surface attachment is unconvincing at the sampled poses.",
+      "In the mixed bed, B's irises have a distinct upright crown and drooping outline below the taller white lily at left. In the doorway and portrait build views, the purple flower directly left of the foreground yellow iris keeps this outline above the tool row. A remains identifiable by the grouping and swordlike leaves. At far distance the paired views are identical and beard detail is too small to resolve."
+    ],
+    "defects": {
+      "A": [
+        "The flatter falls, tight faceted crown and detached-looking yellow marks weaken species fidelity and make the lighting read as abrupt planes at close range."
+      ],
+      "B": [
+        "The side and back views expose a narrow gap between the upper petals. Petal edges are still angular and color is more uniform than the reference. The extra Flowers tooltip in B-build makes the transient UI state imperfectly matched, though it sits below the flower heads."
+      ]
+    },
+    "preferred": "B",
+    "confidence": "high",
+    "uncertain": [
+      "Occluded petal surfaces, absolute botanical scale, and anatomy outside the reference photo are unknown.",
+      "The five sampled gust poses support visible attachment. Between-frame continuity and the physical depth of the yellow specks remain unknown.",
+      "This is a separate review invocation and only packet 2 imagery was inspected. The previous reviewer’s summary appeared in the conversation context, so complete isolation from their findings cannot be certified.",
+      "Physical iPhone Safari performance, thermals and memory remain pending."
+    ]
+  },
+  "mappingReveal": {
+    "swappedRelativeToPacket1": true,
+    "A": {
+      "role": "base",
+      "sourceCommit": "a2573b7b227fe0a66aeae1f4acc63c2a771be0a7"
+    },
+    "B": {
+      "role": "candidate",
+      "sourceCommit": "c061a8f70b1ca1779a9065549aa3f45a7962d60f"
+    }
+  },
+  "inputs": {
+    "A": {
+      "back": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/base/back.png",
+        "gitBlob": "f058b3666c630f95f4c5de2567e4cb7a3b1da30b",
+        "sha256": "6bd864676e3cfd0218c6a812e6012db2ea37474bd8081c485a27044320ec0781"
+      },
+      "bed": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/base/bed.png",
+        "gitBlob": "7c5afcc76b2598df043dfb037b3ebd09c360626d",
+        "sha256": "c8de8b948eddf4cccec27e1cdeea9e7040ee1970acfb9e3a19e9cf48f3c0d5a2"
+      },
+      "bud": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/base/bud.png",
+        "gitBlob": "6840ad90d10e5aeccdffd6902ca836a52b7de513",
+        "sha256": "52487c1efd40fe4e3ae108532cf4964e16b82247457ddc3345236c93c7e86ca5"
+      },
+      "build": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/base/build.png",
+        "gitBlob": "3a0104c8731122b3acdb0c7e349448cfdf138665",
+        "sha256": "967a2b87befb8ff7580172037f737a7b6a325cd6c0e0ebcde524530edf48e08a"
+      },
+      "door": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/base/door.png",
+        "gitBlob": "82d61313650f1016b941255f5ad14ba62de976d5",
+        "sha256": "114c31fd99aea059440a79bbb35226565560404aa9c941fde2fd02246af5f78f"
+      },
+      "far": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/base/far.png",
+        "gitBlob": "cbea999360f0c80b7a282e0e50c3c5725252d886",
+        "sha256": "22b723bc40df51d9d4a207e659490c6ae89cd2e1039b4a2f4d9c31052a77d24a"
+      },
+      "front": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/base/front.png",
+        "gitBlob": "f84d8fb5b9968c0471a2f2f60e630d72dbec5c93",
+        "sha256": "c44c18aee56838c3ca19065a201cbaa1285597f01814d203f4b1b122ea3aaeb8"
+      },
+      "gust": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/base/gust-pinned.png",
+        "gitBlob": "bba332b2c459c7bc68f67b4e223dbca89949bbba",
+        "sha256": "8796781017e58be12286bacd714467e1139540840f454a06ca4a0202ecbf1759"
+      },
+      "half": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/base/half.png",
+        "gitBlob": "9c831dcb147c10a170b8d6a0a563d10f46cccab2",
+        "sha256": "c459b4a50b39877186ce4bd20f5faddba374610ce8b235d9701f6f829e36b2e6"
+      },
+      "quarter": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/base/quarter.png",
+        "gitBlob": "7041992a770d070fd049b2682603a93f07d0f2fa",
+        "sha256": "cef43bbc32aa0bd100b1d79837417b24ebb96e66e750703020b0168d696debee"
+      },
+      "side": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/base/side.png",
+        "gitBlob": "5153d523d4225adac895886e208f860ec7568110",
+        "sha256": "a1e7c23f784a4df8af00b8ebc7b9e93e6d9b7c89bd3f2687d3886dd4e0ca33a0"
+      },
+      "under": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/base/under.png",
+        "gitBlob": "c3aa294a4266e2f7fa4abd0ec4ec2ca53dd84c30",
+        "sha256": "b700f596b04a4e37d63acc85fe6f6de78a38e1bcdaac5ecd866a182d4bc311dd"
+      }
+    },
+    "B": {
+      "back": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/candidate/back.png",
+        "gitBlob": "f56db2aa1b27578c8faefdd2b647c5a74b28bfa0",
+        "sha256": "0fbe29cd5080e7e7152aa95d0ea86fb0840216a179f6177c9607f815011b9324"
+      },
+      "bed": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/candidate/bed.png",
+        "gitBlob": "1c3920ffd02a9de936da2b7c128b1c5e5be3282b",
+        "sha256": "41eb4f4972431068a5ea3634ec2541d530d913e3b86b38b125f91e1e96423ccf"
+      },
+      "bud": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/candidate/bud.png",
+        "gitBlob": "a175c7ec4a472fac9086d813421ce299c84c4e96",
+        "sha256": "023104ba70a0d8daf30bbfabf9eef0964bcd19a350c1f7bc55c620a4fc1d1027"
+      },
+      "build": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/candidate/build.png",
+        "gitBlob": "40abb2eb3c357d22da7c5a281ce9c640277e1552",
+        "sha256": "645c26263e3785f76c844af19907d887a0a809e043fcd397c205554e7c08a2ec"
+      },
+      "door": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/candidate/door.png",
+        "gitBlob": "0ca846c05fd6284b6d4c81472866290026610971",
+        "sha256": "be131d3f80bccda4ea62135b71849f3b448d24b67d07814055cdfa37a775afed"
+      },
+      "far": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/candidate/far.png",
+        "gitBlob": "cbea999360f0c80b7a282e0e50c3c5725252d886",
+        "sha256": "22b723bc40df51d9d4a207e659490c6ae89cd2e1039b4a2f4d9c31052a77d24a"
+      },
+      "front": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/candidate/front.png",
+        "gitBlob": "07b989e39fd80d17c49718eaf64f54c5fbb44c53",
+        "sha256": "9dde350d95c3c6d7872692127635517b2b33428edfbd8dc5f6b89c8b64e85bf1"
+      },
+      "gust": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/candidate/gust-pinned.png",
+        "gitBlob": "c7e2ea8e03a8a765f71f772acd5f1fe0223cb249",
+        "sha256": "2bd7e307918dd4d78e39e899e2f2d91a478fcee2804b4e749eb6f4d77583195c"
+      },
+      "half": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/candidate/half.png",
+        "gitBlob": "4224ad2fdb7b32f0beb5c31fbf7bf893404de9e8",
+        "sha256": "2c8a815391d54d9a4df2049023d0a7966da8f77d1a6330495f5673ec3bc9bbd0"
+      },
+      "quarter": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/candidate/quarter.png",
+        "gitBlob": "da7fbd4218e3bb8d21b1338373f520259d2a8b43",
+        "sha256": "697ec398c4426827c245a0a9d8a9717517d61ab0cef7b570bf6679a5e6f423c8"
+      },
+      "side": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/candidate/side.png",
+        "gitBlob": "93ad21a5655fac7a63c57b3462fba373210392c8",
+        "sha256": "dfd88d4f4a6c4aff0b541c9a7775f48dcefe3a7be0a6a3cd02cbf1f43a8d205d"
+      },
+      "under": {
+        "url": "https://github.com/anirudh-janga/sunday-garden/blob/d4aa231306e8e2159a690e9b9dd0e340b86ac1e6/docs/evidence/F-iris/candidate/under.png",
+        "gitBlob": "d0556f9fe0e9f377953c0c3abcb619592f506686",
+        "sha256": "6eeae7e3c3a1d61a766e39c198a26821aa98df8c9ede6babc5af375293b3875a"
+      }
+    },
+    "reference": {
+      "photo": {
+        "url": "https://www.inaturalist.org/observations/248313081",
+        "credit": "Joey Bom",
+        "license": "CC BY 4.0",
+        "sha256": "ae78762e7bc2cd5bc44586fcbbcc48b091f2df962df46c9a34bec263b593c527",
+        "source": "Recovered packet 2 JPEG matched the digest recorded at the reviewed head. The JPEG itself is not tracked at that head."
+      }
+    }
+  },
+  "hardware": {
+    "physicalIPhoneSafari": "pending"
+  }
+}
