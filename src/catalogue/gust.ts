@@ -22,8 +22,8 @@ export function flowerLandmarks(stage: Stage, id: 'daisy' | 'sunflower', detach:
     Math.hypot(position.getX(a) - position.getX(b), position.getY(a) - position.getY(b),
       position.getZ(a) - position.getZ(b)) < 1e-7;
   const sides = (indices.findIndex(i => i % 6 === 5 && equalPosition(0, i)) + 1) / 6;
-  if (![3, 4].includes(sides) || rays < 12 * sides || rays % (6 * sides) || disc <= rays || calyx <= disc) {
-    throw Error(`Could not identify ${id} stem and disc`);
+  if (![3, 4].includes(sides) || rays < 12 * sides || rays % (6 * sides) || disc <= rays || (id === 'daisy' && calyx <= disc)) {
+    throw Error(`Could not identify ${id} stem and disc (sides ${sides}, rays ${rays}, disc ${disc}, calyx ${calyx})`);
   }
   const root = Array.from({ length: sides }, (_, side) => side * 6);
   const tip = root.map(i => rays - 6 * sides + i + 1);

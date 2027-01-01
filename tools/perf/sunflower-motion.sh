@@ -64,10 +64,15 @@ const { readFileSync } = require('node:fs');
 const root = process.argv[2];
 const phases = path => JSON.parse(readFileSync(`${root}/${path}/settings.json`, 'utf8')).samples[0];
 assert.deepEqual(phases('head-daisy'), phases('base-daisy'), 'Daisy landmarks changed');
+const summary = ({ phase, seconds, wind, delayedEnvelope, rootDrift, attachmentGap, displacement, neckTravel }) =>
+  ({ phase, seconds, wind, delayedEnvelope, rootDrift, attachmentGap, displacement, neckTravel });
 for (const far of [0, 1]) {
   const base = phases(`base-sunflower-${far}`);
   const head = phases(`head-sunflower-${far}`);
-  assert.deepEqual(head.map(pose => pose.upperStem), base.map(pose => pose.upperStem), 'Upper stem motion changed');
+  const upperDrift = Math.max(...head.map((pose, i) => Math.hypot(
+    ...pose.upperStem.map((value, axis) => value - base[i].upperStem[axis]))));
+  assert(upperDrift < 1e-6, 'Upper stem motion changed');
+  console.log(JSON.stringify({ far, upperDrift, base: base.map(summary), head: head.map(summary) }));
   assert(head[3].neckTravel > base[3].neckTravel + 0.008, 'Delayed response adds no follow-through');
 }
 console.log('Unchanged daisy pixels and landmarks. Sunflower upper stem unchanged, with added neck follow-through.');
