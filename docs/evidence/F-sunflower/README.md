@@ -1,6 +1,6 @@
 # F-sunflower evidence
 
-[Follow-up refinement and fresh captures](refinement/README.md) track the current candidate. The evidence below records the earlier visual-gate failure.
+The [refinement and fresh captures](refinement/README.md) record a four-axis visual pass. **F-sunflower is not merge-ready.** The [targeted motion review](refinement/README.md#motion-and-attachment-review) scored both sequences 1 for motion, below the required 2. The evidence below records the earlier visual-gate failure for the predecessor.
 
 The sunflower revision aims for a wider, flatter seed face and two staggered rows of pointed rays. The [base](https://github.com/anirudh-janga/sunday-garden/commit/8059318dd9a97b72248f29c545447e79203bde60) is `8059318dd9a97b72248f29c545447e79203bde60`, and the tested [implementation](https://github.com/anirudh-janga/sunday-garden/commit/496b95277eced719c54d81e538cd38a98b0c36ab) is `496b95277eced719c54d81e538cd38a98b0c36ab` (tree `8bc98a24766027ad4e10907c584f5d645f3d9dc2`). [Draft PR #106](https://github.com/anirudh-janga/sunday-garden/pull/106) records the evidence head and handoff.
 

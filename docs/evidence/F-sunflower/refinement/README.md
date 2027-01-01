@@ -46,7 +46,7 @@ Review 1 saw a cleaner transition between the rays and disc, a flatter disc, and
 
 Review 2 saw fuller ray overlap, a more cohesive silhouette, and a flatter three-quarter-view disc in A. Narrow gaps and green slivers remain, along with thin tips in side view, somewhat undersized and olive discs, angular and faceted leaves, mechanical stems, saturated greens, and hard shading. The row boundary and small disc-flatness differences were partly obscured.
 
-The JSON reports archive the supplied verdicts from the two blind image reviews. Reviewer model names, served versions, and context identifiers were unavailable. Motion and attachment were unscored in both reviews. The manifest marks that axis as required, and the automated evidence join requires reviewer identities and all required scores. Continuous motion remains unverified by the reviews. The earlier CLI launches stopped before model invocation. [Launch results](reports/blind-attempts.json)
+The JSON reports archive the supplied verdicts from the two blind image reviews. Reviewer model names, served versions, and context identifiers were unavailable. Those two reviews scored the four image axes above. The manifest also requires motion and attachment, and the automated evidence join requires reviewer identities and all required scores. The earlier CLI launches stopped before model invocation. [Launch results](reports/blind-attempts.json)
 
 | Packet | SHA-256 input digest |
 | --- | --- |
@@ -55,6 +55,20 @@ The JSON reports archive the supplied verdicts from the two blind image reviews.
 
 Rechecked at published head `cf2ff91279bab7787ba6c7c22d9071646f032881` with Node 22.24.0. Global and F-sunflower plan validation, `npm run build`, all 17 focused cost/evidence/selection tests, the sunflower geometry fixture, and the Blender 4.3.2 reference study passed. Vite reported its large-chunk advisory. Regenerating the two packets produced byte-identical inventories, including all 33 image hashes per packet. The Focused garden checks workflow passed on that head. [GitHub Actions run 53151706065](https://github.com/anirudh-janga/sunday-garden/actions/runs/53151706065)
 
-No hardware results are claimed. Physical iPhone Safari frame pacing, thermals, and memory remain unverified. Browser evidence used Chromium with SwiftShader software rendering. PR #106 stays draft pending independent verification by the parent.
+## Motion and attachment review
+
+| Review | Presentation order | Base motion / attachment | Refined motion / attachment | Preference | Confidence |
+| --- | --- | --- | --- | --- | --- |
+| [A](reports/motion-review-a.json) | Base, refined | 1 / 2 | 1 / 2 | Tie | Medium |
+| [B](reports/motion-review-b.json) | Refined, base | 2 / 2 | 2 / 2 | Tie | Medium |
+| [Targeted crop](reports/motion-review-targeted-crop.json) | Unrecorded | 1 / 2 | 1 / 2 | Tie | Medium |
+
+Review A saw a slight down-right shift and recovery with a visible connection and no gap. Rise, peak and release were nearly indistinguishable, and the head and upper stem moved together without readable lag. Review B saw shift and recovery, a fixed lower stem, and no visible gap or large jump. Rise, peak and release still looked similar, and lag and follow-through were difficult to read.
+
+The targeted crop review resolves the disagreement. Rise, peak and release were barely distinguishable in either sequence, and the head and upper stem moved together with no clear lag or follow-through. Both sequences fail the motion gate at 1, below the required 2. Attachment scored 2 in all three reviews.
+
+**F-sunflower is not merge-ready.** Motion remains a blocker and PR #106 stays draft. The four-axis visual pass and the geometry, cost, build, plan and portrait checks remain valid for the tested refinement. Improving shared stalked movement requires a separately scoped follow-up.
+
+These reviews cover sampled poses. Continuous timing and physical iPhone Safari performance remain unverified. The browser evidence used Chromium with SwiftShader software rendering.
 
 Regenerate the two swapped review packets with `node tools/perf/evidence.mjs prepare docs/evidence/F-sunflower/refinement-manifest.json /tmp/sunflower-blind`. Serve separate built revisions for the paired captures and run the same commands described in the [capture instructions](../README.md#reproduction-and-checks). The cost reports use the original baseline and the starting evidence checkout, which has the rejected implementation's source tree for the built application.
