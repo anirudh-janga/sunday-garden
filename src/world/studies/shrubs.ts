@@ -1,7 +1,8 @@
+import { petalUV } from '../../render/leafSkin';
 import { photoRing } from './photographed';
 import * as THREE from 'three';
 import { lerp } from '../../core/random';
-import { Frame, GOLD, UP, V, ballDir, bud, calyx, cane, clamp, colour, disc, floret, kite, oval, petal, ring, speck, stalk, stamens, studded, thread, turned, whorls } from '../parts';
+import { Frame, GOLD, UP, V, ballDir, bud, calyx, cane, clamp, colour, disc, floret, kite, oval, petal, ring, speck, stalk, stamens, studded, thread, tri, turned, whorls, type Kit, type Point } from '../parts';
 import { blade, type Bloom, type Shape, type Study } from './habits';
 import { head, tiny } from './heads';
 
@@ -129,7 +130,63 @@ const bush = (bloom: Bloom, o: Bush): Study => (k) => {
 
 // --- Flowers -------------------------------------------------------------------------------------
 /** A rose: rows of petals, each rolled back at its edge, winding up to a heart. */
-interface Rose { size: number; rows: [number, number, number, number, number, ('round' | 'notch' | 'point')?][]; heart?: number; st?: [string, number]; sepal?: number; edge?: [number, number]; roll?: number }
+interface Rose { size: number; rows: [number, number, number, number, number, ('round' | 'notch' | 'point')?][]; tea?: boolean; heart?: number; st?: [string, number]; sepal?: number; edge?: [number, number]; roll?: number }
+// Blender study sections: reach, height, half-width and side curl, in head-size units.
+const TEA_GUARD = [
+  [0, 0, .12, 0], [.28, .24, .31, .046], [.54, .32, .48, .015],
+  [.73, .26, .42, -.095], [.86, .16, 0, 0],
+] as const;
+
+function teaGuardPetals(k: Kit, F: Frame, z: number) {
+  for (let i = 0; i < 5; i++) {
+    // The five ring draws and one ripple draw keep all later flower poses and hips seeded.
+    const jitter = () => (k.rng() - .5) * .8;
+    const lean = jitter() * .14;
+    const az = .3 + i * Math.PI * 2 / 5 + jitter() * .18;
+    const width = 1 + jitter() * .16;
+    const length = 1 + jitter() * .16;
+    const roll = jitter() * .16;
+    const phase = k.rng() * 6;
+    const radial = F.out(az);
+    const lateral = F.out(az + T);
+    const hinge = F.at(.03 * z, az);
+    const pivot = { hinge, axis: V().crossVectors(radial, F.y).normalize(), close: 1.25 };
+    const place = (row: number, across: number) => {
+      const [r, y, half, curl] = TEA_GUARD[row];
+      const t = row / (TEA_GUARD.length - 1);
+      const rim = across * across;
+      const wrinkle = Math.sin(phase + across * 1.6) * .05 * half * t;
+      return hinge.clone()
+        .addScaledVector(radial, (r * length - .12 * half * rim) * z)
+        .addScaledVector(lateral, (across * half * width + .055 * t * t) * z)
+        .addScaledVector(F.y, (y + r * lean + r * r * roll + (curl + wrinkle) * rim) * z);
+    };
+    const point = (row: number, across: number): Point => {
+      const previous = Math.max(0, row - 1);
+      const next = Math.min(TEA_GUARD.length - 1, row + 1);
+      const crossRow = Math.min(row, TEA_GUARD.length - 2);
+      const along = place(next, across).sub(place(previous, across));
+      const cross = place(crossRow, across + .01).sub(place(crossRow, across - .01));
+      const t = row / (TEA_GUARD.length - 1);
+      return { p: place(row, across), n: along.cross(cross).normalize(),
+        uv: petalUV(false, t, across), c: [lerp(.68, 1.04, t), .45 * t] };
+    };
+    const body = TEA_GUARD.slice(0, -1).map((_, row) => [-1, 0, 1].map(w => point(row, w)));
+    for (let row = 1; row < body.length; row++) {
+      for (let col = 0; col < 2; col++) {
+        const [a, b] = [body[row - 1][col], body[row - 1][col + 1]];
+        const [c, d] = [body[row][col], body[row][col + 1]];
+        tri(k, a, c, d, pivot);
+        tri(k, a, d, b, pivot);
+      }
+    }
+    const rim = body[body.length - 1];
+    const tip = point(TEA_GUARD.length - 1, 0);
+    tri(k, rim[0], tip, rim[1], pivot);
+    tri(k, rim[1], tip, rim[2], pivot);
+  }
+}
+
 const rose = (o: Rose): Bloom => (k, F, s, young) => {
   const z = o.size * s;
   if (young > 0.5) {
@@ -137,11 +194,24 @@ const rose = (o: Rose): Bloom => (k, F, s, young) => {
     turned(k, F, { profile: [[0.12 * z, 0], [0.24 * z, 0.25 * z], [0.13 * z, 0.6 * z], [0, 0.78 * z]], sides: 5, outside: true, shade: [0.7, 1] });
     return calyx(k, F, { n: 5, len: 0.48 * z, wid: 0.18 * z, a: 0.35 });
   }
-  o.rows.forEach(([n, len, wid, a0, a1, tip], i) => ring(k, F, { n: k.far ? Math.max(3, n - 2) : n, len: len * z, wid: wid * z * (k.far ? 1.25 : 1), a0, a1, tip: tip ?? 'round', from: i * 0.9 + 0.3, r: 0.03 * z, y: i * 0.02 * z, cup: 0.42, base: 0.5, plain: i > 1 || k.q < 0.7, wavy: 0.1, uneven: 0.8, edge: [0, 0.45], shade: [0.6 + i * 0.02, 1.04] }));
+  const tea = o.tea && !k.far;
+  o.rows.forEach(([n, len, wid, a0, a1, tip], i) => {
+    if (tea && i === 0) return teaGuardPetals(k, F, z);
+    ring(k, F, { n: k.far ? Math.max(3, n - 2) : n, len: len * z, wid: wid * z * (k.far ? 1.25 : 1), a0, a1: tea ? a1 + .16 : a1, tip: tip ?? 'round', from: i * 0.9 + 0.3, r: 0.03 * z, y: i * 0.02 * z, cup: 0.42, base: 0.5, plain: i > 1 || k.q < 0.7, wavy: 0.1, uneven: 0.8, edge: [0, 0.45], shade: [0.6 + i * 0.02, 1.04], twist: tea ? .19 : undefined });
+  });
   if (o.heart) {
     // The heart, wound tight.
     const n = k.far ? 3 : 7;
-    for (let i = 0; i < n; i++) petal(k, F, i * GOLD, { len: o.heart * z * (0.78 + 0.05 * i), wid: 0.46 * z, a0: 0.42 - i * 0.05, a1: -0.3, tip: 'round', plain: true, cup: 0.7, base: 0.6, r: 0.02 * z * i, shade: [0.45, 0.92], edge: [0, 0.3] });
+    for (let i = 0; i < n; i++) {
+      if (tea) {
+        const t = i / (n - 1);
+        petal(k, F, .55 + i * 1.84, { len: z * lerp(.68, .96, t), wid: z * lerp(.52, .30, t),
+          a0: lerp(.55, .27, t), a1: lerp(-.28, -.46, t), r: z * lerp(.18, .04, t), y: z * lerp(.015, .08, t),
+          twist: .38, tip: 'round', plain: true, cup: .48, base: .43, shade: [.52, .98], edge: [0, .25] });
+      } else {
+        petal(k, F, i * GOLD, { len: o.heart * z * (0.78 + 0.05 * i), wid: 0.46 * z, a0: 0.42 - i * 0.05, a1: -0.3, tip: 'round', plain: true, cup: 0.7, base: 0.6, r: 0.02 * z * i, shade: [0.45, 0.92], edge: [0, 0.3] });
+      }
+    }
   }
   if (o.st) stamens(k, F, { n: o.st[1], len: 0.36 * z, spread: 0.95, inner: 0.15, c: '#e8c860', tip: o.st[0], size: 0.19, w: 0.05 });
   calyx(k, F, { n: 5, len: 0.5 * z, wid: 0.15 * z, a: 1.75 });
@@ -170,7 +240,7 @@ const GLOSSY = { len: 0.13, half: 0.031, shape: 'ovate', c: '#3a6f34', per: 4 } 
 const big = (m: number, b: Bloom): Bloom => (k, F, s, y) => b(k, F, s * m, y);
 export const SHRUBS: Record<string, Study> = {
   // --- Roses
-  'rose-tea': bush(rose({ size: 0.075, rows: [[5, 0.86, 0.86, 1.0, 2.1], [5, 0.86, 0.8, 0.7, 1.35], [4, 0.88, 0.72, 0.42, 0.55]], heart: 0.92 }), { n: 6, buds: 4, hips: 0.14, leaf: ROSE_LEAF, wide: 0.34, stems: 4, up: 0.9, twig: '#5f7a3a' }),
+  'rose-tea': bush(rose({ size: 0.075, rows: [[5, 0.86, 0.86, 1.0, 2.1], [5, 0.86, 0.8, 0.7, 1.35], [4, 0.88, 0.72, 0.42, 0.55]], tea: true, heart: 0.92 }), { n: 6, buds: 4, hips: 0.14, leaf: ROSE_LEAF, wide: 0.34, stems: 4, up: 0.9, twig: '#5f7a3a' }),
   'rose-floribunda': bush(bunch(rose({ size: 0.052, rows: [[5, 0.86, 0.9, 1.15, 1.95], [5, 0.8, 0.8, 0.85, 1.2], [4, 0.72, 0.66, 0.5, 0.4]], heart: 0.62 }), 4, 0.052, { high: 0.03, buds: 0.2 }), { n: 6, hips: 0.14, leaf: ROSE_LEAF, stems: 4, up: 0.8, twig: '#5f7a3a' }),
   'rose-cabbage': bush((k, F, s, y) => {
     if (y > 0.5) return rose({ size: 0.07, rows: [] })(k, F, s, y);
