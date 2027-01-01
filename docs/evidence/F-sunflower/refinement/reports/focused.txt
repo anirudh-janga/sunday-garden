@@ -1,0 +1,205 @@
+v22.24.0
+(node:6) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+33 waves, 393 stories, 325 catalogue entries covered once
+(node:14) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "wave": "pilot",
+  "title": "Validate six contrasting flower shapes and wind responses",
+  "previousAudit": "review-lab",
+  "story": {
+    "id": "F-sunflower",
+    "size": "M",
+    "target": "Sunflower — Two rows of pointed rays round a very wide flat disc; big rough heart-shaped leaves up the stem.",
+    "file": "src/world/studies/daisies.ts"
+  },
+  "section": "- **Sunflower** (`sunflower`) *Helianthus annuus*: 0.8–1.05 m tall",
+  "reference": [
+    "  - Look: Two rows of pointed rays round a very wide flat disc; big rough heart-shaped leaves up the stem. Picture: [sunflower](references/pictures/sunflower.jpg). Petals cut from the photograph.",
+    "  - Movement: Bends with the gusts and sways back at 1.0 Hz (stem rule, 1.05 m tall), drawn at 0.7 Hz.",
+    "  - Code: [src/world/studies/daisies.ts](src/world/studies/daisies.ts)"
+  ],
+  "version": 1,
+  "baseline": "e2094035651633c52cd97878c01b81c3e2de63ba",
+  "goal": "Walk from the cottage door into a soft, handmade garden where each species is recognizable up close, moves believably and stays readable while building. Target 60 fps on iPhone Safari. No chores, timers or compulsory goals.",
+  "execution": [
+    "Run node tools/check-plan.mjs <story-id> to print a self-contained brief. Asset stories inherit recipes.asset and motion plus flower for F- or other for A-. Compare with current PLAN.md before editing. For the first wave use existing scripts until their replacements are ready.",
+    "Each S (one narrow change) or M (one object or subsystem with a fixture) story is one branch and one PR. Every story inherits these rules, its recipe and wave exit. Wave order is mandatory. Start after previous audit merges. Within a wave follow listed order by default, respect needs, and skip blocked independent items. Never advance through a failed audit.",
+    "Read current master and open PRs first. Use story/<id>, title [id] outcome, resume existing work before opening another. One writer per story or shared file. Treat merged PRs with exact story IDs into master as completion records. Reconcile reverts and superseded work. Missing PR means queued, open means active, draft with blocker means blocked. Do not rewrite this file just to record progress.",
+    "Use .agents/skills/sunday-garden-pr/SKILL.md. Verify base, diff, acceptance, evidence, required checks and current head SHA before squash merge. Recheck affected tests after base changes. Respect protections. No waiting for routine player review. Retry transient failures once, document real blockers and continue eligible work. Split oversize stories by amending the plan first, preserving IDs and dependencies.",
+    "Feedback here is asynchronous. Record dated intent and affected IDs in feedback via a plan PR. Add regression cases or successor IDs for merged work. Never overwrite unrelated edits. Re-read before merging. Keep generated PLAN.md separate. After each successful wave audit, release game changes via reviewed fast-forward master to main only if authorized and safe, never force. Verify Pages run and deployed asset hash. Planning-only changes do not deploy."
+  ],
+  "feedback": [
+    {
+      "date": "2026-12-29",
+      "affected": [
+        "capture",
+        "gust",
+        "evidence",
+        "F-daisy",
+        "light",
+        "scene",
+        "preview",
+        "picker",
+        "review-world",
+        "review-touch"
+      ],
+      "intent": "Favor depth and care over throughput. Carry a warm, cozy, handmade feel through species work. Preserve identity, accessibility, saves and performance. For relevant changes inspect close details, the cottage doorway and portrait phone building. Look for soft light with readable shadows, varied natural colors and textures, gentle shared motion and quiet, forgiving interactions. Refine harsh, busy or mechanical details with focused evidence."
+    }
+  ],
+  "checks": {
+    "common": "Run node tools/check-plan.mjs. For code use Node 22, npm ci with lockfile cache, npm run build and focused regression checks. Serve npm run preview -- --port 4173 --strictPort. Use tools/perf/walktest.cjs via node for walking or building. For documentation validate links, examples and structure. Keep logs indexed by story, base and head. Use public-safe synthetic gardens.",
+    "fast": "Use pinned Playwright Chromium with SwiftShader, one warm browser, deterministic clock and seeds 17/41. Use capture controls after lab. Start with 420x760, one seed, affected IDs and one unchanged sibling. Cache base images by commit, fixture, renderer and settings. Invalidate on shared dependencies. Add seed 41 and 390x844 for changed silhouettes or UI. Parallelize catalogue shards only within memory. Target under 5 minutes warm for focused checks. Record actual duration. Full affected wave at exit, full catalogue for shared rendering changes or final release.",
+    "commands": [
+      "IDS=daisy LIGHT=studio CLEAN=1 SHOTS=artifacts/near node tools/perf/catalogue.cjs",
+      "IDS=daisy FAR=1 CLEAN=1 SHOTS=artifacts/far node tools/perf/catalogue.cjs",
+      "npx --no-install esbuild tools/perf/shapebudget.ts --bundle --platform=node --outfile=/tmp/sg-budget.cjs && ALL=1 node /tmp/sg-budget.cjs"
+    ],
+    "cost": "Substitute real IDs. Check all three flower variants. Follow shapebudget.ts near/far caps 900/250 triangles, bushes 2000/400. Do not grow legacy overruns. Record base/head triangles, calls, decoded textures, compressed route bytes and repeated scene disposal. Per asset no new draw call per instance, no extra far geometry above caps, no >5% increase in fixture bytes or calls without a separate measured budget decision. Check cumulative wave deltas against initial baseline. Reject blank frames, invalid geometry, browser errors or broken saves.",
+    "device": "Software rendering proves appearance and relative costs only. Collect real-device traces when available, always label pending hardware checks. On iPhone Safari walk and plant in dense rain for 20 min, sample cold and warm, record model, OS, tier switches, heat symptoms, memory if available, frame median/p95/p99 and stalls. Target 60 fps, p95 <20 ms, p99 <33 ms. Never infer device performance from screenshots or block unrelated PRs awaiting a phone."
+  },
+  "vision": {
+    "capture": "Lock camera, scale, seed, light, season, resolution and time across base/head. Capture studio front, side or three-quarter, backlit close-up, far silhouette and ordered motion strip at rest, rising gust, peak, release and settle. Mark time and wind. For UI use before/during/after gestures with safe areas. For static objects test anchors and moving parts or camera parallax. Include an unchanged neighbour.",
+    "prompt": "You are reviewing a cozy garden game. Inspect the reference, blind A/B frames and ordered strips. Identify the object and point to visible features by panel and location. Score each version 0 broken, 1 major issue, 2 acceptable, 3 convincing for fidelity to reference, silhouette and scale, materials and soft light, motion continuity and attachment, and readability at play distance. For UI replace anatomy with gesture clarity and touch visibility. Mark unobservable traits unknown. Return JSON {scoresA,scoresB,observations,defects,preferred,confidence,uncertain}. Never guess timing or hidden geometry.",
+    "gate": "Run two independent image-capable model evaluations in fresh contexts, swap A/B order, hide candidate labels, log model/version, inputs, verdicts and mapping. Require both to find no critical defects, all applicable candidate axes >=2, no regression and a specific improvement or equal appearance with measured savings. Resolve disagreement or uncertainty by targeted crops, numeric checks and fresh review. Fix and repeat. No fabricated reviews. If images cannot be read, keep visual PR draft and move to independent work. Numeric and functional failures override ratings. Archive evidence with tested SHAs in PR or linked artifacts, preserving source licences."
+  },
+  "recipes": {
+    "asset": "Each F- or A- story means improve the named asset only. Use the exact key after the prefix in PLAN.md. Read that entry's dimensions, Look, Movement, Picture and Code links, references/README.md and the actual source. The target field gives the key visual cue. Confirm rights and attribution before deriving textures. For missing chimes photo add a reusable licensed reference and credit first. Never treat a still as evidence of motion.",
+    "flower": "Trace src/world/species, studies, parts.ts, flowers.ts and render/petalSheet.ts. Compare petal count, overlap, curvature, centre, calyx, veins, stem and leaf attachment against front and side references. Record two mismatches or measured waste. Use the Blender pipeline for a scaled study and export a compact contour, baked detail or simplified mesh for the most important difference. Preserve seeded variation, bloom stages and far silhouette. Reuse atlas slots and instancing. Check bud, half and open, three variants, underside, ground view and mixed bed. No floating parts, flat cutouts, regular stamping or tearing.",
+    "motion": "Observe licensed footage when available. Record source, timecodes, stem length, relative tip displacement and recovery period in gusts. Otherwise explicitly label the movement.json estimate and compare the simulated strip with a similar documented species. Keep real and displayed frequency separate. Use src/core/movement.ts and render/wind.ts, anchor roots, lag the head, vary leaf response, avoid rigid rocking and synchronized clones. Compare sampled root and tip traces to the stated envelope. Regenerate PLAN.md using tools/plan.ts when inputs change.",
+    "other": "Greenery uses the same wind and anchoring checks, including supported climbers. For trees inspect branching, bark scale, crown gaps and distant silhouette. Creatures use loft.ts where applicable, compare anatomy, joints, foot or wing contacts and movement cadence to references. Built objects need believable scale, surface grain, softened joins, stable foundations and placement or erase replay. Inspect against the cottage and a person-height camera. Use Blender bakes only where they save detail cost. All assets require checks and vision.",
+    "audit": "After every wave run its explicit review PR. Compare start and head, rerun affected stories' fixtures, check cumulative costs and two-model contact sheets for visual changes. Check module boundaries, duplicated helpers, dead assets, disposable GPU resources, worker/main parity, save stability, accessibility and test flakiness. Check PLAN.md and catalogue ID parity. Save a concise report in docs/reviews/<wave>.md with PR links, measured deltas, findings and residual risk. Make only tiny verified cleanup. Split substantial fixes into named S/M stories before the audit and rerun affected checks. Do not merge the audit with regressions or missing proof."
+  }
+}
+(node:22) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:29) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unchanged existing overage passes and delta contains all variants
+ok 1 - unchanged existing overage passes and delta contains all variants
+  ---
+  duration_ms: 10.593673
+  type: 'test'
+  ...
+# Subtest: legacy overage cannot grow and under-budget variants keep their caps
+ok 2 - legacy overage cannot grow and under-budget variants keep their caps
+  ---
+  duration_ms: 2.634141
+  type: 'test'
+  ...
+# Subtest: records regressions in draw calls, bytes, visibility and disposal
+ok 3 - records regressions in draw calls, bytes, visibility and disposal
+  ---
+  duration_ms: 6.600277
+  type: 'test'
+  ...
+# Subtest: deliberate new overrun writes evidence and gives a failing CLI status
+ok 4 - deliberate new overrun writes evidence and gives a failing CLI status
+  ---
+  duration_ms: 107.918167
+  type: 'test'
+  ...
+# Subtest: requires flower shape reports on both revisions
+ok 5 - requires flower shape reports on both revisions
+  ---
+  duration_ms: 0.430581
+  type: 'test'
+  ...
+# Subtest: rejects missing and nonfinite renderer counters
+ok 6 - rejects missing and nonfinite renderer counters
+  ---
+  duration_ms: 0.611635
+  type: 'test'
+  ...
+# (node:30) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: swaps image hashes and binds reviews in either file order
+ok 7 - swaps image hashes and binds reviews in either file order
+  ---
+  duration_ms: 325.654367
+  type: 'test'
+  ...
+# Subtest: refuses missing images before producing a reveal
+ok 8 - refuses missing images before producing a reveal
+  ---
+  duration_ms: 65.184409
+  type: 'test'
+  ...
+# Subtest: ties require measured savings and mock scores still block
+ok 9 - ties require measured savings and mock scores still block
+  ---
+  duration_ms: 75.570247
+  type: 'test'
+  ...
+# Subtest: normalizes preferences and finds disagreement and regressions after swap
+ok 10 - normalizes preferences and finds disagreement and regressions after swap
+  ---
+  duration_ms: 41.038511
+  type: 'test'
+  ...
+# Subtest: identical images still have two separate packet bindings
+ok 11 - identical images still have two separate packet bindings
+  ---
+  duration_ms: 60.97763
+  type: 'test'
+  ...
+# (node:31) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: isolated flag edit selects the exact ID and one unchanged sibling
+ok 12 - isolated flag edit selects the exact ID and one unchanged sibling
+  ---
+  duration_ms: 2.428722
+  type: 'test'
+  ...
+# Subtest: shared rendering expands an isolated selection with representative fixtures
+ok 13 - shared rendering expands an isolated selection with representative fixtures
+  ---
+  duration_ms: 0.616712
+  type: 'test'
+  ...
+# Subtest: a shared study keeps its declared exact story and lists sampled-out IDs
+ok 14 - a shared study keeps its declared exact story and lists sampled-out IDs
+  ---
+  duration_ms: 1.931309
+  type: 'test'
+  ...
+# Subtest: a study with several consumers expands despite one exact plan path
+ok 15 - a study with several consumers expands despite one exact plan path
+  ---
+  duration_ms: 48.246005
+  type: 'test'
+  ...
+# Subtest: cottage directory matches changes beneath its source path
+ok 16 - cottage directory matches changes beneath its source path
+  ---
+  duration_ms: 0.832889
+  type: 'test'
+  ...
+# Subtest: missing prerequisite names its story, missing file and revision
+ok 17 - missing prerequisite names its story, missing file and revision
+  ---
+  duration_ms: 3.577227
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 898.635419
+
+  ../../../../tmp/sunflower-review/geometry.mjs  876.6kb
+
+⚡ Done in 566ms
+(node:75) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Sunflower: shallow seed face, 34 hinged rays, preserved geometry and triangle counts across four seasons and three variants.
+Sunflower seed face: radius 0.0900 m, crown 0.0100 m, 70 triangles
+Blender 4.3.2
+
+Blender quit
