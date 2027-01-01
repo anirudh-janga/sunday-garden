@@ -33,6 +33,28 @@ In the matched front frame, the count of green pixels in the head crop was 76 fo
 
 ## Review status
 
-The visual gate remains open. Each fresh launch received its own 33-image A/B packet and exited before model invocation because the review runtime filesystem was read-only. Two independent image-capable verdicts are still required. Physical iPhone Safari frame pacing, thermals and memory remain pending. [Packet 1 hashes](reports/packet-1.json) · [Packet 2 hashes](reports/packet-2.json) · [Launch results](reports/blind-attempts.json)
+**The visual gate passed for the four scored image axes.** Both blind reviews preferred the refinement after reveal. Every scored candidate axis was at least 2, none scored below baseline, and both reviews identified specific improvements in ray overlap or grouping and disc appearance.
+
+Scores are in fidelity / silhouette / materials / readability order.
+
+| Review | Reveal | A scores | B scores | Blind preference | Revealed preference |
+| --- | --- | --- | --- | --- | --- |
+| [1](reports/blind-review-1.json) | A = baseline, B = refined | 2/2/2/3 | 2/2/2/3 | B, medium | Refined |
+| [2](reports/blind-review-2.json) | A = refined, B = baseline | 2/3/2/3 | 2/2/2/3 | A, high | Refined |
+
+Review 1 saw a cleaner transition between the rays and disc, a flatter disc, and more cohesive ray grouping in B. Gaps, green slivers, and uneven breaks remain. Both versions showed angular, faceted leaves, rigid stems, saturated greens, and hard crease shadows. Two distinct rows were not fully visible, and complete disc flatness could not be resolved.
+
+Review 2 saw fuller ray overlap, a more cohesive silhouette, and a flatter three-quarter-view disc in A. Narrow gaps and green slivers remain, along with thin tips in side view, somewhat undersized and olive discs, angular and faceted leaves, mechanical stems, saturated greens, and hard shading. The row boundary and small disc-flatness differences were partly obscured.
+
+The JSON reports archive the supplied verdicts from the two blind image reviews. Reviewer model names, served versions, and context identifiers were unavailable. Motion and attachment were unscored in both reviews. The manifest marks that axis as required, and the automated evidence join requires reviewer identities and all required scores. Continuous motion remains unverified by the reviews. The earlier CLI launches stopped before model invocation. [Launch results](reports/blind-attempts.json)
+
+| Packet | SHA-256 input digest |
+| --- | --- |
+| [1](reports/packet-1.json) | `d811b32b2aabb4ea7c6107b7796f44e4acca510f9c8055be42ed5cb06e75d912` |
+| [2](reports/packet-2.json) | `6fc51d99b9c1c3267570c57545bc302db0ba99c60e5904daf80703347411f072` |
+
+Rechecked at published head `cf2ff91279bab7787ba6c7c22d9071646f032881` with Node 22.24.0. Global and F-sunflower plan validation, `npm run build`, all 17 focused cost/evidence/selection tests, the sunflower geometry fixture, and the Blender 4.3.2 reference study passed. Vite reported its large-chunk advisory. Regenerating the two packets produced byte-identical inventories, including all 33 image hashes per packet. The Focused garden checks workflow passed on that head. [GitHub Actions run 53151706065](https://github.com/anirudh-janga/sunday-garden/actions/runs/53151706065)
+
+No hardware results are claimed. Physical iPhone Safari frame pacing, thermals, and memory remain unverified. Browser evidence used Chromium with SwiftShader software rendering. PR #106 stays draft pending independent verification by the parent.
 
 Regenerate the two swapped review packets with `node tools/perf/evidence.mjs prepare docs/evidence/F-sunflower/refinement-manifest.json /tmp/sunflower-blind`. Serve separate built revisions for the paired captures and run the same commands described in the [capture instructions](../README.md#reproduction-and-checks). The cost reports use the original baseline and the starting evidence checkout, which has the rejected implementation's source tree for the built application.
