@@ -1,0 +1,60 @@
+{
+  "id": "F-rose-tea",
+  "subject": "Hybrid tea rose. Reference photograph by 余世文, CC0.",
+  "axes": {
+    "fidelity": "required",
+    "silhouetteScale": "required",
+    "materialsLight": "required",
+    "motionAttachment": "required",
+    "playReadability": "required"
+  },
+  "checks": {
+    "numeric": "pass",
+    "functional": "pending"
+  },
+  "reference": {
+    "photo": "reference.jpg"
+  },
+  "base": {
+    "sha": "8059318dd9a97b72248f29c545447e79203bde60",
+    "panels": {
+      "front": "base/front.png",
+      "side": "base/side.png",
+      "quarter": "base/quarter.png",
+      "back": "base/back.png",
+      "under": "base/under.png",
+      "bud": "base/bud.png",
+      "half": "base/half.png",
+      "far": "base/far.png",
+      "bed": "base/bed.png",
+      "rest": "base/rest.png",
+      "rise": "base/rise.png",
+      "peak": "base/peak.png",
+      "release": "base/release.png",
+      "settle": "base/settle.png",
+      "door": "base/door.png",
+      "build": "base/build.png"
+    }
+  },
+  "candidate": {
+    "sha": "dd669c4d1cf0e5768596112bbcddb6da22df355a",
+    "panels": {
+      "front": "candidate/front.png",
+      "side": "candidate/side.png",
+      "quarter": "candidate/quarter.png",
+      "back": "candidate/back.png",
+      "under": "candidate/under.png",
+      "bud": "candidate/bud.png",
+      "half": "candidate/half.png",
+      "far": "candidate/far.png",
+      "bed": "candidate/bed.png",
+      "rest": "candidate/rest.png",
+      "rise": "candidate/rise.png",
+      "peak": "candidate/peak.png",
+      "release": "candidate/release.png",
+      "settle": "candidate/settle.png",
+      "door": "candidate/door.png",
+      "build": "candidate/build.png"
+    }
+  }
+}
