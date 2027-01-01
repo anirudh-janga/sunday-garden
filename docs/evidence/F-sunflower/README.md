@@ -1,6 +1,6 @@
 # F-sunflower evidence
 
-The revised sunflower has a wider, flatter seed face and two staggered rows of pointed rays. The [base](https://github.com/anirudh-janga/sunday-garden/commit/8059318dd9a97b72248f29c545447e79203bde60) is `8059318dd9a97b72248f29c545447e79203bde60`, and the tested [implementation](https://github.com/anirudh-janga/sunday-garden/commit/496b95277eced719c54d81e538cd38a98b0c36ab) is `496b95277eced719c54d81e538cd38a98b0c36ab` (tree `8bc98a24766027ad4e10907c584f5d645f3d9dc2`). [Draft PR #106](https://github.com/anirudh-janga/sunday-garden/pull/106) records the evidence head and handoff.
+The sunflower revision aims for a wider, flatter seed face and two staggered rows of pointed rays. The [base](https://github.com/anirudh-janga/sunday-garden/commit/8059318dd9a97b72248f29c545447e79203bde60) is `8059318dd9a97b72248f29c545447e79203bde60`, and the tested [implementation](https://github.com/anirudh-janga/sunday-garden/commit/496b95277eced719c54d81e538cd38a98b0c36ab) is `496b95277eced719c54d81e538cd38a98b0c36ab` (tree `8bc98a24766027ad4e10907c584f5d645f3d9dc2`). [Draft PR #106](https://github.com/anirudh-janga/sunday-garden/pull/106) records the evidence head and handoff.
 
 ## Paired captures
 
@@ -50,6 +50,23 @@ The [full portrait walk/build log](reports/portrait-walk.txt) records all 10 ass
 
 ## Blind review status
 
-The two swapped packets can be regenerated from [blind-manifest.json](blind-manifest.json) using `node tools/perf/evidence.mjs prepare`. The [input inventory](reports/blind-inputs.json) records the digest of each packet and the original image hashes and URLs. On January 1, 2027, the [fresh retry](reports/blind-retry.json) verified all 33 archived images and both regenerated packet digests. Each isolated launch passed one packet's actual images to the CLI as attachments. Both launches stopped before model invocation with `failed to initialize in-process app-server client: Read-only file system (os error 30)`. Both verdicts, scores, served model versions and the mapping reveal remain pending. PR #106 stays in draft.
+**The visual gate failed and blocks merge.** After the A/B mapping was revealed, both medium-confidence blind preferences mapped to the base. [PR #106](https://github.com/anirudh-janga/sunday-garden/pull/106) stays in draft.
 
-Physical iPhone Safari frame pacing, thermals and memory are pending. These browser results use SwiftShader software rendering.
+The two swapped packets can be regenerated from [blind-manifest.json](blind-manifest.json) using `node tools/perf/evidence.mjs prepare`. The [input inventory](reports/blind-inputs.json) records both packet digests and all original image hashes and URLs. The [earlier CLI retry](reports/blind-retry.json) verified the 33 archived images and both regenerated packet digests. Its launches stopped before model invocation.
+
+Scores are in fidelity / silhouette / materials / readability order.
+
+| Review | Packet | Reveal | A scores | B scores | Blind preference | Revealed preference |
+| --- | --- | --- | --- | --- | --- | --- |
+| [1](reports/blind-review-1.json) | 2 | A = base, B = candidate | 2/2/2/2 | 2/2/2/2 | A, medium | base |
+| [2](reports/blind-review-2.json) | 1 | A = candidate, B = base | 2/2/2/2 | 2/2/2/2 | B, medium | base |
+
+Review 1 saw a fuller two-row outline and a more continuous ochre band around a flatter disc in A. B varied ray spacing more and showed a slightly domed disc, gaps at the ray bases, green slivers, and an interrupted ray ring. Both had angular, triangular leaves with mechanical spacing and a saturated yellow, green, and orange-red palette. Far stills appeared identical. Two rows were not fully observable.
+
+Review 2 saw a more continuous warm outer seed band and fuller overlapping rays in B, with conspicuous gaps around A's disc. Both had rigid, regularly spaced foliage, sharply folded and triangular leaves, a saturated palette, and a segmented, mechanical outline at distance. Far stills appeared identical. Row separation was uncertain.
+
+The two reports archive the supplied results from the actual image-capable review contexts. Context identifiers, model names, served versions, and motion/attachment scores were unavailable.
+
+The 10/10 portrait walk/build assertions, geometry and cost checks, builds, plan validation, and focused checks remain valid. They are insufficient to clear the visual gate. [Focused garden checks](https://github.com/anirudh-janga/sunday-garden/actions/runs/53125284201) passed at the starting evidence head `02e0147ae971927601a361c4e5cb19634700984b`.
+
+No hardware results are claimed. Physical iPhone Safari frame pacing, thermals, and memory remain unverified. Browser results used SwiftShader software rendering.

@@ -1,0 +1,60 @@
+{
+  "story": "F-sunflower",
+  "reviewNumber": 1,
+  "packetNumber": 2,
+  "inputDigest": "653aeb32b125a3224d7355166ecbdf7b3dd3079feadc4d07f00203b6e4d37b95",
+  "provenance": {
+    "kind": "vision",
+    "context": "Actual blind image-capable review context 1",
+    "source": "Review results supplied for archival",
+    "contextId": null,
+    "model": null,
+    "version": null,
+    "metadataStatus": "Context identifier, model, and served version were unavailable."
+  },
+  "blindResult": {
+    "scoresA": {
+      "fidelity": 2,
+      "silhouetteScale": 2,
+      "materialsLight": 2,
+      "motionAttachment": "unknown",
+      "playReadability": 2
+    },
+    "scoresB": {
+      "fidelity": 2,
+      "silhouetteScale": 2,
+      "materialsLight": 2,
+      "motionAttachment": "unknown",
+      "playReadability": 2
+    },
+    "motionAttachmentStatus": "No motion or attachment score was supplied.",
+    "preferred": "A",
+    "confidence": "medium",
+    "observations": {
+      "A": "Fuller two-row outline and a more continuous ochre band around a flatter disc.",
+      "B": "More variation in ray spacing, a slightly domed disc, and gaps at the ray bases."
+    },
+    "defects": {
+      "both": [
+        "Angular, triangular leaves with mechanical spacing.",
+        "Saturated yellow, green, and orange-red palette."
+      ],
+      "B": [
+        "Green slivers and an interrupted ray ring."
+      ]
+    },
+    "visibility": {
+      "farStills": "Appeared identical.",
+      "rayRows": "Two rows were not fully observable."
+    }
+  },
+  "reveal": {
+    "mapping": {
+      "A": "base",
+      "B": "candidate"
+    },
+    "baseSha": "8059318dd9a97b72248f29c545447e79203bde60",
+    "candidateSha": "496b95277eced719c54d81e538cd38a98b0c36ab",
+    "preferredVersion": "base"
+  }
+}
