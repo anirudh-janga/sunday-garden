@@ -16,8 +16,8 @@ const frames = {
   back: { turn: 25, light: 'back' },
   bud: { bloom: 0.12, plant: 1 }, half: { bloom: 0.5, plant: 2 },
   far: { far: true, seed: 41, plant: 1, distance: 3.4, target: 0.42 },
-  bed: { seed: 41, plant: 2, distance: 2.4, target: 0.43, light: 'overcast' },
-  motion: { pitch: 8, distance: 2.08, target: 0.61, steps: 1, windEnvelope: 0 },
+  bed: { seed: 41, plant: 2, distance: 3.2, target: 0.77, centreX: -0.14, light: 'overcast' },
+  motion: { pitch: 8, distance: 3.08, target: 0.77, centreX: -0.12, steps: 1, windEnvelope: 0 },
 };
 const gust = [
   { phase: 'rest', step: 1, wind: 0 },
@@ -27,10 +27,17 @@ const gust = [
   { phase: 'settle', step: 151, wind: 0 },
 ];
 
-async function catalogueFrames(browser) {
+async function catalogueFrames(browser, previous) {
   const result = {};
+  const selected = process.env.SUNFLOWER_PANELS?.split(',');
+  if (selected) assert(selected.every(panel => Object.hasOwn(frames, panel)), 'Unknown SUNFLOWER_PANELS entry');
   for (const [panel, options] of Object.entries(frames)) {
-    const { distance = 1.58, target = 1.11, ...settings } = {
+    if (selected && !selected.includes(panel)) {
+      assert(previous?.[panel], 'Missing preserved panel: ' + panel);
+      result[panel] = previous[panel];
+      continue;
+    }
+    const { distance = 1.58, target = 1.11, centreX = 0.004, ...settings } = {
       id: 'sunflower', seed: 17, light: 'studio', season: 'summer', plant: 0, bloom: 1,
       far: false, turn: 0, pitch: 10, fixedStep: 1 / 60, steps: 48, windEnvelope: 0.55,
       ...options,
@@ -41,13 +48,13 @@ async function catalogueFrames(browser) {
     });
     try {
       const neighbour = ['motion', 'bed'].includes(panel);
-      await page.evaluate(({ distance, target, neighbour }) => {
+      await page.evaluate(({ distance, target, centreX, neighbour }) => {
         const { stage, ENTRIES } = catalogue;
         const home = stage.home.bind(stage);
         stage.home = () => {
           home();
           stage.distance = distance;
-          stage.target.set(0.004, target, 0);
+          stage.target.set(centreX, target, 0);
         };
         if (neighbour) {
           const sunflower = ENTRIES.find(entry => entry.id === 'sunflower');
@@ -66,11 +73,11 @@ async function catalogueFrames(browser) {
             return main;
           };
         }
-      }, { distance, target, neighbour });
+      }, { distance, target, centreX, neighbour });
       const render = await inspectEntry(page, { id: 'sunflower', look: 0, zoom: 1, settings });
       assert(render.visibleFraction >= 0.002, JSON.stringify(render));
       assert.match(render.renderer, /SwiftShader/i);
-      result[panel] = { viewport, distance, target, neighbour, settings, render };
+      result[panel] = { viewport, distance, target, centreX, neighbour, settings, render };
       if (panel === 'motion') {
         for (const [i, current] of gust.entries()) {
           await page.evaluate(({ previous, current }) => {
@@ -141,11 +148,14 @@ async function main() {
   }) : launch());
   try {
     const file = path.join(output, 'frames.json');
-    const report = process.env.SUNFLOWER_GARDEN_ONLY === '1' ? JSON.parse(await readFile(file, 'utf8')) : {
+    const previous = process.env.SUNFLOWER_GARDEN_ONLY === '1' || process.env.SUNFLOWER_PANELS
+      ? JSON.parse(await readFile(file, 'utf8')) : undefined;
+    const report = process.env.SUNFLOWER_GARDEN_ONLY === '1' ? previous : {
       node: process.version, chromium: browser.version(), playwright: require('playwright/package.json').version,
-      deviceScaleFactor: 1, ...await catalogueFrames(browser),
+      deviceScaleFactor: 1, ...await catalogueFrames(browser, previous?.frames),
     };
     await writeFile(file, JSON.stringify(report, null, 2) + '\n');
+    if (process.env.SUNFLOWER_CATALOGUE_ONLY === '1') return;
     report.garden = await gardenFrames(browser);
     await writeFile(file, JSON.stringify(report, null, 2) + '\n');
   } finally {
