@@ -10,7 +10,7 @@
   },
   "checks": {
     "numeric": "pass",
-    "functional": "pending"
+    "functional": "pass"
   },
   "reference": {
     "photo": "reference.jpg"
