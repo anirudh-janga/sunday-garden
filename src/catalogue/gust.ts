@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import type { Stage } from './stage';
+import { uniforms } from '../render/wind';
 
-/** Capture-only landmarks taken from the drawn daisy, in world meters. */
-export function daisyLandmarks(stage: Stage, detach: boolean) {
+/** Capture-only landmarks taken from the drawn flower, in world meters. */
+export function flowerLandmarks(stage: Stage, id: 'daisy' | 'sunflower', detach: boolean) {
   let source: THREE.InstancedMesh | undefined;
   stage.made?.object.traverse(object => {
     if (object instanceof THREE.InstancedMesh && object.count === 1) source = object;
   });
-  if (!source || !(source.material instanceof THREE.MeshLambertMaterial)) throw Error('Expected one planted daisy');
+  if (!source || !(source.material instanceof THREE.MeshLambertMaterial)) throw Error(`Expected one planted ${id}`);
   const { geometry, material, matrixWorld } = source;
   const { position, aInfo, uv } = geometry.attributes;
   if (geometry.index) throw Error('Expected unindexed daisy geometry');
@@ -22,10 +23,14 @@ export function daisyLandmarks(stage: Stage, detach: boolean) {
       position.getZ(a) - position.getZ(b)) < 1e-7;
   const sides = (indices.findIndex(i => i % 6 === 5 && equalPosition(0, i)) + 1) / 6;
   if (![3, 4].includes(sides) || rays < 12 * sides || rays % (6 * sides) || disc <= rays || calyx <= disc) {
-    throw Error('Could not identify daisy stem, disc and calyx');
+    throw Error(`Could not identify ${id} stem and disc`);
   }
   const root = Array.from({ length: sides }, (_, side) => side * 6);
   const tip = root.map(i => rays - 6 * sides + i + 1);
+  const upper = id === 'sunflower' ? root.map(i => rays - 6 * sides + i) : [];
+  // The far sunflower drops the calyx. Its photographed disc is still attached
+  // to the terminal stem ring, so measure their relative separation directly.
+  const join = id === 'sunflower' ? disc : calyx;
   if (detach) {
     // Translate the actual head (rays, disc and sepals) in the screenshot and landmark pass.
     let end = calyx;
@@ -36,7 +41,7 @@ export function daisyLandmarks(stage: Stage, detach: boolean) {
     }
   }
 
-  const landmarks = [...root, ...tip, calyx, disc];
+  const landmarks = [...root, ...tip, join, disc, ...upper];
   const probeGeometry = new THREE.BufferGeometry();
   for (const [name, attr] of Object.entries(geometry.attributes)) {
     if (attr instanceof THREE.InstancedBufferAttribute) {
@@ -104,6 +109,10 @@ export function daisyLandmarks(stage: Stage, detach: boolean) {
       const stemTip = average(points.slice(sides, 2 * sides));
       const calyxBase = points[2 * sides];
       return {
+        ...(upper.length ? {
+          upperStem: average(points.slice(2 * sides + 2)).toArray(),
+          delayedEnvelope: Reflect.get(uniforms, 'uWindDelayedEnvelope')?.value ?? null,
+        } : {}),
         root: average(roots).toArray(),
         rootRing: roots.map(point => point.toArray()),
         stemTip: stemTip.toArray(),

@@ -203,6 +203,8 @@ export interface Stalked {
   c?: string;
   /** Every flower on its own stem from the ground. */
   clump?: boolean;
+  /** Let the terminal neck and bloom follow a slower response to the same breeze. */
+  headWind?: boolean;
 }
 /** Flowers one to a stem or branch. */
 export const stalked = (bloom: Bloom, o: Stalked = {}): Study => (k) => {
@@ -225,8 +227,10 @@ export const stalked = (bloom: Bloom, o: Stalked = {}): Study => (k) => {
     const neck = end.clone().addScaledVector(face, reach * 0.6);
     if (tilt > 1.6) neck.copy(end).add(dir(az).multiplyScalar(reach * 0.9)).add(V(0, -reach * 0.2, 0));
     const pts = [from(0), from(0.35), from(0.7), end, neck];
-    cane(k, k.q < 0.55 ? [pts[0], pts[2], pts[4]] : pts, r0, r0 * 0.62, green);
+    cane(k, k.q < 0.55 ? [pts[0], pts[2], pts[4]] : pts, r0, r0 * 0.62, green, o.headWind);
+    const first = k.m.glow.length;
     bloom(k, new Frame(neck, face), s, young);
+    if (o.headWind) for (let i = first; i < k.m.glow.length; i++) k.m.glow[i] += 2;
   };
   if (!o.clump) flower(k.up(1), k.up, FRONT + (k.rng() - 0.5) * 0.9, 1, 0, r);
   let headY = h;

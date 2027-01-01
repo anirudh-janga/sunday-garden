@@ -21,6 +21,7 @@ export class WindField {
   readonly direction = new THREE.Vector2(Math.cos(BASE_ANGLE), Math.sin(BASE_ANGLE));
   /** 0 = dead calm, ~1 = a proper gust. Changes slowly over time. */
   envelope = 0.6;
+  private delayedEnvelope?: number;
   time = 0;
   readonly texture: THREE.DataTexture;
   private readonly data: Float32Array;
@@ -50,6 +51,12 @@ export class WindField {
     // Layered slow waves: long calm spells, then a gust builds, peaks and fades.
     const breath = 0.5 + 0.28 * Math.sin(t * 0.13) + 0.17 * Math.sin(t * 0.31 + 1.7) + 0.08 * Math.sin(t * 0.71 + 4.1);
     this.envelope = envelope ?? Math.min(1, Math.max(0.12, breath * mood));
+    // One shared, frame-rate-independent response to the actual gust envelope. The heavy
+    // sunflower head uses it along with the existing delayed spatial sample.
+    const response = 1 - Math.exp(-dt / 0.38);
+    const delayed = this.delayedEnvelope ?? this.envelope;
+    this.delayedEnvelope = delayed + (this.envelope - delayed) * response;
+    uniforms.uWindDelayedEnvelope.value = this.delayedEnvelope;
     uniforms.uWindTime.value = t;
     uniforms.uWindEnvelope.value = this.envelope;
     uniforms.uWindOffset.value.copy(this.offset);
@@ -115,6 +122,7 @@ export const uniforms = {
   uWindTex: { value: null as THREE.Texture | null },
   uWindTime: { value: 0 },
   uWindEnvelope: { value: 0.6 },
+  uWindDelayedEnvelope: { value: 0.6 },
   uWindDir: { value: new THREE.Vector2(0.86, 0.5).normalize() },
   uWindOffset: { value: new THREE.Vector2() },
 };
@@ -131,11 +139,15 @@ uniform float uWindEnvelope;
 uniform vec2 uWindDir;
 uniform vec2 uWindOffset;
 
-/** Gust strength at p, as it was \`lag\` seconds ago. */
-float windAt(vec2 p, float lag) {
+/** Strength of the drifting gust patch at p, as it was \`lag\` seconds ago. */
+float windPatch(vec2 p, float lag) {
   vec2 uv = (p - uWindOffset + uWindDir * ${GUST_SPEED.toFixed(2)} * lag) * ${WORLD_SCALE.toFixed(6)};
   float g = smoothstep(0.35, 0.8, texture2D(uWindTex, uv).r);
-  return uWindEnvelope * (0.3 + 0.9 * g);
+  return 0.3 + 0.9 * g;
+}
+
+float windAt(vec2 p, float lag) {
+  return uWindEnvelope * windPatch(p, lag);
 }
 `;
 
@@ -147,10 +159,18 @@ ${windCoreGLSL}
 varying float vWindAmt;
 
 /** Offset for a point h (0..1) of the way up a plant plantHeight tall, rooted at root. */
-vec3 gardenWind(vec3 root, float h, float plantHeight, float turn) {
+#ifdef FLOWER_HEAD_WIND
+uniform float uWindDelayedEnvelope;
+#endif
+vec3 gardenWind(vec3 root, float h, float plantHeight, float turn
+#ifdef FLOWER_HEAD_WIND
+  , float headWind
+#endif
+) {
   float w = windAt(root.xz, 0.0);
   // A little spring: the plant lags behind the gust and settles back softly as it passes.
-  float wLag = windAt(root.xz, 0.9);
+  float lagPatch = windPatch(root.xz, 0.9);
+  float wLag = uWindEnvelope * lagPatch;
   float push = w * 1.1 - wLag * 0.2;
   // A gentle wave rolling through the meadow: each plant leans a moment after its upwind
   // neighbour (wavelength ~7 m, travelling ~2.2 m/s).
@@ -160,7 +180,19 @@ vec3 gardenWind(vec3 root, float h, float plantHeight, float turn) {
   // It sways back at its own pace (turn): a tall tree slowly, a short stem quickly but less far.
   float phase = root.x * 1.7 + root.z * 2.3;
   float flutter = (sin(uWindTime * turn + phase) * 0.65 + sin(uWindTime * turn * 1.56 + phase * 1.9) * 0.35) * 0.05 * sqrt(1.6 / turn) * (0.25 + w);
+  #ifdef FLOWER_HEAD_WIND
+    // Attach the whole bloom to the terminal ring, even when the low petals are below
+    // the stem's height clamp or the plant is using its simpler far geometry.
+    h = headWind > 0.0 ? 1.0 : h;
+  #endif
   float bend = (push * 0.34 + flutter) * h * h * plantHeight;
+  #ifdef FLOWER_HEAD_WIND
+    // Only the terminal stem ring and bloom use this response. Both move by the same
+    // amount, so the existing neck triangles bend into the bloom without a separate draw.
+    float delayedWind = uWindDelayedEnvelope * lagPatch;
+    bend += max(headWind, 0.0) * (0.78 * delayedWind - 0.34 * w) * plantHeight;
+    if (headWind < 0.0) bend = 0.0;
+  #endif
   vWindAmt = w;
   return vec3(uWindDir.x * bend, -abs(bend) * 0.3, uWindDir.y * bend);
 }
@@ -177,12 +209,14 @@ export function addWind(
   heightScale = 1,
   /** How tall these are, metres: the taller, the slower they sway. */
   tall = 0.6,
+  headWind?: string,
 ) {
   // (A uniform, so that plants of every height share one shader.)
   const uSwayTurn = { value: TAU * drawnSway(tall) };
   const plantHeight = `(length(instanceMatrix[1].xyz) * ${heightScale.toFixed(3)})`;
   // Distinct cache key: three.js would otherwise share programs between patched materials.
-  const key = `wind:${heightExpr}:${heightScale}:${extra ? extra.toString().length : 0}:${material.type}`;
+  const key = `wind:${heightExpr}:${heightScale}:${extra ? extra.toString().length : 0}:${material.type}:${headWind ?? ''}`;
+  const bend = `gardenWind(instanceMatrix[3].xyz, ${heightExpr}, ${plantHeight}, uSwayTurn${headWind ? `, ${headWind}` : ''})`;
   material.customProgramCacheKey = () => key;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms, { uSwayTurn });
@@ -192,7 +226,7 @@ export function addWind(
         '#include <project_vertex>',
         /* glsl */ `
         vec4 mvPosition = instanceMatrix * vec4(transformed, 1.0);
-        mvPosition.xyz += gardenWind(instanceMatrix[3].xyz, ${heightExpr}, ${plantHeight}, uSwayTurn);
+        mvPosition.xyz += ${bend};
         mvPosition = modelViewMatrix * mvPosition;
         gl_Position = projectionMatrix * mvPosition;
         `,
@@ -201,7 +235,7 @@ export function addWind(
         '#include <worldpos_vertex>',
         /* glsl */ `
         vec4 worldPosition = instanceMatrix * vec4(transformed, 1.0);
-        worldPosition.xyz += gardenWind(instanceMatrix[3].xyz, ${heightExpr}, ${plantHeight}, uSwayTurn);
+        worldPosition.xyz += ${bend};
         worldPosition = modelMatrix * worldPosition;
         `,
       );

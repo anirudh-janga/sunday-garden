@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Run with the candidate as cwd and an isolated baseline worktree supplied by the caller.
+set -euo pipefail
+baseline=$(realpath "${1:?pass a disposable baseline checkout}")
+output=$(realpath -m "${2:?pass an evidence output directory}")
+mkdir -p "$output"
+
+node tools/check-plan.mjs sunflower-motion > "$output/plan.json"
+node_modules/.bin/esbuild tools/perf/sunflower-motion.test.ts --bundle --platform=node --outfile="$output/motion-tests.cjs"
+node --test "$output/motion-tests.cjs" | tee "$output/motion-tests.txt"
+rm "$output/motion-tests.cjs"
+
+bundle_shapes() {
+  node_modules/.bin/esbuild tools/perf/shapebudget.ts --bundle --platform=node --outfile="$1"
+}
+(cd "$baseline" && bundle_shapes "$output/base-shapes.cjs")
+bundle_shapes "$output/head-shapes.cjs"
+IDS=sunflower,daisy JSON="$output/base-shapes.json" node "$output/base-shapes.cjs"
+IDS=sunflower,daisy BEFORE="$output/base-shapes.json" JSON="$output/head-shapes.json" node "$output/head-shapes.cjs"
+rm "$output/"{base,head}-shapes.cjs
+
+node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4183 --strictPort > "$output/head-preview.log" 2>&1 &
+head_pid=$!
+(cd "$baseline" && exec node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4184 --strictPort) > "$output/base-preview.log" 2>&1 &
+base_pid=$!
+trap 'kill "$head_pid" "$base_pid" 2>/dev/null || true' EXIT
+for port in 4183 4184; do
+  for attempt in {1..30}; do
+    if curl --fail --silent --max-time 2 --output /dev/null "http://127.0.0.1:$port/catalogue.html"; then break; fi
+    sleep 1
+  done
+  curl --fail --silent --max-time 2 --output /dev/null "http://127.0.0.1:$port/catalogue.html"
+done
+
+# Measure both production revisions before adding the identical capture probe to the base.
+for side in base head; do
+  port=4183
+  if [[ "$side" == base ]]; then port=4184; fi
+  IDS=sunflower,daisy PORT=$port JSON="$output/$side-browser.json" node tools/perf/cost.cjs
+done
+node tools/perf/cost-compare.cjs "$output/base-shapes.json" "$output/head-shapes.json" \
+  "$output/base-browser.json" "$output/head-browser.json" "$output/cost.json"
+
+cp src/catalogue/{gust,page}.ts "$baseline/src/catalogue/"
+npm --prefix "$baseline" run build > "$output/base-probe-build.log" 2>&1
+for side in base head; do
+  port=4183
+  comparison=0
+  if [[ "$side" == base ]]; then port=4184; comparison=1; fi
+  for far in 0 1; do
+    zoom=1
+    if [[ "$far" == 1 ]]; then zoom=1.6; fi
+    ID=sunflower FAR=$far ZOOM=$zoom TURN=45 PORT=$port GUST_BASELINE=$comparison \
+      SHOTS="$output/$side-sunflower-$far" node tools/perf/gust.cjs > "$output/$side-sunflower-$far.log"
+  done
+  PORT=$port SHOTS="$output/$side-daisy" node tools/perf/gust.cjs > "$output/$side-daisy.log"
+done
+for pose in rest rise peak release settle; do
+  cmp "$output/base-daisy/daisy-$pose-1.png" "$output/head-daisy/daisy-$pose-1.png"
+done
+node --input-type=commonjs - "$output" <<'JS'
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const root = process.argv[2];
+const phases = path => JSON.parse(readFileSync(`${root}/${path}/settings.json`, 'utf8')).samples[0];
+assert.deepEqual(phases('head-daisy'), phases('base-daisy'), 'Daisy landmarks changed');
+for (const far of [0, 1]) {
+  const base = phases(`base-sunflower-${far}`);
+  const head = phases(`head-sunflower-${far}`);
+  assert.deepEqual(head.map(pose => pose.upperStem), base.map(pose => pose.upperStem), 'Upper stem motion changed');
+  assert(head[3].neckTravel > base[3].neckTravel + 0.008, 'Delayed response adds no follow-through');
+}
+console.log('Unchanged daisy pixels and landmarks. Sunflower upper stem unchanged, with added neck follow-through.');
+JS

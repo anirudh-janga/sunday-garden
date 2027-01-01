@@ -1,4 +1,4 @@
-"""Write a labeled 5-up daisy gust sheet from capture PNGs and their measured settings."""
+"""Write a labeled 5-up flower gust sheet from capture PNGs and their measured settings."""
 import json
 from pathlib import Path
 import sys
@@ -22,12 +22,12 @@ def font(name, size):
 
 title_font = font("DejaVuSans-Bold.ttf", 22)
 label_font = font("DejaVuSans.ttf", 18)
-draw.text((gap, 11), f"Daisy gust  /  Seed {settings['seed']}  /  {settings['light']}  /  SwiftShader",
+draw.text((gap, 11), f"{settings['id'].title()} gust  /  {'Far' if settings['far'] else 'Near'}  /  Seed {settings['seed']}  /  {settings['light']}  /  SwiftShader",
           fill="#2b2723", font=title_font)
 for i, sample in enumerate(samples):
     x = gap + i * (panel_width + gap)
     phase = sample["phase"]
-    with Image.open(folder / f"daisy-{phase}-1.png") as frame:
+    with Image.open(folder / f"{settings['id']}-{phase}-1.png") as frame:
         sheet.paste(frame.convert("RGB"), (x + (panel_width - width) // 2, header))
     y = header + height + 10
     draw.text((x, y), f"{phase.title()}  {sample['seconds']:.3f} s  /  Wind {sample['wind']:.2f}",
