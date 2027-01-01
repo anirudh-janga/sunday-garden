@@ -133,8 +133,8 @@ const bush = (bloom: Bloom, o: Bush): Study => (k) => {
 interface Rose { size: number; rows: [number, number, number, number, number, ('round' | 'notch' | 'point')?][]; tea?: boolean; heart?: number; st?: [string, number]; sepal?: number; edge?: [number, number]; roll?: number }
 // Blender study sections: reach, height, half-width and side curl, in head-size units.
 const TEA_GUARD = [
-  [0, 0, .12, 0], [.28, .24, .31, .046], [.54, .32, .48, .015],
-  [.73, .26, .42, -.095], [.86, .16, 0, 0],
+  [0, 0, .12, 0], [.30, .23, .34, .04], [.59, .32, .49, -.015],
+  [.87, .10, .31, -.045],
 ] as const;
 
 function teaGuardPetals(k: Kit, F: Frame, z: number) {
@@ -157,16 +157,15 @@ function teaGuardPetals(k: Kit, F: Frame, z: number) {
       const rim = across * across;
       const wrinkle = Math.sin(phase + across * 1.6) * .05 * half * t;
       return hinge.clone()
-        .addScaledVector(radial, (r * length - .12 * half * rim) * z)
+        .addScaledVector(radial, (r * length - lerp(.12, .52, t * t) * half * rim) * z)
         .addScaledVector(lateral, (across * half * width + .055 * t * t) * z)
         .addScaledVector(F.y, (y + r * lean + r * r * roll + (curl + wrinkle) * rim) * z);
     };
     const point = (row: number, across: number): Point => {
       const previous = Math.max(0, row - 1);
       const next = Math.min(TEA_GUARD.length - 1, row + 1);
-      const crossRow = Math.min(row, TEA_GUARD.length - 2);
       const along = place(next, across).sub(place(previous, across));
-      const cross = place(crossRow, across + .01).sub(place(crossRow, across - .01));
+      const cross = place(row, across + .01).sub(place(row, across - .01));
       const t = row / (TEA_GUARD.length - 1);
       return { p: place(row, across), n: along.cross(cross).normalize(),
         uv: petalUV(false, t, across), c: [lerp(.68, 1.04, t), .45 * t] };
@@ -180,10 +179,15 @@ function teaGuardPetals(k: Kit, F: Frame, z: number) {
         tri(k, a, d, b, pivot);
       }
     }
-    const rim = body[body.length - 1];
-    const tip = point(TEA_GUARD.length - 1, 0);
-    tri(k, rim[0], tip, rim[1], pivot);
-    tri(k, rim[1], tip, rim[2], pivot);
+    // Spend the same fourteen triangles on a curved lip instead of a single pointed tip.
+    const [left, middle, right] = body[body.length - 1];
+    const [a, b, c, d, e] = [-1, -.5, 0, .5, 1].map(w => point(TEA_GUARD.length - 1, w));
+    tri(k, left, a, b, pivot);
+    tri(k, left, b, middle, pivot);
+    tri(k, middle, b, c, pivot);
+    tri(k, middle, c, d, pivot);
+    tri(k, middle, d, right, pivot);
+    tri(k, right, d, e, pivot);
   }
 }
 
@@ -205,9 +209,9 @@ const rose = (o: Rose): Bloom => (k, F, s, young) => {
     for (let i = 0; i < n; i++) {
       if (tea) {
         const t = i / (n - 1);
-        petal(k, F, .55 + i * 1.84, { len: z * lerp(.68, .96, t), wid: z * lerp(.52, .30, t),
-          a0: lerp(.55, .27, t), a1: lerp(-.28, -.46, t), r: z * lerp(.18, .04, t), y: z * lerp(.015, .08, t),
-          twist: .38, tip: 'round', plain: true, cup: .48, base: .43, shade: [.52, .98], edge: [0, .25] });
+        petal(k, F, .55 + i * GOLD, { len: z * lerp(.69, .92, t), wid: z * lerp(.56, .43, t),
+          a0: lerp(.58, .24, t), a1: lerp(-.12, -.36, t), r: z * lerp(.17, .04, t), y: z * lerp(.015, .08, t),
+          twist: .17, tip: 'round', plain: true, cup: .63, base: .52, shade: [.57, .98], edge: [0, .25] });
       } else {
         petal(k, F, i * GOLD, { len: o.heart * z * (0.78 + 0.05 * i), wid: 0.46 * z, a0: 0.42 - i * 0.05, a1: -0.3, tip: 'round', plain: true, cup: 0.7, base: 0.6, r: 0.02 * z * i, shade: [0.45, 0.92], edge: [0, 0.3] });
       }
