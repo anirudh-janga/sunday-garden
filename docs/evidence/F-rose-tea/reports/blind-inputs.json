@@ -10,145 +10,384 @@
   },
   "packets": [
     {
+      "schemaVersion": 1,
       "packetNumber": 1,
+      "subject": "Hybrid tea rose. Reference photograph by 余世文, CC0.",
+      "axes": {
+        "fidelity": "required",
+        "silhouetteScale": "required",
+        "materialsLight": "required",
+        "motionAttachment": "required",
+        "playReadability": "required"
+      },
+      "panels": {
+        "A": {
+          "back": "204963a6a5c255ac11ed129bce25262fb9873dc679934c93226307cbe06b7ef9",
+          "bed": "9d215faba52cfb679df700c1628143c51370547f0e635a1bc65472204b8e698f",
+          "bud": "8b1b1dab8bc20d1a6781735dfc83cdb31a6741da7e47034508aaae9a810ceadf",
+          "build": "ebce0a28dd0b3d742c8f61352fdcaed084638d465f6f7c50310441bf83130dfe",
+          "door": "f00986ac69ccac6c712c991e8f934057bd7ae9be34d1b17c38fec21c2dbb782c",
+          "far": "d602109d4fab38f697ffa7aa3bf7ae8dabd164288c2b661c9d44d6efc4cd2718",
+          "front": "7dc41ea733777708f1e9c23fdd8f0b4adc1e8aea5ae22ba532d8c615abc3dcc7",
+          "half": "b39be404600df841962185d0a4962bd30c1463cd0da5959d1cb3574f3aba9f2c",
+          "peak": "4c98ecd2bc7db9a5961c929714a7538c94ae1259482e7d0ee2eb2cbd9024bc72",
+          "quarter": "c2e3e1d163e5ed5a1e158a652de5b0c7f6e1824c1813a24b0cee7eca323f0b11",
+          "release": "2e97d199d3881b66f033fd1c09ef83b5441e4f997111d096531d381dd49b8de5",
+          "rest": "2513420a3b91ce40792ea5bb480a7c99abf2488b6b067c8ccf4901429430e4c2",
+          "rise": "b366e27aa2514f825bbb84681c3c7fa2348c5bfadb260d7a5996d77dbaf6b15f",
+          "settle": "10fe30ce2cd7c35e45462fb3d07cc63bcc48e5d5f7639935d4dcb1870767d2c2",
+          "side": "1d2b7ab10e5503bd41942ca61dd16e4bfb525a04164302a6624e2beb94e3860c",
+          "under": "266a72be772b24b20c069ef20152080d45af2eaa26b14b8d41370cb83129fcf2"
+        },
+        "B": {
+          "back": "7b7257d2c7c3e77e0c5441051b41b7f5067960bc44b3f3abacbe701ec7a88d59",
+          "bed": "e826fb19fb6936ceba078ff17a4f4ee3a2013e9c5a41019cc92f885a64d9e9c7",
+          "bud": "258b23905ad90fa2c8a5853164ab14bbe3a7434190466e4a7062b18f2c03cf11",
+          "build": "cc86abe4190e73d6da9f6f6ddc72f81a7e46614890a27174146ac46dd1271e6b",
+          "door": "8b2832c511f692313366dbf57be61b0e06f95c848f8649fe32447457b7bac080",
+          "far": "d602109d4fab38f697ffa7aa3bf7ae8dabd164288c2b661c9d44d6efc4cd2718",
+          "front": "ec8e5447bb087ce75bc500ec85266ac8bc34058d4acf9802d62696bbe2e4282a",
+          "half": "0c79e8901358ed395c9312c8623efd3bd4f4c0aff9e5e3f19ad16182b8470c75",
+          "peak": "802f3d648672203a1d1d927cab0ed68acd7996f4e4750ba74937c9cf3802ca6b",
+          "quarter": "df4e31a89db64a3c2e4a861d71383f389ca9876ce6776eae87f27f4d0dac1570",
+          "release": "97f90b250e27a7463fb165cee23b1f21c8e8ccc35e528cc95baa3fc40a231ac7",
+          "rest": "8e479ff77ae8ad52026185774cbd311aa607281562f3ed918fe8e55e95ec5e87",
+          "rise": "5f7a104f9ff3e906782d2ab1236832ccf66d089e49516e71ca0a7421d2ac5124",
+          "settle": "e1b8e9ae788554ebec64d85091adda9cde001240b32c7f9465605e266a3c3531",
+          "side": "3891cc34403da1952e19c88eb220279e7e8c290c6b46db1508ac604c1a883186",
+          "under": "1ce57d44be867a80fb98b6f74d343cb7a6dd7ac342b660b7857e5ba8fc1889c5"
+        },
+        "reference": {
+          "photo": "82c9e8f59996fc2088bbf3cc91654bd5046431aa263e63e8fb4025fa4709587f"
+        }
+      },
       "inputDigest": "d81a12209949179fb2fb0a5d1800e0bee5fac597c9feb392050a33df080d1514"
     },
     {
+      "schemaVersion": 1,
       "packetNumber": 2,
+      "subject": "Hybrid tea rose. Reference photograph by 余世文, CC0.",
+      "axes": {
+        "fidelity": "required",
+        "silhouetteScale": "required",
+        "materialsLight": "required",
+        "motionAttachment": "required",
+        "playReadability": "required"
+      },
+      "panels": {
+        "A": {
+          "back": "7b7257d2c7c3e77e0c5441051b41b7f5067960bc44b3f3abacbe701ec7a88d59",
+          "bed": "e826fb19fb6936ceba078ff17a4f4ee3a2013e9c5a41019cc92f885a64d9e9c7",
+          "bud": "258b23905ad90fa2c8a5853164ab14bbe3a7434190466e4a7062b18f2c03cf11",
+          "build": "cc86abe4190e73d6da9f6f6ddc72f81a7e46614890a27174146ac46dd1271e6b",
+          "door": "8b2832c511f692313366dbf57be61b0e06f95c848f8649fe32447457b7bac080",
+          "far": "d602109d4fab38f697ffa7aa3bf7ae8dabd164288c2b661c9d44d6efc4cd2718",
+          "front": "ec8e5447bb087ce75bc500ec85266ac8bc34058d4acf9802d62696bbe2e4282a",
+          "half": "0c79e8901358ed395c9312c8623efd3bd4f4c0aff9e5e3f19ad16182b8470c75",
+          "peak": "802f3d648672203a1d1d927cab0ed68acd7996f4e4750ba74937c9cf3802ca6b",
+          "quarter": "df4e31a89db64a3c2e4a861d71383f389ca9876ce6776eae87f27f4d0dac1570",
+          "release": "97f90b250e27a7463fb165cee23b1f21c8e8ccc35e528cc95baa3fc40a231ac7",
+          "rest": "8e479ff77ae8ad52026185774cbd311aa607281562f3ed918fe8e55e95ec5e87",
+          "rise": "5f7a104f9ff3e906782d2ab1236832ccf66d089e49516e71ca0a7421d2ac5124",
+          "settle": "e1b8e9ae788554ebec64d85091adda9cde001240b32c7f9465605e266a3c3531",
+          "side": "3891cc34403da1952e19c88eb220279e7e8c290c6b46db1508ac604c1a883186",
+          "under": "1ce57d44be867a80fb98b6f74d343cb7a6dd7ac342b660b7857e5ba8fc1889c5"
+        },
+        "B": {
+          "back": "204963a6a5c255ac11ed129bce25262fb9873dc679934c93226307cbe06b7ef9",
+          "bed": "9d215faba52cfb679df700c1628143c51370547f0e635a1bc65472204b8e698f",
+          "bud": "8b1b1dab8bc20d1a6781735dfc83cdb31a6741da7e47034508aaae9a810ceadf",
+          "build": "ebce0a28dd0b3d742c8f61352fdcaed084638d465f6f7c50310441bf83130dfe",
+          "door": "f00986ac69ccac6c712c991e8f934057bd7ae9be34d1b17c38fec21c2dbb782c",
+          "far": "d602109d4fab38f697ffa7aa3bf7ae8dabd164288c2b661c9d44d6efc4cd2718",
+          "front": "7dc41ea733777708f1e9c23fdd8f0b4adc1e8aea5ae22ba532d8c615abc3dcc7",
+          "half": "b39be404600df841962185d0a4962bd30c1463cd0da5959d1cb3574f3aba9f2c",
+          "peak": "4c98ecd2bc7db9a5961c929714a7538c94ae1259482e7d0ee2eb2cbd9024bc72",
+          "quarter": "c2e3e1d163e5ed5a1e158a652de5b0c7f6e1824c1813a24b0cee7eca323f0b11",
+          "release": "2e97d199d3881b66f033fd1c09ef83b5441e4f997111d096531d381dd49b8de5",
+          "rest": "2513420a3b91ce40792ea5bb480a7c99abf2488b6b067c8ccf4901429430e4c2",
+          "rise": "b366e27aa2514f825bbb84681c3c7fa2348c5bfadb260d7a5996d77dbaf6b15f",
+          "settle": "10fe30ce2cd7c35e45462fb3d07cc63bcc48e5d5f7639935d4dcb1870767d2c2",
+          "side": "1d2b7ab10e5503bd41942ca61dd16e4bfb525a04164302a6624e2beb94e3860c",
+          "under": "266a72be772b24b20c069ef20152080d45af2eaa26b14b8d41370cb83129fcf2"
+        },
+        "reference": {
+          "photo": "82c9e8f59996fc2088bbf3cc91654bd5046431aa263e63e8fb4025fa4709587f"
+        }
+      },
       "inputDigest": "1e8e07e30d6795bb0e7520fd128677f5e66bd461b0ae421c41b0c14868455d73"
     }
   ],
   "inputs": [
     {
       "path": "base/front.png",
-      "gitBlob": "42ce1c62dad3027309a8e7248f0c3ebd041e2ee9"
+      "gitBlob": "42ce1c62dad3027309a8e7248f0c3ebd041e2ee9",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/front.png",
+      "sha256": "ec8e5447bb087ce75bc500ec85266ac8bc34058d4acf9802d62696bbe2e4282a"
     },
     {
       "path": "base/side.png",
-      "gitBlob": "1a7223610d1de73d23438443657fb87a4a2f7221"
+      "gitBlob": "1a7223610d1de73d23438443657fb87a4a2f7221",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/side.png",
+      "sha256": "3891cc34403da1952e19c88eb220279e7e8c290c6b46db1508ac604c1a883186"
     },
     {
       "path": "base/quarter.png",
-      "gitBlob": "a716a135e5299f12c8b4cbe34e87aa1cbb3fccd5"
+      "gitBlob": "a716a135e5299f12c8b4cbe34e87aa1cbb3fccd5",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/quarter.png",
+      "sha256": "df4e31a89db64a3c2e4a861d71383f389ca9876ce6776eae87f27f4d0dac1570"
     },
     {
       "path": "base/back.png",
-      "gitBlob": "5096e989a64b1e6b384c657f99b436fb886deee5"
+      "gitBlob": "5096e989a64b1e6b384c657f99b436fb886deee5",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/back.png",
+      "sha256": "7b7257d2c7c3e77e0c5441051b41b7f5067960bc44b3f3abacbe701ec7a88d59"
     },
     {
       "path": "base/under.png",
-      "gitBlob": "f0303a5dff22f0c74ae6c9ca191aa58637ff91bc"
+      "gitBlob": "f0303a5dff22f0c74ae6c9ca191aa58637ff91bc",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/under.png",
+      "sha256": "1ce57d44be867a80fb98b6f74d343cb7a6dd7ac342b660b7857e5ba8fc1889c5"
     },
     {
       "path": "base/bud.png",
-      "gitBlob": "f14ef3a9a6eef5d9d434eedb69f28b7471b4541c"
+      "gitBlob": "f14ef3a9a6eef5d9d434eedb69f28b7471b4541c",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/bud.png",
+      "sha256": "258b23905ad90fa2c8a5853164ab14bbe3a7434190466e4a7062b18f2c03cf11"
     },
     {
       "path": "base/half.png",
-      "gitBlob": "99e217f0059a8619e69c3211cd407251d6ba1154"
+      "gitBlob": "99e217f0059a8619e69c3211cd407251d6ba1154",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/half.png",
+      "sha256": "0c79e8901358ed395c9312c8623efd3bd4f4c0aff9e5e3f19ad16182b8470c75"
     },
     {
       "path": "base/far.png",
-      "gitBlob": "2cb330e566a5362045f739eed1763e204b52517f"
+      "gitBlob": "2cb330e566a5362045f739eed1763e204b52517f",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/far.png",
+      "sha256": "d602109d4fab38f697ffa7aa3bf7ae8dabd164288c2b661c9d44d6efc4cd2718"
     },
     {
       "path": "base/bed.png",
-      "gitBlob": "dfd9c5c22b6a62acf9ee309a93ba0cd8967008d1"
+      "gitBlob": "dfd9c5c22b6a62acf9ee309a93ba0cd8967008d1",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/bed.png",
+      "sha256": "e826fb19fb6936ceba078ff17a4f4ee3a2013e9c5a41019cc92f885a64d9e9c7"
     },
     {
       "path": "base/rest.png",
-      "gitBlob": "8955cdffe7702c667ad88d44fb93b63f21230283"
+      "gitBlob": "8955cdffe7702c667ad88d44fb93b63f21230283",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/rest.png",
+      "sha256": "8e479ff77ae8ad52026185774cbd311aa607281562f3ed918fe8e55e95ec5e87"
     },
     {
       "path": "base/rise.png",
-      "gitBlob": "d5385c8ef6b2523daf1dd2fe71eb5fcffb6e7af3"
+      "gitBlob": "d5385c8ef6b2523daf1dd2fe71eb5fcffb6e7af3",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/rise.png",
+      "sha256": "5f7a104f9ff3e906782d2ab1236832ccf66d089e49516e71ca0a7421d2ac5124"
     },
     {
       "path": "base/peak.png",
-      "gitBlob": "bb7e2712615d90f516bf62bb13f67360ac32ed8c"
+      "gitBlob": "bb7e2712615d90f516bf62bb13f67360ac32ed8c",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/peak.png",
+      "sha256": "802f3d648672203a1d1d927cab0ed68acd7996f4e4750ba74937c9cf3802ca6b"
     },
     {
       "path": "base/release.png",
-      "gitBlob": "9ce0b61ffbfc8741af3356914e1e3b9aee6448de"
+      "gitBlob": "9ce0b61ffbfc8741af3356914e1e3b9aee6448de",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/release.png",
+      "sha256": "97f90b250e27a7463fb165cee23b1f21c8e8ccc35e528cc95baa3fc40a231ac7"
     },
     {
       "path": "base/settle.png",
-      "gitBlob": "038bb5b6a0cdc009180325c3116b339aee53b16f"
+      "gitBlob": "038bb5b6a0cdc009180325c3116b339aee53b16f",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/settle.png",
+      "sha256": "e1b8e9ae788554ebec64d85091adda9cde001240b32c7f9465605e266a3c3531"
     },
     {
       "path": "base/door.png",
-      "gitBlob": "8931b83298b71bd2129dd5eb371c703e693546ca"
+      "gitBlob": "8931b83298b71bd2129dd5eb371c703e693546ca",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/door.png",
+      "sha256": "8b2832c511f692313366dbf57be61b0e06f95c848f8649fe32447457b7bac080"
     },
     {
       "path": "base/build.png",
-      "gitBlob": "fa05db000da109d2b00d0aa7914e5e75410f59ce"
+      "gitBlob": "fa05db000da109d2b00d0aa7914e5e75410f59ce",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/base/build.png",
+      "sha256": "cc86abe4190e73d6da9f6f6ddc72f81a7e46614890a27174146ac46dd1271e6b"
     },
     {
       "path": "candidate/front.png",
-      "gitBlob": "a8f4cdf33de8fda1b37122678fe813d012cfaed0"
+      "gitBlob": "a8f4cdf33de8fda1b37122678fe813d012cfaed0",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/front.png",
+      "sha256": "7dc41ea733777708f1e9c23fdd8f0b4adc1e8aea5ae22ba532d8c615abc3dcc7"
     },
     {
       "path": "candidate/side.png",
-      "gitBlob": "04bccd4bb1a87e29d45120622932977d35e0e23e"
+      "gitBlob": "04bccd4bb1a87e29d45120622932977d35e0e23e",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/side.png",
+      "sha256": "1d2b7ab10e5503bd41942ca61dd16e4bfb525a04164302a6624e2beb94e3860c"
     },
     {
       "path": "candidate/quarter.png",
-      "gitBlob": "14d1b958b4140eac1c9704d5102604b0cddf5ebb"
+      "gitBlob": "14d1b958b4140eac1c9704d5102604b0cddf5ebb",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/quarter.png",
+      "sha256": "c2e3e1d163e5ed5a1e158a652de5b0c7f6e1824c1813a24b0cee7eca323f0b11"
     },
     {
       "path": "candidate/back.png",
-      "gitBlob": "c7819736b835a4294b1a98a06f096549a30fa0a2"
+      "gitBlob": "c7819736b835a4294b1a98a06f096549a30fa0a2",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/back.png",
+      "sha256": "204963a6a5c255ac11ed129bce25262fb9873dc679934c93226307cbe06b7ef9"
     },
     {
       "path": "candidate/under.png",
-      "gitBlob": "4d1d8300aa4d4e84c5f3e7c02af8d75dee1ed4b3"
+      "gitBlob": "4d1d8300aa4d4e84c5f3e7c02af8d75dee1ed4b3",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/under.png",
+      "sha256": "266a72be772b24b20c069ef20152080d45af2eaa26b14b8d41370cb83129fcf2"
     },
     {
       "path": "candidate/bud.png",
-      "gitBlob": "d1007d9554e3526fc1f987adb9fd6ed4aa584041"
+      "gitBlob": "d1007d9554e3526fc1f987adb9fd6ed4aa584041",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/bud.png",
+      "sha256": "8b1b1dab8bc20d1a6781735dfc83cdb31a6741da7e47034508aaae9a810ceadf"
     },
     {
       "path": "candidate/half.png",
-      "gitBlob": "524b7046137e7029694da3fb0a84d7f3e90927a0"
+      "gitBlob": "524b7046137e7029694da3fb0a84d7f3e90927a0",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/half.png",
+      "sha256": "b39be404600df841962185d0a4962bd30c1463cd0da5959d1cb3574f3aba9f2c"
     },
     {
       "path": "candidate/far.png",
-      "gitBlob": "2cb330e566a5362045f739eed1763e204b52517f"
+      "gitBlob": "2cb330e566a5362045f739eed1763e204b52517f",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/far.png",
+      "sha256": "d602109d4fab38f697ffa7aa3bf7ae8dabd164288c2b661c9d44d6efc4cd2718"
     },
     {
       "path": "candidate/bed.png",
-      "gitBlob": "ae01a50a89fa7f52e1806eb2cccab1667fcf29b3"
+      "gitBlob": "ae01a50a89fa7f52e1806eb2cccab1667fcf29b3",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/bed.png",
+      "sha256": "9d215faba52cfb679df700c1628143c51370547f0e635a1bc65472204b8e698f"
     },
     {
       "path": "candidate/rest.png",
-      "gitBlob": "4a9b172e73b85e3733e27174750dcb94f4a769f3"
+      "gitBlob": "4a9b172e73b85e3733e27174750dcb94f4a769f3",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/rest.png",
+      "sha256": "2513420a3b91ce40792ea5bb480a7c99abf2488b6b067c8ccf4901429430e4c2"
     },
     {
       "path": "candidate/rise.png",
-      "gitBlob": "7be1b380f1b77585c8a2ffecb300c59eaecf258c"
+      "gitBlob": "7be1b380f1b77585c8a2ffecb300c59eaecf258c",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/rise.png",
+      "sha256": "b366e27aa2514f825bbb84681c3c7fa2348c5bfadb260d7a5996d77dbaf6b15f"
     },
     {
       "path": "candidate/peak.png",
-      "gitBlob": "7510edee0a49f0e8018ce012b043fe87e51c28ae"
+      "gitBlob": "7510edee0a49f0e8018ce012b043fe87e51c28ae",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/peak.png",
+      "sha256": "4c98ecd2bc7db9a5961c929714a7538c94ae1259482e7d0ee2eb2cbd9024bc72"
     },
     {
       "path": "candidate/release.png",
-      "gitBlob": "80f159391b2390348e650fad37aa3a98747a5415"
+      "gitBlob": "80f159391b2390348e650fad37aa3a98747a5415",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/release.png",
+      "sha256": "2e97d199d3881b66f033fd1c09ef83b5441e4f997111d096531d381dd49b8de5"
     },
     {
       "path": "candidate/settle.png",
-      "gitBlob": "21b8f0f03ffc0049f82e9f2ec98bfff730f6a7a8"
+      "gitBlob": "21b8f0f03ffc0049f82e9f2ec98bfff730f6a7a8",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/settle.png",
+      "sha256": "10fe30ce2cd7c35e45462fb3d07cc63bcc48e5d5f7639935d4dcb1870767d2c2"
     },
     {
       "path": "candidate/door.png",
-      "gitBlob": "2de2d67ad5de889d20ab143b4ea774a9dc7bcbe3"
+      "gitBlob": "2de2d67ad5de889d20ab143b4ea774a9dc7bcbe3",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/door.png",
+      "sha256": "f00986ac69ccac6c712c991e8f934057bd7ae9be34d1b17c38fec21c2dbb782c"
     },
     {
       "path": "candidate/build.png",
-      "gitBlob": "e168b420aa9b83fa23da7c417d72946647e3725c"
+      "gitBlob": "e168b420aa9b83fa23da7c417d72946647e3725c",
+      "url": "https://github.com/anirudh-janga/sunday-garden/blob/12bbfb74a985f2e12a613ac9441265cc9897f6ea/docs/evidence/F-rose-tea/candidate/build.png",
+      "sha256": "ebce0a28dd0b3d742c8f61352fdcaed084638d465f6f7c50310441bf83130dfe"
     }
   ],
   "farSha256": "d602109d4fab38f697ffa7aa3bf7ae8dabd164288c2b661c9d44d6efc4cd2718",
   "status": "pending",
-  "notes": "Both swapped packets were generated and verified locally with tools/perf/evidence.mjs. The packet directories were unavailable after the workspace disconnected. Regenerate them from the archived inputs and verify the recorded digests. Image verdicts, model versions and mapping reveal are pending."
+  "notes": "The two swapped packets were regenerated from the pinned image inputs. All 32 archived Git blob hashes, the credited CC0 reference SHA-256, and both archived packet digests matched. Pass only the label-neutral packet images and plan vision prompt to each fresh reviewer. Keep this manifest and the origin URLs out of reviewer contexts until both verdicts are recorded.",
+  "manifest": {
+    "id": "F-rose-tea",
+    "subject": "Hybrid tea rose. Reference photograph by 余世文, CC0.",
+    "axes": {
+      "fidelity": "required",
+      "silhouetteScale": "required",
+      "materialsLight": "required",
+      "motionAttachment": "required",
+      "playReadability": "required"
+    },
+    "checks": {
+      "numeric": "pass",
+      "functional": "pass"
+    },
+    "reference": {
+      "photo": "reference.jpg"
+    },
+    "base": {
+      "sha": "8059318dd9a97b72248f29c545447e79203bde60",
+      "panels": {
+        "front": "base/front.png",
+        "side": "base/side.png",
+        "quarter": "base/quarter.png",
+        "back": "base/back.png",
+        "under": "base/under.png",
+        "bud": "base/bud.png",
+        "half": "base/half.png",
+        "far": "base/far.png",
+        "bed": "base/bed.png",
+        "rest": "base/rest.png",
+        "rise": "base/rise.png",
+        "peak": "base/peak.png",
+        "release": "base/release.png",
+        "settle": "base/settle.png",
+        "door": "base/door.png",
+        "build": "base/build.png"
+      }
+    },
+    "candidate": {
+      "sha": "faf3ecf4a89980638277ad7c8b8da66727dcc393",
+      "panels": {
+        "front": "candidate/front.png",
+        "side": "candidate/side.png",
+        "quarter": "candidate/quarter.png",
+        "back": "candidate/back.png",
+        "under": "candidate/under.png",
+        "bud": "candidate/bud.png",
+        "half": "candidate/half.png",
+        "far": "candidate/far.png",
+        "bed": "candidate/bed.png",
+        "rest": "candidate/rest.png",
+        "rise": "candidate/rise.png",
+        "peak": "candidate/peak.png",
+        "release": "candidate/release.png",
+        "settle": "candidate/settle.png",
+        "door": "candidate/door.png",
+        "build": "candidate/build.png"
+      }
+    }
+  },
+  "captureCommit": "12bbfb74a985f2e12a613ac9441265cc9897f6ea",
+  "reviews": {
+    "status": "pending",
+    "completed": 0,
+    "required": 2,
+    "reason": "No separate fresh image-capable review contexts were available in this run.",
+    "mappingReveal": "Pending two recorded verdicts."
+  },
+  "functionalEvidence": {
+    "result": "pass",
+    "log": "portrait-walk.txt",
+    "implementation": "faf3ecf4a89980638277ad7c8b8da66727dcc393",
+    "finishedAt": "2026-12-31T20:13:37-08:00",
+    "exitCode": 0
+  }
 }
