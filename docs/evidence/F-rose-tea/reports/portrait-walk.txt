@@ -1,0 +1,26 @@
+F-rose-tea portrait walk/build rerun
+Started: 2026-12-31T20:09:12-08:00
+Implementation: faf3ecf4a89980638277ad7c8b8da66727dcc393
+Base used by paired captures: 8059318dd9a97b72248f29c545447e79203bde60
+(node:35) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Node: v22.24.0; Playwright: 1.62.1
+Google Chrome for Testing 151.0.7922.34
+ANGLE SwiftShader software renderer; Playwright iPhone 14 profile, 390 × 664, DPR 1
+Preview: node node_modules/vite/bin/vite.js preview --host localhost --port 4175 --strictPort
+Command: PORT=4175 node tools/perf/walktest.cjs
+(node:44) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   starts on foot at the house {"sim":0.01669999999999982,"x":-0.43787202246498547,"z":-13.799246738943026,"yaw":2.961592653589793,"y":1.460441027020783,"fov":66,"walking":true,"transition":1,"house":false,"speed":0,"push":0,"spin":0,"taps":0,"tapTarget":null,"collision":null}
+ok   the pad walks ahead {"metres":0.4789389004937377,"outcome":"complete","wallMs":3103,"simSeconds":0.383,"state":{"sim":0.40010000000000123,"x":-0.5236162495174125,"z":-13.328045722461384,"yaw":2.961592653589793,"y":1.4531272049634518,"fov":66,"walking":true,"transition":1,"house":false,"speed":1.7095843784105913,"push":1,"spin":0,"taps":0,"tapTarget":null,"collision":null}}
+ok   dragging right turns the view left {"radians":0.7009241215703907,"outcome":"complete","wallMs":39568,"simSeconds":1.167,"state":{"sim":1.566800000000001,"x":-0.567875309678669,"z":-13.084823352239834,"yaw":3.6625167751601837,"y":1.43479119926891,"fov":66,"walking":true,"transition":1,"house":false,"speed":0.0015586274066104085,"push":0,"spin":0.0007978635666318443,"taps":0,"tapTarget":null,"collision":null}}
+ok   a tap strolls there {"metres":0.4516899228332069,"outcome":"complete","wallMs":10786,"simSeconds":0.367,"state":{"sim":1.9335000000000129,"x":-0.3431838875896704,"z":-12.692984672131946,"yaw":3.6625167751601837,"y":1.4241549223530654,"fov":66,"walking":true,"transition":1,"house":false,"speed":1.689648060711867,"push":0,"spin":0,"taps":1,"tapTarget":{"x":1.6152744223160593,"z":-9.280031652167184},"collision":null}}
+ok   a path is laid from where you stand {"strokes":1,"yawChange":0}
+ok   the sky takes no stroke {"strokes":1}
+ok   the house stops you {"metres":1.2179943463432998,"outcome":"complete","wallMs":21190,"simSeconds":0.933,"state":{"sim":2.9336000000000304,"x":0.27983610143969867,"z":-13.8179943463433,"yaw":0,"y":1.4617706071262757,"fov":66,"walking":true,"transition":1,"house":false,"speed":1.8929768687531074,"push":1,"spin":0,"taps":1,"tapTarget":{"x":1.6152744223160593,"z":-9.280031652167184},"collision":{"blocked":4,"entered":false}}}
+ok   the button goes above {"outcome":"complete","wallMs":40130,"simSeconds":1.633,"state":{"sim":4.566700000000047,"x":0.2637457087750982,"z":-13.821987065412175,"yaw":0,"y":113.33489252935806,"fov":30.00000000085312,"walking":false,"transition":1,"house":false,"speed":0,"push":0,"spin":0,"taps":1,"tapTarget":{"x":1.6152744223160593,"z":-9.280031652167184},"collision":{"blocked":7,"entered":false}}}
+ok   and back down to where you stood {"metres":0,"outcome":"complete","wallMs":44311,"simSeconds":1.6,"state":{"sim":6.166700000000041,"x":0.2637457087750982,"z":-13.821987065412175,"yaw":0,"y":1.4542131027233154,"fov":66.00000000000006,"walking":true,"transition":1,"house":false,"speed":0,"push":0,"spin":0,"taps":1,"tapTarget":{"x":1.6152744223160593,"z":-9.280031652167184},"collision":{"blocked":7,"entered":false}}}
+ok   admiring drifts above and comes back {"above":{"outcome":"complete","wallMs":31357,"simSeconds":1.6,"state":{"sim":7.76689999999996,"x":0.2637457087750982,"z":-13.821987065412175,"yaw":0,"y":104.9720430439175,"fov":30.000471288647013,"walking":false,"transition":1,"house":false,"speed":0,"push":0,"spin":0,"taps":1,"tapTarget":{"x":1.6152744223160593,"z":-9.280031652167184},"collision":{"blocked":7,"entered":false}}},"returned":{"outcome":"complete","wallMs":33430,"simSeconds":1.533,"state":{"sim":9.316799999999905,"x":0.2637457087750982,"z":-13.821987065412175,"yaw":0,"y":1.4542131036625192,"fov":65.9995201450748,"walking":true,"transition":1,"house":false,"speed":0,"push":0,"spin":0,"taps":1,"tapTarget":{"x":1.6152744223160593,"z":-9.280031652167184},"collision":{"blocked":7,"entered":false}}}}
+all right
+Finished: 2026-12-31T20:13:37-08:00
+Fixture exit code: 0
