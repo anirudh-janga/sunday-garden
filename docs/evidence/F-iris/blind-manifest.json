@@ -1,0 +1,16 @@
+{
+  "id": "F-iris",
+  "subject": "Iris in a quiet handmade garden. Reference photo by Joey Bom, CC BY 4.0. Synthetic summer bed, portrait doorway and planting-tool views use live ambient time. Timed gust panels are ordered from rest to settle.",
+  "base": {
+    "sha": "a2573b7b227fe0a66aeae1f4acc63c2a771be0a7",
+    "panels": {"front": "base/front.png", "side": "base/side.png", "quarter": "base/quarter.png", "under": "base/under.png", "back": "base/back.png", "bud": "base/bud.png", "half": "base/half.png", "far": "base/far.png", "bed": "base/bed.png", "gust": "base/gust-pinned.png", "door": "base/door.png", "build": "base/build.png"}
+  },
+  "candidate": {
+    "sha": "c061a8f70b1ca1779a9065549aa3f45a7962d60f",
+    "panels": {"front": "candidate/front.png", "side": "candidate/side.png", "quarter": "candidate/quarter.png", "under": "candidate/under.png", "back": "candidate/back.png", "bud": "candidate/bud.png", "half": "candidate/half.png", "far": "candidate/far.png", "bed": "candidate/bed.png", "gust": "candidate/gust-pinned.png", "door": "candidate/door.png", "build": "candidate/build.png"}
+  },
+  "reference": {"photo": "reference/iris.jpg"},
+  "axes": {"fidelity": "required", "silhouetteScale": "required", "materialsLight": "required", "motionAttachment": "required", "playReadability": "required"},
+  "checks": {"numeric": "pass", "functional": "pass"},
+  "savings": []
+}
