@@ -46,7 +46,7 @@ The Node 22 lockfile installs and builds passed for both revisions. Plan validat
 
 The [paired cost report](reports/cost.json) has zero failures on sunflower and Madonna lily. Sunflower geometry stayed at 788 near and 89 far triangles per variant. The browser reported one fixture draw call at near and far, with unchanged frame draws and stable counts through ten disposal/reload cycles. The compressed sunflower fixture grew by 111 bytes. The full comparison commands are in [cost.md](../../../tools/perf/cost.md). Use IDs `sunflower,madonna-lily`.
 
-The [portrait walk/build log](reports/portrait-walk.txt) has eight passing assertions at this checkpoint, including walking, path placement, cottage collision and rising overhead. Return to foot and admire are still pending. The doorway and Flowers frames come from the separate fixed-step portrait capture.
+The [full portrait walk/build log](reports/portrait-walk.txt) records all 10 assertions passing, including walking, path placement, cottage collision, rising overhead, returning to the same spot on foot, and entering and leaving admire mode. The fixture ended with `all right` and exit code `0`. It ran against implementation `496b95277eced719c54d81e538cd38a98b0c36ab` in the Playwright iPhone 14 portrait profile (390 × 664 CSS pixels, device scale 1) with Chromium and SwiftShader. The doorway and Flowers frames come from the separate fixed-step portrait capture.
 
 ## Blind review status
 
