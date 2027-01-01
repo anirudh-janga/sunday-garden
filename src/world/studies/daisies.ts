@@ -106,23 +106,23 @@ export const DAISIES: Record<string, Study> = {
       photoRing(k, F, ['sunflower-1', 'sunflower-2', 'sunflower-3'], {
         n: rays,
         from: inner ? outerPhase + (Math.PI / rays) * (0.8 + 0.4 * phase / (2 * Math.PI)) : phase,
-        len: (inner ? 0.091 : 0.112) * s,
+        len: (inner ? 0.096 : 0.112) * s,
         a0: y ? 0.3 : inner ? 1.39 : a,
         a1: y ? 0.1 : inner ? 1.61 : a + 0.26,
         r: 0.06 * s,
         y: k.far ? i * 0.004 : i * 0.006 * s,
-        wide: inner ? 1.1 : 1.05,
+        // Overlap the staggered shoulders where the green cup shows through.
+        wide: k.far ? 1.05 : inner ? 1.42 : 1.28,
         cup: k.far ? undefined : inner ? 0.18 : 0.21,
         wavy: 0.12,
         rows: [0, 2, 4, 6, 8],
       });
     }
-    // A shallow, wide seed face hides the bases of the rays. The short golden
-    // florets sit at its rim instead of sticking up over the photographed seeds.
-    photoDisc(k, F, 'sunflower-disc', (k.far ? 0.079 : 0.09) * s, (k.far ? 0.02 : 0.01) * s);
-    ring(k, F.move(k.far ? 0.002 : 0.001 * s), {
+    // Tuck the wider golden florets under the shallow seed face at the rim.
+    photoDisc(k, F, 'sunflower-disc', (k.far ? 0.079 : 0.09) * s, (k.far ? 0.02 : 0.0098) * s);
+    ring(k, F.move(k.far ? 0.002 : 0.0005 * s), {
       n: k.far ? 6 : 18, len: (k.far ? 0.02 : 0.012) * s,
-      wid: (k.far ? 0.012 : 0.008) * s, a0: k.far ? 1 : 1.37,
+      wid: (k.far ? 0.012 : 0.014) * s, a0: k.far ? 1 : 1.49,
       r: (k.far ? 0.06 : 0.078) * s, y: (k.far ? 0.008 : 0) * s,
       plain: true, tip: 'point', own: '#c98a1c',
     });
