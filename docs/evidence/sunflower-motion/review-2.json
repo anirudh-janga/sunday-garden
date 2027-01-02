@@ -1,0 +1,46 @@
+{
+  "model": "Codex GPT-6",
+  "modelVersion": null,
+  "context": "Fresh session with no inherited history. Compared the five original artifact PNGs under blind labels.",
+  "inputs": {
+    "A-near.png": "after-near.png",
+    "A-far.png": "after-far.png",
+    "B-near.png": "before-near.png",
+    "B-far.png": "before-far.png",
+    "daisy-control.png": "daisy-control.png"
+  },
+  "verdict": {
+    "scoresA": {
+      "fidelityToReference": "unknown",
+      "silhouetteAndScale": 2,
+      "materialsAndSoftLight": 2,
+      "motionContinuityAndAttachment": 3,
+      "readabilityAtPlayDistance": 2
+    },
+    "scoresB": {
+      "fidelityToReference": "unknown",
+      "silhouetteAndScale": 2,
+      "materialsAndSoftLight": 2,
+      "motionContinuityAndAttachment": 2,
+      "readabilityAtPlayDistance": 2
+    },
+    "observations": [
+      "Both versions read as sunflowers. In the near Rest panels, golden pointed petals surround an oblique olive-brown disk near the top, and veined green leaves alternate along a tall stem.",
+      "In A-near, the head shifts visibly down and left from Rest through Peak. It remains displaced at Release and returns close to the Rest pose at Settle. The lower stem tip stays aligned across the panels, and the head and leaves appear attached.",
+      "In B-near, the head moves less by Peak and looks close to its Rest position at Release. The lower stem tip stays aligned, and the head and leaves appear attached. The smaller response is also visible in B-far.",
+      "The far strips retain a recognizable yellow crown and tall stem throughout. The daisy control is visually distinct, with white rays, a yellow domed center and leaves clustered at the stem base."
+    ],
+    "defects": [
+      "In both near strips, several leaf edges and petal tips look angular. Surface textures give the disk and leaves depth, while the lighting looks fairly even.",
+      "In both far strips, the crown appears sparser and more fragmented than it does near. The flower remains identifiable.",
+      "B's release pose conveys less residual sway than A's at the sampled points."
+    ],
+    "preferred": "A",
+    "confidence": "medium",
+    "uncertain": [
+      "No botanical reference was supplied. Fidelity to a specific reference is unobservable.",
+      "Motion scores cover the visible progression and attachment across sampled poses. Between-frame continuity and timing are unverified.",
+      "The neutral studio background provides no in-world scale comparison or gameplay context."
+    ]
+  }
+}
