@@ -3,6 +3,7 @@
 set -euo pipefail
 baseline=$(realpath "${1:?pass a disposable baseline checkout}")
 output=$(realpath -m "${2:?pass an evidence output directory}")
+shared_motion=${SUNFLOWER_SHARED_MOTION:-0}
 mkdir -p "$output"
 
 node tools/check-plan.mjs sunflower-motion > "$output/plan.json"
@@ -41,12 +42,14 @@ done
 node tools/perf/cost-compare.cjs "$output/base-shapes.json" "$output/head-shapes.json" \
   "$output/base-browser.json" "$output/head-browser.json" "$output/cost.json"
 
-cp src/catalogue/{gust,page}.ts "$baseline/src/catalogue/"
-npm --prefix "$baseline" run build > "$output/base-probe-build.log" 2>&1
+if [[ "$shared_motion" != 1 ]]; then
+  cp src/catalogue/{gust,page}.ts "$baseline/src/catalogue/"
+  npm --prefix "$baseline" run build > "$output/base-probe-build.log" 2>&1
+fi
 for side in base head; do
   port=4183
   comparison=0
-  if [[ "$side" == base ]]; then port=4184; comparison=1; fi
+  if [[ "$side" == base ]]; then port=4184; comparison=$((1 - shared_motion)); fi
   for far in 0 1; do
     zoom=1
     if [[ "$far" == 1 ]]; then zoom=1.6; fi
@@ -58,10 +61,11 @@ done
 for pose in rest rise peak release settle; do
   cmp "$output/base-daisy/daisy-$pose-1.png" "$output/head-daisy/daisy-$pose-1.png"
 done
-node --input-type=commonjs - "$output" <<'JS'
+node --input-type=commonjs - "$output" "$shared_motion" <<'JS'
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const root = process.argv[2];
+const sharedMotion = process.argv[3] === '1';
 const phases = path => JSON.parse(readFileSync(`${root}/${path}/settings.json`, 'utf8')).samples[0];
 assert.deepEqual(phases('head-daisy'), phases('base-daisy'), 'Daisy landmarks changed');
 const summary = ({ phase, seconds, wind, delayedEnvelope, rootDrift, attachmentGap, displacement, neckTravel }) =>
@@ -73,7 +77,22 @@ for (const far of [0, 1]) {
     ...pose.upperStem.map((value, axis) => value - base[i].upperStem[axis]))));
   assert(upperDrift < 1e-6, 'Upper stem motion changed');
   console.log(JSON.stringify({ far, upperDrift, base: base.map(summary), head: head.map(summary) }));
-  assert(head[3].neckTravel > base[3].neckTravel + 0.008, 'Delayed response adds no follow-through');
+  if (sharedMotion) {
+    const sharedTrace = ({ delayedEnvelope, rootDrift, neckTravel }) => ({ delayedEnvelope, rootDrift, neckTravel });
+    assert.deepEqual(head.map(sharedTrace), base.map(sharedTrace), 'Shared sunflower motion changed');
+  } else {
+    assert(head[3].neckTravel > base[3].neckTravel + 0.008, 'Delayed response adds no follow-through');
+  }
 }
-console.log('Unchanged daisy pixels and landmarks. Sunflower upper stem unchanged, with added neck follow-through.');
+console.log(sharedMotion
+  ? 'Unchanged daisy pixels and landmarks. Shared sunflower motion matches at near and far distances.'
+  : 'Unchanged daisy pixels and landmarks. Sunflower upper stem unchanged, with added neck follow-through.');
 JS
+
+if [[ "$shared_motion" == 1 ]]; then
+  for side in base head; do
+    port=4183
+    if [[ "$side" == base ]]; then port=4184; fi
+    PORT=$port node tools/perf/walktest.cjs | tee "$output/$side-portrait-walk.txt"
+  done
+fi

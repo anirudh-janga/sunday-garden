@@ -15,7 +15,7 @@ concurrency:
 jobs:
   quick:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: ${{ github.head_ref == 'story/F-sunflower' && 30 || 15 }}
     defaults:
       run:
         shell: bash
@@ -85,7 +85,9 @@ jobs:
           node tools/perf/quick-capture.cjs artifacts/quick/selection.json artifacts/quick |
             tee artifacts/quick/capture.log
       - name: Measure sunflower motion and resource use
-        if: github.head_ref == 'story/sunflower-motion'
+        if: github.head_ref == 'story/sunflower-motion' || github.head_ref == 'story/F-sunflower'
+        env:
+          SUNFLOWER_SHARED_MOTION: ${{ github.head_ref == 'story/F-sunflower' && '1' || '0' }}
         run: |
           python3 -m venv /tmp/sunflower-capture-python
           /tmp/sunflower-capture-python/bin/pip install Pillow==11.3.0
