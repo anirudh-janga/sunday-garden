@@ -475,7 +475,7 @@ export function floret(k: Kit, F: Frame, o: FloretShape) {
 }
 
 /** A stem through points, tapering, four-sided and smoothly shaded. */
-export function cane(k: Kit, pts: THREE.Vector3[], r0: number, r1: number, c: THREE.Color = k.stem) {
+export function cane(k: Kit, pts: THREE.Vector3[], r0: number, r1: number, c: THREE.Color = k.stem, headWind = false) {
   if (k.far && pts.length > 4) pts = [pts[0], pts[Math.floor(pts.length / 2)], pts[pts.length - 1]];
   const sides = k.far || k.q < 0.8 ? 3 : 4;
   const L = pts.length - 1;
@@ -487,8 +487,12 @@ export function cane(k: Kit, pts: THREE.Vector3[], r0: number, r1: number, c: TH
   });
   for (let i = 0; i < L; i++)
     for (let j = 0; j < sides; j++) {
+      const first = k.m.glow.length;
       tri(k, rings[i][j], rings[i + 1][j], rings[i + 1][j + 1], { petal: false, color: c });
       tri(k, rings[i][j], rings[i + 1][j + 1], rings[i][j + 1], { petal: false, color: c });
+      // Reuse the glow channel: -2 pins the root, +2 joins the tip to the bloom's wind response.
+      if (headWind && i === 0) for (const corner of [0, 3, 5]) k.m.glow[first + corner] -= 2;
+      if (headWind && i === L - 1) for (const corner of [1, 2, 4]) k.m.glow[first + corner] += 2;
     }
 }
 /** A thin stalk: one flat ribbon seen from most sides. */

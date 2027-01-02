@@ -11,6 +11,12 @@ const profile = [
   { phase: 'settle', step: 151, wind: 0 },
 ];
 
+const sunflowerProfile = [
+  ...profile.slice(0, 3),
+  { phase: 'release', step: 112, wind: 0 },
+  { phase: 'settle', step: 211, wind: 0 },
+];
+
 const limits = { rootDrift: 0.0001, attachmentGap: 0.008, discToCalyx: 0.05, minimumPeak: 0.002, recoveryFraction: 0.35 };
 const distance = (a, b) => Math.hypot(...a.map((value, i) => value - b[i]));
 
@@ -20,27 +26,32 @@ async function captureGust(page, settings, inspectEntry) {
     settings: { ...settings, steps: 1, windEnvelope: 0 },
   });
   if (typeof initial === 'string') throw Error(initial);
-  assert(initial.visibleFraction >= 0.002, 'Blank or near-blank daisy before gust');
-  await page.evaluate(async (detach) => {
-    globalThis.daisyLandmarks = await globalThis.prepareDaisyLandmarks(detach);
-  }, settings.detach);
+  assert(initial.visibleFraction >= 0.002, `Blank or near-blank ${settings.id} before gust`);
+  const timings = settings.id === 'sunflower' ? sunflowerProfile : profile;
+  await page.evaluate(async ({ id, detach }) => {
+    globalThis.flowerLandmarks = await globalThis.prepareFlowerLandmarks(id, detach);
+  }, settings);
   const samples = [];
   const images = [];
   try {
-    for (const [i, timing] of profile.entries()) {
-      const previous = profile[i - 1] ?? timing;
+    for (const [i, timing] of timings.entries()) {
+      const previous = timings[i - 1] ?? timing;
       const measured = await page.evaluate(({ dt, previous, timing }) => {
         const { stage } = globalThis.catalogue;
         const steps = timing.step - previous.step;
         for (let step = 1; step <= steps; step++) {
           stage.step(dt, previous.wind + (timing.wind - previous.wind) * step / steps);
         }
-        const measured = globalThis.daisyLandmarks.sample();
+        const measured = globalThis.flowerLandmarks.sample();
         stage.draw();
         return measured;
       }, { dt: settings.fixedStep, previous, timing });
       const rest = samples[0] ?? measured;
+      const offset = (from, to) => to.map((value, axis) => value - from[axis]);
       const sample = {
+        ...(measured.upperStem ? {
+          neckTravel: distance(offset(measured.upperStem, measured.stemTip), offset(rest.upperStem, rest.stemTip)),
+        } : {}),
         ...timing,
         seconds: settings.fixedStep * timing.step,
         ...measured,
@@ -53,13 +64,31 @@ async function captureGust(page, settings, inspectEntry) {
       images.push(await page.screenshot({ caret: 'hide' }));
     }
   } finally {
-    await page.evaluate(() => globalThis.daisyLandmarks.dispose());
+    await page.evaluate(() => globalThis.flowerLandmarks.dispose());
   }
   return { initial, samples, images };
 }
 
-function verifyGust(samples) {
-  const [, rise, peak, release, settle] = samples;
+function verifyGust(samples, settings) {
+  const [rest, rise, peak, release, settle] = samples;
+  if (settings.id === 'sunflower') {
+    for (const sample of samples) {
+      assert(sample.rootDrift <= limits.rootDrift, `Sunflower root drifted at ${sample.phase}`);
+      assert(sample.attachmentGap < 0.05 &&
+        Math.abs(sample.attachmentGap - rest.attachmentGap) < 0.001,
+      `Sunflower head separated from the neck at ${sample.phase}`);
+    }
+    if (settings.baseline) return;
+    assert(rest.delayedEnvelope < 0.001 && rise.delayedEnvelope < rise.wind && peak.delayedEnvelope < peak.wind,
+      'Sunflower gust input did not lag during the rise');
+    assert(release.delayedEnvelope > 0.12 && settle.delayedEnvelope < 0.02,
+      'Sunflower gust input did not carry through release and settle');
+    assert(peak.displacement > rise.displacement && peak.displacement > 0.015,
+      'Sunflower did not bend farther from rise to peak');
+    assert(release.neckTravel > 0.008 && settle.neckTravel < release.neckTravel * 0.35,
+      'Sunflower neck did not show follow-through and recovery');
+    return;
+  }
   for (const sample of samples) {
     assert(sample.attachmentGap <= limits.attachmentGap,
       `Detached daisy head at ${sample.phase} (${sample.attachmentGap.toFixed(4)} m stem-to-calyx gap)`);
