@@ -1,0 +1,35 @@
+{
+  "story": "F-sunflower",
+  "captureHead": "15a621cc0d2b9b73d77269fda869eccd2094fe6b",
+  "inputInventory": "https://github.com/anirudh-janga/sunday-garden/blob/15a621cc0d2b9b73d77269fda869eccd2094fe6b/docs/evidence/F-sunflower/reports/blind-inputs.json",
+  "inputVerification": "All 32 paired PNGs and the archived reference JPEG matched the SHA-256 values in the inventory. Both regenerated packet digests and all A/B/reference attachment bytes matched their packet manifests.",
+  "reviewerRuntime": "codex-cli 0.172.0-alpha.2",
+  "attempts": [
+    {
+      "packet": 1,
+      "inputDigest": "0d1408550284b996f914b36c8ab47828618f33b101dca64e3f37916342b77d2c",
+      "attemptedAtUtc": "2027-01-01T10:22:47Z",
+      "attachments": 33,
+      "launch": "Fresh ephemeral CLI invocation in the packet 1 directory, with read-only sandbox and only packet 1 images attached.",
+      "requestedModel": "gpt-6.2-sol",
+      "servedModelVersion": null,
+      "status": "blocked before model invocation",
+      "error": "failed to initialize in-process app-server client: Read-only file system (os error 30)",
+      "verdict": null
+    },
+    {
+      "packet": 2,
+      "inputDigest": "653aeb32b125a3224d7355166ecbdf7b3dd3079feadc4d07f00203b6e4d37b95",
+      "attemptedAtUtc": "2027-01-01T10:23:06Z",
+      "attachments": 33,
+      "launch": "Separate fresh ephemeral CLI invocation in the packet 2 directory, with read-only sandbox, user configuration ignored and only packet 2 images attached.",
+      "requestedModel": "gpt-6.2-sol",
+      "servedModelVersion": null,
+      "status": "blocked before model invocation",
+      "error": "failed to initialize in-process app-server client: Read-only file system (os error 30)",
+      "verdict": null
+    }
+  ],
+  "mappingReveal": "pending both independent verdicts",
+  "physicalIPhoneSafari": "frame pacing, thermals and memory pending"
+}

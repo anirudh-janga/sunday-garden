@@ -1,0 +1,31 @@
+{
+  "story": "F-sunflower",
+  "review": "Review B",
+  "source": "Supplied review verdict recorded for archival",
+  "evidenceHead": "0d2e22e1c1e2420ce59c31793b0fbe0d73f9a650",
+  "testedRevisions": {
+    "base": "8059318dd9a97b72248f29c545447e79203bde60",
+    "refined": "b4889d64365d00d8a7c299d96b44bc75c0a178dd"
+  },
+  "presentationOrder": [
+    "refined",
+    "base"
+  ],
+  "scores": {
+    "base": {
+      "motion": 2,
+      "attachment": 2
+    },
+    "refined": {
+      "motion": 2,
+      "attachment": 2
+    }
+  },
+  "preference": "tie",
+  "confidence": "medium",
+  "observations": [
+    "Both sequences showed shift and recovery, with the lower stem fixed.",
+    "There was no visible gap or large jump in the sampled poses.",
+    "Rise, peak and release looked similar. Lag and follow-through were difficult to read."
+  ]
+}

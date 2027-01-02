@@ -1,0 +1,61 @@
+{
+  "id": "F-sunflower",
+  "subject": "Sunflower",
+  "reference": {
+    "front": "sunflower-reference.jpg"
+  },
+  "axes": {
+    "fidelity": "required",
+    "silhouetteScale": "required",
+    "materialsLight": "required",
+    "motionAttachment": "required",
+    "playReadability": "required"
+  },
+  "checks": {
+    "numeric": "pass",
+    "functional": "pass"
+  },
+  "savings": [],
+  "base": {
+    "sha": "8059318dd9a97b72248f29c545447e79203bde60",
+    "panels": {
+      "back": "captures/base/back.png",
+      "bed": "captures/base/bed.png",
+      "bud": "captures/base/bud.png",
+      "build": "captures/base/build.png",
+      "door": "captures/base/door.png",
+      "far": "captures/base/far.png",
+      "front": "captures/base/front.png",
+      "half": "captures/base/half.png",
+      "peak": "captures/base/peak.png",
+      "quarter": "captures/base/quarter.png",
+      "release": "captures/base/release.png",
+      "rest": "captures/base/rest.png",
+      "rise": "captures/base/rise.png",
+      "settle": "captures/base/settle.png",
+      "side": "captures/base/side.png",
+      "under": "captures/base/under.png"
+    }
+  },
+  "candidate": {
+    "sha": "496b95277eced719c54d81e538cd38a98b0c36ab",
+    "panels": {
+      "back": "captures/candidate/back.png",
+      "bed": "captures/candidate/bed.png",
+      "bud": "captures/candidate/bud.png",
+      "build": "captures/candidate/build.png",
+      "door": "captures/candidate/door.png",
+      "far": "captures/candidate/far.png",
+      "front": "captures/candidate/front.png",
+      "half": "captures/candidate/half.png",
+      "peak": "captures/candidate/peak.png",
+      "quarter": "captures/candidate/quarter.png",
+      "release": "captures/candidate/release.png",
+      "rest": "captures/candidate/rest.png",
+      "rise": "captures/candidate/rise.png",
+      "settle": "captures/candidate/settle.png",
+      "side": "captures/candidate/side.png",
+      "under": "captures/candidate/under.png"
+    }
+  }
+}

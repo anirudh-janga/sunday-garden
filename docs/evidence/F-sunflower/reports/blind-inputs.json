@@ -1,0 +1,232 @@
+{
+  "archive": {
+    "base": [
+      {
+        "path": "captures/base/back.png",
+        "sha256": "8b9ca3d19c377ed48fdcadaac7df9a1f14009267540e192403ff9b9e251bb70b",
+        "gitBlob": "2387536157e80b0641ba8925552673a719968e60",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/2387536157e80b0641ba8925552673a719968e60"
+      },
+      {
+        "path": "captures/base/bed.png",
+        "sha256": "ed56c22ef7b7565ed635dda71699ef87ff44f6480eb83a46e42177a6dc6be58a",
+        "gitBlob": "624b7891c3479a970786e47157c74bfde76abe1b",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/624b7891c3479a970786e47157c74bfde76abe1b"
+      },
+      {
+        "path": "captures/base/bud.png",
+        "sha256": "452aa125edf9cab712b28f28562604e23c085369efeb7881900edb1584788cdb",
+        "gitBlob": "c19070197691a1f4bfc1b38e055d3b74401bfada",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/c19070197691a1f4bfc1b38e055d3b74401bfada"
+      },
+      {
+        "path": "captures/base/build.png",
+        "sha256": "f0fad64ad611f9612ee72587447e8801bbf6d802c18f7cc95d3ce06c48f4c7e5",
+        "gitBlob": "dc169cf5287331f78ae6421dadd9131ea2ceb4d5",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/dc169cf5287331f78ae6421dadd9131ea2ceb4d5"
+      },
+      {
+        "path": "captures/base/door.png",
+        "sha256": "e4c5c2ebaa583bdbab54111be4f85c1332ebe35a7e9cd6e1cf87b48e71feca7b",
+        "gitBlob": "b036484742b66254b37415d4e27a3ae8f2238689",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/b036484742b66254b37415d4e27a3ae8f2238689"
+      },
+      {
+        "path": "captures/base/far.png",
+        "sha256": "a3706cac6e1df0f32cd2895c9790024c2e23876a880d567bc9de9b70abb12aa2",
+        "gitBlob": "9b1b9774af876ba2906988b28599e4b7c8fda44b",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/9b1b9774af876ba2906988b28599e4b7c8fda44b"
+      },
+      {
+        "path": "captures/base/front.png",
+        "sha256": "5874d255a2df04c9ba53194bc55d0ea0a541e8ade8124eb5af7dde17441154b7",
+        "gitBlob": "6c4f2755a2b5d0569bebee14572abc2177f3a1fd",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/6c4f2755a2b5d0569bebee14572abc2177f3a1fd"
+      },
+      {
+        "path": "captures/base/half.png",
+        "sha256": "87a1c1c6160a66a164c03988152d4448b607dba4063ade1aac20a108f31570a6",
+        "gitBlob": "89d0fbdfe6bd576be1e8b087d4bf61f23ba79c58",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/89d0fbdfe6bd576be1e8b087d4bf61f23ba79c58"
+      },
+      {
+        "path": "captures/base/peak.png",
+        "sha256": "33f6b046c789d68f400f62b8035527e8a88b75b7f65e528ca36d4fd9ac46c6b1",
+        "gitBlob": "cf255c4c6eb669b960576de6735a42ea24b9bde2",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/cf255c4c6eb669b960576de6735a42ea24b9bde2"
+      },
+      {
+        "path": "captures/base/quarter.png",
+        "sha256": "02e28d705b514e126e48d305e5055d0955f5ce8e932c09bc62848d49ad282c3d",
+        "gitBlob": "2469b0b8f994cabc8772c41abfa253e3ac57ec31",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/2469b0b8f994cabc8772c41abfa253e3ac57ec31"
+      },
+      {
+        "path": "captures/base/release.png",
+        "sha256": "eea08e5c222d7c78ef606bbd90ada208460352855a4f5be1e15f38819e601c11",
+        "gitBlob": "db206ff852d4b1ff5a08aab23af82bc71b1d3c3d",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/db206ff852d4b1ff5a08aab23af82bc71b1d3c3d"
+      },
+      {
+        "path": "captures/base/rest.png",
+        "sha256": "cb2a885a5480ea645f71a2106a9c8bbb11f4e7c9ba904897e3939594460725ab",
+        "gitBlob": "5c937c676f7084758015ae12e2bfc6e90cc6a5fb",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/5c937c676f7084758015ae12e2bfc6e90cc6a5fb"
+      },
+      {
+        "path": "captures/base/rise.png",
+        "sha256": "f46c49891502abe29e7275ac4f4f216b60fcf5ede44db6056cf6046019c64bd3",
+        "gitBlob": "68fb7c0d3ab4211d7a57dae0b4318ea57369a784",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/68fb7c0d3ab4211d7a57dae0b4318ea57369a784"
+      },
+      {
+        "path": "captures/base/settle.png",
+        "sha256": "a29c72f2ccd29642d20d56edc4a8a6ef2deba6e49afe9de9238d97d6985a40eb",
+        "gitBlob": "51c467d836c38781fd5c6d2db99903378851ce05",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/51c467d836c38781fd5c6d2db99903378851ce05"
+      },
+      {
+        "path": "captures/base/side.png",
+        "sha256": "5bdf3cd9ae481007121f7d7faac50ec6870e6203a92665cefcdc5377d7c710f7",
+        "gitBlob": "c3d68ba1dd46305b07ac8626f4dc233149673e50",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/c3d68ba1dd46305b07ac8626f4dc233149673e50"
+      },
+      {
+        "path": "captures/base/under.png",
+        "sha256": "71d8e3e47fd71fb63a7a7e46ef011b5496efb29d78119a3fdd086dc17b654937",
+        "gitBlob": "ef15e95aaf712b20722c8f716f737b493d028f55",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/ef15e95aaf712b20722c8f716f737b493d028f55"
+      }
+    ],
+    "candidate": [
+      {
+        "path": "captures/candidate/back.png",
+        "sha256": "266a3fd85f5b57d768b287e7d686ec9c72fb1b410cb58c04da30955690028277",
+        "gitBlob": "021ecce3ecb47a10db0c2a0d2e2a9edb4087b1c5",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/021ecce3ecb47a10db0c2a0d2e2a9edb4087b1c5"
+      },
+      {
+        "path": "captures/candidate/bed.png",
+        "sha256": "8ca7a1257a4ece7634c452b39dfc8b74dc92c00366f644d30922100eac885346",
+        "gitBlob": "5aec7451ed35cba8fe83be9191e4675bff8b9401",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/5aec7451ed35cba8fe83be9191e4675bff8b9401"
+      },
+      {
+        "path": "captures/candidate/bud.png",
+        "sha256": "3931b4569f8eaa43b2fbf8d0eb80807c0cdb6ccde6777fc84f2a43fff3e9d8c9",
+        "gitBlob": "f33173460c45e03da62122ed3002945b4a6e62e5",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/f33173460c45e03da62122ed3002945b4a6e62e5"
+      },
+      {
+        "path": "captures/candidate/build.png",
+        "sha256": "73e2080e9d30e2d1a58f30628d9997c4ff8e523f83384c5fcdcc13011bc87e2e",
+        "gitBlob": "cd37856cd43402801f02b26271ad3da240c2af16",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/cd37856cd43402801f02b26271ad3da240c2af16"
+      },
+      {
+        "path": "captures/candidate/door.png",
+        "sha256": "4130ab7859036bd1b6d34c09656f1c35fb5e70201b9e4528ce93830222d12c01",
+        "gitBlob": "85574c2b21eb92a09ab72e34162dd3be1451b11c",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/85574c2b21eb92a09ab72e34162dd3be1451b11c"
+      },
+      {
+        "path": "captures/candidate/far.png",
+        "sha256": "a3706cac6e1df0f32cd2895c9790024c2e23876a880d567bc9de9b70abb12aa2",
+        "gitBlob": "9b1b9774af876ba2906988b28599e4b7c8fda44b",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/9b1b9774af876ba2906988b28599e4b7c8fda44b"
+      },
+      {
+        "path": "captures/candidate/front.png",
+        "sha256": "ba1b5512c9277c5a98ea2361f71e28c38fb68f672959085337f5c5e24bb5c16f",
+        "gitBlob": "313e0a4e10b962d88082570a58d631343ef35a4a",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/313e0a4e10b962d88082570a58d631343ef35a4a"
+      },
+      {
+        "path": "captures/candidate/half.png",
+        "sha256": "e3d75c1afad75096a9be7fce49971bd5598adb11b9f6249ce6ce66efd329e222",
+        "gitBlob": "788235ee232d1302f3345c9a1b3db119df8cb1f1",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/788235ee232d1302f3345c9a1b3db119df8cb1f1"
+      },
+      {
+        "path": "captures/candidate/peak.png",
+        "sha256": "b07f453b235d4916e68bf01c2a90f69e585503987866f7b0b21cfc4ed83648dc",
+        "gitBlob": "4b882267404fb05f393ff84f670917eff9c7935a",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/4b882267404fb05f393ff84f670917eff9c7935a"
+      },
+      {
+        "path": "captures/candidate/quarter.png",
+        "sha256": "f745b9c4215bb8131ecff7eefb537f3ad7653761593d14f5d75a4a9f0661ebe6",
+        "gitBlob": "7fbc67856b00f881d40ad40b9d57103594c6793a",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/7fbc67856b00f881d40ad40b9d57103594c6793a"
+      },
+      {
+        "path": "captures/candidate/release.png",
+        "sha256": "c26881cde92850e8c9ea86642525e215e9102233f4b0ff00c4398a61adcf50c2",
+        "gitBlob": "47a7b8869f3f208b49c02dd85494c13912704728",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/47a7b8869f3f208b49c02dd85494c13912704728"
+      },
+      {
+        "path": "captures/candidate/rest.png",
+        "sha256": "f4ce7e07eab1d3e5234704f1ac7ba19382bc01b24a8d6de857dce4c446092a9f",
+        "gitBlob": "70999d75a4b887d55946075d9489a5cc11f7bc71",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/70999d75a4b887d55946075d9489a5cc11f7bc71"
+      },
+      {
+        "path": "captures/candidate/rise.png",
+        "sha256": "5387fae2dc561fcd78ba11d5538682463f0410675a389dd51becfac2fc9d3624",
+        "gitBlob": "92f69f7d25cbe527fa390daea8c58fe01dc380fb",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/92f69f7d25cbe527fa390daea8c58fe01dc380fb"
+      },
+      {
+        "path": "captures/candidate/settle.png",
+        "sha256": "77e114d25e048f3caafe6bccdab6cdb56450b90fc761348125385e7765f4f592",
+        "gitBlob": "9e592e4ea0ca63f3c598c7b214ee859fae5f3ee8",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/9e592e4ea0ca63f3c598c7b214ee859fae5f3ee8"
+      },
+      {
+        "path": "captures/candidate/side.png",
+        "sha256": "5117b816370c735b85167caad426d154ab29773f2121af352474d1153b7509cf",
+        "gitBlob": "2f430e53a20a08aefd007a874a02fcd28c83f4f3",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/2f430e53a20a08aefd007a874a02fcd28c83f4f3"
+      },
+      {
+        "path": "captures/candidate/under.png",
+        "sha256": "0236bc7e0b2ad836c2b3d844b1a348017424d304f38456abfec1caffb69043fa",
+        "gitBlob": "81b8ad27908987721a826f5aa1f16d67c6198fd2",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/81b8ad27908987721a826f5aa1f16d67c6198fd2"
+      }
+    ],
+    "reference": [
+      {
+        "path": "sunflower-reference.jpg",
+        "sha256": "c87260208fb472d0b884dc2e1a0d4224ce88967762efa7aea1e94f12fb491110",
+        "gitBlob": "a6e1b01408e6b07f5d91f0a0fb0ba503f14ce550",
+        "url": "https://api.github.com/repos/anirudh-janga/sunday-garden/git/blobs/a6e1b01408e6b07f5d91f0a0fb0ba503f14ce550"
+      }
+    ]
+  },
+  "packets": [
+    {
+      "number": 1,
+      "inputDigest": "0d1408550284b996f914b36c8ab47828618f33b101dca64e3f37916342b77d2c",
+      "attachments": 33,
+      "requestedModel": "gpt-6.2-sol",
+      "reviewerModelVersion": null,
+      "status": "blocked before model invocation",
+      "error": "failed to initialize in-process app-server client: Read-only file system (os error 30)",
+      "attemptedAt": "2027-01-01T08:17:12Z"
+    },
+    {
+      "number": 2,
+      "inputDigest": "653aeb32b125a3224d7355166ecbdf7b3dd3079feadc4d07f00203b6e4d37b95",
+      "attachments": 33,
+      "requestedModel": "gpt-6.2-sol",
+      "reviewerModelVersion": null,
+      "status": "blocked before model invocation",
+      "error": "failed to initialize in-process app-server client: Read-only file system (os error 30)",
+      "attemptedAt": "2027-01-01T08:17:17Z"
+    }
+  ],
+  "mappingReveal": "pending both verdicts",
+  "reviewScores": "unavailable"
+}

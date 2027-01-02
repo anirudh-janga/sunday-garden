@@ -1,0 +1,29 @@
+{
+  "runtime": "codex-cli 0.172.0-alpha.2",
+  "attempts": [
+    {
+      "packet": 1,
+      "inputDigest": "d811b32b2aabb4ea7c6107b7796f44e4acca510f9c8055be42ed5cb06e75d912",
+      "attachments": 33,
+      "context": "Separate ephemeral Codex CLI launch in its own packet directory with only its blind images attached",
+      "attemptedAtUtc": "2027-01-01T14:23:39.076057Z",
+      "status": "blocked before model invocation",
+      "exitCode": 1,
+      "error": "Error: failed to initialize in-process app-server client: Read-only file system (os error 30)",
+      "servedModelVersion": null,
+      "verdict": null
+    },
+    {
+      "packet": 2,
+      "inputDigest": "6fc51d99b9c1c3267570c57545bc302db0ba99c60e5904daf80703347411f072",
+      "attachments": 33,
+      "context": "Separate ephemeral Codex CLI launch in its own packet directory with only its blind images attached",
+      "attemptedAtUtc": "2027-01-01T14:23:39.077167Z",
+      "status": "blocked before model invocation",
+      "exitCode": 1,
+      "error": "Error: failed to initialize in-process app-server client: Read-only file system (os error 30)",
+      "servedModelVersion": null,
+      "verdict": null
+    }
+  ]
+}

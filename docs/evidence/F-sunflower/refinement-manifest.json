@@ -1,0 +1,61 @@
+{
+  "id": "F-sunflower",
+  "subject": "Sunflower",
+  "reference": {
+    "front": "sunflower-reference.jpg"
+  },
+  "axes": {
+    "fidelity": "required",
+    "silhouetteScale": "required",
+    "materialsLight": "required",
+    "motionAttachment": "required",
+    "playReadability": "required"
+  },
+  "checks": {
+    "numeric": "pass",
+    "functional": "pass"
+  },
+  "savings": [],
+  "base": {
+    "sha": "8059318dd9a97b72248f29c545447e79203bde60",
+    "panels": {
+      "back": "captures/base/back.png",
+      "bed": "captures/base/bed.png",
+      "bud": "captures/base/bud.png",
+      "build": "refinement/base/build.png",
+      "door": "captures/base/door.png",
+      "far": "captures/base/far.png",
+      "front": "captures/base/front.png",
+      "half": "captures/base/half.png",
+      "peak": "captures/base/peak.png",
+      "quarter": "captures/base/quarter.png",
+      "release": "captures/base/release.png",
+      "rest": "captures/base/rest.png",
+      "rise": "captures/base/rise.png",
+      "settle": "captures/base/settle.png",
+      "side": "captures/base/side.png",
+      "under": "captures/base/under.png"
+    }
+  },
+  "candidate": {
+    "sha": "b4889d64365d00d8a7c299d96b44bc75c0a178dd",
+    "panels": {
+      "back": "refinement/candidate/back.png",
+      "bed": "refinement/candidate/bed.png",
+      "bud": "refinement/candidate/bud.png",
+      "build": "refinement/candidate/build.png",
+      "door": "refinement/candidate/door.png",
+      "far": "captures/base/far.png",
+      "front": "refinement/candidate/front.png",
+      "half": "refinement/candidate/half.png",
+      "peak": "refinement/candidate/peak.png",
+      "quarter": "refinement/candidate/quarter.png",
+      "release": "refinement/candidate/release.png",
+      "rest": "refinement/candidate/rest.png",
+      "rise": "refinement/candidate/rise.png",
+      "settle": "refinement/candidate/settle.png",
+      "side": "refinement/candidate/side.png",
+      "under": "refinement/candidate/under.png"
+    }
+  }
+}

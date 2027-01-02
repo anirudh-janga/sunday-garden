@@ -95,9 +95,37 @@ export const DAISIES: Record<string, Study> = {
     studded(k, F, 0.0185 * s, 0.112 * s, '#7a6a4c', { top: '#9aa07a', rows: 8, sides: 10, to: 1.6, deep: 0.07, dark: 0.16 });
   }, { heads: 4, spread: 0.24, leaves: [cut(6, 0.16, { pairs: 4, reach: 0.4, wide: 0.03 })] }),
   sunflower: stalked((k, F, s, y) => {
-    for (const [i, a] of [[0, 1.5], [1, 1.32]] as const) photoRing(k, F, ['sunflower-1', 'sunflower-2', 'sunflower-3'], { n: 17, len: 0.112 * s, a0: y ? 0.3 : a, a1: y ? 0.1 : a + 0.26, r: 0.06 * s, y: i * 0.004, wide: 1.05, wavy: 0.12, rows: [0, 2, 4, 6, 8] });
-    photoDisc(k, F, 'sunflower-disc', 0.079 * s, 0.02 * s);
-    ring(k, F.move(0.002), { n: k.far ? 6 : 18, len: 0.02 * s, wid: 0.012 * s, a0: 1, r: 0.06 * s, y: 0.008 * s, plain: true, tip: 'point', own: '#c98a1c' });
+    const rays = 17;
+    let outerPhase = 0;
+    for (const [i, a] of [[0, 1.5], [1, 1.32]] as const) {
+      // Draw the same phase seeds at both distances and keep the lower row behind
+      // the shorter rays. A small jitter keeps the overlap from repeating exactly.
+      const phase = k.rng() * Math.PI * 2;
+      if (!i) outerPhase = phase;
+      const inner = !k.far && i === 1;
+      photoRing(k, F, ['sunflower-1', 'sunflower-2', 'sunflower-3'], {
+        n: rays,
+        from: inner ? outerPhase + (Math.PI / rays) * (0.8 + 0.4 * phase / (2 * Math.PI)) : phase,
+        len: (inner ? 0.096 : 0.112) * s,
+        a0: y ? 0.3 : inner ? 1.39 : a,
+        a1: y ? 0.1 : inner ? 1.61 : a + 0.26,
+        r: 0.06 * s,
+        y: k.far ? i * 0.004 : i * 0.006 * s,
+        // Overlap the staggered shoulders where the green cup shows through.
+        wide: k.far ? 1.05 : inner ? 1.42 : 1.28,
+        cup: k.far ? undefined : inner ? 0.18 : 0.21,
+        wavy: 0.12,
+        rows: [0, 2, 4, 6, 8],
+      });
+    }
+    // Tuck the wider golden florets under the shallow seed face at the rim.
+    photoDisc(k, F, 'sunflower-disc', (k.far ? 0.079 : 0.09) * s, (k.far ? 0.02 : 0.0098) * s);
+    ring(k, F.move(k.far ? 0.002 : 0.0005 * s), {
+      n: k.far ? 6 : 18, len: (k.far ? 0.02 : 0.012) * s,
+      wid: (k.far ? 0.012 : 0.014) * s, a0: k.far ? 1 : 1.49,
+      r: (k.far ? 0.06 : 0.078) * s, y: (k.far ? 0.008 : 0) * s,
+      plain: true, tip: 'point', own: '#c98a1c',
+    });
     calyx(k, F, { n: 11, len: 0.13 * s, wid: 0.05 * s, a: 1.62, a1: 1.4 });
   }, { headWind: true, nod: [0.75, 1.0], r: 0.011, sway: 0.03, leaves: [upStem(7, 0.24, 0.09, { shape: 'heart', rise: 18, droop: 0.45, from: 0.14, to: 0.82, shrink: 0.6 })] }),
   zinnia: stalked((k, F, s) => {

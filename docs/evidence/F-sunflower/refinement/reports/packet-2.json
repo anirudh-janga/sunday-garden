@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "packetNumber": 2,
+  "subject": "Sunflower",
+  "axes": {
+    "fidelity": "required",
+    "silhouetteScale": "required",
+    "materialsLight": "required",
+    "motionAttachment": "required",
+    "playReadability": "required"
+  },
+  "panels": {
+    "A": {
+      "back": "9ae222c5e720d2ff832c1f77b53a285bae1c053758eee816218da138f3d1871e",
+      "bed": "be30f23685c4d1ee5a52bcc9ebfdbe5ed7a8ba920c2bd5c40a96df08ddbb6451",
+      "bud": "780bad65e4c098541a6f8feb9847d05f4f2af32edc00e0c722723b9fa2d89166",
+      "build": "1082d2805d5819248af63f76aba1c66273261da2dbe474abef7b2473b5ae32c5",
+      "door": "655c05105df7ecfa3ed263aee66bc2d0b04f6bc9e8da74f9bcb3fa029aad0a3f",
+      "far": "a3706cac6e1df0f32cd2895c9790024c2e23876a880d567bc9de9b70abb12aa2",
+      "front": "64a1580dfb6e0a74364257567c5260ac0c15a4cfb59c72399f711089f6822562",
+      "half": "b9dcb72557d058a9a992820b8e7ee46d53436e2a0551683340d09ed64bc9a2e1",
+      "peak": "d49f8ad658e45b689db3b851e09dabbfab5727e3a8452651c7bc3774e4393450",
+      "quarter": "cb1df6a2e846c7d55ab16da38efc8f00d0f95158294e33282609e6f8a24827a8",
+      "release": "64447c4a0f45f4fd33a09a7fb4fa1907e18b665c69cb9607fbf2521dc98449bd",
+      "rest": "2b0203be60c78b06c626d9c7ba8cfdc6d8f950bf5d0dd15f1cf6419e41539ee1",
+      "rise": "0f5c8a7c2199d4d92eccce83f64dd4d27eb218f0849592b05999ff285876475f",
+      "settle": "3ceb98f650aa44d41a53dc070449992c20c04027aa9b79c4e78fc4208918b9b4",
+      "side": "2ca4580517263eea04d106e5fba6fb7b574041c3aaa5c1a764fea54be2b5d6dd",
+      "under": "fe0a11dc261752f698c69ae4ae6be328dc624182906164eaa0c25ec742fa436f"
+    },
+    "B": {
+      "back": "8b9ca3d19c377ed48fdcadaac7df9a1f14009267540e192403ff9b9e251bb70b",
+      "bed": "ed56c22ef7b7565ed635dda71699ef87ff44f6480eb83a46e42177a6dc6be58a",
+      "bud": "452aa125edf9cab712b28f28562604e23c085369efeb7881900edb1584788cdb",
+      "build": "5a83c492be2b369312957bb55d8db5568e4d8994691ed4611409d8efafd3f2df",
+      "door": "e4c5c2ebaa583bdbab54111be4f85c1332ebe35a7e9cd6e1cf87b48e71feca7b",
+      "far": "a3706cac6e1df0f32cd2895c9790024c2e23876a880d567bc9de9b70abb12aa2",
+      "front": "5874d255a2df04c9ba53194bc55d0ea0a541e8ade8124eb5af7dde17441154b7",
+      "half": "87a1c1c6160a66a164c03988152d4448b607dba4063ade1aac20a108f31570a6",
+      "peak": "33f6b046c789d68f400f62b8035527e8a88b75b7f65e528ca36d4fd9ac46c6b1",
+      "quarter": "02e28d705b514e126e48d305e5055d0955f5ce8e932c09bc62848d49ad282c3d",
+      "release": "eea08e5c222d7c78ef606bbd90ada208460352855a4f5be1e15f38819e601c11",
+      "rest": "cb2a885a5480ea645f71a2106a9c8bbb11f4e7c9ba904897e3939594460725ab",
+      "rise": "f46c49891502abe29e7275ac4f4f216b60fcf5ede44db6056cf6046019c64bd3",
+      "settle": "a29c72f2ccd29642d20d56edc4a8a6ef2deba6e49afe9de9238d97d6985a40eb",
+      "side": "5bdf3cd9ae481007121f7d7faac50ec6870e6203a92665cefcdc5377d7c710f7",
+      "under": "71d8e3e47fd71fb63a7a7e46ef011b5496efb29d78119a3fdd086dc17b654937"
+    },
+    "reference": {
+      "front": "c87260208fb472d0b884dc2e1a0d4224ce88967762efa7aea1e94f12fb491110"
+    }
+  },
+  "inputDigest": "6fc51d99b9c1c3267570c57545bc302db0ba99c60e5904daf80703347411f072"
+}

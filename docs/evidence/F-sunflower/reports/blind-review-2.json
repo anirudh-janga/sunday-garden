@@ -1,0 +1,59 @@
+{
+  "story": "F-sunflower",
+  "reviewNumber": 2,
+  "packetNumber": 1,
+  "inputDigest": "0d1408550284b996f914b36c8ab47828618f33b101dca64e3f37916342b77d2c",
+  "provenance": {
+    "kind": "vision",
+    "context": "Actual blind image-capable review context 2",
+    "source": "Review results supplied for archival",
+    "contextId": null,
+    "model": null,
+    "version": null,
+    "metadataStatus": "Context identifier, model, and served version were unavailable."
+  },
+  "blindResult": {
+    "scoresA": {
+      "fidelity": 2,
+      "silhouetteScale": 2,
+      "materialsLight": 2,
+      "motionAttachment": "unknown",
+      "playReadability": 2
+    },
+    "scoresB": {
+      "fidelity": 2,
+      "silhouetteScale": 2,
+      "materialsLight": 2,
+      "motionAttachment": "unknown",
+      "playReadability": 2
+    },
+    "motionAttachmentStatus": "No motion or attachment score was supplied.",
+    "preferred": "B",
+    "confidence": "medium",
+    "observations": {
+      "A": "Conspicuous gaps around the disc.",
+      "B": "A more continuous warm outer seed band and fuller overlapping rays."
+    },
+    "defects": {
+      "both": [
+        "Rigid, regularly spaced foliage.",
+        "Sharply folded, triangular leaves.",
+        "Saturated palette.",
+        "Segmented, mechanical outline at distance."
+      ]
+    },
+    "visibility": {
+      "farStills": "Appeared identical.",
+      "rayRows": "Row separation was uncertain."
+    }
+  },
+  "reveal": {
+    "mapping": {
+      "A": "candidate",
+      "B": "base"
+    },
+    "baseSha": "8059318dd9a97b72248f29c545447e79203bde60",
+    "candidateSha": "496b95277eced719c54d81e538cd38a98b0c36ab",
+    "preferredVersion": "base"
+  }
+}

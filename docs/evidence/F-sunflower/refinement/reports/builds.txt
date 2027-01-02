@@ -1,0 +1,126 @@
+
+before build
+
+v22.24.0
+(node:8) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+added 26 packages in 6s
+(node:34) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> sunday-garden@0.1.0 build
+> tsc --noEmit && vite build
+
+(node:55) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 156 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/sw.js                                 1.71 kB
+dist/index.html                            1.96 kB │ gzip:   0.88 kB
+dist/catalogue.html                        8.98 kB │ gzip:   2.87 kB
+dist/assets/surfaces-2-DbZMinTg.webp      31.65 kB
+dist/assets/surfaces-1-cJZhqD3_.webp      63.90 kB
+dist/assets/petals-CPsiqtBN.webp         166.84 kB
+dist/assets/shapes.worker-C69imMMZ.js    321.60 kB
+dist/assets/worker-x7WJKHYm.js         1,396.77 kB
+dist/assets/index-jUo0KBis.css            18.92 kB │ gzip:   4.63 kB
+dist/assets/gust-CN4xgNGJ.js               3.06 kB │ gzip:   1.60 kB
+dist/assets/world--arc_-9q.js             62.18 kB │ gzip:  22.68 kB
+dist/assets/regions-CqnRmqUd.js           71.96 kB │ gzip:  21.24 kB
+dist/assets/index-BMmYxl6G.js             95.33 kB │ gzip:  28.86 kB
+dist/assets/catalogue-Cl-8eNEa.js        100.23 kB │ gzip:  38.37 kB
+dist/assets/weather-BBKkpZdY.js        1,265.71 kB │ gzip: 376.16 kB
+
+(!) Some chunks are larger than 1000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 29.11s
+
+prior build
+
+v22.24.0
+(node:8) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+added 26 packages in 7s
+(node:35) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> sunday-garden@0.1.0 build
+> tsc --noEmit && vite build
+
+(node:56) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 156 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/sw.js                                 1.71 kB
+dist/index.html                            1.96 kB │ gzip:   0.88 kB
+dist/catalogue.html                        8.98 kB │ gzip:   2.87 kB
+dist/assets/surfaces-2-DbZMinTg.webp      31.65 kB
+dist/assets/surfaces-1-cJZhqD3_.webp      63.90 kB
+dist/assets/petals-CPsiqtBN.webp         166.84 kB
+dist/assets/shapes.worker-8m6u_gzO.js    321.87 kB
+dist/assets/worker-fj2V81Pi.js         1,397.05 kB
+dist/assets/index-jUo0KBis.css            18.92 kB │ gzip:   4.63 kB
+dist/assets/gust-GjZcVm_O.js               3.06 kB │ gzip:   1.60 kB
+dist/assets/world-BxoW-B95.js             62.18 kB │ gzip:  22.68 kB
+dist/assets/regions-CqnRmqUd.js           71.96 kB │ gzip:  21.24 kB
+dist/assets/index-CnkMyRtM.js             95.33 kB │ gzip:  28.86 kB
+dist/assets/catalogue-DftR1KSr.js        100.23 kB │ gzip:  38.37 kB
+dist/assets/weather-BFQdjc7P.js        1,265.98 kB │ gzip: 376.27 kB
+
+(!) Some chunks are larger than 1000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 30.92s
+
+after build
+
+v22.24.0
+(node:8) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+added 26 packages in 7s
+(node:34) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> sunday-garden@0.1.0 build
+> tsc --noEmit && vite build
+
+(node:55) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 156 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/sw.js                                 1.71 kB
+dist/index.html                            1.96 kB │ gzip:   0.89 kB
+dist/catalogue.html                        8.98 kB │ gzip:   2.87 kB
+dist/assets/surfaces-2-DbZMinTg.webp      31.65 kB
+dist/assets/surfaces-1-cJZhqD3_.webp      63.90 kB
+dist/assets/petals-CPsiqtBN.webp         166.84 kB
+dist/assets/shapes.worker-BKh7V821.js    321.89 kB
+dist/assets/worker-M3OT4gM6.js         1,397.06 kB
+dist/assets/index-jUo0KBis.css            18.92 kB │ gzip:   4.63 kB
+dist/assets/gust-DBl0msnt.js               3.06 kB │ gzip:   1.60 kB
+dist/assets/world-D1bNCCMK.js             62.18 kB │ gzip:  22.68 kB
+dist/assets/regions-CqnRmqUd.js           71.96 kB │ gzip:  21.24 kB
+dist/assets/index-xD3kkk9X.js             95.33 kB │ gzip:  28.86 kB
+dist/assets/catalogue-lTM6sXsA.js        100.23 kB │ gzip:  38.37 kB
+dist/assets/weather-BiWMaLP3.js        1,266.00 kB │ gzip: 376.28 kB
+
+(!) Some chunks are larger than 1000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 31.18s

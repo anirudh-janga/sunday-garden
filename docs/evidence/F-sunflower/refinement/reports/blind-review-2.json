@@ -1,0 +1,58 @@
+{
+  "story": "F-sunflower",
+  "reviewNumber": 2,
+  "packetNumber": 2,
+  "packetInventory": "packet-2.json",
+  "inputDigest": "6fc51d99b9c1c3267570c57545bc302db0ba99c60e5904daf80703347411f072",
+  "provenance": {
+    "kind": "vision",
+    "source": "Actual blind image-review verdict supplied for archival",
+    "contextId": null,
+    "model": null,
+    "version": null,
+    "metadataStatus": "Context identifier, model, and served version were unavailable."
+  },
+  "blindResult": {
+    "scoresA": {
+      "fidelity": 2,
+      "silhouetteScale": 3,
+      "materialsLight": 2,
+      "motionAttachment": "unknown",
+      "playReadability": 3
+    },
+    "scoresB": {
+      "fidelity": 2,
+      "silhouetteScale": 2,
+      "materialsLight": 2,
+      "motionAttachment": "unknown",
+      "playReadability": 3
+    },
+    "motionAttachmentStatus": "No motion or attachment score was supplied.",
+    "observations": {
+      "A": "Fuller overlap, a more cohesive silhouette, and a flatter disc in the three-quarter view."
+    },
+    "defects": {
+      "A": [
+        "Narrow gaps and green slivers remain.",
+        "Thin ray tips in side view.",
+        "Discs look somewhat undersized and olive.",
+        "Angular, faceted leaves and mechanical stems.",
+        "Saturated greens and hard shading."
+      ]
+    },
+    "uncertain": [
+      "The row boundary and small differences in disc flatness were partly obscured."
+    ],
+    "preferred": "A",
+    "confidence": "high"
+  },
+  "reveal": {
+    "mapping": {
+      "A": "candidate",
+      "B": "base"
+    },
+    "baseSha": "8059318dd9a97b72248f29c545447e79203bde60",
+    "candidateSha": "b4889d64365d00d8a7c299d96b44bc75c0a178dd",
+    "preferredVersion": "candidate"
+  }
+}
