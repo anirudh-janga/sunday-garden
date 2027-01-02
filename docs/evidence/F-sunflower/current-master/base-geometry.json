@@ -1,0 +1,86 @@
+[
+  {
+    "season": "spring",
+    "variant": 0,
+    "far": "97f0637836584a0b1f3613dbc83bc35d259d60d29ee1c2baba4dc0df49c60c3b",
+    "stemLeavesCalyx": "9a04ef8736fea49f8285e3cdc0a196e67b263a7929cdcd2be50212bda5d2ade4",
+    "nearTriangles": 788
+  },
+  {
+    "season": "spring",
+    "variant": 1,
+    "far": "04833b39e360f13693cea96a6dba6080b50ff891107ca09012e3d6314e40d219",
+    "stemLeavesCalyx": "cef4a392869e884b950800d37d3a021e6bcd1a3bc2c9794e3a3852abb9f4708c",
+    "nearTriangles": 788
+  },
+  {
+    "season": "spring",
+    "variant": 2,
+    "far": "f0ec26a9fc134d5c0518c6100108c0c2d0461e3b41ba8ae79e4a44b7e00fbd68",
+    "stemLeavesCalyx": "e6708b40dbb903151504e7ee394fe9a5c2134aea933628cc86016478848ec8aa",
+    "nearTriangles": 788
+  },
+  {
+    "season": "summer",
+    "variant": 0,
+    "far": "97f0637836584a0b1f3613dbc83bc35d259d60d29ee1c2baba4dc0df49c60c3b",
+    "stemLeavesCalyx": "9a04ef8736fea49f8285e3cdc0a196e67b263a7929cdcd2be50212bda5d2ade4",
+    "nearTriangles": 788
+  },
+  {
+    "season": "summer",
+    "variant": 1,
+    "far": "04833b39e360f13693cea96a6dba6080b50ff891107ca09012e3d6314e40d219",
+    "stemLeavesCalyx": "cef4a392869e884b950800d37d3a021e6bcd1a3bc2c9794e3a3852abb9f4708c",
+    "nearTriangles": 788
+  },
+  {
+    "season": "summer",
+    "variant": 2,
+    "far": "f0ec26a9fc134d5c0518c6100108c0c2d0461e3b41ba8ae79e4a44b7e00fbd68",
+    "stemLeavesCalyx": "e6708b40dbb903151504e7ee394fe9a5c2134aea933628cc86016478848ec8aa",
+    "nearTriangles": 788
+  },
+  {
+    "season": "autumn",
+    "variant": 0,
+    "far": "97f0637836584a0b1f3613dbc83bc35d259d60d29ee1c2baba4dc0df49c60c3b",
+    "stemLeavesCalyx": "9a04ef8736fea49f8285e3cdc0a196e67b263a7929cdcd2be50212bda5d2ade4",
+    "nearTriangles": 788
+  },
+  {
+    "season": "autumn",
+    "variant": 1,
+    "far": "04833b39e360f13693cea96a6dba6080b50ff891107ca09012e3d6314e40d219",
+    "stemLeavesCalyx": "cef4a392869e884b950800d37d3a021e6bcd1a3bc2c9794e3a3852abb9f4708c",
+    "nearTriangles": 788
+  },
+  {
+    "season": "autumn",
+    "variant": 2,
+    "far": "f0ec26a9fc134d5c0518c6100108c0c2d0461e3b41ba8ae79e4a44b7e00fbd68",
+    "stemLeavesCalyx": "e6708b40dbb903151504e7ee394fe9a5c2134aea933628cc86016478848ec8aa",
+    "nearTriangles": 788
+  },
+  {
+    "season": "winter",
+    "variant": 0,
+    "far": "97f0637836584a0b1f3613dbc83bc35d259d60d29ee1c2baba4dc0df49c60c3b",
+    "stemLeavesCalyx": "9a04ef8736fea49f8285e3cdc0a196e67b263a7929cdcd2be50212bda5d2ade4",
+    "nearTriangles": 788
+  },
+  {
+    "season": "winter",
+    "variant": 1,
+    "far": "04833b39e360f13693cea96a6dba6080b50ff891107ca09012e3d6314e40d219",
+    "stemLeavesCalyx": "cef4a392869e884b950800d37d3a021e6bcd1a3bc2c9794e3a3852abb9f4708c",
+    "nearTriangles": 788
+  },
+  {
+    "season": "winter",
+    "variant": 2,
+    "far": "f0ec26a9fc134d5c0518c6100108c0c2d0461e3b41ba8ae79e4a44b7e00fbd68",
+    "stemLeavesCalyx": "e6708b40dbb903151504e7ee394fe9a5c2134aea933628cc86016478848ec8aa",
+    "nearTriangles": 788
+  }
+]

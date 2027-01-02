@@ -79,7 +79,7 @@ for (const season of ['spring', 'summer', 'autumn', 'winter'] as const) {
 }
 if (record) console.log(JSON.stringify(summary, null, 2));
 else {
-  const baseline = process.argv[2] ?? 'docs/evidence/F-sunflower/reports/base-geometry.json';
+  const baseline = process.argv[2] ?? 'docs/evidence/F-sunflower/current-master/base-geometry.json';
   assert.deepEqual(summary, JSON.parse(readFileSync(baseline, 'utf8')), 'Far meshes, stem, leaves, calyx and costs match base');
   console.log('Sunflower: shallow seed face, 34 hinged rays, preserved geometry and triangle counts across four seasons and three variants.');
 }
