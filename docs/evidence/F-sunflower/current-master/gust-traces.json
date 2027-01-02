@@ -1,0 +1,223 @@
+{
+  "base": "ec33d024970b5b2e3da5e2511ff484b4c8dd6b50",
+  "head": "5847a6fe3586108fa9d7586c1ea2d5c07d26bdd7",
+  "run": 53246484590,
+  "traces": [
+    {
+      "far": 0,
+      "upperDrift": 0,
+      "base": [
+        {
+          "phase": "rest",
+          "seconds": 0.016666666666666666,
+          "wind": 0,
+          "delayedEnvelope": 0,
+          "rootDrift": 0,
+          "attachmentGap": 0.02360199698700493,
+          "displacement": 0,
+          "neckTravel": 0
+        },
+        {
+          "phase": "rise",
+          "seconds": 0.5166666666666666,
+          "wind": 0.5,
+          "delayedEnvelope": 0.22799297197977225,
+          "rootDrift": 0,
+          "attachmentGap": 0.02360199790386533,
+          "displacement": 0.019915925119190856,
+          "neckTravel": 0.0003943056575296494
+        },
+        {
+          "phase": "peak",
+          "seconds": 1.0166666666666666,
+          "wind": 1,
+          "delayedEnvelope": 0.6550236992819933,
+          "rootDrift": 0,
+          "attachmentGap": 0.02360199955744092,
+          "displacement": 0.05428237147676144,
+          "neckTravel": 0.027949339032097613
+        },
+        {
+          "phase": "release",
+          "seconds": 1.8666666666666667,
+          "wind": 0,
+          "delayedEnvelope": 0.35378035862800783,
+          "rootDrift": 0,
+          "attachmentGap": 0.023601996626265637,
+          "displacement": 0.02848948703219167,
+          "neckTravel": 0.027534110526668116
+        },
+        {
+          "phase": "settle",
+          "seconds": 3.5166666666666666,
+          "wind": 0,
+          "delayedEnvelope": 0.004602368220507648,
+          "rootDrift": 0,
+          "attachmentGap": 0.023601995727330027,
+          "displacement": 0.0001274076193472045,
+          "neckTravel": 0.0002347217058027952
+        }
+      ],
+      "head": [
+        {
+          "phase": "rest",
+          "seconds": 0.016666666666666666,
+          "wind": 0,
+          "delayedEnvelope": 0,
+          "rootDrift": 0,
+          "attachmentGap": 0.01156499788953536,
+          "displacement": 0,
+          "neckTravel": 0
+        },
+        {
+          "phase": "rise",
+          "seconds": 0.5166666666666666,
+          "wind": 0.5,
+          "delayedEnvelope": 0.22799297197977225,
+          "rootDrift": 0,
+          "attachmentGap": 0.011564997652030257,
+          "displacement": 0.019915923283850636,
+          "neckTravel": 0.0003943056575296494
+        },
+        {
+          "phase": "peak",
+          "seconds": 1.0166666666666666,
+          "wind": 1,
+          "delayedEnvelope": 0.6550236992819933,
+          "rootDrift": 0,
+          "attachmentGap": 0.011564997982744879,
+          "displacement": 0.054282368281563576,
+          "neckTravel": 0.027949339032097613
+        },
+        {
+          "phase": "release",
+          "seconds": 1.8666666666666667,
+          "wind": 0,
+          "delayedEnvelope": 0.35378035862800783,
+          "rootDrift": 0,
+          "attachmentGap": 0.011564997697290434,
+          "displacement": 0.028489486566863852,
+          "neckTravel": 0.027534110526668116
+        },
+        {
+          "phase": "settle",
+          "seconds": 3.5166666666666666,
+          "wind": 0,
+          "delayedEnvelope": 0.004602368220507648,
+          "rootDrift": 0,
+          "attachmentGap": 0.011564997952720552,
+          "displacement": 0.00012740626626854903,
+          "neckTravel": 0.0002347217058027952
+        }
+      ]
+    },
+    {
+      "far": 1,
+      "upperDrift": 0,
+      "base": [
+        {
+          "phase": "rest",
+          "seconds": 0.016666666666666666,
+          "wind": 0,
+          "delayedEnvelope": 0,
+          "rootDrift": 0,
+          "attachmentGap": 0.02360202817655603,
+          "displacement": 0,
+          "neckTravel": 0
+        },
+        {
+          "phase": "rise",
+          "seconds": 0.5166666666666666,
+          "wind": 0.5,
+          "delayedEnvelope": 0.22799297197977225,
+          "rootDrift": 0,
+          "attachmentGap": 0.023602029206640746,
+          "displacement": 0.019915925119190856,
+          "neckTravel": 0.0003943054946544047
+        },
+        {
+          "phase": "peak",
+          "seconds": 1.0166666666666666,
+          "wind": 1,
+          "delayedEnvelope": 0.6550236992819933,
+          "rootDrift": 0,
+          "attachmentGap": 0.02360203102661709,
+          "displacement": 0.05428237147676144,
+          "neckTravel": 0.02794932214380042
+        },
+        {
+          "phase": "release",
+          "seconds": 1.8666666666666667,
+          "wind": 0,
+          "delayedEnvelope": 0.35378035862800783,
+          "rootDrift": 0,
+          "attachmentGap": 0.023602027723653444,
+          "displacement": 0.02848948703219167,
+          "neckTravel": 0.0275341108007666
+        },
+        {
+          "phase": "settle",
+          "seconds": 3.5166666666666666,
+          "wind": 0,
+          "delayedEnvelope": 0.004602368220507648,
+          "rootDrift": 0,
+          "attachmentGap": 0.023602026834204256,
+          "displacement": 0.0001274076193472045,
+          "neckTravel": 0.00023470925971884134
+        }
+      ],
+      "head": [
+        {
+          "phase": "rest",
+          "seconds": 0.016666666666666666,
+          "wind": 0,
+          "delayedEnvelope": 0,
+          "rootDrift": 0,
+          "attachmentGap": 0.02360202817655603,
+          "displacement": 0,
+          "neckTravel": 0
+        },
+        {
+          "phase": "rise",
+          "seconds": 0.5166666666666666,
+          "wind": 0.5,
+          "delayedEnvelope": 0.22799297197977225,
+          "rootDrift": 0,
+          "attachmentGap": 0.023602029206640746,
+          "displacement": 0.019915925119190856,
+          "neckTravel": 0.0003943054946544047
+        },
+        {
+          "phase": "peak",
+          "seconds": 1.0166666666666666,
+          "wind": 1,
+          "delayedEnvelope": 0.6550236992819933,
+          "rootDrift": 0,
+          "attachmentGap": 0.02360203102661709,
+          "displacement": 0.05428237147676144,
+          "neckTravel": 0.02794932214380042
+        },
+        {
+          "phase": "release",
+          "seconds": 1.8666666666666667,
+          "wind": 0,
+          "delayedEnvelope": 0.35378035862800783,
+          "rootDrift": 0,
+          "attachmentGap": 0.023602027723653444,
+          "displacement": 0.02848948703219167,
+          "neckTravel": 0.0275341108007666
+        },
+        {
+          "phase": "settle",
+          "seconds": 3.5166666666666666,
+          "wind": 0,
+          "delayedEnvelope": 0.004602368220507648,
+          "rootDrift": 0,
+          "attachmentGap": 0.023602026834204256,
+          "displacement": 0.0001274076193472045,
+          "neckTravel": 0.00023470925971884134
+        }
+      ]
+    }
+  ]
+}
