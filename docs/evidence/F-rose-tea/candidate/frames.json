@@ -1,0 +1,470 @@
+{
+  "node": "v22.24.0",
+  "chromium": "151.0.7922.34",
+  "playwright": "1.62.1",
+  "deviceScaleFactor": 1,
+  "frames": {
+    "front": {
+      "viewport": {
+        "width": 420,
+        "height": 760
+      },
+      "distance": 0.92,
+      "target": 0.67,
+      "neighbour": false,
+      "settings": {
+        "id": "rose-tea",
+        "seed": 17,
+        "light": "studio",
+        "season": "summer",
+        "plant": 0,
+        "bloom": 1,
+        "far": false,
+        "turn": 0,
+        "pitch": 10,
+        "fixedStep": 0.016666666666666666,
+        "steps": 48,
+        "windEnvelope": 0.55
+      },
+      "render": {
+        "visibleFraction": 0.3199968671679198,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "camera": {
+          "position": [
+            0.4383706284167149,
+            0.829756323453576,
+            0.7951101019893185
+          ],
+          "quaternion": [
+            -0.08444628177162347,
+            0.24646251249626205,
+            0.021562675827539315,
+            0.9652254174233778
+          ],
+          "fov": 30
+        },
+        "lightTime": 0.55
+      }
+    },
+    "side": {
+      "viewport": {
+        "width": 420,
+        "height": 760
+      },
+      "distance": 0.92,
+      "target": 0.67,
+      "neighbour": false,
+      "settings": {
+        "id": "rose-tea",
+        "seed": 17,
+        "light": "side",
+        "season": "summer",
+        "plant": 0,
+        "bloom": 1,
+        "far": false,
+        "turn": 85,
+        "pitch": 6,
+        "fixedStep": 0.016666666666666666,
+        "steps": 48,
+        "windEnvelope": 0.55
+      },
+      "render": {
+        "visibleFraction": 0.3712938596491228,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "camera": {
+          "position": [
+            0.8421289131023952,
+            0.7661661862062412,
+            -0.36700407307323474
+          ],
+          "quaternion": [
+            -0.028638940623586105,
+            0.8358460064185551,
+            0.043804833018995064,
+            0.5464635406303786
+          ],
+          "fov": 30
+        },
+        "lightTime": 0.55
+      }
+    },
+    "quarter": {
+      "viewport": {
+        "width": 420,
+        "height": 760
+      },
+      "distance": 0.92,
+      "target": 0.67,
+      "neighbour": false,
+      "settings": {
+        "id": "rose-tea",
+        "seed": 17,
+        "light": "studio",
+        "season": "summer",
+        "plant": 0,
+        "bloom": 1,
+        "far": false,
+        "turn": 38,
+        "pitch": 17,
+        "fixedStep": 0.016666666666666666,
+        "steps": 48,
+        "windEnvelope": 0.55
+      },
+      "render": {
+        "visibleFraction": 0.3182518796992481,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "camera": {
+          "position": [
+            0.811732631655207,
+            0.9389819683449179,
+            0.3487358548595876
+          ],
+          "quaternion": [
+            -0.12350626884348148,
+            0.5433376902575523,
+            0.08120236187971343,
+            0.8263997412433681
+          ],
+          "fov": 30
+        },
+        "lightTime": 0.55
+      }
+    },
+    "under": {
+      "viewport": {
+        "width": 420,
+        "height": 760
+      },
+      "distance": 0.92,
+      "target": 0.67,
+      "neighbour": false,
+      "settings": {
+        "id": "rose-tea",
+        "seed": 17,
+        "light": "overcast",
+        "season": "summer",
+        "plant": 0,
+        "bloom": 1,
+        "far": false,
+        "turn": -38,
+        "pitch": -23,
+        "fixedStep": 0.016666666666666666,
+        "steps": 48,
+        "windEnvelope": 0.55
+      },
+      "render": {
+        "visibleFraction": 0.3017136591478697,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "camera": {
+          "position": [
+            -0.13361657211098776,
+            0.3105273617898682,
+            0.8356082224695189
+          ],
+          "quaternion": [
+            0.19870434687538052,
+            -0.07988541178954753,
+            0.01625287071899255,
+            0.9766630676489383
+          ],
+          "fov": 30
+        },
+        "lightTime": 0.55
+      }
+    },
+    "back": {
+      "viewport": {
+        "width": 420,
+        "height": 760
+      },
+      "distance": 0.92,
+      "target": 0.67,
+      "neighbour": false,
+      "settings": {
+        "id": "rose-tea",
+        "seed": 17,
+        "light": "back",
+        "season": "summer",
+        "plant": 0,
+        "bloom": 1,
+        "far": false,
+        "turn": 25,
+        "pitch": 10,
+        "fixedStep": 0.016666666666666666,
+        "steps": 48,
+        "windEnvelope": 0.55
+      },
+      "render": {
+        "visibleFraction": 0.28016290726817045,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "camera": {
+          "position": [
+            0.7337015321892679,
+            0.829756323453576,
+            0.5370415170517371
+          ],
+          "quaternion": [
+            -0.07777755047817572,
+            0.4495333835652073,
+            0.039329074938406566,
+            0.889001469946209
+          ],
+          "fov": 30
+        },
+        "lightTime": 0.55
+      }
+    },
+    "bud": {
+      "viewport": {
+        "width": 420,
+        "height": 760
+      },
+      "distance": 0.92,
+      "target": 0.67,
+      "neighbour": false,
+      "settings": {
+        "id": "rose-tea",
+        "seed": 17,
+        "light": "studio",
+        "season": "summer",
+        "plant": 1,
+        "bloom": 0.12,
+        "far": false,
+        "turn": 0,
+        "pitch": 10,
+        "fixedStep": 0.016666666666666666,
+        "steps": 48,
+        "windEnvelope": 0.55
+      },
+      "render": {
+        "visibleFraction": 0.23384398496240602,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "camera": {
+          "position": [
+            0.4383706284167149,
+            0.829756323453576,
+            0.7951101019893185
+          ],
+          "quaternion": [
+            -0.08444628177162347,
+            0.24646251249626205,
+            0.021562675827539315,
+            0.9652254174233778
+          ],
+          "fov": 30
+        },
+        "lightTime": 0.55
+      }
+    },
+    "half": {
+      "viewport": {
+        "width": 420,
+        "height": 760
+      },
+      "distance": 0.92,
+      "target": 0.67,
+      "neighbour": false,
+      "settings": {
+        "id": "rose-tea",
+        "seed": 17,
+        "light": "studio",
+        "season": "summer",
+        "plant": 2,
+        "bloom": 0.5,
+        "far": false,
+        "turn": 0,
+        "pitch": 10,
+        "fixedStep": 0.016666666666666666,
+        "steps": 48,
+        "windEnvelope": 0.55
+      },
+      "render": {
+        "visibleFraction": 0.21048245614035088,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "camera": {
+          "position": [
+            0.4383706284167149,
+            0.829756323453576,
+            0.7951101019893185
+          ],
+          "quaternion": [
+            -0.08444628177162347,
+            0.24646251249626205,
+            0.021562675827539315,
+            0.9652254174233778
+          ],
+          "fov": 30
+        },
+        "lightTime": 0.55
+      }
+    },
+    "far": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "distance": 3.4,
+      "target": 0.42,
+      "neighbour": false,
+      "settings": {
+        "id": "rose-tea",
+        "seed": 41,
+        "light": "studio",
+        "season": "summer",
+        "plant": 1,
+        "bloom": 1,
+        "far": true,
+        "turn": 0,
+        "pitch": 10,
+        "fixedStep": 0.016666666666666666,
+        "steps": 48,
+        "windEnvelope": 0.55
+      },
+      "render": {
+        "visibleFraction": 0.0483230040102078,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "camera": {
+          "position": [
+            1.6092827571922073,
+            1.0104038040675631,
+            2.938450376917047
+          ],
+          "quaternion": [
+            -0.08444628177162347,
+            0.246462512496262,
+            0.021562675827539304,
+            0.9652254174233778
+          ],
+          "fov": 30
+        },
+        "lightTime": 0.55
+      }
+    },
+    "bed": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "distance": 2.4,
+      "target": 0.43,
+      "neighbour": true,
+      "settings": {
+        "id": "rose-tea",
+        "seed": 41,
+        "light": "overcast",
+        "season": "summer",
+        "plant": 2,
+        "bloom": 1,
+        "far": false,
+        "turn": 0,
+        "pitch": 10,
+        "fixedStep": 0.016666666666666666,
+        "steps": 48,
+        "windEnvelope": 0.55
+      },
+      "render": {
+        "visibleFraction": 0.17010876169643943,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "camera": {
+          "position": [
+            1.1371407697827345,
+            0.8467556264006328,
+            2.074200266059092
+          ],
+          "quaternion": [
+            -0.08444628177162347,
+            0.246462512496262,
+            0.021562675827539304,
+            0.9652254174233778
+          ],
+          "fov": 30
+        },
+        "lightTime": 0.55
+      }
+    },
+    "motion": {
+      "viewport": {
+        "width": 420,
+        "height": 760
+      },
+      "distance": 1.7,
+      "target": 0.54,
+      "neighbour": true,
+      "settings": {
+        "id": "rose-tea",
+        "seed": 17,
+        "light": "studio",
+        "season": "summer",
+        "plant": 0,
+        "bloom": 1,
+        "far": false,
+        "turn": 0,
+        "pitch": 8,
+        "fixedStep": 0.016666666666666666,
+        "steps": 1,
+        "windEnvelope": 0
+      },
+      "render": {
+        "visibleFraction": 0.24776629072681705,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "camera": {
+          "position": [
+            0.8110916637722512,
+            0.7765942716321113,
+            1.4773713808315805
+          ],
+          "quaternion": [
+            -0.06758791390541542,
+            0.24680129564425837,
+            0.017258027787930764,
+            0.9665521997487256
+          ],
+          "fov": 30
+        },
+        "lightTime": 0.55
+      }
+    }
+  },
+  "gust": [
+    {
+      "phase": "rest",
+      "step": 1,
+      "wind": 0,
+      "seconds": 0.016666666666666666
+    },
+    {
+      "phase": "rise",
+      "step": 31,
+      "wind": 0.5,
+      "seconds": 0.5166666666666667
+    },
+    {
+      "phase": "peak",
+      "step": 61,
+      "wind": 1,
+      "seconds": 1.0166666666666666
+    },
+    {
+      "phase": "release",
+      "step": 91,
+      "wind": 0.5,
+      "seconds": 1.5166666666666666
+    },
+    {
+      "phase": "settle",
+      "step": 151,
+      "wind": 0,
+      "seconds": 2.5166666666666666
+    }
+  ],
+  "garden": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "season": "summer",
+    "quality": 7,
+    "clock": "live",
+    "deviceScaleFactor": 1
+  }
+}

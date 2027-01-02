@@ -127,7 +127,7 @@ export const DAISIES: Record<string, Study> = {
       plain: true, tip: 'point', own: '#c98a1c',
     });
     calyx(k, F, { n: 11, len: 0.13 * s, wid: 0.05 * s, a: 1.62, a1: 1.4 });
-  }, { nod: [0.75, 1.0], r: 0.011, sway: 0.03, leaves: [upStem(7, 0.24, 0.09, { shape: 'heart', rise: 18, droop: 0.45, from: 0.14, to: 0.82, shrink: 0.6 })] }),
+  }, { headWind: true, nod: [0.75, 1.0], r: 0.011, sway: 0.03, leaves: [upStem(7, 0.24, 0.09, { shape: 'heart', rise: 18, droop: 0.45, from: 0.14, to: 0.82, shrink: 0.6 })] }),
   zinnia: stalked((k, F, s) => {
     for (let i = 0; i < (k.far ? 2 : k.q < 0.7 ? 3 : 4); i++) ring(k, F, { n: 12 - i * 2, len: (0.082 - i * 0.013) * s, wid: 0.032 * s, a0: 1.52 - i * 0.2, a1: 1.62 - i * 0.12, tip: 'round', plain: true, r: 0.018 * s, y: i * 0.007 * s, edge: [0, 0.5] });
     disc(k, F.move(0.018 * s), 0.02 * s, 0.022 * s, '#8a3a26', {});

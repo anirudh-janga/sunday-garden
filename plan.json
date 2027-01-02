@@ -12,7 +12,18 @@
   "feedback": [
     {
       "date": "2026-12-29",
-      "affected": ["capture", "gust", "evidence", "F-daisy", "light", "scene", "preview", "picker", "review-world", "review-touch"],
+      "affected": [
+        "capture",
+        "gust",
+        "evidence",
+        "F-daisy",
+        "light",
+        "scene",
+        "preview",
+        "picker",
+        "review-world",
+        "review-touch"
+      ],
       "intent": "Favor depth and care over throughput. Carry a warm, cozy, handmade feel through species work. Preserve identity, accessibility, saves and performance. For relevant changes inspect close details, the cottage doorway and portrait phone building. Look for soft light with readable shadows, varied natural colors and textures, gentle shared motion and quiet, forgiving interactions. Refine harsh, busy or mechanical details with focused evidence."
     }
   ],
@@ -44,591 +55,2623 @@
       "id": "lab",
       "title": "Make one flower measurable before changing art",
       "stories": [
-        {"id":"capture","size":"M","task":"Pin Playwright in development dependencies and add a focused runner around tools/perf/catalogue.cjs. Verify IDs against PLAN.md. Expose test-only seed, fixed step, turn angle, camera and wind controls.","accept":"Render daisy twice on SwiftShader with identical settings. Repeat pixels match within documented tolerance, bad IDs and blank frames fail. Save settings beside images."},
-        {"id":"gust","size":"S","task":"Extend capture with five timed wind samples and root/head positions for daisy. Generate one labelled contact sheet with a CPU script.","accept":"Same seed reproduces displacement, root stays fixed and head recovers. Artificially detached head fails.","needs":["capture"]},
-        {"id":"evidence","size":"S","task":"Create a small results schema and runner to join blind image pairs with two model verdicts, then reveal the mapping. Use checks and vision.","accept":"Exercise reversed order, missing image, tie, disagreement and regression. Never count a mock score as visual proof.","needs":["capture"]},
-        {"id":"cost","size":"M","task":"Extend tools/perf/shapebudget.ts and catalogue instrumentation to emit per-ID before/after JSON, renderer.info, texture sizes and load bytes.","accept":"Three variants and legacy caps visible. Deliberate overrun fails. Reload 10 times and check resources settle.","needs":["capture"]},
-        {"id":"blender","size":"M","task":"Add tools/blender CPU-only Python generator, pinned Blender version and one daisy study fixture. Trace licensed petal outline, set metre scale and stem pivot, bevel and bake color/normal/opacity with padded UVs. Export reduced data for existing Three.js path.","accept":"Document blender -b --factory-startup -P command with real script and flags. Two clean runs agree within tolerance. Check dimensions, normals, alpha edges, attribution and costs. No Blender runtime or high-poly payload in game."},
-        {"id":"quick","size":"M","task":"Wire build, plan check, changed ID selection and evidence upload into a focused PR workflow. Use read-only permissions, cached lockfile installs, bounded workers and no model secrets in browser.","accept":"Prove one isolated ID plus sibling runs. Shared files expand selection, missing dependency fails clearly. Record cold and warm times.","needs":["cost","gust","evidence"]},
-        {"id":"capture-atlases","size":"M","task":"Wait only for texture sheets used by the selected catalogue capture. The lab audit found daisy and shasta each load 95,554 unused surface bytes. Preserve deterministic first draws, error reporting and the normal game path.","accept":"Compare cold daisy and shasta against cbe9861ef28c8fd251ee3bcd2d19a387fd4935d2 using the same cost runner with a legacy readiness wait. No surface requests for either flower. Keep compressed and encoded bytes within 5% of 601543 and 602765 respectively, with unchanged calls, geometry and ten-reload stability. Repeat capture and gust fixtures. Prove a surface-using fixture still waits for its real texture and fails on a missing required sheet. Run quick and full catalogue checks.","needs":["capture","cost","quick"]},
-        {"id":"walk-fixture","size":"S","task":"Make tools/perf/walktest.cjs distinguish slow software rendering from broken movement. Investigate the lab audit tap failures on pre-lab and current builds. Use bounded simulation progress or observable completion for movement and view transitions. Keep game behavior unchanged.","accept":"Record distances, transition state and timeouts on both builds. Two consecutive isolated portrait SwiftShader runs pass the existing distance, collision, path, sky, view and return assertions. A deliberately suppressed walk input still fails within a fixed bound. Never relax thresholds or hide a game defect. Split a confirmed runtime defect into its own follow-up."},
-        {"id":"review-lab","size":"S","task":"Apply recipes.audit to lab","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "capture",
+          "size": "M",
+          "task": "Pin Playwright in development dependencies and add a focused runner around tools/perf/catalogue.cjs. Verify IDs against PLAN.md. Expose test-only seed, fixed step, turn angle, camera and wind controls.",
+          "accept": "Render daisy twice on SwiftShader with identical settings. Repeat pixels match within documented tolerance, bad IDs and blank frames fail. Save settings beside images."
+        },
+        {
+          "id": "gust",
+          "size": "S",
+          "task": "Extend capture with five timed wind samples and root/head positions for daisy. Generate one labelled contact sheet with a CPU script.",
+          "accept": "Same seed reproduces displacement, root stays fixed and head recovers. Artificially detached head fails.",
+          "needs": [
+            "capture"
+          ]
+        },
+        {
+          "id": "evidence",
+          "size": "S",
+          "task": "Create a small results schema and runner to join blind image pairs with two model verdicts, then reveal the mapping. Use checks and vision.",
+          "accept": "Exercise reversed order, missing image, tie, disagreement and regression. Never count a mock score as visual proof.",
+          "needs": [
+            "capture"
+          ]
+        },
+        {
+          "id": "cost",
+          "size": "M",
+          "task": "Extend tools/perf/shapebudget.ts and catalogue instrumentation to emit per-ID before/after JSON, renderer.info, texture sizes and load bytes.",
+          "accept": "Three variants and legacy caps visible. Deliberate overrun fails. Reload 10 times and check resources settle.",
+          "needs": [
+            "capture"
+          ]
+        },
+        {
+          "id": "blender",
+          "size": "M",
+          "task": "Add tools/blender CPU-only Python generator, pinned Blender version and one daisy study fixture. Trace licensed petal outline, set metre scale and stem pivot, bevel and bake color/normal/opacity with padded UVs. Export reduced data for existing Three.js path.",
+          "accept": "Document blender -b --factory-startup -P command with real script and flags. Two clean runs agree within tolerance. Check dimensions, normals, alpha edges, attribution and costs. No Blender runtime or high-poly payload in game."
+        },
+        {
+          "id": "quick",
+          "size": "M",
+          "task": "Wire build, plan check, changed ID selection and evidence upload into a focused PR workflow. Use read-only permissions, cached lockfile installs, bounded workers and no model secrets in browser.",
+          "accept": "Prove one isolated ID plus sibling runs. Shared files expand selection, missing dependency fails clearly. Record cold and warm times.",
+          "needs": [
+            "cost",
+            "gust",
+            "evidence"
+          ]
+        },
+        {
+          "id": "capture-atlases",
+          "size": "M",
+          "task": "Wait only for texture sheets used by the selected catalogue capture. The lab audit found daisy and shasta each load 95,554 unused surface bytes. Preserve deterministic first draws, error reporting and the normal game path.",
+          "accept": "Compare cold daisy and shasta against cbe9861ef28c8fd251ee3bcd2d19a387fd4935d2 using the same cost runner with a legacy readiness wait. No surface requests for either flower. Keep compressed and encoded bytes within 5% of 601543 and 602765 respectively, with unchanged calls, geometry and ten-reload stability. Repeat capture and gust fixtures. Prove a surface-using fixture still waits for its real texture and fails on a missing required sheet. Run quick and full catalogue checks.",
+          "needs": [
+            "capture",
+            "cost",
+            "quick"
+          ]
+        },
+        {
+          "id": "walk-fixture",
+          "size": "S",
+          "task": "Make tools/perf/walktest.cjs distinguish slow software rendering from broken movement. Investigate the lab audit tap failures on pre-lab and current builds. Use bounded simulation progress or observable completion for movement and view transitions. Keep game behavior unchanged.",
+          "accept": "Record distances, transition state and timeouts on both builds. Two consecutive isolated portrait SwiftShader runs pass the existing distance, collision, path, sky, view and return assertions. A deliberately suppressed walk input still fails within a fixed bound. Never relax thresholds or hide a game defect. Split a confirmed runtime defect into its own follow-up."
+        },
+        {
+          "id": "review-lab",
+          "size": "S",
+          "task": "Apply recipes.audit to lab",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "pilot",
       "title": "Validate six contrasting flower shapes and wind responses",
       "stories": [
-        {"id":"F-daisy","size":"M","target":"Daisy — Many white rays in two loose rows, laid flat; a domed yellow disc of tiny buds.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-pansy","size":"M","target":"Pansy — A face: two upper petals, two at the sides, one broad lip below; dark lines and a yellow eye.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-salvia","size":"M","target":"Salvia — Slender spires of small lipped flowers in whorls, purple-red bracts between them.","file":"src/world/studies/spires.ts"},
-        {"id":"F-iris","size":"M","target":"Iris — Three petals stand up and meet in a dome; three hang down, each with a pale, furry beard.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-rose-tea","size":"M","target":"Hybrid tea rose — A high pointed heart in a spiral, outer petals broad with their edges rolled back.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-sunflower","size":"M","target":"Sunflower — Two rows of pointed rays round a very wide flat disc; big rough heart-shaped leaves up the stem.","file":"src/world/studies/daisies.ts"},
-        {"id":"review-pilot","size":"S","task":"Apply recipes.audit to pilot","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-daisy",
+          "size": "M",
+          "target": "Daisy — Many white rays in two loose rows, laid flat; a domed yellow disc of tiny buds.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-pansy",
+          "size": "M",
+          "target": "Pansy — A face: two upper petals, two at the sides, one broad lip below; dark lines and a yellow eye.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-salvia",
+          "size": "M",
+          "target": "Salvia — Slender spires of small lipped flowers in whorls, purple-red bracts between them.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-iris",
+          "size": "M",
+          "target": "Iris — Three petals stand up and meet in a dome; three hang down, each with a pale, furry beard.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-rose-tea",
+          "size": "M",
+          "target": "Hybrid tea rose — A high pointed heart in a spiral, outer petals broad with their edges rolled back.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "sunflower-motion",
+          "size": "M",
+          "task": "Add an opt-in sunflower head and neck response to the existing wind field so the mature head follows the upper stem with readable lag and recovery. Keep the root fixed, preserve attachment, leave other species unchanged, and keep the change within the existing renderer and movement budget.",
+          "accept": "A deterministic gust fixture shows fixed root, attached neck and head, measurable relative phase and recovery through rise, peak, release and settle for sunflower at near and far settings. An unchanged sibling keeps its existing motion, geometry, calls and texture cost. The fixture exercises the wind input being delayed rather than changing capture timing. Run focused plan, build, movement, visual and cost checks, with two independent image-capable reviews. Physical iPhone Safari results remain pending."
+        },
+        {
+          "id": "F-sunflower",
+          "size": "M",
+          "target": "Sunflower — Two rows of pointed rays round a very wide flat disc; big rough heart-shaped leaves up the stem.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "review-pilot",
+          "size": "S",
+          "task": "Apply recipes.audit to pilot",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-1",
       "title": "Flowers: Europe (1/3)",
       "stories": [
-        {"id":"F-poppy","size":"M","target":"Poppy — Four crumpled, papery petals, broader than long, in a wide bowl; black at the heart round a green pod.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-foxglove","size":"M","target":"Foxglove — Long tubular bells with a rolled lip, hanging down mostly on one side of the stem; pale, spotted throats; buds at the top.","file":"src/world/studies/spires.ts"},
-        {"id":"F-daffodil","size":"M","target":"Daffodil — Six pale petals spread flat behind a long, deeper yellow trumpet with a frilled rim; the flower faces sideways.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-bluebell","size":"M","target":"Bluebell — The stem bows over at the tip; narrow bells hang along one side, their six tips rolled right back.","file":"src/world/studies/small.ts"},
-        {"id":"F-snowdrop","size":"M","target":"Snowdrop — One nodding flower to a stem: three long outer petals, a short inner cup marked green; narrow grey leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-primrose","size":"M","target":"Primrose — Pale five-petalled flowers, each petal notched, with a deeper yellow star at the middle.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-forgetmenot","size":"M","target":"Forget-me-not — Loose sprays of flat five-petalled flowers, sky blue with a tiny yellow and white eye.","file":"src/world/studies/heads.ts"},
-        {"id":"F-lilyofthevalley","size":"M","target":"Lily of the valley — One arching stalk of small round bells, all on one side, their rims curled out; two broad upright leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-hellebore","size":"M","target":"Hellebore — Five broad, pointed petals in a nodding bowl, veined and flushed; a ring of cream stamens.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-delphinium","size":"M","target":"Delphinium — A tall spire of open five-petalled flowers, each with a small pale or dark bee at the middle.","file":"src/world/studies/spires.ts"},
-        {"id":"F-shasta","size":"M","target":"Shasta daisy — Long, broad white rays in one or two even rows, flat; a wide yellow disc.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-cornflower","size":"M","target":"Cornflower — A ring of flared, deeply toothed trumpets round a tuft of violet; a scaly, egg-shaped base.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-yarrow","size":"M","target":"Yarrow — Flat plates made of many tiny white flowers, each with five blunt rays; feathery leaves.","file":"src/world/studies/heads.ts"},
-        {"id":"F-sweetwilliam","size":"M","target":"Sweet William — A flat head of toothed, five-petalled flowers, each with a ring of white and dark red.","file":"src/world/studies/heads.ts"},
-        {"id":"review-flowers-1","size":"S","task":"Apply recipes.audit to flowers-1","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-poppy",
+          "size": "M",
+          "target": "Poppy — Four crumpled, papery petals, broader than long, in a wide bowl; black at the heart round a green pod.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-foxglove",
+          "size": "M",
+          "target": "Foxglove — Long tubular bells with a rolled lip, hanging down mostly on one side of the stem; pale, spotted throats; buds at the top.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-daffodil",
+          "size": "M",
+          "target": "Daffodil — Six pale petals spread flat behind a long, deeper yellow trumpet with a frilled rim; the flower faces sideways.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-bluebell",
+          "size": "M",
+          "target": "Bluebell — The stem bows over at the tip; narrow bells hang along one side, their six tips rolled right back.",
+          "file": "src/world/studies/small.ts"
+        },
+        {
+          "id": "F-snowdrop",
+          "size": "M",
+          "target": "Snowdrop — One nodding flower to a stem: three long outer petals, a short inner cup marked green; narrow grey leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-primrose",
+          "size": "M",
+          "target": "Primrose — Pale five-petalled flowers, each petal notched, with a deeper yellow star at the middle.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-forgetmenot",
+          "size": "M",
+          "target": "Forget-me-not — Loose sprays of flat five-petalled flowers, sky blue with a tiny yellow and white eye.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-lilyofthevalley",
+          "size": "M",
+          "target": "Lily of the valley — One arching stalk of small round bells, all on one side, their rims curled out; two broad upright leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-hellebore",
+          "size": "M",
+          "target": "Hellebore — Five broad, pointed petals in a nodding bowl, veined and flushed; a ring of cream stamens.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-delphinium",
+          "size": "M",
+          "target": "Delphinium — A tall spire of open five-petalled flowers, each with a small pale or dark bee at the middle.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-shasta",
+          "size": "M",
+          "target": "Shasta daisy — Long, broad white rays in one or two even rows, flat; a wide yellow disc.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-cornflower",
+          "size": "M",
+          "target": "Cornflower — A ring of flared, deeply toothed trumpets round a tuft of violet; a scaly, egg-shaped base.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-yarrow",
+          "size": "M",
+          "target": "Yarrow — Flat plates made of many tiny white flowers, each with five blunt rays; feathery leaves.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-sweetwilliam",
+          "size": "M",
+          "target": "Sweet William — A flat head of toothed, five-petalled flowers, each with a ring of white and dark red.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "review-flowers-1",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-1",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-2",
       "title": "Flowers: Europe (2/3)",
       "stories": [
-        {"id":"F-heather","size":"M","target":"Heather — Slim upright sprays crowded with tiny round pink bells.","file":"src/world/studies/spires.ts"},
-        {"id":"F-aconite","size":"M","target":"Winter aconite — A shiny yellow cup sitting right on a ruff of narrow green leaves.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-rose-cabbage","size":"M","target":"English rose — A quartered cup, packed to the rim with short folded petals.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-rose-wild","size":"M","target":"Wild rose — Five broad heart-shaped petals laid flat, pale at the heart round a wide boss of gold stamens.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-waterlily","size":"M","target":"Water lily — Many rows of narrow white petals opening to a star round a brush of gold stamens.","file":"src/world/studies/water.ts"},
-        {"id":"F-waterflag","size":"M","target":"Water iris — Three broad drooping yellow falls and three small upright petals.","file":"src/world/studies/water.ts"},
-        {"id":"F-marshmarigold","size":"M","target":"Marsh marigold — Five round, shining yellow petals spread flat round many stamens; kidney-shaped leaves.","file":"src/world/studies/water.ts"},
-        {"id":"F-waterforgetmenot","size":"M","target":"Water forget-me-not — Flat sky-blue flowers with five round petals and a yellow eye.","file":"src/world/studies/heads.ts"},
-        {"id":"F-solomons-seal","size":"M","target":"Solomon's seal — Narrow green-tipped bells hanging in twos and threes under a leafy arching stem.","file":"src/world/studies/spires.ts"},
-        {"id":"F-babys-breath","size":"M","target":"Baby's breath — A haze of tiny white flowers on hair-thin branching stems.","file":"src/world/studies/heads.ts"},
-        {"id":"F-ladys-mantle","size":"M","target":"Lady's mantle — Froths of tiny yellow-green stars above round, pleated leaves.","file":"src/world/studies/heads.ts"},
-        {"id":"F-scabious","size":"M","target":"Scabious — A ring of big ruffled outer flowers round a cushion of small pale ones.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-globe-thistle","size":"M","target":"Globe thistle — A perfect steel-blue ball of stiff, narrow, pointed flowers.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-fern","size":"M","target":"Fern — Fronds spread like a shuttlecock, each cut into many narrow leaflets that shorten to a point.","file":"src/world/studies/foliage.ts"},
-        {"id":"review-flowers-2","size":"S","task":"Apply recipes.audit to flowers-2","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-heather",
+          "size": "M",
+          "target": "Heather — Slim upright sprays crowded with tiny round pink bells.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-aconite",
+          "size": "M",
+          "target": "Winter aconite — A shiny yellow cup sitting right on a ruff of narrow green leaves.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-rose-cabbage",
+          "size": "M",
+          "target": "English rose — A quartered cup, packed to the rim with short folded petals.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-rose-wild",
+          "size": "M",
+          "target": "Wild rose — Five broad heart-shaped petals laid flat, pale at the heart round a wide boss of gold stamens.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-waterlily",
+          "size": "M",
+          "target": "Water lily — Many rows of narrow white petals opening to a star round a brush of gold stamens.",
+          "file": "src/world/studies/water.ts"
+        },
+        {
+          "id": "F-waterflag",
+          "size": "M",
+          "target": "Water iris — Three broad drooping yellow falls and three small upright petals.",
+          "file": "src/world/studies/water.ts"
+        },
+        {
+          "id": "F-marshmarigold",
+          "size": "M",
+          "target": "Marsh marigold — Five round, shining yellow petals spread flat round many stamens; kidney-shaped leaves.",
+          "file": "src/world/studies/water.ts"
+        },
+        {
+          "id": "F-waterforgetmenot",
+          "size": "M",
+          "target": "Water forget-me-not — Flat sky-blue flowers with five round petals and a yellow eye.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-solomons-seal",
+          "size": "M",
+          "target": "Solomon's seal — Narrow green-tipped bells hanging in twos and threes under a leafy arching stem.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-babys-breath",
+          "size": "M",
+          "target": "Baby's breath — A haze of tiny white flowers on hair-thin branching stems.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-ladys-mantle",
+          "size": "M",
+          "target": "Lady's mantle — Froths of tiny yellow-green stars above round, pleated leaves.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-scabious",
+          "size": "M",
+          "target": "Scabious — A ring of big ruffled outer flowers round a cushion of small pale ones.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-globe-thistle",
+          "size": "M",
+          "target": "Globe thistle — A perfect steel-blue ball of stiff, narrow, pointed flowers.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-fern",
+          "size": "M",
+          "target": "Fern — Fronds spread like a shuttlecock, each cut into many narrow leaflets that shorten to a point.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "review-flowers-2",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-2",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-3",
       "title": "Flowers: Europe (3/3)",
       "stories": [
-        {"id":"F-box-ball","size":"M","target":"Box ball — Small oval leaves in pairs, glossy, packed close; lighter new growth.","file":"src/world/studies/foliage.ts"},
-        {"id":"F-edelweiss","size":"M","target":"Edelweiss — A flat star of woolly white bracts, uneven in length, round a bunch of small yellowish buttons.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-gentian","size":"M","target":"Trumpet gentian — A deep-blue trumpet, almost sitting on the ground, five points spread flat, green-spotted throat.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-pasque-flower","size":"M","target":"Pasque flower — Six pointed purple petals in a bell, a big gold boss; silky hairs all over.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-harebell","size":"M","target":"Harebell — Nodding round bells with five points turned out, on thread-thin stems.","file":"src/world/studies/spires.ts"},
-        {"id":"F-cowslip","size":"M","target":"Cowslip — A one-sided bunch of nodding yellow flowers, each in a long pale, puffed sleeve.","file":"src/world/studies/spires.ts"},
-        {"id":"F-snakes-head","size":"M","target":"Snake’s head fritillary — One square-shouldered hanging bell, chequered purple and pink; thin grey leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-thrift","size":"M","target":"Thrift — Round pink heads on bare stems above a cushion of needle leaves.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-sea-holly","size":"M","target":"Sea holly — A blue-green cone in a ruff of finely cut, spiny blue bracts.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-autumn-crocus","size":"M","target":"Autumn crocus — Long pale tubes straight from the ground, six narrow lilac petals, no leaves.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-wood-anemone","size":"M","target":"Wood anemone — Six or seven white petals laid flat round gold stamens, over a ring of three cut leaves.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-pinks","size":"M","target":"Cottage pink — Five fringed petals laid flat, a darker eye; narrow blue-grey leaves.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-astrantia","size":"M","target":"Masterwort — A dome of tiny flowers on threads, in a star-shaped collar of pointed papery bracts.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-lilac","size":"M","target":"Lilac — Dense cone-shaped trusses of small four-petalled flowers; smooth heart-shaped leaves.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-sweet-violet","size":"M","target":"Sweet violet — Two petals up, two to the sides, one below, with a spur behind; heart-shaped leaves.","file":"src/world/studies/blooms.ts"},
-        {"id":"review-flowers-3","size":"S","task":"Apply recipes.audit to flowers-3","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-box-ball",
+          "size": "M",
+          "target": "Box ball — Small oval leaves in pairs, glossy, packed close; lighter new growth.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "F-edelweiss",
+          "size": "M",
+          "target": "Edelweiss — A flat star of woolly white bracts, uneven in length, round a bunch of small yellowish buttons.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-gentian",
+          "size": "M",
+          "target": "Trumpet gentian — A deep-blue trumpet, almost sitting on the ground, five points spread flat, green-spotted throat.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-pasque-flower",
+          "size": "M",
+          "target": "Pasque flower — Six pointed purple petals in a bell, a big gold boss; silky hairs all over.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-harebell",
+          "size": "M",
+          "target": "Harebell — Nodding round bells with five points turned out, on thread-thin stems.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-cowslip",
+          "size": "M",
+          "target": "Cowslip — A one-sided bunch of nodding yellow flowers, each in a long pale, puffed sleeve.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-snakes-head",
+          "size": "M",
+          "target": "Snake’s head fritillary — One square-shouldered hanging bell, chequered purple and pink; thin grey leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-thrift",
+          "size": "M",
+          "target": "Thrift — Round pink heads on bare stems above a cushion of needle leaves.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-sea-holly",
+          "size": "M",
+          "target": "Sea holly — A blue-green cone in a ruff of finely cut, spiny blue bracts.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-autumn-crocus",
+          "size": "M",
+          "target": "Autumn crocus — Long pale tubes straight from the ground, six narrow lilac petals, no leaves.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-wood-anemone",
+          "size": "M",
+          "target": "Wood anemone — Six or seven white petals laid flat round gold stamens, over a ring of three cut leaves.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-pinks",
+          "size": "M",
+          "target": "Cottage pink — Five fringed petals laid flat, a darker eye; narrow blue-grey leaves.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-astrantia",
+          "size": "M",
+          "target": "Masterwort — A dome of tiny flowers on threads, in a star-shaped collar of pointed papery bracts.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-lilac",
+          "size": "M",
+          "target": "Lilac — Dense cone-shaped trusses of small four-petalled flowers; smooth heart-shaped leaves.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-sweet-violet",
+          "size": "M",
+          "target": "Sweet violet — Two petals up, two to the sides, one below, with a spur behind; heart-shaped leaves.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "review-flowers-3",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-3",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-4",
       "title": "Flowers: Mediterranean & Western Asia (1/2)",
       "stories": [
-        {"id":"F-tulip","size":"M","target":"Tulip — Six petals in a cup, pointed at the tip, dark at the base; one stem, broad leaves at its foot.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-lavender","size":"M","target":"Lavender — Short, blunt heads of tiny flowers on long bare stems above grey, narrow leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-crocus","size":"M","target":"Crocus — A goblet on the ground, opening to six rounded petals with bright orange stigmas; grassy leaves.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-hyacinth","size":"M","target":"Hyacinth — A thick spike packed with waxy six-pointed stars, petals curled back; strap leaves at the foot.","file":"src/world/studies/spires.ts"},
-        {"id":"F-muscari","size":"M","target":"Grape hyacinth — A tight cone of small round urns, each pinched at the mouth with a white rim; paler at the top.","file":"src/world/studies/spires.ts"},
-        {"id":"F-ranunculus","size":"M","target":"Ranunculus — The wild plant: glossy rounded petals in a shallow bowl round a dark button (garden ones are doubled into a ball).","file":"src/world/studies/blooms.ts"},
-        {"id":"F-sweetpea","size":"M","target":"Sweet pea — A broad upright banner behind two folded wings; two or three flowers to a stalk.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-snapdragon","size":"M","target":"Snapdragon — Puffed two-lipped flowers closed like a mouth, two lobes up and three down, a yellow bump on the lower lip.","file":"src/world/studies/spires.ts"},
-        {"id":"F-hollyhock","size":"M","target":"Hollyhock — Great flat, ruffled saucers held against a tall stem, darker at the heart round a pale column; round buds above.","file":"src/world/studies/spires.ts"},
-        {"id":"F-allium","size":"M","target":"Allium — A perfect ball of many thin six-pointed stars on a bare stem.","file":"src/world/studies/heads.ts"},
-        {"id":"F-calendula","size":"M","target":"Calendula — Two or three rows of flat, narrow, square-ended rays round a dark disc.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-cyclamen","size":"M","target":"Cyclamen — Five petals swept straight back up from a nodding mouth, dark at the base; marbled heart leaves.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-lambs-ear","size":"M","target":"Lamb's ear — Thick, tongue-shaped, white-felted leaves in loose rosettes.","file":"src/world/studies/foliage.ts"},
-        {"id":"F-crown-imperial","size":"M","target":"Crown imperial — A ring of big hanging orange bells under a tuft of green leaves on a stout dark stem.","file":"src/world/studies/spires.ts"},
-        {"id":"review-flowers-4","size":"S","task":"Apply recipes.audit to flowers-4","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-tulip",
+          "size": "M",
+          "target": "Tulip — Six petals in a cup, pointed at the tip, dark at the base; one stem, broad leaves at its foot.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-lavender",
+          "size": "M",
+          "target": "Lavender — Short, blunt heads of tiny flowers on long bare stems above grey, narrow leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-crocus",
+          "size": "M",
+          "target": "Crocus — A goblet on the ground, opening to six rounded petals with bright orange stigmas; grassy leaves.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-hyacinth",
+          "size": "M",
+          "target": "Hyacinth — A thick spike packed with waxy six-pointed stars, petals curled back; strap leaves at the foot.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-muscari",
+          "size": "M",
+          "target": "Grape hyacinth — A tight cone of small round urns, each pinched at the mouth with a white rim; paler at the top.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-ranunculus",
+          "size": "M",
+          "target": "Ranunculus — The wild plant: glossy rounded petals in a shallow bowl round a dark button (garden ones are doubled into a ball).",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-sweetpea",
+          "size": "M",
+          "target": "Sweet pea — A broad upright banner behind two folded wings; two or three flowers to a stalk.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-snapdragon",
+          "size": "M",
+          "target": "Snapdragon — Puffed two-lipped flowers closed like a mouth, two lobes up and three down, a yellow bump on the lower lip.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-hollyhock",
+          "size": "M",
+          "target": "Hollyhock — Great flat, ruffled saucers held against a tall stem, darker at the heart round a pale column; round buds above.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-allium",
+          "size": "M",
+          "target": "Allium — A perfect ball of many thin six-pointed stars on a bare stem.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-calendula",
+          "size": "M",
+          "target": "Calendula — Two or three rows of flat, narrow, square-ended rays round a dark disc.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-cyclamen",
+          "size": "M",
+          "target": "Cyclamen — Five petals swept straight back up from a nodding mouth, dark at the base; marbled heart leaves.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-lambs-ear",
+          "size": "M",
+          "target": "Lamb's ear — Thick, tongue-shaped, white-felted leaves in loose rosettes.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "F-crown-imperial",
+          "size": "M",
+          "target": "Crown imperial — A ring of big hanging orange bells under a tuft of green leaves on a stout dark stem.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "review-flowers-4",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-4",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-5",
       "title": "Flowers: Mediterranean & Western Asia (2/2)",
       "stories": [
-        {"id":"F-oleander","size":"M","target":"Oleander — Bunches of pink five-petalled flowers at the branch ends; long narrow leaves in threes.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-nigella","size":"M","target":"Love-in-a-mist — Blue petals in two rows inside a mist of thread-fine green; a tall green middle.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-rock-rose","size":"M","target":"Rock rose — Five crumpled tissue-paper petals round a gold middle; grey, wavy leaves.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-foxtail-lily","size":"M","target":"Foxtail lily — A tall tapering spire of starry flowers opening from the bottom, stamens standing out.","file":"src/world/studies/bold.ts"},
-        {"id":"F-damask-rose","size":"M","target":"Damask rose — Loose, ruffled pink flowers of many petals in small bunches.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-oriental-poppy","size":"M","target":"Oriental poppy — Huge crumpled scarlet bowl, a black blotch on each petal, a mass of black-purple stamens.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-windflower","size":"M","target":"Poppy anemone — Broad round petals in a shallow bowl, a dark blue-black button and ring of stamens.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-madonna-lily","size":"M","target":"Madonna lily — Pure white wide trumpets with yellow anthers, several up the stem, with upright buds.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-acanthus","size":"M","target":"Bear’s breeches — White lipped flowers under purple hoods, in rows up a tall spire; big cut leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-persian-lily","size":"M","target":"Persian lily — A tall spire of dusky plum bells; grey-green twisted leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-squill","size":"M","target":"Siberian squill — Nodding, bright-blue six-pointed stars, a dark line down each petal; two to four strap leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-candytuft","size":"M","target":"Candytuft — A flat ring of small white four-petalled flowers, the two outer petals much larger.","file":"src/world/studies/heads.ts"},
-        {"id":"F-stock","size":"M","target":"Stock — Loose spires of four-petalled flowers; soft grey leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-statice","size":"M","target":"Statice — Stiff, papery purple cups along the top of winged stems, each holding a tiny white flower.","file":"src/world/studies/heads.ts"},
-        {"id":"review-flowers-5","size":"S","task":"Apply recipes.audit to flowers-5","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-oleander",
+          "size": "M",
+          "target": "Oleander — Bunches of pink five-petalled flowers at the branch ends; long narrow leaves in threes.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-nigella",
+          "size": "M",
+          "target": "Love-in-a-mist — Blue petals in two rows inside a mist of thread-fine green; a tall green middle.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-rock-rose",
+          "size": "M",
+          "target": "Rock rose — Five crumpled tissue-paper petals round a gold middle; grey, wavy leaves.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-foxtail-lily",
+          "size": "M",
+          "target": "Foxtail lily — A tall tapering spire of starry flowers opening from the bottom, stamens standing out.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-damask-rose",
+          "size": "M",
+          "target": "Damask rose — Loose, ruffled pink flowers of many petals in small bunches.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-oriental-poppy",
+          "size": "M",
+          "target": "Oriental poppy — Huge crumpled scarlet bowl, a black blotch on each petal, a mass of black-purple stamens.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-windflower",
+          "size": "M",
+          "target": "Poppy anemone — Broad round petals in a shallow bowl, a dark blue-black button and ring of stamens.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-madonna-lily",
+          "size": "M",
+          "target": "Madonna lily — Pure white wide trumpets with yellow anthers, several up the stem, with upright buds.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-acanthus",
+          "size": "M",
+          "target": "Bear’s breeches — White lipped flowers under purple hoods, in rows up a tall spire; big cut leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-persian-lily",
+          "size": "M",
+          "target": "Persian lily — A tall spire of dusky plum bells; grey-green twisted leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-squill",
+          "size": "M",
+          "target": "Siberian squill — Nodding, bright-blue six-pointed stars, a dark line down each petal; two to four strap leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-candytuft",
+          "size": "M",
+          "target": "Candytuft — A flat ring of small white four-petalled flowers, the two outer petals much larger.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-stock",
+          "size": "M",
+          "target": "Stock — Loose spires of four-petalled flowers; soft grey leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-statice",
+          "size": "M",
+          "target": "Statice — Stiff, papery purple cups along the top of winged stems, each holding a tiny white flower.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "review-flowers-5",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-5",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-6",
       "title": "Flowers: East Asia (1/2)",
       "stories": [
-        {"id":"F-chrysanthemum","size":"M","target":"Chrysanthemum — Dozens of narrow petals curving in to a full, rounded head; no disc to be seen.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-anemone","size":"M","target":"Anemone — Five broad overlapping petals opened nearly flat, a green button inside a ring of gold stamens.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-sedum","size":"M","target":"Sedum — A flat dome of hundreds of tiny five-pointed stars; thick, fleshy grey-green leaves.","file":"src/world/studies/heads.ts"},
-        {"id":"F-peony","size":"M","target":"Peony — A heavy ball of ruffled petals inside a saucer of broad outer ones.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-hydrangea","size":"M","target":"Hydrangea — A rounded head of flat four-petalled flowers, edge to edge; large toothed leaves.","file":"src/world/studies/heads.ts"},
-        {"id":"F-lily","size":"M","target":"Lily — Six long petals rolled back at the tips, a yellow stripe down each; six long stamens with rust-brown anthers.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-daylily","size":"M","target":"Daylily — A wide trumpet of six petals, the inner three broader and wavy, a yellow throat; curved stamens.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-rose-floribunda","size":"M","target":"Floribunda rose — A full, cupped rose with its outer petals rolled back, on a leafy stem.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-rose-climber","size":"M","target":"Climbing rose — A quartered, many-petalled pink rose; the bloom hangs a little on its stem.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-rose-mini","size":"M","target":"Patio rose — A small, open rose of pointed petals round gold stamens.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-bleeding-heart","size":"M","target":"Bleeding heart — Hearts in a row along an arching stem, each with a white drop between two turned-up tips.","file":"src/world/studies/spires.ts"},
-        {"id":"F-grass","size":"M","target":"Ornamental grass — A clump of long arching blades with fine, silky plumes standing over it.","file":"src/world/studies/foliage.ts"},
-        {"id":"F-hosta","size":"M","target":"Hosta — Overlapping broad pointed leaves with deep ribs from stalk to tip.","file":"src/world/studies/foliage.ts"},
-        {"id":"F-camellia","size":"M","target":"Camellia — Petals overlapping in neat circles, smaller toward the middle, all rounded.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-azalea","size":"M","target":"Azalea — Wide five-lobed trumpets in bunches, freckled on the upper lobe, long curved stamens.","file":"src/world/studies/shrubs.ts"},
-        {"id":"review-flowers-6","size":"S","task":"Apply recipes.audit to flowers-6","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-chrysanthemum",
+          "size": "M",
+          "target": "Chrysanthemum — Dozens of narrow petals curving in to a full, rounded head; no disc to be seen.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-anemone",
+          "size": "M",
+          "target": "Anemone — Five broad overlapping petals opened nearly flat, a green button inside a ring of gold stamens.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-sedum",
+          "size": "M",
+          "target": "Sedum — A flat dome of hundreds of tiny five-pointed stars; thick, fleshy grey-green leaves.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-peony",
+          "size": "M",
+          "target": "Peony — A heavy ball of ruffled petals inside a saucer of broad outer ones.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-hydrangea",
+          "size": "M",
+          "target": "Hydrangea — A rounded head of flat four-petalled flowers, edge to edge; large toothed leaves.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-lily",
+          "size": "M",
+          "target": "Lily — Six long petals rolled back at the tips, a yellow stripe down each; six long stamens with rust-brown anthers.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-daylily",
+          "size": "M",
+          "target": "Daylily — A wide trumpet of six petals, the inner three broader and wavy, a yellow throat; curved stamens.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-rose-floribunda",
+          "size": "M",
+          "target": "Floribunda rose — A full, cupped rose with its outer petals rolled back, on a leafy stem.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-rose-climber",
+          "size": "M",
+          "target": "Climbing rose — A quartered, many-petalled pink rose; the bloom hangs a little on its stem.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-rose-mini",
+          "size": "M",
+          "target": "Patio rose — A small, open rose of pointed petals round gold stamens.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-bleeding-heart",
+          "size": "M",
+          "target": "Bleeding heart — Hearts in a row along an arching stem, each with a white drop between two turned-up tips.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-grass",
+          "size": "M",
+          "target": "Ornamental grass — A clump of long arching blades with fine, silky plumes standing over it.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "F-hosta",
+          "size": "M",
+          "target": "Hosta — Overlapping broad pointed leaves with deep ribs from stalk to tip.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "F-camellia",
+          "size": "M",
+          "target": "Camellia — Petals overlapping in neat circles, smaller toward the middle, all rounded.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-azalea",
+          "size": "M",
+          "target": "Azalea — Wide five-lobed trumpets in bunches, freckled on the upper lobe, long curved stamens.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "review-flowers-6",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-6",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-7",
       "title": "Flowers: East Asia (2/2)",
       "stories": [
-        {"id":"F-japanese-iris","size":"M","target":"Japanese iris — Three broad drooping falls, each with a yellow flash; short upright petals.","file":"src/world/studies/water.ts"},
-        {"id":"F-spider-lily","size":"M","target":"Red spider lily — Narrow red petals curled right back, and very long stamens sweeping out and up.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-balloon-flower","size":"M","target":"Balloon flower — A wide five-pointed star joined at the base like a shallow bowl; veined; round balloon buds.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-astilbe","size":"M","target":"Astilbe — Upright feathery plumes over ferny leaves.","file":"src/world/studies/bold.ts"},
-        {"id":"F-toad-lily","size":"M","target":"Toad lily — Six spreading pale petals thickly spotted purple, a raised spotted fountain at the middle.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-cymbidium","size":"M","target":"Cymbidium — Three narrow green sepals spread wide, two petals hooded over a pale, spotted lip.","file":"src/world/studies/bold.ts"},
-        {"id":"F-chinese-lantern","size":"M","target":"Chinese lantern — Papery orange lanterns, ribbed and pointed at the bottom, hanging from a leafy stem.","file":"src/world/studies/spires.ts"},
-        {"id":"F-quince","size":"M","target":"Flowering quince — Cupped five-petalled coral flowers in bunches close against bare wood, gold stamens.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-tiger-lily","size":"M","target":"Tiger lily — Hanging orange flowers, petals rolled right back, dark spots; long stamens.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-candelabra-primrose","size":"M","target":"Candelabra primrose — Flowers in rings one above another up the stem; a big rosette of toothed leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-fuji-cherry","size":"M","target":"Fuji cherry — Small flat flowers with five notched petals, blush, dark red at the heart.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-spider-mum","size":"M","target":"Spider chrysanthemum — Long thread-like petals, rolled into quills, curving out and hooking up at the tips.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-gardenia","size":"M","target":"Gardenia — Creamy double flowers, waxy petals laid in turning rows; glossy leaves.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-hakone-grass","size":"M","target":"Hakone grass — A mound of ribbon leaves all falling the same way, gold striped with green.","file":"src/world/studies/foliage.ts"},
-        {"id":"F-painted-fern","size":"M","target":"Japanese painted fern — Silver-grey fronds with a dark red midrib, spread low.","file":"src/world/studies/foliage.ts"},
-        {"id":"review-flowers-7","size":"S","task":"Apply recipes.audit to flowers-7","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-japanese-iris",
+          "size": "M",
+          "target": "Japanese iris — Three broad drooping falls, each with a yellow flash; short upright petals.",
+          "file": "src/world/studies/water.ts"
+        },
+        {
+          "id": "F-spider-lily",
+          "size": "M",
+          "target": "Red spider lily — Narrow red petals curled right back, and very long stamens sweeping out and up.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-balloon-flower",
+          "size": "M",
+          "target": "Balloon flower — A wide five-pointed star joined at the base like a shallow bowl; veined; round balloon buds.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-astilbe",
+          "size": "M",
+          "target": "Astilbe — Upright feathery plumes over ferny leaves.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-toad-lily",
+          "size": "M",
+          "target": "Toad lily — Six spreading pale petals thickly spotted purple, a raised spotted fountain at the middle.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-cymbidium",
+          "size": "M",
+          "target": "Cymbidium — Three narrow green sepals spread wide, two petals hooded over a pale, spotted lip.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-chinese-lantern",
+          "size": "M",
+          "target": "Chinese lantern — Papery orange lanterns, ribbed and pointed at the bottom, hanging from a leafy stem.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-quince",
+          "size": "M",
+          "target": "Flowering quince — Cupped five-petalled coral flowers in bunches close against bare wood, gold stamens.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-tiger-lily",
+          "size": "M",
+          "target": "Tiger lily — Hanging orange flowers, petals rolled right back, dark spots; long stamens.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-candelabra-primrose",
+          "size": "M",
+          "target": "Candelabra primrose — Flowers in rings one above another up the stem; a big rosette of toothed leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-fuji-cherry",
+          "size": "M",
+          "target": "Fuji cherry — Small flat flowers with five notched petals, blush, dark red at the heart.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-spider-mum",
+          "size": "M",
+          "target": "Spider chrysanthemum — Long thread-like petals, rolled into quills, curving out and hooking up at the tips.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-gardenia",
+          "size": "M",
+          "target": "Gardenia — Creamy double flowers, waxy petals laid in turning rows; glossy leaves.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-hakone-grass",
+          "size": "M",
+          "target": "Hakone grass — A mound of ribbon leaves all falling the same way, gold striped with green.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "F-painted-fern",
+          "size": "M",
+          "target": "Japanese painted fern — Silver-grey fronds with a dark red midrib, spread low.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "review-flowers-7",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-7",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-8",
       "title": "Flowers: South & Southeast Asia (1/1)",
       "stories": [
-        {"id":"F-lotus","size":"M","target":"Lotus — Wide, scoop-shaped pointed petals opening flat, pink at the tips; a flat-topped yellow seed-pod.","file":"src/world/studies/water.ts"},
-        {"id":"F-blue-poppy","size":"M","target":"Himalayan blue poppy — Broad silky blue petals round a ring of gold stamens; the flower looks sideways.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-rhododendron","size":"M","target":"Rhododendron — A round truss of red bells, a dozen or more; long leaves hanging below.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-moth-orchid","size":"M","target":"Moth orchid — Two great round petals like wings, three smaller sepals behind; a small lip; an arching spray.","file":"src/world/studies/bold.ts"},
-        {"id":"F-vanda","size":"M","target":"Blue vanda — Flat round flowers, five nearly equal broad parts, chequered with darker veins; two ranks of strap leaves.","file":"src/world/studies/bold.ts"},
-        {"id":"F-hibiscus","size":"M","target":"Hibiscus — Five broad overlapping petals, a dark throat, one long column with gold dots at its tip.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-jasmine","size":"M","target":"Arabian jasmine — Small white stars of rounded petals, sometimes doubled; paired oval leaves.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-torch-ginger","size":"M","target":"Torch ginger — A cone of small waxy red bracts above a skirt of big ones, on a bare stem.","file":"src/world/studies/bold.ts"},
-        {"id":"F-ixora","size":"M","target":"Ixora — Rounded heads of four-petalled crosses on long thin tubes; leathery leaves in pairs.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-cockscomb","size":"M","target":"Cockscomb — Stiff, shining pointed bracts packed in a flame-shaped spike.","file":"src/world/studies/bold.ts"},
-        {"id":"F-ginger-lily","size":"M","target":"White ginger lily — White butterflies: two spread wings and a broad notched lip; long leaves up the stem.","file":"src/world/studies/spires.ts"},
-        {"id":"F-drumstick-primula","size":"M","target":"Drumstick primula — A ball of lilac five-petalled flowers, notched, each with a yellow eye.","file":"src/world/studies/heads.ts"},
-        {"id":"F-cobra-lily","size":"M","target":"Cobra lily — A striped, dark hood folded over at the top like a cobra; three-part leaves.","file":"src/world/studies/bold.ts"},
-        {"id":"F-siam-tulip","size":"M","target":"Siam tulip — Pointed pink bracts at the top opening like a tulip, small green pockets below.","file":"src/world/studies/bold.ts"},
-        {"id":"F-balsam","size":"M","target":"Garden balsam — Soft, layered flowers close against a stout stem among long, toothed leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-pagoda-flower","size":"M","target":"Pagoda flower — A tiered pyramid of small scarlet flowers with long stamens over big leaves.","file":"src/world/studies/bold.ts"},
-        {"id":"review-flowers-8","size":"S","task":"Apply recipes.audit to flowers-8","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-lotus",
+          "size": "M",
+          "target": "Lotus — Wide, scoop-shaped pointed petals opening flat, pink at the tips; a flat-topped yellow seed-pod.",
+          "file": "src/world/studies/water.ts"
+        },
+        {
+          "id": "F-blue-poppy",
+          "size": "M",
+          "target": "Himalayan blue poppy — Broad silky blue petals round a ring of gold stamens; the flower looks sideways.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-rhododendron",
+          "size": "M",
+          "target": "Rhododendron — A round truss of red bells, a dozen or more; long leaves hanging below.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-moth-orchid",
+          "size": "M",
+          "target": "Moth orchid — Two great round petals like wings, three smaller sepals behind; a small lip; an arching spray.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-vanda",
+          "size": "M",
+          "target": "Blue vanda — Flat round flowers, five nearly equal broad parts, chequered with darker veins; two ranks of strap leaves.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-hibiscus",
+          "size": "M",
+          "target": "Hibiscus — Five broad overlapping petals, a dark throat, one long column with gold dots at its tip.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-jasmine",
+          "size": "M",
+          "target": "Arabian jasmine — Small white stars of rounded petals, sometimes doubled; paired oval leaves.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-torch-ginger",
+          "size": "M",
+          "target": "Torch ginger — A cone of small waxy red bracts above a skirt of big ones, on a bare stem.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-ixora",
+          "size": "M",
+          "target": "Ixora — Rounded heads of four-petalled crosses on long thin tubes; leathery leaves in pairs.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-cockscomb",
+          "size": "M",
+          "target": "Cockscomb — Stiff, shining pointed bracts packed in a flame-shaped spike.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-ginger-lily",
+          "size": "M",
+          "target": "White ginger lily — White butterflies: two spread wings and a broad notched lip; long leaves up the stem.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-drumstick-primula",
+          "size": "M",
+          "target": "Drumstick primula — A ball of lilac five-petalled flowers, notched, each with a yellow eye.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-cobra-lily",
+          "size": "M",
+          "target": "Cobra lily — A striped, dark hood folded over at the top like a cobra; three-part leaves.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-siam-tulip",
+          "size": "M",
+          "target": "Siam tulip — Pointed pink bracts at the top opening like a tulip, small green pockets below.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-balsam",
+          "size": "M",
+          "target": "Garden balsam — Soft, layered flowers close against a stout stem among long, toothed leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-pagoda-flower",
+          "size": "M",
+          "target": "Pagoda flower — A tiered pyramid of small scarlet flowers with long stamens over big leaves.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "review-flowers-8",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-8",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-9",
       "title": "Flowers: Africa (1/2)",
       "stories": [
-        {"id":"F-geranium","size":"M","target":"Geranium — A rounded head of flat flowers, five broad petals each, the upper two veined darker; round, scalloped leaves.","file":"src/world/studies/heads.ts"},
-        {"id":"F-gladiolus","size":"M","target":"Gladiolus — Open flowers up one side of the stem, each with an upper hood and streaked lower petals.","file":"src/world/studies/spires.ts"},
-        {"id":"F-red-hot-poker","size":"M","target":"Red hot poker — A thick torch of drooping tubes, scarlet above and yellow below.","file":"src/world/studies/bold.ts"},
-        {"id":"F-king-protea","size":"M","target":"King protea — A wide bowl of stiff, pointed pink bracts round a white-topped, woolly dome.","file":"src/world/studies/bold.ts"},
-        {"id":"F-pincushion-protea","size":"M","target":"Pincushion protea — A dome of long wiry orange styles, curving up and in, each with a small knob.","file":"src/world/studies/bold.ts"},
-        {"id":"F-bird-of-paradise","size":"M","target":"Bird of paradise — A long beak held level; from it stand pointed orange sepals and a blue arrow.","file":"src/world/studies/bold.ts"},
-        {"id":"F-calla","size":"M","target":"Calla lily — One white sheet rolled into a funnel, its edge curled out, drawn to a point; a yellow finger inside.","file":"src/world/studies/bold.ts"},
-        {"id":"F-agapanthus","size":"M","target":"Agapanthus — A loose ball of blue trumpets on long stalks; many strap leaves.","file":"src/world/studies/heads.ts"},
-        {"id":"F-clivia","size":"M","target":"Clivia — A sheaf of long orange trumpets with yellow throats above dark strap leaves.","file":"src/world/studies/heads.ts"},
-        {"id":"F-aloe","size":"M","target":"Krantz aloe — Tapering spikes of drooping red tubes; a rosette of narrow, toothed grey-green leaves.","file":"src/world/studies/bold.ts"},
-        {"id":"F-plumbago","size":"M","target":"Cape leadwort — Heads of flat, pale-blue five-petalled flowers with a darker line down each petal.","file":"src/world/studies/shrubs.ts"},
-        {"id":"review-flowers-9","size":"S","task":"Apply recipes.audit to flowers-9","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-geranium",
+          "size": "M",
+          "target": "Geranium — A rounded head of flat flowers, five broad petals each, the upper two veined darker; round, scalloped leaves.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-gladiolus",
+          "size": "M",
+          "target": "Gladiolus — Open flowers up one side of the stem, each with an upper hood and streaked lower petals.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-red-hot-poker",
+          "size": "M",
+          "target": "Red hot poker — A thick torch of drooping tubes, scarlet above and yellow below.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-king-protea",
+          "size": "M",
+          "target": "King protea — A wide bowl of stiff, pointed pink bracts round a white-topped, woolly dome.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-pincushion-protea",
+          "size": "M",
+          "target": "Pincushion protea — A dome of long wiry orange styles, curving up and in, each with a small knob.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-bird-of-paradise",
+          "size": "M",
+          "target": "Bird of paradise — A long beak held level; from it stand pointed orange sepals and a blue arrow.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-calla",
+          "size": "M",
+          "target": "Calla lily — One white sheet rolled into a funnel, its edge curled out, drawn to a point; a yellow finger inside.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-agapanthus",
+          "size": "M",
+          "target": "Agapanthus — A loose ball of blue trumpets on long stalks; many strap leaves.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-clivia",
+          "size": "M",
+          "target": "Clivia — A sheaf of long orange trumpets with yellow throats above dark strap leaves.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-aloe",
+          "size": "M",
+          "target": "Krantz aloe — Tapering spikes of drooping red tubes; a rosette of narrow, toothed grey-green leaves.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-plumbago",
+          "size": "M",
+          "target": "Cape leadwort — Heads of flat, pale-blue five-petalled flowers with a darker line down each petal.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "review-flowers-9",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-9",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-10",
       "title": "Flowers: Africa (2/2)",
       "stories": [
-        {"id":"F-gerbera","size":"M","target":"Gerbera — Many long narrow rays in two rows, laid flat; an inner ring of short ones round a green-gold eye.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-gazania","size":"M","target":"Gazania — One row of pointed rays laid flat, a dark ring at their base; silvery-backed leaves.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-african-daisy","size":"M","target":"Cape daisy — A dozen or so blunt white rays laid flat round a small dark blue eye.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-freesia","size":"M","target":"Freesia — Upright funnels in a row on a stem that bends level; buds smaller toward the tip.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-crocosmia","size":"M","target":"Crocosmia — Arching zigzag stems with two rows of orange-red stars and buds; pleated sword leaves.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-nerine","size":"M","target":"Nerine — Six narrow petals with crinkled edges, curled right back; long stamens.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-flame-lily","size":"M","target":"Flame lily — Six wavy petals swept straight up like flames, red with yellow edges; stamens spread out below.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-african-violet","size":"M","target":"African violet — Flat violet flowers, two small petals above three larger, two gold anthers; a rosette of furry leaves.","file":"src/world/studies/heads.ts"},
-        {"id":"F-impatiens","size":"M","target":"Busy Lizzie — Flat flowers with broad petals nearly covering a low mound of pointed leaves.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-periwinkle","size":"M","target":"Madagascar periwinkle — Five flat petals, each a little lopsided, round a small dark eye; glossy leaves in pairs.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-blue-lily","size":"M","target":"Blue lily of the Nile — A star of narrow, pointed pale-blue petals round a brush of gold and violet.","file":"src/world/studies/water.ts"},
-        {"id":"review-flowers-10","size":"S","task":"Apply recipes.audit to flowers-10","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-gerbera",
+          "size": "M",
+          "target": "Gerbera — Many long narrow rays in two rows, laid flat; an inner ring of short ones round a green-gold eye.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-gazania",
+          "size": "M",
+          "target": "Gazania — One row of pointed rays laid flat, a dark ring at their base; silvery-backed leaves.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-african-daisy",
+          "size": "M",
+          "target": "Cape daisy — A dozen or so blunt white rays laid flat round a small dark blue eye.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-freesia",
+          "size": "M",
+          "target": "Freesia — Upright funnels in a row on a stem that bends level; buds smaller toward the tip.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-crocosmia",
+          "size": "M",
+          "target": "Crocosmia — Arching zigzag stems with two rows of orange-red stars and buds; pleated sword leaves.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-nerine",
+          "size": "M",
+          "target": "Nerine — Six narrow petals with crinkled edges, curled right back; long stamens.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-flame-lily",
+          "size": "M",
+          "target": "Flame lily — Six wavy petals swept straight up like flames, red with yellow edges; stamens spread out below.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-african-violet",
+          "size": "M",
+          "target": "African violet — Flat violet flowers, two small petals above three larger, two gold anthers; a rosette of furry leaves.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-impatiens",
+          "size": "M",
+          "target": "Busy Lizzie — Flat flowers with broad petals nearly covering a low mound of pointed leaves.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-periwinkle",
+          "size": "M",
+          "target": "Madagascar periwinkle — Five flat petals, each a little lopsided, round a small dark eye; glossy leaves in pairs.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-blue-lily",
+          "size": "M",
+          "target": "Blue lily of the Nile — A star of narrow, pointed pale-blue petals round a brush of gold and violet.",
+          "file": "src/world/studies/water.ts"
+        },
+        {
+          "id": "review-flowers-10",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-10",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-11",
       "title": "Flowers: North America (1/2)",
       "stories": [
-        {"id":"F-aster","size":"M","target":"Aster — Many narrow rays laid flat round a small orange-gold disc; several flowers to a branching stem.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-rudbeckia","size":"M","target":"Black-eyed Susan — Narrow gold rays spreading flat, drooping a little; a rounded dark purple-brown button.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-lupin","size":"M","target":"Lupin — A tall spire of pea flowers in rings, pointed at the tip; leaves like open hands.","file":"src/world/studies/spires.ts"},
-        {"id":"F-echinacea","size":"M","target":"Coneflower — Long pink rays hanging down from a big rounded, bristly orange-brown cone.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-phlox","size":"M","target":"Phlox — A domed head of flat, round five-petalled flowers that just touch.","file":"src/world/studies/heads.ts"},
-        {"id":"F-gaillardia","size":"M","target":"Blanket flower — Red rays tipped yellow, each cut into three teeth; a domed dark-red and gold centre.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-helenium","size":"M","target":"Sneezeweed — Wedge-shaped rays with three teeth, held a little below a round, knobbly gold ball.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-goldenrod","size":"M","target":"Goldenrod — Arching plumes of tiny gold flowers along the upper sides of short branches.","file":"src/world/studies/spires.ts"},
-        {"id":"F-pickerelweed","size":"M","target":"Pickerelweed — A dense spike of small two-lipped violet flowers.","file":"src/world/studies/water.ts"},
-        {"id":"F-arrowhead","size":"M","target":"Arrowhead — Three round white petals round a yellow middle, in rings of three; arrow-shaped leaves.","file":"src/world/studies/water.ts"},
-        {"id":"F-heuchera","size":"M","target":"Heuchera — Rounded, scalloped leaves in a low mound; thin stalks of tiny red bells above.","file":"src/world/studies/foliage.ts"},
-        {"id":"F-california-poppy","size":"M","target":"California poppy — Four silky fan-shaped orange petals in a wide cup, darker at the base; ferny grey leaves.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-bluebonnet","size":"M","target":"Texas bluebonnet — A stout spike of blue pea flowers with white spots, a white tip; leaves like open hands.","file":"src/world/studies/spires.ts"},
-        {"id":"F-columbine","size":"M","target":"Rocky Mountain columbine — Five spreading pointed sepals, five cupped paler petals, and long thin spurs sweeping back.","file":"src/world/studies/blooms.ts"},
-        {"id":"review-flowers-11","size":"S","task":"Apply recipes.audit to flowers-11","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-aster",
+          "size": "M",
+          "target": "Aster — Many narrow rays laid flat round a small orange-gold disc; several flowers to a branching stem.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-rudbeckia",
+          "size": "M",
+          "target": "Black-eyed Susan — Narrow gold rays spreading flat, drooping a little; a rounded dark purple-brown button.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-lupin",
+          "size": "M",
+          "target": "Lupin — A tall spire of pea flowers in rings, pointed at the tip; leaves like open hands.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-echinacea",
+          "size": "M",
+          "target": "Coneflower — Long pink rays hanging down from a big rounded, bristly orange-brown cone.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-phlox",
+          "size": "M",
+          "target": "Phlox — A domed head of flat, round five-petalled flowers that just touch.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-gaillardia",
+          "size": "M",
+          "target": "Blanket flower — Red rays tipped yellow, each cut into three teeth; a domed dark-red and gold centre.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-helenium",
+          "size": "M",
+          "target": "Sneezeweed — Wedge-shaped rays with three teeth, held a little below a round, knobbly gold ball.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-goldenrod",
+          "size": "M",
+          "target": "Goldenrod — Arching plumes of tiny gold flowers along the upper sides of short branches.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-pickerelweed",
+          "size": "M",
+          "target": "Pickerelweed — A dense spike of small two-lipped violet flowers.",
+          "file": "src/world/studies/water.ts"
+        },
+        {
+          "id": "F-arrowhead",
+          "size": "M",
+          "target": "Arrowhead — Three round white petals round a yellow middle, in rings of three; arrow-shaped leaves.",
+          "file": "src/world/studies/water.ts"
+        },
+        {
+          "id": "F-heuchera",
+          "size": "M",
+          "target": "Heuchera — Rounded, scalloped leaves in a low mound; thin stalks of tiny red bells above.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "F-california-poppy",
+          "size": "M",
+          "target": "California poppy — Four silky fan-shaped orange petals in a wide cup, darker at the base; ferny grey leaves.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-bluebonnet",
+          "size": "M",
+          "target": "Texas bluebonnet — A stout spike of blue pea flowers with white spots, a white tip; leaves like open hands.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-columbine",
+          "size": "M",
+          "target": "Rocky Mountain columbine — Five spreading pointed sepals, five cupped paler petals, and long thin spurs sweeping back.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "review-flowers-11",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-11",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-12",
       "title": "Flowers: North America (2/2)",
       "stories": [
-        {"id":"F-trillium","size":"M","target":"Trillium — Three broad pointed petals over three broad leaves in one ring.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-bee-balm","size":"M","target":"Bee balm — A shaggy mop of narrow curved red tubes round a dark middle.","file":"src/world/studies/bold.ts"},
-        {"id":"F-blazing-star","size":"M","target":"Blazing star — A tall purple wand of fluffy tufts, opening from the top; grassy leaves.","file":"src/world/studies/bold.ts"},
-        {"id":"F-butterfly-weed","size":"M","target":"Butterfly weed — Flat bunches of small orange crowns, petals turned down, five little horns standing up.","file":"src/world/studies/heads.ts"},
-        {"id":"F-cardinal-flower","size":"M","target":"Cardinal flower — A tall spike of scarlet flowers, three narrow lobes hanging and two up.","file":"src/world/studies/spires.ts"},
-        {"id":"F-coreopsis","size":"M","target":"Tickseed — Broad gold rays with three or four deep teeth, a gold middle of the same colour.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-penstemon","size":"M","target":"Penstemon — Puffed tubes with two lobes up and three down, in loose tiers up the stem.","file":"src/world/studies/spires.ts"},
-        {"id":"F-virginia-bluebells","size":"M","target":"Virginia bluebells — Clusters of hanging blue trumpets, pink in bud, wide at the mouth.","file":"src/world/studies/spires.ts"},
-        {"id":"F-ladys-slipper","size":"M","target":"Showy lady’s slipper — A round pink pouch under white, spreading petals and hood.","file":"src/world/studies/bold.ts"},
-        {"id":"F-paintbrush","size":"M","target":"Indian paintbrush — Ragged tufts of scarlet bracts, like brushes dipped in paint.","file":"src/world/studies/bold.ts"},
-        {"id":"F-mexican-hat","size":"M","target":"Mexican hat — A tall grey-green column with a few broad rays hanging from its foot.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-yucca","size":"M","target":"Adam’s needle — A tall branching spire of hanging cream bells over a rosette of sword leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-mountain-laurel","size":"M","target":"Mountain laurel — Clusters of shallow five-sided cups, ten dark spots inside.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-american-lotus","size":"M","target":"American lotus — Pale-yellow scooped petals in a wide bowl round a flat-topped gold seed-pod.","file":"src/world/studies/water.ts"},
-        {"id":"review-flowers-12","size":"S","task":"Apply recipes.audit to flowers-12","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-trillium",
+          "size": "M",
+          "target": "Trillium — Three broad pointed petals over three broad leaves in one ring.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-bee-balm",
+          "size": "M",
+          "target": "Bee balm — A shaggy mop of narrow curved red tubes round a dark middle.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-blazing-star",
+          "size": "M",
+          "target": "Blazing star — A tall purple wand of fluffy tufts, opening from the top; grassy leaves.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-butterfly-weed",
+          "size": "M",
+          "target": "Butterfly weed — Flat bunches of small orange crowns, petals turned down, five little horns standing up.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-cardinal-flower",
+          "size": "M",
+          "target": "Cardinal flower — A tall spike of scarlet flowers, three narrow lobes hanging and two up.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-coreopsis",
+          "size": "M",
+          "target": "Tickseed — Broad gold rays with three or four deep teeth, a gold middle of the same colour.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-penstemon",
+          "size": "M",
+          "target": "Penstemon — Puffed tubes with two lobes up and three down, in loose tiers up the stem.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-virginia-bluebells",
+          "size": "M",
+          "target": "Virginia bluebells — Clusters of hanging blue trumpets, pink in bud, wide at the mouth.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-ladys-slipper",
+          "size": "M",
+          "target": "Showy lady’s slipper — A round pink pouch under white, spreading petals and hood.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-paintbrush",
+          "size": "M",
+          "target": "Indian paintbrush — Ragged tufts of scarlet bracts, like brushes dipped in paint.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-mexican-hat",
+          "size": "M",
+          "target": "Mexican hat — A tall grey-green column with a few broad rays hanging from its foot.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-yucca",
+          "size": "M",
+          "target": "Adam’s needle — A tall branching spire of hanging cream bells over a rosette of sword leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-mountain-laurel",
+          "size": "M",
+          "target": "Mountain laurel — Clusters of shallow five-sided cups, ten dark spots inside.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-american-lotus",
+          "size": "M",
+          "target": "American lotus — Pale-yellow scooped petals in a wide bowl round a flat-topped gold seed-pod.",
+          "file": "src/world/studies/water.ts"
+        },
+        {
+          "id": "review-flowers-12",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-12",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-13",
       "title": "Flowers: Mexico, Central America & the Caribbean (1/2)",
       "stories": [
-        {"id":"F-dahlia","size":"M","target":"Dahlia — A full ball: neat, evenly spiralled petals, each rolled into a short scoop, tight at the middle.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-cosmos","size":"M","target":"Cosmos — Eight broad flat petals with a few blunt teeth at the tip, a small gold disc, thread-like leaves.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-zinnia","size":"M","target":"Zinnia — Flat, blunt petals in even rows; a raised cone ringed with small yellow stars.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-marigold","size":"M","target":"Marigold — A crowded pompom of frilled petals; ferny leaves.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-poinsettia","size":"M","target":"Poinsettia — A flat star of long pointed red bracts in two or three rows, a bunch of tiny yellow cups in the middle.","file":"src/world/studies/bold.ts"},
-        {"id":"F-frangipani","size":"M","target":"Frangipani — Five smooth petals overlapping like a pinwheel, white with a yellow heart.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-tithonia","size":"M","target":"Mexican sunflower — A row of broad orange-red rays laid flat round a wide gold disc.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-chocolate-cosmos","size":"M","target":"Chocolate cosmos — Eight broad velvety dark-red petals with a crease, a dark dotted disc.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-tuberose","size":"M","target":"Tuberose — Waxy white long-tubed stars in pairs up the stem, pink-tinged buds above.","file":"src/world/studies/spires.ts"},
-        {"id":"review-flowers-13","size":"S","task":"Apply recipes.audit to flowers-13","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-dahlia",
+          "size": "M",
+          "target": "Dahlia — A full ball: neat, evenly spiralled petals, each rolled into a short scoop, tight at the middle.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-cosmos",
+          "size": "M",
+          "target": "Cosmos — Eight broad flat petals with a few blunt teeth at the tip, a small gold disc, thread-like leaves.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-zinnia",
+          "size": "M",
+          "target": "Zinnia — Flat, blunt petals in even rows; a raised cone ringed with small yellow stars.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-marigold",
+          "size": "M",
+          "target": "Marigold — A crowded pompom of frilled petals; ferny leaves.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-poinsettia",
+          "size": "M",
+          "target": "Poinsettia — A flat star of long pointed red bracts in two or three rows, a bunch of tiny yellow cups in the middle.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-frangipani",
+          "size": "M",
+          "target": "Frangipani — Five smooth petals overlapping like a pinwheel, white with a yellow heart.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-tithonia",
+          "size": "M",
+          "target": "Mexican sunflower — A row of broad orange-red rays laid flat round a wide gold disc.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-chocolate-cosmos",
+          "size": "M",
+          "target": "Chocolate cosmos — Eight broad velvety dark-red petals with a crease, a dark dotted disc.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-tuberose",
+          "size": "M",
+          "target": "Tuberose — Waxy white long-tubed stars in pairs up the stem, pink-tinged buds above.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "review-flowers-13",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-13",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-14",
       "title": "Flowers: Mexico, Central America & the Caribbean (2/2)",
       "stories": [
-        {"id":"F-tiger-flower","size":"M","target":"Tiger flower — Three great red petals round a spotted yellow and red bowl; the inner three tiny.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-globe-amaranth","size":"M","target":"Globe amaranth — A round papery head of overlapping pointed bracts, two small leaves beneath.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-lantana","size":"M","target":"Lantana — A small dome of flowers in two colours, yellow in the middle and pink outside.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-bush-sage","size":"M","target":"Mexican bush sage — Long arching spikes of velvety purple with small white flowers poking out; narrow grey leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-heliconia","size":"M","target":"Lobster claw — A zigzag of stiff, boat-shaped orange-red bracts, sharply pointed, held out to each side.","file":"src/world/studies/bold.ts"},
-        {"id":"F-peacock-flower","size":"M","target":"Pride of Barbados — Crinkled red petals edged in yellow, very long red stamens; ferny leaves.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-guaria-morada","size":"M","target":"Guaria morada — Lilac orchids with broad side petals and a rolled lip, darker with a white throat.","file":"src/world/studies/bold.ts"},
-        {"id":"F-ageratum","size":"M","target":"Floss flower — Small powder-puffs of fine lilac threads in clusters; soft heart-shaped leaves.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-canna","size":"M","target":"Canna — Upright, uneven tongue-like petals, one rolled back; huge paddle leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"review-flowers-14","size":"S","task":"Apply recipes.audit to flowers-14","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-tiger-flower",
+          "size": "M",
+          "target": "Tiger flower — Three great red petals round a spotted yellow and red bowl; the inner three tiny.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-globe-amaranth",
+          "size": "M",
+          "target": "Globe amaranth — A round papery head of overlapping pointed bracts, two small leaves beneath.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-lantana",
+          "size": "M",
+          "target": "Lantana — A small dome of flowers in two colours, yellow in the middle and pink outside.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-bush-sage",
+          "size": "M",
+          "target": "Mexican bush sage — Long arching spikes of velvety purple with small white flowers poking out; narrow grey leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-heliconia",
+          "size": "M",
+          "target": "Lobster claw — A zigzag of stiff, boat-shaped orange-red bracts, sharply pointed, held out to each side.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-peacock-flower",
+          "size": "M",
+          "target": "Pride of Barbados — Crinkled red petals edged in yellow, very long red stamens; ferny leaves.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-guaria-morada",
+          "size": "M",
+          "target": "Guaria morada — Lilac orchids with broad side petals and a rolled lip, darker with a white throat.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-ageratum",
+          "size": "M",
+          "target": "Floss flower — Small powder-puffs of fine lilac threads in clusters; soft heart-shaped leaves.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-canna",
+          "size": "M",
+          "target": "Canna — Upright, uneven tongue-like petals, one rolled back; huge paddle leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "review-flowers-14",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-14",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-15",
       "title": "Flowers: South America (1/2)",
       "stories": [
-        {"id":"F-petunia","size":"M","target":"Petunia — A funnel opening to a flat five-sided face, a vein down each lobe.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-verbena","size":"M","target":"Verbena — Small tight tufts of tiny flowers on stiff, wiry, branching stems.","file":"src/world/studies/heads.ts"},
-        {"id":"F-nasturtium","size":"M","target":"Nasturtium — Five rounded petals, the upper two streaked red, the lower three fringed at the base; round leaves like shields.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-waterhyacinth","size":"M","target":"Water hyacinth — A stout spike of lilac flowers, the top petal with a yellow eye in a blue flame; round glossy leaves.","file":"src/world/studies/water.ts"},
-        {"id":"F-fuchsia","size":"M","target":"Fuchsia — Four spread red sepals over a rolled purple skirt; long red stamens hanging below.","file":"src/world/studies/spires.ts"},
-        {"id":"F-passion-flower","size":"M","target":"Passion flower — Ten white petals laid flat, a flat ring of blue, white and purple threads; five gold anthers and three dark clubs above.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-alstroemeria","size":"M","target":"Peruvian lily — Wide flowers with broad outer petals and two narrow upper ones, yellow and streaked.","file":"src/world/studies/heads.ts"},
-        {"id":"F-amaryllis","size":"M","target":"Amaryllis — Large trumpets, two to four, facing outward from the top of a thick bare stem; curved stamens.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-bougainvillea","size":"M","target":"Bougainvillea — Arching branches smothered in papery bracts, in threes.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-angels-trumpet","size":"M","target":"Angel’s trumpet — Long white trumpets hanging straight down, five points curled up at the rim.","file":"src/world/studies/shrubs.ts"},
-        {"id":"review-flowers-15","size":"S","task":"Apply recipes.audit to flowers-15","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-petunia",
+          "size": "M",
+          "target": "Petunia — A funnel opening to a flat five-sided face, a vein down each lobe.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-verbena",
+          "size": "M",
+          "target": "Verbena — Small tight tufts of tiny flowers on stiff, wiry, branching stems.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-nasturtium",
+          "size": "M",
+          "target": "Nasturtium — Five rounded petals, the upper two streaked red, the lower three fringed at the base; round leaves like shields.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-waterhyacinth",
+          "size": "M",
+          "target": "Water hyacinth — A stout spike of lilac flowers, the top petal with a yellow eye in a blue flame; round glossy leaves.",
+          "file": "src/world/studies/water.ts"
+        },
+        {
+          "id": "F-fuchsia",
+          "size": "M",
+          "target": "Fuchsia — Four spread red sepals over a rolled purple skirt; long red stamens hanging below.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-passion-flower",
+          "size": "M",
+          "target": "Passion flower — Ten white petals laid flat, a flat ring of blue, white and purple threads; five gold anthers and three dark clubs above.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-alstroemeria",
+          "size": "M",
+          "target": "Peruvian lily — Wide flowers with broad outer petals and two narrow upper ones, yellow and streaked.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-amaryllis",
+          "size": "M",
+          "target": "Amaryllis — Large trumpets, two to four, facing outward from the top of a thick bare stem; curved stamens.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-bougainvillea",
+          "size": "M",
+          "target": "Bougainvillea — Arching branches smothered in papery bracts, in threes.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-angels-trumpet",
+          "size": "M",
+          "target": "Angel’s trumpet — Long white trumpets hanging straight down, five points curled up at the rim.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "review-flowers-15",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-15",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-16",
       "title": "Flowers: South America (2/2)",
       "stories": [
-        {"id":"F-begonia","size":"M","target":"Tuberous begonia — A many-petalled rosette, tight in the middle like a rose, over large lopsided leaves.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-anthurium","size":"M","target":"Anthurium — A shining red heart, nearly flat; a yellow finger standing from its notch; heart-shaped leaves.","file":"src/world/studies/bold.ts"},
-        {"id":"F-bromeliad","size":"M","target":"Scarlet star — A star of stiff, pointed red bracts with short yellow ones at the middle, in a rosette of strap leaves.","file":"src/world/studies/bold.ts"},
-        {"id":"F-slipper-flower","size":"M","target":"Slipper flower — Yellow pouches like puffed slippers, a small lip above, in loose bunches.","file":"src/world/studies/heads.ts"},
-        {"id":"F-cantua","size":"M","target":"Cantua — Long pink-red tubes hanging in bunches, each flared at the mouth; tiny leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-copihue","size":"M","target":"Chilean bellflower — Hanging, waxy, narrow bells of six long overlapping petals, tips turned out.","file":"src/world/studies/spires.ts"},
-        {"id":"F-four-oclock","size":"M","target":"Marvel of Peru — Narrow tubes opening to a flat, five-lobed magenta face; pointed leaves.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-scarlet-sage","size":"M","target":"Scarlet sage — Thick upright spikes, scarlet from bracts to flowers; toothed heart-shaped leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-cleome","size":"M","target":"Spider flower — Four-petalled flowers on long stalks round the stem, very long thread stamens; seed pods below.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-moss-rose","size":"M","target":"Moss rose — Ruffled double flowers like tiny roses on low, fleshy stems with needle leaves.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-victoria","size":"M","target":"Giant water lily — Huge round floating leaves with a turned-up rim, crowded edge to edge.","file":"src/world/studies/water.ts"},
-        {"id":"review-flowers-16","size":"S","task":"Apply recipes.audit to flowers-16","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-begonia",
+          "size": "M",
+          "target": "Tuberous begonia — A many-petalled rosette, tight in the middle like a rose, over large lopsided leaves.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-anthurium",
+          "size": "M",
+          "target": "Anthurium — A shining red heart, nearly flat; a yellow finger standing from its notch; heart-shaped leaves.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-bromeliad",
+          "size": "M",
+          "target": "Scarlet star — A star of stiff, pointed red bracts with short yellow ones at the middle, in a rosette of strap leaves.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-slipper-flower",
+          "size": "M",
+          "target": "Slipper flower — Yellow pouches like puffed slippers, a small lip above, in loose bunches.",
+          "file": "src/world/studies/heads.ts"
+        },
+        {
+          "id": "F-cantua",
+          "size": "M",
+          "target": "Cantua — Long pink-red tubes hanging in bunches, each flared at the mouth; tiny leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-copihue",
+          "size": "M",
+          "target": "Chilean bellflower — Hanging, waxy, narrow bells of six long overlapping petals, tips turned out.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-four-oclock",
+          "size": "M",
+          "target": "Marvel of Peru — Narrow tubes opening to a flat, five-lobed magenta face; pointed leaves.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-scarlet-sage",
+          "size": "M",
+          "target": "Scarlet sage — Thick upright spikes, scarlet from bracts to flowers; toothed heart-shaped leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-cleome",
+          "size": "M",
+          "target": "Spider flower — Four-petalled flowers on long stalks round the stem, very long thread stamens; seed pods below.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-moss-rose",
+          "size": "M",
+          "target": "Moss rose — Ruffled double flowers like tiny roses on low, fleshy stems with needle leaves.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-victoria",
+          "size": "M",
+          "target": "Giant water lily — Huge round floating leaves with a turned-up rim, crowded edge to edge.",
+          "file": "src/world/studies/water.ts"
+        },
+        {
+          "id": "review-flowers-16",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-16",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-17",
       "title": "Flowers: Australia, New Zealand & the Pacific (1/2)",
       "stories": [
-        {"id":"F-kangaroo-paw","size":"M","target":"Kangaroo paw — Red furry stems; a fan of green, curved tubes split at the tip like a paw.","file":"src/world/studies/bold.ts"},
-        {"id":"F-waratah","size":"M","target":"Waratah — A dome of many small red hooked flowers over a collar of red bracts.","file":"src/world/studies/bold.ts"},
-        {"id":"F-banksia","size":"M","target":"Banksia — A tall cylinder of wiry hooked styles in neat rows, orange-red; needle leaves.","file":"src/world/studies/bold.ts"},
-        {"id":"F-bottlebrush","size":"M","target":"Bottlebrush — A brush of long bright-red stamens tipped gold, new leaves growing from its end.","file":"src/world/studies/bold.ts"},
-        {"id":"F-wattle","size":"M","target":"Golden wattle — Round, fluffy yellow balls in long bunches; narrow leathery leaves.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-desert-pea","size":"M","target":"Sturt’s desert pea — Pairs of long red petals, one up and one down, with a shining black boss between; grey leaves.","file":"src/world/studies/spires.ts"},
-        {"id":"F-everlasting","size":"M","target":"Everlasting daisy — Several rows of stiff, papery, pointed bracts, opened flat; a wide gold middle.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-billy-buttons","size":"M","target":"Billy buttons — A hard round yellow ball, dimpled like a golf ball, on a bare stem.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-flannel-flower","size":"M","target":"Flannel flower — Woolly white bracts, pointed and flat, green at the tips; a domed greenish middle.","file":"src/world/studies/daisies.ts"},
-        {"id":"review-flowers-17","size":"S","task":"Apply recipes.audit to flowers-17","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-kangaroo-paw",
+          "size": "M",
+          "target": "Kangaroo paw — Red furry stems; a fan of green, curved tubes split at the tip like a paw.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-waratah",
+          "size": "M",
+          "target": "Waratah — A dome of many small red hooked flowers over a collar of red bracts.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-banksia",
+          "size": "M",
+          "target": "Banksia — A tall cylinder of wiry hooked styles in neat rows, orange-red; needle leaves.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-bottlebrush",
+          "size": "M",
+          "target": "Bottlebrush — A brush of long bright-red stamens tipped gold, new leaves growing from its end.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-wattle",
+          "size": "M",
+          "target": "Golden wattle — Round, fluffy yellow balls in long bunches; narrow leathery leaves.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-desert-pea",
+          "size": "M",
+          "target": "Sturt’s desert pea — Pairs of long red petals, one up and one down, with a shining black boss between; grey leaves.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-everlasting",
+          "size": "M",
+          "target": "Everlasting daisy — Several rows of stiff, papery, pointed bracts, opened flat; a wide gold middle.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-billy-buttons",
+          "size": "M",
+          "target": "Billy buttons — A hard round yellow ball, dimpled like a golf ball, on a bare stem.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-flannel-flower",
+          "size": "M",
+          "target": "Flannel flower — Woolly white bracts, pointed and flat, green at the tips; a domed greenish middle.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "review-flowers-17",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-17",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "flowers-18",
       "title": "Flowers: Australia, New Zealand & the Pacific (2/2)",
       "stories": [
-        {"id":"F-grevillea","size":"M","target":"Grevillea — One-sided combs of curled orange styles; finely divided leaves.","file":"src/world/studies/bold.ts"},
-        {"id":"F-geraldton-wax","size":"M","target":"Geraldton wax — Small round waxy flowers with a dark cup at the middle; needle leaves.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-cooktown-orchid","size":"M","target":"Cooktown orchid — Two broad rounded petals and three narrower sepals, lilac, with a small dark lip.","file":"src/world/studies/bold.ts"},
-        {"id":"F-swan-river-daisy","size":"M","target":"Swan River daisy — A dozen blunt violet-blue rays round a small gold disc.","file":"src/world/studies/daisies.ts"},
-        {"id":"F-kowhai","size":"M","target":"Kōwhai — Hanging yellow flowers with long forward petals; leaves of many tiny round leaflets.","file":"src/world/studies/spires.ts"},
-        {"id":"F-mount-cook-lily","size":"M","target":"Mount Cook lily — Many broad overlapping white petals round a big yellow-green middle; round, saucer-like leaves.","file":"src/world/studies/blooms.ts"},
-        {"id":"F-hebe","size":"M","target":"Hebe — Fat tapering spikes of tiny purple flowers, long stamens sticking out; paired leathery leaves.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-pohutukawa","size":"M","target":"Pōhutukawa — A dome of long scarlet stamens; leathery grey-green leaves.","file":"src/world/studies/shrubs.ts"},
-        {"id":"F-tiare","size":"M","target":"Tiaré — Six to eight white petals laid flat like a propeller; large glossy leaves.","file":"src/world/studies/shrubs.ts"},
-        {"id":"review-flowers-18","size":"S","task":"Apply recipes.audit to flowers-18","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "F-grevillea",
+          "size": "M",
+          "target": "Grevillea — One-sided combs of curled orange styles; finely divided leaves.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-geraldton-wax",
+          "size": "M",
+          "target": "Geraldton wax — Small round waxy flowers with a dark cup at the middle; needle leaves.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-cooktown-orchid",
+          "size": "M",
+          "target": "Cooktown orchid — Two broad rounded petals and three narrower sepals, lilac, with a small dark lip.",
+          "file": "src/world/studies/bold.ts"
+        },
+        {
+          "id": "F-swan-river-daisy",
+          "size": "M",
+          "target": "Swan River daisy — A dozen blunt violet-blue rays round a small gold disc.",
+          "file": "src/world/studies/daisies.ts"
+        },
+        {
+          "id": "F-kowhai",
+          "size": "M",
+          "target": "Kōwhai — Hanging yellow flowers with long forward petals; leaves of many tiny round leaflets.",
+          "file": "src/world/studies/spires.ts"
+        },
+        {
+          "id": "F-mount-cook-lily",
+          "size": "M",
+          "target": "Mount Cook lily — Many broad overlapping white petals round a big yellow-green middle; round, saucer-like leaves.",
+          "file": "src/world/studies/blooms.ts"
+        },
+        {
+          "id": "F-hebe",
+          "size": "M",
+          "target": "Hebe — Fat tapering spikes of tiny purple flowers, long stamens sticking out; paired leathery leaves.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-pohutukawa",
+          "size": "M",
+          "target": "Pōhutukawa — A dome of long scarlet stamens; leathery grey-green leaves.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "F-tiare",
+          "size": "M",
+          "target": "Tiaré — Six to eight white petals laid flat like a propeller; large glossy leaves.",
+          "file": "src/world/studies/shrubs.ts"
+        },
+        {
+          "id": "review-flowers-18",
+          "size": "S",
+          "task": "Apply recipes.audit to flowers-18",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "catalogue-230",
       "title": "Foliage and woodland specimens",
       "stories": [
-        {"id":"A-leaf-clump","size":"M","target":"Leafy clump — Round, scalloped leaves overlapping in a low loose mound.","file":"src/world/studies/foliage.ts"},
-        {"id":"A-leaf-grass","size":"M","target":"Grass tuft — A clump of long arching blades with fine, silky plumes standing over it.","file":"src/world/studies/foliage.ts"},
-        {"id":"A-leaf-fern","size":"M","target":"Bed fern — Fronds spread like a shuttlecock, each cut into many narrow leaflets that shorten to a point.","file":"src/world/studies/foliage.ts"},
-        {"id":"A-leaf-hosta","size":"M","target":"Hosta leaves — Overlapping broad pointed leaves with deep ribs from stalk to tip.","file":"src/world/studies/foliage.ts"},
-        {"id":"A-leaf-silver","size":"M","target":"Silver leaves — Thick, tongue-shaped, white-felted leaves in loose rosettes.","file":"src/world/studies/foliage.ts"},
-        {"id":"A-leaf-box","size":"M","target":"Clipped box — Small oval leaves in pairs, glossy, packed close; lighter new growth.","file":"src/world/studies/foliage.ts"},
-        {"id":"A-vine-rose","size":"M","target":"Climbing rose — A quartered, many-petalled pink rose; the bloom hangs a little on its stem.","file":"src/world/vines.ts"},
-        {"id":"A-vine-clematis","size":"M","target":"Clematis — Six broad pointed petals laid flat, a stripe down each, round a pale brush.","file":"src/world/vines.ts"},
-        {"id":"A-vine-honeysuckle","size":"M","target":"Honeysuckle — A ring of long curved tubes, each split into a wide upper lip and a narrow lower one, stamens far out.","file":"src/world/vines.ts"},
-        {"id":"A-vine-ivy","size":"M","target":"Ivy — Five-pointed leaves with pale veins, lying flat against the bark.","file":"src/world/vines.ts"},
-        {"id":"A-vine-wisteria","size":"M","target":"Wisteria — Hanging bunches of pea flowers, broad at the top and pointed at the foot; leaves of paired leaflets.","file":"src/world/vines.ts"},
-        {"id":"A-tree-broadleaf","size":"M","target":"Broadleaf tree — A crown of many rounded masses of leaf with gaps of shadow between them.","file":"src/world/trees.ts"},
-        {"id":"A-tree-birch","size":"M","target":"Birch — Slim white trunks; small light leaves in thin, hanging sprays.","file":"src/world/trees.ts"},
-        {"id":"A-tree-pine","size":"M","target":"Fir — Branches in tiers that sweep down and up again, ragged at the edges, shadow between.","file":"src/world/trees.ts"},
-        {"id":"A-tree-bush","size":"M","target":"Bush — Broad leaves held out in layers, light through the edges, dark gaps between.","file":"src/world/trees.ts"},
-        {"id":"A-wood-fern","size":"M","target":"Wood fern — Fronds spread like a shuttlecock, each cut into many narrow leaflets that shorten to a point.","file":"src/world/forestFloor.ts"},
-        {"id":"A-mushrooms","size":"M","target":"Mushrooms — Fly agaric: a scarlet cap, domed then flat, flecked with white; white gills, a skirt on the stem and a swollen foot.","file":"src/world/forestFloor.ts"},
-        {"id":"review-catalogue-230","size":"S","task":"Apply recipes.audit to catalogue-230","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "A-leaf-clump",
+          "size": "M",
+          "target": "Leafy clump — Round, scalloped leaves overlapping in a low loose mound.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "A-leaf-grass",
+          "size": "M",
+          "target": "Grass tuft — A clump of long arching blades with fine, silky plumes standing over it.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "A-leaf-fern",
+          "size": "M",
+          "target": "Bed fern — Fronds spread like a shuttlecock, each cut into many narrow leaflets that shorten to a point.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "A-leaf-hosta",
+          "size": "M",
+          "target": "Hosta leaves — Overlapping broad pointed leaves with deep ribs from stalk to tip.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "A-leaf-silver",
+          "size": "M",
+          "target": "Silver leaves — Thick, tongue-shaped, white-felted leaves in loose rosettes.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "A-leaf-box",
+          "size": "M",
+          "target": "Clipped box — Small oval leaves in pairs, glossy, packed close; lighter new growth.",
+          "file": "src/world/studies/foliage.ts"
+        },
+        {
+          "id": "A-vine-rose",
+          "size": "M",
+          "target": "Climbing rose — A quartered, many-petalled pink rose; the bloom hangs a little on its stem.",
+          "file": "src/world/vines.ts"
+        },
+        {
+          "id": "A-vine-clematis",
+          "size": "M",
+          "target": "Clematis — Six broad pointed petals laid flat, a stripe down each, round a pale brush.",
+          "file": "src/world/vines.ts"
+        },
+        {
+          "id": "A-vine-honeysuckle",
+          "size": "M",
+          "target": "Honeysuckle — A ring of long curved tubes, each split into a wide upper lip and a narrow lower one, stamens far out.",
+          "file": "src/world/vines.ts"
+        },
+        {
+          "id": "A-vine-ivy",
+          "size": "M",
+          "target": "Ivy — Five-pointed leaves with pale veins, lying flat against the bark.",
+          "file": "src/world/vines.ts"
+        },
+        {
+          "id": "A-vine-wisteria",
+          "size": "M",
+          "target": "Wisteria — Hanging bunches of pea flowers, broad at the top and pointed at the foot; leaves of paired leaflets.",
+          "file": "src/world/vines.ts"
+        },
+        {
+          "id": "A-tree-broadleaf",
+          "size": "M",
+          "target": "Broadleaf tree — A crown of many rounded masses of leaf with gaps of shadow between them.",
+          "file": "src/world/trees.ts"
+        },
+        {
+          "id": "A-tree-birch",
+          "size": "M",
+          "target": "Birch — Slim white trunks; small light leaves in thin, hanging sprays.",
+          "file": "src/world/trees.ts"
+        },
+        {
+          "id": "A-tree-pine",
+          "size": "M",
+          "target": "Fir — Branches in tiers that sweep down and up again, ragged at the edges, shadow between.",
+          "file": "src/world/trees.ts"
+        },
+        {
+          "id": "A-tree-bush",
+          "size": "M",
+          "target": "Bush — Broad leaves held out in layers, light through the edges, dark gaps between.",
+          "file": "src/world/trees.ts"
+        },
+        {
+          "id": "A-wood-fern",
+          "size": "M",
+          "target": "Wood fern — Fronds spread like a shuttlecock, each cut into many narrow leaflets that shorten to a point.",
+          "file": "src/world/forestFloor.ts"
+        },
+        {
+          "id": "A-mushrooms",
+          "size": "M",
+          "target": "Mushrooms — Fly agaric: a scarlet cap, domed then flat, flecked with white; white gills, a skirt on the stem and a swollen foot.",
+          "file": "src/world/forestFloor.ts"
+        },
+        {
+          "id": "review-catalogue-230",
+          "size": "S",
+          "task": "Apply recipes.audit to catalogue-230",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "catalogue-247",
       "title": "Meadow, water plants and airborne details",
       "stories": [
-        {"id":"A-meadow-disc","size":"M","target":"Meadow daisies — White rays round a yellow disc, many to a clump, at every height.","file":"src/world/meadow.ts"},
-        {"id":"A-meadow-cup","size":"M","target":"Meadow cups — Little glossy yellow cups on thin branching stems, well apart.","file":"src/world/meadow.ts"},
-        {"id":"A-meadow-bell","size":"M","target":"Meadow bells — Pale violet bells nodding from hair-thin stems.","file":"src/world/meadow.ts"},
-        {"id":"A-meadow-spray","size":"M","target":"Meadow sprays — Flat lacy heads of tiny white flowers above ferny leaves.","file":"src/world/meadow.ts"},
-        {"id":"A-meadow-speck","size":"M","target":"Lawn speckles — Tiny pale blue faces scattered close over low leaves.","file":"src/world/wildflowers.ts"},
-        {"id":"A-clover","size":"M","target":"Path clover — Three round leaflets, each with a pale chevron; a ball of small white pea flowers.","file":"src/world/edgePlants.ts"},
-        {"id":"A-path-daisy","size":"M","target":"Path daisies — Many white rays in two loose rows, laid flat; a domed yellow disc of tiny buds.","file":"src/world/edgePlants.ts"},
-        {"id":"A-lily-pad","size":"M","target":"Lily pad — Many rows of narrow white petals opening to a star round a brush of gold stamens.","file":"src/world/pondPlants.ts"},
-        {"id":"A-pond-lily","size":"M","target":"Pond lily — Many rows of narrow white petals opening to a star round a brush of gold stamens.","file":"src/world/pondPlants.ts"},
-        {"id":"A-reeds","size":"M","target":"Reeds — Tall flat blades with brown velvet cylinders on stiff stems, a thin spike above each.","file":"src/world/pondPlants.ts"},
-        {"id":"A-drift-spring","size":"M","target":"Blossom petal — Broad pale pink petals, each notched at the tip.","file":"src/world/seasonFx.ts"},
-        {"id":"A-drift-summer","size":"M","target":"Drifting seed — Seeds hung under parachutes of fine white hairs.","file":"src/world/seasonFx.ts"},
-        {"id":"A-drift-autumn","size":"M","target":"Falling leaf — Fallen maple leaves, five pointed lobes, red to gold and curling.","file":"src/world/seasonFx.ts"},
-        {"id":"review-catalogue-247","size":"S","task":"Apply recipes.audit to catalogue-247","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "A-meadow-disc",
+          "size": "M",
+          "target": "Meadow daisies — White rays round a yellow disc, many to a clump, at every height.",
+          "file": "src/world/meadow.ts"
+        },
+        {
+          "id": "A-meadow-cup",
+          "size": "M",
+          "target": "Meadow cups — Little glossy yellow cups on thin branching stems, well apart.",
+          "file": "src/world/meadow.ts"
+        },
+        {
+          "id": "A-meadow-bell",
+          "size": "M",
+          "target": "Meadow bells — Pale violet bells nodding from hair-thin stems.",
+          "file": "src/world/meadow.ts"
+        },
+        {
+          "id": "A-meadow-spray",
+          "size": "M",
+          "target": "Meadow sprays — Flat lacy heads of tiny white flowers above ferny leaves.",
+          "file": "src/world/meadow.ts"
+        },
+        {
+          "id": "A-meadow-speck",
+          "size": "M",
+          "target": "Lawn speckles — Tiny pale blue faces scattered close over low leaves.",
+          "file": "src/world/wildflowers.ts"
+        },
+        {
+          "id": "A-clover",
+          "size": "M",
+          "target": "Path clover — Three round leaflets, each with a pale chevron; a ball of small white pea flowers.",
+          "file": "src/world/edgePlants.ts"
+        },
+        {
+          "id": "A-path-daisy",
+          "size": "M",
+          "target": "Path daisies — Many white rays in two loose rows, laid flat; a domed yellow disc of tiny buds.",
+          "file": "src/world/edgePlants.ts"
+        },
+        {
+          "id": "A-lily-pad",
+          "size": "M",
+          "target": "Lily pad — Many rows of narrow white petals opening to a star round a brush of gold stamens.",
+          "file": "src/world/pondPlants.ts"
+        },
+        {
+          "id": "A-pond-lily",
+          "size": "M",
+          "target": "Pond lily — Many rows of narrow white petals opening to a star round a brush of gold stamens.",
+          "file": "src/world/pondPlants.ts"
+        },
+        {
+          "id": "A-reeds",
+          "size": "M",
+          "target": "Reeds — Tall flat blades with brown velvet cylinders on stiff stems, a thin spike above each.",
+          "file": "src/world/pondPlants.ts"
+        },
+        {
+          "id": "A-drift-spring",
+          "size": "M",
+          "target": "Blossom petal — Broad pale pink petals, each notched at the tip.",
+          "file": "src/world/seasonFx.ts"
+        },
+        {
+          "id": "A-drift-summer",
+          "size": "M",
+          "target": "Drifting seed — Seeds hung under parachutes of fine white hairs.",
+          "file": "src/world/seasonFx.ts"
+        },
+        {
+          "id": "A-drift-autumn",
+          "size": "M",
+          "target": "Falling leaf — Fallen maple leaves, five pointed lobes, red to gold and curling.",
+          "file": "src/world/seasonFx.ts"
+        },
+        {
+          "id": "review-catalogue-247",
+          "size": "S",
+          "task": "Apply recipes.audit to catalogue-247",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "catalogue-260",
       "title": "Butterflies",
       "stories": [
-        {"id":"A-butterfly-monarch","size":"M","target":"Monarch — Orange with thick black veins, a black border holding two rows of white dots.","file":"src/world/butterflies.ts"},
-        {"id":"A-butterfly-swallowtail","size":"M","target":"Swallowtail — Cream and black, veins drawn in black, a blue band and a red spot on the hind wing, a short tail.","file":"src/world/butterflies.ts"},
-        {"id":"A-butterfly-blue-morpho","size":"M","target":"Blue morpho — Shining blue broadly edged in black, with a row of white dots.","file":"src/world/butterflies.ts"},
-        {"id":"A-butterfly-painted-lady","size":"M","target":"Painted lady — Salmon-orange with black patches, black wingtips spotted white, a row of dots on the hind wing.","file":"src/world/butterflies.ts"},
-        {"id":"A-butterfly-cabbage-white","size":"M","target":"Cabbage white — White with a dark tip and one or two black spots on the forewing; a dusky body.","file":"src/world/butterflies.ts"},
-        {"id":"A-butterfly-brimstone","size":"M","target":"Brimstone — Pale green-yellow, wings shaped like a leaf with a point on each, one small orange dot.","file":"src/world/butterflies.ts"},
-        {"id":"A-butterfly-orange-tip","size":"M","target":"Orange tip — White, the outer half of the forewing orange with a thin dark tip and a small black dot.","file":"src/world/butterflies.ts"},
-        {"id":"A-butterfly-peacock","size":"M","target":"Peacock — Rust red with four big eyespots, yellow and blue, and a dusky edge.","file":"src/world/butterflies.ts"},
-        {"id":"A-butterfly-red-admiral","size":"M","target":"Red admiral — Black, a red band across each forewing and along the hind edge, white spots at the tip.","file":"src/world/butterflies.ts"},
-        {"id":"A-butterfly-common-blue","size":"M","target":"Common blue — Violet-blue with a thin black line and a white fringe.","file":"src/world/butterflies.ts"},
-        {"id":"A-butterfly-small-copper","size":"M","target":"Small copper — Bright copper forewings with square black spots and a dark border; dark hind wings with a copper band.","file":"src/world/butterflies.ts"},
-        {"id":"A-butterfly-glasswing","size":"M","target":"Glasswing — Clear wings with dark veins and a brown border, a white bar near the tip.","file":"src/world/butterflies.ts"},
-        {"id":"review-catalogue-260","size":"S","task":"Apply recipes.audit to catalogue-260","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "A-butterfly-monarch",
+          "size": "M",
+          "target": "Monarch — Orange with thick black veins, a black border holding two rows of white dots.",
+          "file": "src/world/butterflies.ts"
+        },
+        {
+          "id": "A-butterfly-swallowtail",
+          "size": "M",
+          "target": "Swallowtail — Cream and black, veins drawn in black, a blue band and a red spot on the hind wing, a short tail.",
+          "file": "src/world/butterflies.ts"
+        },
+        {
+          "id": "A-butterfly-blue-morpho",
+          "size": "M",
+          "target": "Blue morpho — Shining blue broadly edged in black, with a row of white dots.",
+          "file": "src/world/butterflies.ts"
+        },
+        {
+          "id": "A-butterfly-painted-lady",
+          "size": "M",
+          "target": "Painted lady — Salmon-orange with black patches, black wingtips spotted white, a row of dots on the hind wing.",
+          "file": "src/world/butterflies.ts"
+        },
+        {
+          "id": "A-butterfly-cabbage-white",
+          "size": "M",
+          "target": "Cabbage white — White with a dark tip and one or two black spots on the forewing; a dusky body.",
+          "file": "src/world/butterflies.ts"
+        },
+        {
+          "id": "A-butterfly-brimstone",
+          "size": "M",
+          "target": "Brimstone — Pale green-yellow, wings shaped like a leaf with a point on each, one small orange dot.",
+          "file": "src/world/butterflies.ts"
+        },
+        {
+          "id": "A-butterfly-orange-tip",
+          "size": "M",
+          "target": "Orange tip — White, the outer half of the forewing orange with a thin dark tip and a small black dot.",
+          "file": "src/world/butterflies.ts"
+        },
+        {
+          "id": "A-butterfly-peacock",
+          "size": "M",
+          "target": "Peacock — Rust red with four big eyespots, yellow and blue, and a dusky edge.",
+          "file": "src/world/butterflies.ts"
+        },
+        {
+          "id": "A-butterfly-red-admiral",
+          "size": "M",
+          "target": "Red admiral — Black, a red band across each forewing and along the hind edge, white spots at the tip.",
+          "file": "src/world/butterflies.ts"
+        },
+        {
+          "id": "A-butterfly-common-blue",
+          "size": "M",
+          "target": "Common blue — Violet-blue with a thin black line and a white fringe.",
+          "file": "src/world/butterflies.ts"
+        },
+        {
+          "id": "A-butterfly-small-copper",
+          "size": "M",
+          "target": "Small copper — Bright copper forewings with square black spots and a dark border; dark hind wings with a copper band.",
+          "file": "src/world/butterflies.ts"
+        },
+        {
+          "id": "A-butterfly-glasswing",
+          "size": "M",
+          "target": "Glasswing — Clear wings with dark veins and a brown border, a white bar near the tip.",
+          "file": "src/world/butterflies.ts"
+        },
+        {
+          "id": "review-catalogue-260",
+          "size": "S",
+          "task": "Apply recipes.audit to catalogue-260",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "catalogue-272",
       "title": "Insects",
       "stories": [
-        {"id":"A-bee-honeybee","size":"M","target":"Honeybee — Slim, amber and dark-brown bands, a furry tan thorax, clear veined wings folded back.","file":"src/world/bees.ts"},
-        {"id":"A-bee-bumblebee","size":"M","target":"Bumblebee — Round and furry: a gold collar, a gold band, a white tail, smoky wings.","file":"src/world/bees.ts"},
-        {"id":"A-bee-mason-bee","size":"M","target":"Mason bee — Rusty fur all over the body, a dark head, long antennae.","file":"src/world/bees.ts"},
-        {"id":"A-dragonfly-azure-damsel","size":"M","target":"Azure damsel — A needle-thin body, sky blue ringed with black; narrow wings folded along the back.","file":"src/world/dragonflies.ts"},
-        {"id":"A-dragonfly-broad-bodied-chaser","size":"M","target":"Broad-bodied chaser — A broad, flat, powder-blue body, brown thorax, dark patches at the root of each wing.","file":"src/world/dragonflies.ts"},
-        {"id":"A-dragonfly-common-darter","size":"M","target":"Common darter — A slender orange-red body, clear wings held forward, a small red spot at each tip.","file":"src/world/dragonflies.ts"},
-        {"id":"A-dragonfly-emperor","size":"M","target":"Emperor — A long blue body with a dark line down it, an apple-green thorax, large clear wings.","file":"src/world/dragonflies.ts"},
-        {"id":"A-fireflies","size":"M","target":"Fireflies — A glow-worm: the last segments of the body shine yellow-green.","file":"src/world/nightMagic.ts"},
-        {"id":"review-catalogue-272","size":"S","task":"Apply recipes.audit to catalogue-272","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "A-bee-honeybee",
+          "size": "M",
+          "target": "Honeybee — Slim, amber and dark-brown bands, a furry tan thorax, clear veined wings folded back.",
+          "file": "src/world/bees.ts"
+        },
+        {
+          "id": "A-bee-bumblebee",
+          "size": "M",
+          "target": "Bumblebee — Round and furry: a gold collar, a gold band, a white tail, smoky wings.",
+          "file": "src/world/bees.ts"
+        },
+        {
+          "id": "A-bee-mason-bee",
+          "size": "M",
+          "target": "Mason bee — Rusty fur all over the body, a dark head, long antennae.",
+          "file": "src/world/bees.ts"
+        },
+        {
+          "id": "A-dragonfly-azure-damsel",
+          "size": "M",
+          "target": "Azure damsel — A needle-thin body, sky blue ringed with black; narrow wings folded along the back.",
+          "file": "src/world/dragonflies.ts"
+        },
+        {
+          "id": "A-dragonfly-broad-bodied-chaser",
+          "size": "M",
+          "target": "Broad-bodied chaser — A broad, flat, powder-blue body, brown thorax, dark patches at the root of each wing.",
+          "file": "src/world/dragonflies.ts"
+        },
+        {
+          "id": "A-dragonfly-common-darter",
+          "size": "M",
+          "target": "Common darter — A slender orange-red body, clear wings held forward, a small red spot at each tip.",
+          "file": "src/world/dragonflies.ts"
+        },
+        {
+          "id": "A-dragonfly-emperor",
+          "size": "M",
+          "target": "Emperor — A long blue body with a dark line down it, an apple-green thorax, large clear wings.",
+          "file": "src/world/dragonflies.ts"
+        },
+        {
+          "id": "A-fireflies",
+          "size": "M",
+          "target": "Fireflies — A glow-worm: the last segments of the body shine yellow-green.",
+          "file": "src/world/nightMagic.ts"
+        },
+        {
+          "id": "review-catalogue-272",
+          "size": "S",
+          "task": "Apply recipes.audit to catalogue-272",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "catalogue-280",
       "title": "Birds and ducks",
       "stories": [
-        {"id":"A-bird-robin","size":"M","target":"Robin — Orange face and breast edged with grey, olive-brown back, white belly, thin dark beak.","file":"src/world/perchingBirds.ts"},
-        {"id":"A-bird-blue-tit","size":"M","target":"Blue tit — A blue cap, white cheeks, a dark line through the eye, yellow breast, blue wings.","file":"src/world/perchingBirds.ts"},
-        {"id":"A-bird-sparrow","size":"M","target":"Sparrow — Grey crown, chestnut behind the eye, a black bib, streaked brown wings, a stout beak.","file":"src/world/perchingBirds.ts"},
-        {"id":"A-bird-goldfinch","size":"M","target":"Goldfinch — A red face, white cheeks, black crown; a broad gold bar on black wings; long pale beak.","file":"src/world/perchingBirds.ts"},
-        {"id":"A-bird-blackbird","size":"M","target":"Blackbird — All black with a gold beak and a gold ring round the eye; a long tail.","file":"src/world/perchingBirds.ts"},
-        {"id":"A-hummingbird-ruby-throated","size":"M","target":"Ruby-throated hummingbird — Green back, a throat that shines ruby over a white breast; a needle beak.","file":"src/world/hummingbirds.ts"},
-        {"id":"A-hummingbird-violet-green","size":"M","target":"Violet-green hummingbird — Glittering green with a violet patch on the breast and at the ear.","file":"src/world/hummingbirds.ts"},
-        {"id":"A-hummingbird-rufous","size":"M","target":"Rufous hummingbird — Rust orange all over, a flaming orange-red throat, white upper breast.","file":"src/world/hummingbirds.ts"},
-        {"id":"A-hummingbird-emerald","size":"M","target":"Emerald hummingbird — Emerald all over, a blue-green throat, a red beak with a dark tip.","file":"src/world/hummingbirds.ts"},
-        {"id":"A-bird-overhead","size":"M","target":"Bird overhead — Wings spread and swept, feather tips parted, the tail fanned.","file":"src/world/flyingBirds.ts"},
-        {"id":"A-duck-drake","size":"M","target":"Drake — Glossy green head, a white collar, chestnut breast, pale grey sides, black tail with curled feathers, yellow bill.","file":"src/world/ducks.ts"},
-        {"id":"A-duck-hen","size":"M","target":"Hen — Mottled brown all over, a dark line through the eye, an orange bill, a blue patch edged with white on the wing.","file":"src/world/ducks.ts"},
-        {"id":"A-duck-white","size":"M","target":"White duck — Pure white, an orange bill and orange legs, body held level.","file":"src/world/ducks.ts"},
-        {"id":"A-duck-chick","size":"M","target":"Duckling — Dark brown down above, yellow below, a dark line through the eye.","file":"src/world/ducks.ts"},
-        {"id":"A-duck-whitechick","size":"M","target":"White duckling — All-over yellow down and a pinkish bill (the one on the left).","file":"src/world/ducks.ts"},
-        {"id":"review-catalogue-280","size":"S","task":"Apply recipes.audit to catalogue-280","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "A-bird-robin",
+          "size": "M",
+          "target": "Robin — Orange face and breast edged with grey, olive-brown back, white belly, thin dark beak.",
+          "file": "src/world/perchingBirds.ts"
+        },
+        {
+          "id": "A-bird-blue-tit",
+          "size": "M",
+          "target": "Blue tit — A blue cap, white cheeks, a dark line through the eye, yellow breast, blue wings.",
+          "file": "src/world/perchingBirds.ts"
+        },
+        {
+          "id": "A-bird-sparrow",
+          "size": "M",
+          "target": "Sparrow — Grey crown, chestnut behind the eye, a black bib, streaked brown wings, a stout beak.",
+          "file": "src/world/perchingBirds.ts"
+        },
+        {
+          "id": "A-bird-goldfinch",
+          "size": "M",
+          "target": "Goldfinch — A red face, white cheeks, black crown; a broad gold bar on black wings; long pale beak.",
+          "file": "src/world/perchingBirds.ts"
+        },
+        {
+          "id": "A-bird-blackbird",
+          "size": "M",
+          "target": "Blackbird — All black with a gold beak and a gold ring round the eye; a long tail.",
+          "file": "src/world/perchingBirds.ts"
+        },
+        {
+          "id": "A-hummingbird-ruby-throated",
+          "size": "M",
+          "target": "Ruby-throated hummingbird — Green back, a throat that shines ruby over a white breast; a needle beak.",
+          "file": "src/world/hummingbirds.ts"
+        },
+        {
+          "id": "A-hummingbird-violet-green",
+          "size": "M",
+          "target": "Violet-green hummingbird — Glittering green with a violet patch on the breast and at the ear.",
+          "file": "src/world/hummingbirds.ts"
+        },
+        {
+          "id": "A-hummingbird-rufous",
+          "size": "M",
+          "target": "Rufous hummingbird — Rust orange all over, a flaming orange-red throat, white upper breast.",
+          "file": "src/world/hummingbirds.ts"
+        },
+        {
+          "id": "A-hummingbird-emerald",
+          "size": "M",
+          "target": "Emerald hummingbird — Emerald all over, a blue-green throat, a red beak with a dark tip.",
+          "file": "src/world/hummingbirds.ts"
+        },
+        {
+          "id": "A-bird-overhead",
+          "size": "M",
+          "target": "Bird overhead — Wings spread and swept, feather tips parted, the tail fanned.",
+          "file": "src/world/flyingBirds.ts"
+        },
+        {
+          "id": "A-duck-drake",
+          "size": "M",
+          "target": "Drake — Glossy green head, a white collar, chestnut breast, pale grey sides, black tail with curled feathers, yellow bill.",
+          "file": "src/world/ducks.ts"
+        },
+        {
+          "id": "A-duck-hen",
+          "size": "M",
+          "target": "Hen — Mottled brown all over, a dark line through the eye, an orange bill, a blue patch edged with white on the wing.",
+          "file": "src/world/ducks.ts"
+        },
+        {
+          "id": "A-duck-white",
+          "size": "M",
+          "target": "White duck — Pure white, an orange bill and orange legs, body held level.",
+          "file": "src/world/ducks.ts"
+        },
+        {
+          "id": "A-duck-chick",
+          "size": "M",
+          "target": "Duckling — Dark brown down above, yellow below, a dark line through the eye.",
+          "file": "src/world/ducks.ts"
+        },
+        {
+          "id": "A-duck-whitechick",
+          "size": "M",
+          "target": "White duckling — All-over yellow down and a pinkish bill (the one on the left).",
+          "file": "src/world/ducks.ts"
+        },
+        {
+          "id": "review-catalogue-280",
+          "size": "S",
+          "task": "Apply recipes.audit to catalogue-280",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "catalogue-295",
       "title": "Bunnies and fish",
       "stories": [
-        {"id":"A-bunny","size":"M","target":"Bunny — A rounded back, big haunches, long ears held up, a dark eye set at the side, a grizzled coat.","file":"src/world/bunnies.ts"},
-        {"id":"A-bunny-baby","size":"M","target":"Baby bunny — A short round body, ears shorter than the head is long.","file":"src/world/bunnies.ts"},
-        {"id":"A-fish-1","size":"M","target":"Golden orange koi — A long, rounded back seen from above, side fins spread like fans, a forked tail that sways.","file":"src/world/fish.ts"},
-        {"id":"A-fish-2","size":"M","target":"White koi with red — White with sharp-edged patches of red-orange along the back.","file":"src/world/fish.ts"},
-        {"id":"A-fish-3","size":"M","target":"Yellow koi — Clear yellow with a net of scales, paler fins, short barbels.","file":"src/world/fish.ts"},
-        {"id":"A-fish-4","size":"M","target":"White koi, red and black — White with sharp-edged patches of red-orange along the back.","file":"src/world/fish.ts"},
-        {"id":"review-catalogue-295","size":"S","task":"Apply recipes.audit to catalogue-295","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "A-bunny",
+          "size": "M",
+          "target": "Bunny — A rounded back, big haunches, long ears held up, a dark eye set at the side, a grizzled coat.",
+          "file": "src/world/bunnies.ts"
+        },
+        {
+          "id": "A-bunny-baby",
+          "size": "M",
+          "target": "Baby bunny — A short round body, ears shorter than the head is long.",
+          "file": "src/world/bunnies.ts"
+        },
+        {
+          "id": "A-fish-1",
+          "size": "M",
+          "target": "Golden orange koi — A long, rounded back seen from above, side fins spread like fans, a forked tail that sways.",
+          "file": "src/world/fish.ts"
+        },
+        {
+          "id": "A-fish-2",
+          "size": "M",
+          "target": "White koi with red — White with sharp-edged patches of red-orange along the back.",
+          "file": "src/world/fish.ts"
+        },
+        {
+          "id": "A-fish-3",
+          "size": "M",
+          "target": "Yellow koi — Clear yellow with a net of scales, paler fins, short barbels.",
+          "file": "src/world/fish.ts"
+        },
+        {
+          "id": "A-fish-4",
+          "size": "M",
+          "target": "White koi, red and black — White with sharp-edged patches of red-orange along the back.",
+          "file": "src/world/fish.ts"
+        },
+        {
+          "id": "review-catalogue-295",
+          "size": "S",
+          "task": "Apply recipes.audit to catalogue-295",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "catalogue-301",
       "title": "Buildings and decorations",
       "stories": [
-        {"id":"A-cottage","size":"M","target":"The cottage — A shingled cottage with a porch; greenery crowding the door and arch, thickest low down.","file":"src/world/cottage/"},
-        {"id":"A-cottage-climbers","size":"M","target":"The cottage in flower — A shingled cottage with a porch; greenery crowding the door and arch, thickest low down.","file":"src/world/cottage/"},
-        {"id":"A-gazebo","size":"M","target":"Gazebo — Slim posts, a pointed many-sided roof with a finial, open sides, set down in the grass.","file":"src/world/props.ts"},
-        {"id":"A-bench","size":"M","target":"Bench — A curved wooden back with upright slats, set among plants.","file":"src/world/props.ts"},
-        {"id":"A-lantern","size":"M","target":"Lantern — A lamp on a slim post, standing over the lawn.","file":"src/world/props.ts"},
-        {"id":"A-birdhouse","size":"M","target":"Birdhouse — Plain boards, a roof that overhangs the front, a round hole near the top.","file":"src/world/props.ts"},
-        {"id":"A-flag","size":"M","target":"Flag — Held along one side only; the cloth hangs in folds from the upper corner.","file":"src/world/flag.ts"},
-        {"id":"A-chimes","size":"M","target":"Wind chimes — Tubes hung on strings, each a little shorter than the last.","file":"src/world/chimes.ts"},
-        {"id":"review-catalogue-301","size":"S","task":"Apply recipes.audit to catalogue-301","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "A-cottage",
+          "size": "M",
+          "target": "The cottage — A shingled cottage with a porch; greenery crowding the door and arch, thickest low down.",
+          "file": "src/world/cottage/"
+        },
+        {
+          "id": "A-cottage-climbers",
+          "size": "M",
+          "target": "The cottage in flower — A shingled cottage with a porch; greenery crowding the door and arch, thickest low down.",
+          "file": "src/world/cottage/"
+        },
+        {
+          "id": "A-gazebo",
+          "size": "M",
+          "target": "Gazebo — Slim posts, a pointed many-sided roof with a finial, open sides, set down in the grass.",
+          "file": "src/world/props.ts"
+        },
+        {
+          "id": "A-bench",
+          "size": "M",
+          "target": "Bench — A curved wooden back with upright slats, set among plants.",
+          "file": "src/world/props.ts"
+        },
+        {
+          "id": "A-lantern",
+          "size": "M",
+          "target": "Lantern — A lamp on a slim post, standing over the lawn.",
+          "file": "src/world/props.ts"
+        },
+        {
+          "id": "A-birdhouse",
+          "size": "M",
+          "target": "Birdhouse — Plain boards, a roof that overhangs the front, a round hole near the top.",
+          "file": "src/world/props.ts"
+        },
+        {
+          "id": "A-flag",
+          "size": "M",
+          "target": "Flag — Held along one side only; the cloth hangs in folds from the upper corner.",
+          "file": "src/world/flag.ts"
+        },
+        {
+          "id": "A-chimes",
+          "size": "M",
+          "target": "Wind chimes — Tubes hung on strings, each a little shorter than the last.",
+          "file": "src/world/chimes.ts"
+        },
+        {
+          "id": "review-catalogue-301",
+          "size": "S",
+          "task": "Apply recipes.audit to catalogue-301",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "catalogue-309",
       "title": "Fences, paths, water and stone",
       "stories": [
-        {"id":"A-fence-picket","size":"M","target":"Picket fence — White upright boards with gaps between, cast a little unevenly along the slope.","file":"src/world/fences.ts"},
-        {"id":"A-fence-rustic","size":"M","target":"Rustic fence — Rough split rails, silvered by weather, no two the same thickness.","file":"src/world/fences.ts"},
-        {"id":"A-fence-hedge","size":"M","target":"Hedge — Small oval leaves in pairs, glossy, packed close; lighter new growth.","file":"src/world/fences.ts"},
-        {"id":"A-fence-wall","size":"M","target":"Dry stone wall — Flat uneven stones laid without mortar, dark gaps, plants rooted in the joints.","file":"src/world/fences.ts"},
-        {"id":"A-fence-box-edge","size":"M","target":"Box edging — Small oval leaves in pairs, glossy, packed close; lighter new growth.","file":"src/world/fences.ts"},
-        {"id":"A-fence-stone-edge","size":"M","target":"Stone edging — Flat uneven stones laid without mortar, dark gaps, plants rooted in the joints.","file":"src/world/fences.ts"},
-        {"id":"A-fence-brick-edge","size":"M","target":"Brick edging — Bricks laid close in rows, each a slightly different red, edges worn.","file":"src/world/fences.ts"},
-        {"id":"A-fence-willow-edge","size":"M","target":"Willow edging — A basket, for its weave: each strip passes over one upright and under the next, and the next row does the opposite.","file":"src/world/fences.ts"},
-        {"id":"A-fence-picket-edge","size":"M","target":"Little picket edging — White upright boards with gaps between, cast a little unevenly along the slope.","file":"src/world/fences.ts"},
-        {"id":"A-bridge","size":"M","target":"Footbridge — Plank deck, simple log posts and rails, stepping up onto it.","file":"src/game/bridgeBuilder.ts"},
-        {"id":"A-path","size":"M","target":"Stone path — Flat stones of every size and shape, turf and earth showing between them.","file":"src/world/stones.ts"},
-        {"id":"A-pond","size":"M","target":"Pond — Dark still water, reeds crowding the edge, trees mirrored.","file":"src/world/pond.ts"},
-        {"id":"A-lawn","size":"M","target":"Lawn — Blades leaning every way, light tips over a darker base.","file":"src/world/grass.ts"},
-        {"id":"A-stone-step","size":"M","target":"Stepping stone — Flat stones of every size and shape, turf and earth showing between them.","file":"src/world/stones.ts"},
-        {"id":"A-stone-shore","size":"M","target":"Shore stone — Rounded, uneven stones tumbled along the bank down into the water.","file":"src/world/stones.ts"},
-        {"id":"A-boulder","size":"M","target":"Boulder — A rounded back, patched with pale lichen, moss creeping up from below.","file":"src/world/boulders.ts"},
-        {"id":"review-catalogue-309","size":"S","task":"Apply recipes.audit to catalogue-309","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "A-fence-picket",
+          "size": "M",
+          "target": "Picket fence — White upright boards with gaps between, cast a little unevenly along the slope.",
+          "file": "src/world/fences.ts"
+        },
+        {
+          "id": "A-fence-rustic",
+          "size": "M",
+          "target": "Rustic fence — Rough split rails, silvered by weather, no two the same thickness.",
+          "file": "src/world/fences.ts"
+        },
+        {
+          "id": "A-fence-hedge",
+          "size": "M",
+          "target": "Hedge — Small oval leaves in pairs, glossy, packed close; lighter new growth.",
+          "file": "src/world/fences.ts"
+        },
+        {
+          "id": "A-fence-wall",
+          "size": "M",
+          "target": "Dry stone wall — Flat uneven stones laid without mortar, dark gaps, plants rooted in the joints.",
+          "file": "src/world/fences.ts"
+        },
+        {
+          "id": "A-fence-box-edge",
+          "size": "M",
+          "target": "Box edging — Small oval leaves in pairs, glossy, packed close; lighter new growth.",
+          "file": "src/world/fences.ts"
+        },
+        {
+          "id": "A-fence-stone-edge",
+          "size": "M",
+          "target": "Stone edging — Flat uneven stones laid without mortar, dark gaps, plants rooted in the joints.",
+          "file": "src/world/fences.ts"
+        },
+        {
+          "id": "A-fence-brick-edge",
+          "size": "M",
+          "target": "Brick edging — Bricks laid close in rows, each a slightly different red, edges worn.",
+          "file": "src/world/fences.ts"
+        },
+        {
+          "id": "A-fence-willow-edge",
+          "size": "M",
+          "target": "Willow edging — A basket, for its weave: each strip passes over one upright and under the next, and the next row does the opposite.",
+          "file": "src/world/fences.ts"
+        },
+        {
+          "id": "A-fence-picket-edge",
+          "size": "M",
+          "target": "Little picket edging — White upright boards with gaps between, cast a little unevenly along the slope.",
+          "file": "src/world/fences.ts"
+        },
+        {
+          "id": "A-bridge",
+          "size": "M",
+          "target": "Footbridge — Plank deck, simple log posts and rails, stepping up onto it.",
+          "file": "src/game/bridgeBuilder.ts"
+        },
+        {
+          "id": "A-path",
+          "size": "M",
+          "target": "Stone path — Flat stones of every size and shape, turf and earth showing between them.",
+          "file": "src/world/stones.ts"
+        },
+        {
+          "id": "A-pond",
+          "size": "M",
+          "target": "Pond — Dark still water, reeds crowding the edge, trees mirrored.",
+          "file": "src/world/pond.ts"
+        },
+        {
+          "id": "A-lawn",
+          "size": "M",
+          "target": "Lawn — Blades leaning every way, light tips over a darker base.",
+          "file": "src/world/grass.ts"
+        },
+        {
+          "id": "A-stone-step",
+          "size": "M",
+          "target": "Stepping stone — Flat stones of every size and shape, turf and earth showing between them.",
+          "file": "src/world/stones.ts"
+        },
+        {
+          "id": "A-stone-shore",
+          "size": "M",
+          "target": "Shore stone — Rounded, uneven stones tumbled along the bank down into the water.",
+          "file": "src/world/stones.ts"
+        },
+        {
+          "id": "A-boulder",
+          "size": "M",
+          "target": "Boulder — A rounded back, patched with pale lichen, moss creeping up from below.",
+          "file": "src/world/boulders.ts"
+        },
+        {
+          "id": "review-catalogue-309",
+          "size": "S",
+          "task": "Apply recipes.audit to catalogue-309",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "world",
       "title": "Compose the benchmark garden after every catalogue asset passes",
       "stories": [
-        {"id":"scene","size":"M","task":"Create a debug-only seeded garden fixture through existing actions in src/engine/world.ts. Place cottage, pond, curved path, bench, broadleaf, five pilot flowers and pollinators.","accept":"Reload, undo and replay match. Save fixed doorstep, pond-edge and overhead views at dawn, gold light and rain. Never touch player storage."},
-        {"id":"woods","size":"M","task":"In src/world/trees.ts and forestFloor.ts vary background crown spacing, branch silhouettes, trunk depth and undergrowth. Reuse reviewed tree assets and shared wind.","accept":"Pan 180 degrees from the doorstep. No repeated wall, bare horizon, hovering trunks or obvious seam at forest floor.","needs":["scene"]},
-        {"id":"distance","size":"M","task":"Batch distant tree groups, cull invisible stands and switch to cheap silhouettes with hysteresis in trees.ts. Keep wind phase continuous.","accept":"Walk across both thresholds twice. Far triangles fall versus woods, calls stay within budget, no pop or flicker.","needs":["woods"]},
-        {"id":"soil","size":"M","task":"Blend soil, moss and grass edges with src/world/groundPaint.ts and grass.ts. Keep brush hit testing exact.","accept":"Inspect straight and curved paths and erased edges at eye and overhead heights. No visible tile seams or lingering paint.","needs":["scene"]},
-        {"id":"shore","size":"M","task":"In src/world/pond.ts soften shallow water edges and use a low-cost reflected sky with gentle normal variation.","accept":"Day and rain views show grounded reeds, clear shoreline and stable reflection while moving. No extra full scene render.","needs":["scene"]},
-        {"id":"light","size":"M","task":"Tune render/softLight.ts and contact shading under flowers and benches. Match foliage backlighting across times of day.","accept":"Compare petals and bench feet at dawn, noon and dusk. No hard halos, detached shadows or clipped whites.","needs":["scene"]},
-        {"id":"focus","size":"M","task":"Prototype optional depth of field in src/render/post.ts after distance savings. Reuse depth, half-resolution far blur, stable damped focus. Keep controls sharp. Disable in build, overhead, reduced motion and low tiers.","accept":"Compare off/on costs and near/far edges while walking. Reject halos and focus hunting. Ship disabled if extra pass breaks budget. Blur alone never counts as a speedup.","needs":["distance","light"]},
-        {"id":"review-world","size":"S","task":"Apply recipes.audit to world","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "scene",
+          "size": "M",
+          "task": "Create a debug-only seeded garden fixture through existing actions in src/engine/world.ts. Place cottage, pond, curved path, bench, broadleaf, five pilot flowers and pollinators.",
+          "accept": "Reload, undo and replay match. Save fixed doorstep, pond-edge and overhead views at dawn, gold light and rain. Never touch player storage."
+        },
+        {
+          "id": "woods",
+          "size": "M",
+          "task": "In src/world/trees.ts and forestFloor.ts vary background crown spacing, branch silhouettes, trunk depth and undergrowth. Reuse reviewed tree assets and shared wind.",
+          "accept": "Pan 180 degrees from the doorstep. No repeated wall, bare horizon, hovering trunks or obvious seam at forest floor.",
+          "needs": [
+            "scene"
+          ]
+        },
+        {
+          "id": "distance",
+          "size": "M",
+          "task": "Batch distant tree groups, cull invisible stands and switch to cheap silhouettes with hysteresis in trees.ts. Keep wind phase continuous.",
+          "accept": "Walk across both thresholds twice. Far triangles fall versus woods, calls stay within budget, no pop or flicker.",
+          "needs": [
+            "woods"
+          ]
+        },
+        {
+          "id": "soil",
+          "size": "M",
+          "task": "Blend soil, moss and grass edges with src/world/groundPaint.ts and grass.ts. Keep brush hit testing exact.",
+          "accept": "Inspect straight and curved paths and erased edges at eye and overhead heights. No visible tile seams or lingering paint.",
+          "needs": [
+            "scene"
+          ]
+        },
+        {
+          "id": "shore",
+          "size": "M",
+          "task": "In src/world/pond.ts soften shallow water edges and use a low-cost reflected sky with gentle normal variation.",
+          "accept": "Day and rain views show grounded reeds, clear shoreline and stable reflection while moving. No extra full scene render.",
+          "needs": [
+            "scene"
+          ]
+        },
+        {
+          "id": "light",
+          "size": "M",
+          "task": "Tune render/softLight.ts and contact shading under flowers and benches. Match foliage backlighting across times of day.",
+          "accept": "Compare petals and bench feet at dawn, noon and dusk. No hard halos, detached shadows or clipped whites.",
+          "needs": [
+            "scene"
+          ]
+        },
+        {
+          "id": "focus",
+          "size": "M",
+          "task": "Prototype optional depth of field in src/render/post.ts after distance savings. Reuse depth, half-resolution far blur, stable damped focus. Keep controls sharp. Disable in build, overhead, reduced motion and low tiers.",
+          "accept": "Compare off/on costs and near/far edges while walking. Reject halos and focus hunting. Ship disabled if extra pass breaks budget. Blur alone never counts as a speedup.",
+          "needs": [
+            "distance",
+            "light"
+          ]
+        },
+        {
+          "id": "review-world",
+          "size": "S",
+          "task": "Apply recipes.audit to world",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "touch",
       "title": "First-person tools and building",
       "stories": [
-        {"id":"layout","size":"M","task":"In src/ui/toolbar.ts and src/style.css compact idle tools into a thumb-reachable tray. Keep selected action named, walking pad and horizon clear.","accept":"Capture 320x568, 390x844 and 430x932 with safe areas. Hit targets >=44 CSS px, no overlap, accessible names and visible selection."},
-        {"id":"picker","size":"M","task":"In src/ui/flowerPicker.ts and stylePicker.ts show contextual choices only while needed. Remember last selection per tool and expose close.","accept":"Swipe choices with one thumb, reopen, switch build to flowers and back. No accidental stroke, lost selection or hidden walk pad.","needs":["layout"]},
-        {"id":"preview","size":"M","task":"Use core/groundPicker.ts and game/tools.ts for a ground-aligned footprint and an offset view of the finger target. Show invalid placement without color alone.","accept":"On slopes and beside water the first actual point matches preview within 1 cm. Cancel, pinch and multi-touch leave no ghost or stroke.","needs":["layout"]},
-        {"id":"modes","size":"S","task":"Keep undo, redo, cancel and active tool consistent across ui/viewControls.ts and src/main.ts.","accept":"Run walktest, switch foot to overhead and back mid-selection. Undo and redo exactly one placement. No camera jump or accidental edit.","needs":["preview","picker"]},
-        {"id":"review-touch","size":"S","task":"Apply recipes.audit to touch","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "layout",
+          "size": "M",
+          "task": "In src/ui/toolbar.ts and src/style.css compact idle tools into a thumb-reachable tray. Keep selected action named, walking pad and horizon clear.",
+          "accept": "Capture 320x568, 390x844 and 430x932 with safe areas. Hit targets >=44 CSS px, no overlap, accessible names and visible selection."
+        },
+        {
+          "id": "picker",
+          "size": "M",
+          "task": "In src/ui/flowerPicker.ts and stylePicker.ts show contextual choices only while needed. Remember last selection per tool and expose close.",
+          "accept": "Swipe choices with one thumb, reopen, switch build to flowers and back. No accidental stroke, lost selection or hidden walk pad.",
+          "needs": [
+            "layout"
+          ]
+        },
+        {
+          "id": "preview",
+          "size": "M",
+          "task": "Use core/groundPicker.ts and game/tools.ts for a ground-aligned footprint and an offset view of the finger target. Show invalid placement without color alone.",
+          "accept": "On slopes and beside water the first actual point matches preview within 1 cm. Cancel, pinch and multi-touch leave no ghost or stroke.",
+          "needs": [
+            "layout"
+          ]
+        },
+        {
+          "id": "modes",
+          "size": "S",
+          "task": "Keep undo, redo, cancel and active tool consistent across ui/viewControls.ts and src/main.ts.",
+          "accept": "Run walktest, switch foot to overhead and back mid-selection. Undo and redo exactly one placement. No camera jump or accidental edit.",
+          "needs": [
+            "preview",
+            "picker"
+          ]
+        },
+        {
+          "id": "review-touch",
+          "size": "S",
+          "task": "Apply recipes.audit to touch",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "trust",
       "title": "Protect gardens and smooth out frame times",
       "stories": [
-        {"id":"decode","size":"S","task":"In src/game/garden.ts distinguish unsupported or malformed saves from valid empty saves. Preserve documented legacy rows.","accept":"Round-trip all actions, empty and legacy saves. Reject unknown versions, truncated JSON, invalid coordinates and odd point lists."},
-        {"id":"protect","size":"M","task":"Guard GardenStore and src/main.ts against autosaving over unreadable data. Keep recovery copy and show actionable storage failure message.","accept":"Load damaged bytes, hide page, reopen and compare originals. Simulate quota errors and verify export still works.","needs":["decode"]},
-        {"id":"restore","size":"S","task":"Validate both versions in src/game/backup.ts and stage restore before replacing active garden.","accept":"Unsupported, malformed or cancelled imports leave storage unchanged. Valid backup restores meadow and strokes after reload.","needs":["protect"]},
-        {"id":"share","size":"S","task":"Tie src/main.ts share compression to the latest edit revision. Keep visits isolated.","accept":"Resolve compression promises out of order. Latest link includes last edit. Visit and leave preserves original garden."},
-        {"id":"tails","size":"M","task":"Add percentile and missed-frame counters to src/render/quality.ts with cooldown and resume filtering.","accept":"Replay 600 frames with every fifth at 50 ms, others 16.7 ms. Sustained jank triggers bounded downgrade. Stable and tab-resume traces do not oscillate."},
-        {"id":"history","size":"M","task":"Extract replay logic from engine/world.ts. Measure undo at 50, 500 and 2000 actions, chunk long work and serialize incoming commands.","accept":"Compare replay hashes, undo latency and maximum blocked slice before and after. Verify worker and fallback paths and rapid redo."},
-        {"id":"review-trust","size":"S","task":"Apply recipes.audit to trust","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "decode",
+          "size": "S",
+          "task": "In src/game/garden.ts distinguish unsupported or malformed saves from valid empty saves. Preserve documented legacy rows.",
+          "accept": "Round-trip all actions, empty and legacy saves. Reject unknown versions, truncated JSON, invalid coordinates and odd point lists."
+        },
+        {
+          "id": "protect",
+          "size": "M",
+          "task": "Guard GardenStore and src/main.ts against autosaving over unreadable data. Keep recovery copy and show actionable storage failure message.",
+          "accept": "Load damaged bytes, hide page, reopen and compare originals. Simulate quota errors and verify export still works.",
+          "needs": [
+            "decode"
+          ]
+        },
+        {
+          "id": "restore",
+          "size": "S",
+          "task": "Validate both versions in src/game/backup.ts and stage restore before replacing active garden.",
+          "accept": "Unsupported, malformed or cancelled imports leave storage unchanged. Valid backup restores meadow and strokes after reload.",
+          "needs": [
+            "protect"
+          ]
+        },
+        {
+          "id": "share",
+          "size": "S",
+          "task": "Tie src/main.ts share compression to the latest edit revision. Keep visits isolated.",
+          "accept": "Resolve compression promises out of order. Latest link includes last edit. Visit and leave preserves original garden."
+        },
+        {
+          "id": "tails",
+          "size": "M",
+          "task": "Add percentile and missed-frame counters to src/render/quality.ts with cooldown and resume filtering.",
+          "accept": "Replay 600 frames with every fifth at 50 ms, others 16.7 ms. Sustained jank triggers bounded downgrade. Stable and tab-resume traces do not oscillate."
+        },
+        {
+          "id": "history",
+          "size": "M",
+          "task": "Extract replay logic from engine/world.ts. Measure undo at 50, 500 and 2000 actions, chunk long work and serialize incoming commands.",
+          "accept": "Compare replay hashes, undo latency and maximum blocked slice before and after. Verify worker and fallback paths and rapid redo."
+        },
+        {
+          "id": "review-trust",
+          "size": "S",
+          "task": "Apply recipes.audit to trust",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "life",
       "title": "Subtle interactions without chores",
       "stories": [
-        {"id":"visits","size":"M","task":"Use world/bees.ts and butterflies.ts to select nearby open compatible blooms using a bounded spatial query.","accept":"Trace three visits, remove target mid-flight and verify recovery, no hovering over empty ground or unbounded scan."},
-        {"id":"resident","size":"S","task":"Seed one returning bird and preferred perch in world/perchingBirds.ts from stable garden data.","accept":"Reload preserves markings and preference. Removed perch falls back safely."},
-        {"id":"wet","size":"M","task":"In world/weather.ts drive a shared wetness value on rain cessation. Fade sheen on paths and leaf tips.","accept":"Dry, rain and recovery strips show progressive drying without extra objects or permanent gloss."},
-        {"id":"brush","size":"M","task":"Pass a bounded walker influence into render/wind.ts for nearby grass and flowers.","accept":"Walk through a bed and back. Roots remain fixed, foliage springs back, distant gusts remain unchanged."},
-        {"id":"sit","size":"M","task":"Add an optional bench rest action through ui/viewControls.ts and core/cameraRig.ts.","accept":"Enter, watch and exit without editing. Restore previous controls and position even if bench disappears."},
-        {"id":"season","size":"S","task":"Choose a rare harmless seasonal wildlife visit from world/season.ts and existing creatures.","accept":"Fixed dates demonstrate seasonal variation, no forced return, rewards or changes to planted species."},
-        {"id":"review-life","size":"S","task":"Apply recipes.audit to life","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "visits",
+          "size": "M",
+          "task": "Use world/bees.ts and butterflies.ts to select nearby open compatible blooms using a bounded spatial query.",
+          "accept": "Trace three visits, remove target mid-flight and verify recovery, no hovering over empty ground or unbounded scan."
+        },
+        {
+          "id": "resident",
+          "size": "S",
+          "task": "Seed one returning bird and preferred perch in world/perchingBirds.ts from stable garden data.",
+          "accept": "Reload preserves markings and preference. Removed perch falls back safely."
+        },
+        {
+          "id": "wet",
+          "size": "M",
+          "task": "In world/weather.ts drive a shared wetness value on rain cessation. Fade sheen on paths and leaf tips.",
+          "accept": "Dry, rain and recovery strips show progressive drying without extra objects or permanent gloss."
+        },
+        {
+          "id": "brush",
+          "size": "M",
+          "task": "Pass a bounded walker influence into render/wind.ts for nearby grass and flowers.",
+          "accept": "Walk through a bed and back. Roots remain fixed, foliage springs back, distant gusts remain unchanged."
+        },
+        {
+          "id": "sit",
+          "size": "M",
+          "task": "Add an optional bench rest action through ui/viewControls.ts and core/cameraRig.ts.",
+          "accept": "Enter, watch and exit without editing. Restore previous controls and position even if bench disappears."
+        },
+        {
+          "id": "season",
+          "size": "S",
+          "task": "Choose a rare harmless seasonal wildlife visit from world/season.ts and existing creatures.",
+          "accept": "Fixed dates demonstrate seasonal variation, no forced return, rewards or changes to planted species."
+        },
+        {
+          "id": "review-life",
+          "size": "S",
+          "task": "Apply recipes.audit to life",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     },
     {
       "id": "memory",
       "title": "Optional personal gardens and final validation",
       "stories": [
-        {"id":"album","size":"M","task":"Add opt-in local snapshots with dates via ui/shotButton.ts and bounded IndexedDB storage.","accept":"Save, reopen and delete a photo. Quota denial leaves the garden intact. No network upload."},
-        {"id":"slots","size":"M","task":"Introduce named garden storage keys in game/garden.ts and preserve original as default.","accept":"Migrate a legacy fixture twice. Backup, restore, share and undo stay isolated between two slots."},
-        {"id":"switch","size":"M","task":"Add create and switch controls beside backup actions in src/main.ts. Save before leaving and clear history on switch.","accept":"Switch A/B twice and reload. Failed save cancels switch. No destructive default.","needs":["slots"]},
-        {"id":"release","size":"M","task":"Run full catalogue shards, scene matrix, walking, restore, offline reload and performance checks on the release candidate. Compare to baseline.","accept":"Publish reproducible report, mark unavailable phone measurements pending, link follow-ups and verify no unresolved software regressions.","needs":["switch","album"]},
-        {"id":"review-memory","size":"S","task":"Apply recipes.audit to memory","accept":"All other wave PRs merged and report linked. No unresolved regressions."}
+        {
+          "id": "album",
+          "size": "M",
+          "task": "Add opt-in local snapshots with dates via ui/shotButton.ts and bounded IndexedDB storage.",
+          "accept": "Save, reopen and delete a photo. Quota denial leaves the garden intact. No network upload."
+        },
+        {
+          "id": "slots",
+          "size": "M",
+          "task": "Introduce named garden storage keys in game/garden.ts and preserve original as default.",
+          "accept": "Migrate a legacy fixture twice. Backup, restore, share and undo stay isolated between two slots."
+        },
+        {
+          "id": "switch",
+          "size": "M",
+          "task": "Add create and switch controls beside backup actions in src/main.ts. Save before leaving and clear history on switch.",
+          "accept": "Switch A/B twice and reload. Failed save cancels switch. No destructive default.",
+          "needs": [
+            "slots"
+          ]
+        },
+        {
+          "id": "release",
+          "size": "M",
+          "task": "Run full catalogue shards, scene matrix, walking, restore, offline reload and performance checks on the release candidate. Compare to baseline.",
+          "accept": "Publish reproducible report, mark unavailable phone measurements pending, link follow-ups and verify no unresolved software regressions.",
+          "needs": [
+            "switch",
+            "album"
+          ]
+        },
+        {
+          "id": "review-memory",
+          "size": "S",
+          "task": "Apply recipes.audit to memory",
+          "accept": "All other wave PRs merged and report linked. No unresolved regressions."
+        }
       ]
     }
   ]

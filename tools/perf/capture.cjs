@@ -67,7 +67,9 @@ async function main() {
   };
   assert(['spring', 'summer', 'autumn'].includes(settings.season), 'Unknown season');
   if (gust) {
-    assert(id === 'daisy' && !settings.far && settings.bloom === 1, 'Gust capture requires a near, fully open daisy');
+    assert((id === 'sunflower' || (id === 'daisy' && !settings.far)) && settings.bloom === 1,
+      'Gust capture requires a fully open sunflower or a near, fully open daisy');
+    settings.baseline = env.GUST_BASELINE === '1';
     assert(env.STEPS === undefined && env.WIND === undefined, 'Gust capture supplies its own steps and wind envelope');
     delete settings.steps;
     delete settings.windEnvelope;
@@ -127,7 +129,7 @@ async function main() {
     console.log(JSON.stringify(record, null, 2));
     if (gust) {
       makeContactSheet(output);
-      verifyGust(gustFrames[0]);
+      verifyGust(gustFrames[0], settings);
       assert.deepEqual(gustFrames[1], gustFrames[0], 'Repeated gust samples differ');
       assert(comparison.every(result => result.maxChannelDelta === 0), 'Repeated gust captures failed the pixel tolerance');
     } else assert.equal(comparison.maxChannelDelta, 0, 'Repeated captures failed the pixel tolerance');

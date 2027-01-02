@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "packetNumber": 2,
+  "subject": "Hybrid tea rose. Reference photograph by 余世文, CC0.",
+  "axes": {
+    "fidelity": "required",
+    "silhouetteScale": "required",
+    "materialsLight": "required",
+    "motionAttachment": "required",
+    "playReadability": "required"
+  },
+  "panels": {
+    "A": {
+      "back": "ef9cd5d89fbc052ebdeec736af361898d2ef98aa25919299ef56548e405dca8b",
+      "bed": "f21e56b59c7ccd68ffc80ac8cb41038201195242ef175cade96ecf1c802d021b",
+      "bud": "3196f6cd26d89b4e1d5bd3e912300bb78b5dd8862732e5bee408e03151909a05",
+      "build": "0ee7bbc9ff102a3bc1eed0edec9bbcfdf81f3a5516e2af0ff9f789a2babf6b99",
+      "door": "bb09fb6bdc90d3f6e1e2dd7de75756428ec26a45c972194dd908f3db1586e454",
+      "far": "d602109d4fab38f697ffa7aa3bf7ae8dabd164288c2b661c9d44d6efc4cd2718",
+      "front": "c419c68d05809eb23727861286b683ce8154e898270bf40c768f8d0edec690f1",
+      "half": "1471c20072c5a973a50e0b010d8fb33508dad62143a3ece554098e19456d9c21",
+      "peak": "0cc0822b9feeb22e29c460d51b210a8bc591464321be88c5b32730c8dcee5524",
+      "quarter": "a6e0d946728c41c0e36f63d596587ebbd241f445d23c37236904ed01eea00964",
+      "release": "f213fac762f8ab402dfd98cf78b2f71dd09a253b63ed77a7d33314f3a85fd1d3",
+      "rest": "653465c12988764d9045a1bca88ee3a3eb53fbe769ca3f541d8de5e2d0043cfc",
+      "rise": "c5d05b24bf071bf5dc1fe4fda92500ef73344e2f900c89fb2725a534f8d706ae",
+      "settle": "2de68af6f10d483b806e1958b722bdbecfce7ab574f8e477d87a1acb0173a225",
+      "side": "c6094673284f337a9c8ebc508f52f989446a5a92fe9b3921de3d6defe99ec139",
+      "under": "91aa49a950f64bf9b6921a5a0dda9c251b8d3b6b4ac36e13d112cf51764a2985"
+    },
+    "B": {
+      "back": "7b7257d2c7c3e77e0c5441051b41b7f5067960bc44b3f3abacbe701ec7a88d59",
+      "bed": "e826fb19fb6936ceba078ff17a4f4ee3a2013e9c5a41019cc92f885a64d9e9c7",
+      "bud": "258b23905ad90fa2c8a5853164ab14bbe3a7434190466e4a7062b18f2c03cf11",
+      "build": "8e359bd7ffc9a34208664b75d34ed5059e8d38669ae69e1835b08ffb66b1cb3a",
+      "door": "dccf946043ca855ab96875e0ca92ce1a979324e340a0a28eff6c00c20a5513dd",
+      "far": "d602109d4fab38f697ffa7aa3bf7ae8dabd164288c2b661c9d44d6efc4cd2718",
+      "front": "ec8e5447bb087ce75bc500ec85266ac8bc34058d4acf9802d62696bbe2e4282a",
+      "half": "0c79e8901358ed395c9312c8623efd3bd4f4c0aff9e5e3f19ad16182b8470c75",
+      "peak": "802f3d648672203a1d1d927cab0ed68acd7996f4e4750ba74937c9cf3802ca6b",
+      "quarter": "df4e31a89db64a3c2e4a861d71383f389ca9876ce6776eae87f27f4d0dac1570",
+      "release": "97f90b250e27a7463fb165cee23b1f21c8e8ccc35e528cc95baa3fc40a231ac7",
+      "rest": "8e479ff77ae8ad52026185774cbd311aa607281562f3ed918fe8e55e95ec5e87",
+      "rise": "5f7a104f9ff3e906782d2ab1236832ccf66d089e49516e71ca0a7421d2ac5124",
+      "settle": "e1b8e9ae788554ebec64d85091adda9cde001240b32c7f9465605e266a3c3531",
+      "side": "3891cc34403da1952e19c88eb220279e7e8c290c6b46db1508ac604c1a883186",
+      "under": "1ce57d44be867a80fb98b6f74d343cb7a6dd7ac342b660b7857e5ba8fc1889c5"
+    },
+    "reference": {
+      "photo": "82c9e8f59996fc2088bbf3cc91654bd5046431aa263e63e8fb4025fa4709587f"
+    }
+  },
+  "inputDigest": "689ee5fa1b5fe0d5a08398463847d23df19b4c03a4b70ae601b12b880a7d499b"
+}

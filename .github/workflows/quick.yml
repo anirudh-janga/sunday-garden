@@ -84,6 +84,12 @@ jobs:
 
           node tools/perf/quick-capture.cjs artifacts/quick/selection.json artifacts/quick |
             tee artifacts/quick/capture.log
+      - name: Measure sunflower motion and resource use
+        if: github.head_ref == 'story/sunflower-motion'
+        run: |
+          python3 -m venv /tmp/sunflower-capture-python
+          /tmp/sunflower-capture-python/bin/pip install Pillow==11.3.0
+          PYTHON=/tmp/sunflower-capture-python/bin/python bash tools/perf/sunflower-motion.sh .quick-base artifacts/quick/sunflower-motion
       - name: Upload focused evidence
         if: always()
         uses: actions/upload-artifact@v4

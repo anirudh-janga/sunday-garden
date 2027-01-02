@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "assets": {
+    "rose-tea": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 1815,
+          "far": 240
+        },
+        {
+          "variant": 1,
+          "near": 1815,
+          "far": 240
+        },
+        {
+          "variant": 2,
+          "near": 1815,
+          "far": 240
+        }
+      ]
+    },
+    "rose-floribunda": {
+      "caps": {
+        "near": 2000,
+        "far": 400
+      },
+      "legacy": true,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 3317,
+          "far": 281
+        },
+        {
+          "variant": 1,
+          "near": 3206,
+          "far": 436
+        },
+        {
+          "variant": 2,
+          "near": 3191,
+          "far": 343
+        }
+      ]
+    },
+    "madonna-lily": {
+      "caps": {
+        "near": 900,
+        "far": 250
+      },
+      "legacy": false,
+      "variants": [
+        {
+          "variant": 0,
+          "near": 679,
+          "far": 150
+        },
+        {
+          "variant": 1,
+          "near": 679,
+          "far": 150
+        },
+        {
+          "variant": 2,
+          "near": 679,
+          "far": 150
+        }
+      ]
+    }
+  }
+}

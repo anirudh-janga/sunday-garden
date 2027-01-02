@@ -1,0 +1,74 @@
+[
+  {
+    "season": "spring",
+    "variant": 0,
+    "far": "df2cc711f524fd5457dfb067f2e48e2857cd53eff9e3981a73d4f86fb57879e6",
+    "stemLeavesAndBuds": "26fb1e6f9eae6f4787dcf37373dc2e4a0b13a571af3562f4d7e755e16d18f0fd"
+  },
+  {
+    "season": "spring",
+    "variant": 1,
+    "far": "2f6381f2bcb3fa55dc6228abb5cd1d6d812c72c12dd17c5b673f0024d2150b7a",
+    "stemLeavesAndBuds": "e4f4b96eda733cbac738491f3edeba8e7704f945ac0f4660014c8e66f642eeaf"
+  },
+  {
+    "season": "spring",
+    "variant": 2,
+    "far": "df6d3b015ffa883474025a8db7d966019b66cd8e1a138a266f7187fd2c07d22c",
+    "stemLeavesAndBuds": "e22a87a1b6ca19e40f010e3d87b01e901dd138df90615699a9601606a5a0cc98"
+  },
+  {
+    "season": "summer",
+    "variant": 0,
+    "far": "df2cc711f524fd5457dfb067f2e48e2857cd53eff9e3981a73d4f86fb57879e6",
+    "stemLeavesAndBuds": "26fb1e6f9eae6f4787dcf37373dc2e4a0b13a571af3562f4d7e755e16d18f0fd"
+  },
+  {
+    "season": "summer",
+    "variant": 1,
+    "far": "2f6381f2bcb3fa55dc6228abb5cd1d6d812c72c12dd17c5b673f0024d2150b7a",
+    "stemLeavesAndBuds": "e4f4b96eda733cbac738491f3edeba8e7704f945ac0f4660014c8e66f642eeaf"
+  },
+  {
+    "season": "summer",
+    "variant": 2,
+    "far": "df6d3b015ffa883474025a8db7d966019b66cd8e1a138a266f7187fd2c07d22c",
+    "stemLeavesAndBuds": "e22a87a1b6ca19e40f010e3d87b01e901dd138df90615699a9601606a5a0cc98"
+  },
+  {
+    "season": "autumn",
+    "variant": 0,
+    "far": "dbf68e36f7ca3d659b3400ce4826546445b5e3168dce9e9a084d99c8a205b008",
+    "stemLeavesAndBuds": "52b75e6a8d1ebe6a710a719c21a28a8c3cf7dfa09523fa376862c4c99af0daca"
+  },
+  {
+    "season": "autumn",
+    "variant": 1,
+    "far": "6007f2ff917556efad595fd6b7ba2f70568e7f9babff90663621975348b4cf4e",
+    "stemLeavesAndBuds": "b717f5bed64c38d108f0f257b7d1b49e02822a7a222d52fdc5aa6f9fbd0683f6"
+  },
+  {
+    "season": "autumn",
+    "variant": 2,
+    "far": "9d147caf99b72bc57219cf76f57b9d8126403b008171f57a501b68f68720f2d0",
+    "stemLeavesAndBuds": "8c776fe50beef63b8c47c21826b7040343c10f697afad8a8340e8be606a633b0"
+  },
+  {
+    "season": "winter",
+    "variant": 0,
+    "far": "df2cc711f524fd5457dfb067f2e48e2857cd53eff9e3981a73d4f86fb57879e6",
+    "stemLeavesAndBuds": "26fb1e6f9eae6f4787dcf37373dc2e4a0b13a571af3562f4d7e755e16d18f0fd"
+  },
+  {
+    "season": "winter",
+    "variant": 1,
+    "far": "2f6381f2bcb3fa55dc6228abb5cd1d6d812c72c12dd17c5b673f0024d2150b7a",
+    "stemLeavesAndBuds": "e4f4b96eda733cbac738491f3edeba8e7704f945ac0f4660014c8e66f642eeaf"
+  },
+  {
+    "season": "winter",
+    "variant": 2,
+    "far": "df6d3b015ffa883474025a8db7d966019b66cd8e1a138a266f7187fd2c07d22c",
+    "stemLeavesAndBuds": "e22a87a1b6ca19e40f010e3d87b01e901dd138df90615699a9601606a5a0cc98"
+  }
+]

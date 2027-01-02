@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packetNumber": 1,
+  "packetManifest": "blind-packet-1.json",
+  "inputDigest": "d868e8cb654852ce0ff6dece659817e8eef971c3913181c440579c74ce8f2104",
+  "kind": "vision",
+  "imagesReadable": true,
+  "provenance": "Supplied verdict from the first fresh, independent image-capable model review of the label-neutral renders and reference photograph. Model name, serving version and runtime identifiers were not supplied.",
+  "preferred": "B",
+  "confidence": "medium",
+  "reasons": [
+    "B has a tighter, continuous spiral in the side close-up.",
+    "B has a clearer pointed center in the front and mixed-bed views.",
+    "B's overlapping petals look more cohesive and hand-shaped."
+  ],
+  "risks": [
+    "Both have faceted rims and abrupt tips.",
+    "Broad petals flare more than the rolled-back petals in the reference.",
+    "Shadows have hard edges.",
+    "Saturated scarlet and streaking differ from the reference's varied magenta and softer finish."
+  ]
+}

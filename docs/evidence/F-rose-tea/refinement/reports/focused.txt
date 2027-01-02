@@ -1,0 +1,118 @@
+TAP version 13
+# (node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unchanged existing overage passes and delta contains all variants
+ok 1 - unchanged existing overage passes and delta contains all variants
+  ---
+  duration_ms: 6.502179
+  type: 'test'
+  ...
+# Subtest: legacy overage cannot grow and under-budget variants keep their caps
+ok 2 - legacy overage cannot grow and under-budget variants keep their caps
+  ---
+  duration_ms: 1.394338
+  type: 'test'
+  ...
+# Subtest: records regressions in draw calls, bytes, visibility and disposal
+ok 3 - records regressions in draw calls, bytes, visibility and disposal
+  ---
+  duration_ms: 0.94567
+  type: 'test'
+  ...
+# Subtest: deliberate new overrun writes evidence and gives a failing CLI status
+ok 4 - deliberate new overrun writes evidence and gives a failing CLI status
+  ---
+  duration_ms: 93.000868
+  type: 'test'
+  ...
+# Subtest: requires flower shape reports on both revisions
+ok 5 - requires flower shape reports on both revisions
+  ---
+  duration_ms: 1.16404
+  type: 'test'
+  ...
+# Subtest: rejects missing and nonfinite renderer counters
+ok 6 - rejects missing and nonfinite renderer counters
+  ---
+  duration_ms: 0.979421
+  type: 'test'
+  ...
+# (node:21) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: swaps image hashes and binds reviews in either file order
+ok 7 - swaps image hashes and binds reviews in either file order
+  ---
+  duration_ms: 46.349118
+  type: 'test'
+  ...
+# Subtest: refuses missing images before producing a reveal
+ok 8 - refuses missing images before producing a reveal
+  ---
+  duration_ms: 59.38032
+  type: 'test'
+  ...
+# Subtest: ties require measured savings and mock scores still block
+ok 9 - ties require measured savings and mock scores still block
+  ---
+  duration_ms: 17.791073
+  type: 'test'
+  ...
+# Subtest: normalizes preferences and finds disagreement and regressions after swap
+ok 10 - normalizes preferences and finds disagreement and regressions after swap
+  ---
+  duration_ms: 15.934837
+  type: 'test'
+  ...
+# Subtest: identical images still have two separate packet bindings
+ok 11 - identical images still have two separate packet bindings
+  ---
+  duration_ms: 19.70024
+  type: 'test'
+  ...
+# (node:27) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: isolated flag edit selects the exact ID and one unchanged sibling
+ok 12 - isolated flag edit selects the exact ID and one unchanged sibling
+  ---
+  duration_ms: 4.911645
+  type: 'test'
+  ...
+# Subtest: shared rendering expands an isolated selection with representative fixtures
+ok 13 - shared rendering expands an isolated selection with representative fixtures
+  ---
+  duration_ms: 3.307049
+  type: 'test'
+  ...
+# Subtest: a shared study keeps its declared exact story and lists sampled-out IDs
+ok 14 - a shared study keeps its declared exact story and lists sampled-out IDs
+  ---
+  duration_ms: 1.954104
+  type: 'test'
+  ...
+# Subtest: a study with several consumers expands despite one exact plan path
+ok 15 - a study with several consumers expands despite one exact plan path
+  ---
+  duration_ms: 0.493706
+  type: 'test'
+  ...
+# Subtest: cottage directory matches changes beneath its source path
+ok 16 - cottage directory matches changes beneath its source path
+  ---
+  duration_ms: 0.327635
+  type: 'test'
+  ...
+# Subtest: missing prerequisite names its story, missing file and revision
+ok 17 - missing prerequisite names its story, missing file and revision
+  ---
+  duration_ms: 2.398225
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 345.342311

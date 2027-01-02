@@ -448,6 +448,7 @@ export class Flowers {
   private readonly waterMaterial: THREE.MeshLambertMaterial;
   /** For flowers whose petals are cut from photographs (see `studies/photographed.ts`). */
   private readonly byHeight = new Map<number, THREE.MeshLambertMaterial>();
+  private sunflowerMaterial?: THREE.MeshLambertMaterial;
   private readonly lodMeshes: THREE.InstancedMesh[] = [];
 
   /**
@@ -475,12 +476,13 @@ export class Flowers {
   private materialFor(sp: FlowerSpecies) {
     if (sp.form.kind === 'aquatic') return this.waterMaterial;
     const tall = Math.max(0.1, Math.round(sp.height[1] * 10) / 10);
+    if (sp.id === 'sunflower') return (this.sunflowerMaterial ??= this.makeMaterial(false, tall, true));
     let m = this.byHeight.get(tall);
     if (!m) this.byHeight.set(tall, (m = this.makeMaterial(false, tall)));
     return m;
   }
 
-  private makeMaterial(aquatic: boolean, tall = 0.6): THREE.MeshLambertMaterial {
+  private makeMaterial(aquatic: boolean, tall = 0.6, headWind = false): THREE.MeshLambertMaterial {
     const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     const loadPetals = useMaterialAtlas(material, petalSheet);
     addWind(
@@ -499,7 +501,12 @@ export class Flowers {
             #define aIsPetal step(0.5, aInfo.x)
             #define aTint (aInfo.x * (2.0 - aInfo.x))
             #define aClose aInfo.y
+            #ifdef FLOWER_HEAD_WIND
+            #define aHeadWind (step(1.5, aInfo.z) - step(aInfo.z, -1.5))
+            #define aGlow (aInfo.z - 2.0 * aHeadWind)
+            #else
             #define aGlow aInfo.z
+            #endif
             #define aEdge aInfo.w
             #define aBirth aLife.x
             #define aBloomMax aLife.y
@@ -593,6 +600,7 @@ export class Flowers {
             );
         }
         if (aquatic) shader.vertexShader = '#define AQUATIC\n' + shader.vertexShader;
+        if (headWind) shader.vertexShader = '#define FLOWER_HEAD_WIND\n' + shader.vertexShader;
         shader.fragmentShader = shader.fragmentShader
           .replace('#include <common>', '#include <common>\nvarying float vGlow;')
           .replace(
@@ -608,6 +616,7 @@ export class Flowers {
       },
       0.17, // flowers sway very gently
       tall,
+      headWind ? 'aHeadWind' : undefined,
     );
     const key = material.customProgramCacheKey.bind(material);
     material.customProgramCacheKey = () => `${key()}|${aquatic ? 'water' : 'land'}`;

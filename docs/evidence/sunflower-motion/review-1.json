@@ -1,0 +1,47 @@
+{
+  "model": "Codex GPT-6",
+  "modelVersion": null,
+  "context": "Fresh session with no inherited history. Compared the five original artifact PNGs under blind labels.",
+  "inputs": {
+    "A-near.png": "before-near.png",
+    "A-far.png": "before-far.png",
+    "B-near.png": "after-near.png",
+    "B-far.png": "after-far.png",
+    "daisy-control.png": "daisy-control.png"
+  },
+  "verdict": {
+    "scoresA": {
+      "fidelityToReference": "unknown",
+      "silhouetteAndScale": 2,
+      "materialsAndSoftLight": 2,
+      "motionContinuityAndAttachment": 2,
+      "readabilityAtPlayDistance": 2
+    },
+    "scoresB": {
+      "fidelityToReference": "unknown",
+      "silhouetteAndScale": 2,
+      "materialsAndSoftLight": 2,
+      "motionContinuityAndAttachment": 3,
+      "readabilityAtPlayDistance": 2
+    },
+    "observations": [
+      "Both versions read as a sunflower. In the near Rest panels, a large ochre-brown seed disk sits inside a yellow petal ring at the top of a tall green stem with leaves at several heights.",
+      "In B, the flower head and upper stem at the top of the near and far Peak panels have a more visible lean relative to Rest. The head remains offset at Release and appears close to the Rest pose at Settle. In A, the offset is subtle at Peak and difficult to see by Release.",
+      "In both versions, the stem meets the flower head and the leaves meet the stem throughout the sampled panels. The bottom tip stays visually fixed within each strip.",
+      "The far panels retain a readable yellow head, dark center and thin stalk in both versions. The flower face is seen at a steeper angle than in the near panels, making the petal ring less complete.",
+      "The daisy control is visually distinct, with white rays around a yellow dome and a low basal rosette. Its visible head shift is modest and its stem and rosette meet in all five panels."
+    ],
+    "defects": [
+      "Both near strips show sharply faceted leaves, especially the small triangular leaf near the upper-middle stem. The angular folds are more pronounced than the soft shading on the flower face.",
+      "Both far strips show coarse, blocky edges in the upper and right petals, particularly in the Rest and Peak panels.",
+      "A's visible response is easy to miss in the far strip, especially when comparing Release with Rest."
+    ],
+    "preferred": "B",
+    "confidence": "moderate",
+    "uncertain": [
+      "No botanical reference was supplied, so reference fidelity is unknown.",
+      "Motion scores reflect the visible pose sequence and attachment in the sampled frames. Between-frame smoothness, exact motion timing and hidden geometry are unknown.",
+      "Scale is judged from visible proportions at the supplied camera distances. Absolute scale and readability against a populated garden background are unknown."
+    ]
+  }
+}

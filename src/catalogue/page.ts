@@ -291,7 +291,8 @@ Object.assign(globalThis, { catalogue: { stage, ENTRIES, LIGHTS, now, choose, we
 if (capture) {
   if (query.has('gust')) {
     Object.assign(globalThis, {
-      prepareDaisyLandmarks: async (detach: boolean) => (await import('./gust')).daisyLandmarks(stage, detach),
+      prepareFlowerLandmarks: async (id: 'daisy' | 'sunflower', detach: boolean) =>
+        (await import('./gust')).flowerLandmarks(stage, id, detach),
     });
   }
   Object.assign(globalThis, {
